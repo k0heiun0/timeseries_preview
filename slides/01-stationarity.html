@@ -1669,6 +1669,18 @@ x_t = x_{t-1} + w_t = w_1 + w_2 + \dots + w_t
 </ul>
 <p>共分散も、時点の差だけでは決まらない（読み物の「ランダムウォーク」の項）。</p>
 </section>
+<section id="明日の予想は今日の値" class="slide level2">
+<h2>明日の予想は、今日の値</h2>
+<p>足し合わせる乱数がiidで平均0なら、過去がすべて分かったうえでの明日の期待値は、今日の値である。</p>
+<p><span class="math display">
+\mathrm{E}[x_{t+1} \mid x_t, x_{t-1}, \dots] = x_t
+</span></p>
+<ul>
+<li>この性質をもつ過程を、マルチンゲール（martingale）と呼ぶ</li>
+<li>定常でなくても、「予想は今の値」という形はきれいに残る</li>
+</ul>
+<p>第2回のナイーブ法、第6回の株価の収益率で、この性質に戻ってくる。</p>
+</section>
 <section id="例3ar1過程" class="slide level2">
 <h2>例3：AR(1)過程</h2>
 <p>1時点前の値に <span class="math inline">\phi</span> をかけ、ホワイトノイズを足す。図の真ん中の系列である（<span class="math inline">\phi = 0.7</span>）。</p>

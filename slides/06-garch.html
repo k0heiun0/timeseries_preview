@@ -1465,6 +1465,37 @@ w_s \ \text{と}\ w_t \ \text{が独立} \quad \Longrightarrow \quad \mathrm{Cov
 <li>揺れの大きさは、予測できる。過去を知ると、分散が変わる</li>
 </ul>
 <p>今日の問いへの答えは、ここにある。残るのは、<span class="math inline">\sigma_t^2</span> が過去からどう決まるかを、式にすることである。</p>
+</section>
+<section id="マルチンゲール差分" class="slide level2">
+<h2>マルチンゲール差分</h2>
+<p>過去を知っても期待値が0のままの系列を、マルチンゲール差分（martingale difference）と呼ぶ。第1回のマルチンゲール（ランダムウォーク）を、1時点ずつの差に分けたものにあたる。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>仮定</th>
+<th>求めること</th>
+<th>今日の下の系列</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>iid（平均0）</td>
+<td>過去とまったく無関係</td>
+<td>×</td>
+</tr>
+<tr class="even">
+<td>マルチンゲール差分</td>
+<td>過去を知っても、期待値は0</td>
+<td>○</td>
+</tr>
+<tr class="odd">
+<td>ホワイトノイズ</td>
+<td>過去と無相関</td>
+<td>○</td>
+</tr>
+</tbody>
+</table>
+<p>上ほど強い仮定である。今日の系列は真ん中にあたる。向きは予測できないが、揺れの大きさは予測できる。</p>
 </section></section>
 <section>
 <section id="archモデル" class="title-slide slide level1 center">
