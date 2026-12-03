@@ -1542,7 +1542,7 @@ x_1,\ x_2,\ \dots,\ x_n
 <h2>平均関数</h2>
 <p>時点 <span class="math inline">t</span> での期待値を、平均関数（mean function）と呼ぶ。</p>
 <p><span class="math display">
-\mu_t = \mathrm{E}[x_t]
+\mu_t = \mathbb{E}[x_t]
 </span></p>
 <p>図でいえば、時点 <span class="math inline">t</span> で縦に切ったときの、20本の中心である。一般には、時点ごとに違ってよい。</p>
 </section>
@@ -1550,11 +1550,11 @@ x_1,\ x_2,\ \dots,\ x_n
 <h2>自己共分散関数</h2>
 <p>2つの時点の共分散を、自己共分散関数（autocovariance function）と呼ぶ。</p>
 <p><span class="math display">
-\gamma(s, t) = \mathrm{Cov}(x_s, x_t) = \mathrm{E}\left[(x_s - \mu_s)(x_t - \mu_t)\right]
+\gamma(s, t) = \mathbb{C}\mathrm{ov}(x_s, x_t) = \mathbb{E}\left[(x_s - \mu_s)(x_t - \mu_t)\right]
 </span></p>
 <ul>
 <li>同じ系列の、別の時点どうしの共分散</li>
-<li><span class="math inline">s = t</span> のときは、分散 <span class="math inline">\mathrm{Var}(x_t)</span>。図でいえば、縦に切ったときの散らばり</li>
+<li><span class="math inline">s = t</span> のときは、分散 <span class="math inline">\mathbb{V}\mathrm{ar}(x_t)</span>。図でいえば、縦に切ったときの散らばり</li>
 </ul>
 </section>
 <section id="定常性のねらい" class="slide level2">
@@ -1582,9 +1582,9 @@ x_1,\ x_2,\ \dots,\ x_n
 <h2>弱定常</h2>
 <p>次の3つが成り立つとき、弱定常（weak stationarity）と呼ぶ。</p>
 <ol type="1">
-<li>平均が一定：<span class="math inline">\mathrm{E}[x_t] = \mu</span></li>
-<li>分散が有限：<span class="math inline">\mathrm{Var}(x_t) &lt; \infty</span></li>
-<li>共分散が時点の差だけで決まる：<span class="math inline">\mathrm{Cov}(x_t, x_{t+h}) = \gamma(h)</span></li>
+<li>平均が一定：<span class="math inline">\mathbb{E}[x_t] = \mu</span></li>
+<li>分散が有限：<span class="math inline">\mathbb{V}\mathrm{ar}(x_t) &lt; \infty</span></li>
+<li>共分散が時点の差だけで決まる：<span class="math inline">\mathbb{C}\mathrm{ov}(x_t, x_{t+h}) = \gamma(h)</span></li>
 </ol>
 <p>平均と共分散だけについての条件である。この授業で「定常」と言えば、弱定常を指す。</p>
 </section>
@@ -1601,10 +1601,10 @@ x_1,\ x_2,\ \dots,\ x_n
 <h2>弱定常のときの書き方</h2>
 <p>共分散は、時点の差 <span class="math inline">h</span>（ラグ、lag）だけの関数になる。</p>
 <p><span class="math display">
-\gamma(h) = \mathrm{Cov}(x_t, x_{t+h})
+\gamma(h) = \mathbb{C}\mathrm{ov}(x_t, x_{t+h})
 </span></p>
 <ul>
-<li><span class="math inline">\gamma(0) = \mathrm{Var}(x_t)</span>：分散。どの時点でも同じ</li>
+<li><span class="math inline">\gamma(0) = \mathbb{V}\mathrm{ar}(x_t)</span>：分散。どの時点でも同じ</li>
 <li><span class="math inline">\gamma(-h) = \gamma(h)</span>：共分散は順序によらない</li>
 </ul>
 </section>
@@ -1621,7 +1621,7 @@ x_1,\ x_2,\ \dots,\ x_n
 <h2>例1：ホワイトノイズ</h2>
 <p>次の3つを満たす <span class="math inline">w_t</span> を、ホワイトノイズ（white noise）と呼ぶ。図のいちばん上の系列である。</p>
 <p><span class="math display">
-\mathrm{E}[w_t] = 0, \qquad \mathrm{Var}(w_t) = \sigma_w^2, \qquad \mathrm{Cov}(w_s, w_t) = 0 \ (s \neq t)
+\mathbb{E}[w_t] = 0, \qquad \mathbb{V}\mathrm{ar}(w_t) = \sigma_w^2, \qquad \mathbb{C}\mathrm{ov}(w_s, w_t) = 0 \ (s \neq t)
 </span></p>
 <ul>
 <li>平均は一定、分散は有限</li>
@@ -1640,7 +1640,7 @@ x_t = x_{t-1} + w_t = w_1 + w_2 + \dots + w_t
 <section id="ランダムウォークの平均と分散" class="slide level2">
 <h2>ランダムウォークの平均と分散</h2>
 <p><span class="math display">
-\mathrm{E}[x_t] = 0, \qquad \mathrm{Var}(x_t) = t\,\sigma_w^2
+\mathbb{E}[x_t] = 0, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </span></p>
 <ul>
 <li>平均：0のノイズを足しただけなので、0のまま。ここまでは定常の条件を満たす</li>
@@ -1673,7 +1673,7 @@ x_t = x_{t-1} + w_t = w_1 + w_2 + \dots + w_t
 <h2>明日の予想は、今日の値</h2>
 <p>足し合わせる乱数がiidで平均0なら、過去がすべて分かったうえでの明日の期待値は、今日の値である。</p>
 <p><span class="math display">
-\mathrm{E}[x_{t+1} \mid x_t, x_{t-1}, \dots] = x_t
+\mathbb{E}[x_{t+1} \mid x_t, x_{t-1}, \dots] = x_t
 </span></p>
 <ul>
 <li>この性質をもつ過程を、マルチンゲール（martingale）と呼ぶ</li>
@@ -1791,7 +1791,7 @@ x_t = \phi\,x_{t-1} + w_t, \qquad |\phi| &lt; 1
 <h2>自己相関の意味</h2>
 <p><span class="math inline">\rho(h)</span> は、<span class="math inline">h</span> 時点だけ離れた値どうしの相関係数である。先ほどの散布図の r にあたる。</p>
 <p><span class="math display">
-\rho(h) = \mathrm{Corr}(x_t, x_{t+h})
+\rho(h) = \mathbb{C}\mathrm{orr}(x_t, x_{t+h})
 </span></p>
 <ul>
 <li><span class="math inline">\rho(1) &gt; 0</span>：今日が高ければ、明日も高くなりやすい</li>
@@ -2017,7 +2017,7 @@ x_t = \phi\,x_{t-1} + w_t
 <h2>相互相関関数</h2>
 <p>2本の系列の、時点を <span class="math inline">h</span> だけずらした相関。</p>
 <p><span class="math display">
-\rho_{xy}(h) = \mathrm{Corr}(x_t,\ y_{t+h})
+\rho_{xy}(h) = \mathbb{C}\mathrm{orr}(x_t,\ y_{t+h})
 </span></p>
 <ul>
 <li>相互相関関数（cross-correlation function, CCF）と呼ぶ</li>
@@ -2206,8 +2206,8 @@ x_t = \phi\,x_{t-1} + w_t
 <section id="iidの式はどこで独立を使っているか" class="slide level2">
 <h2>iidの式は、どこで独立を使っているか</h2>
 <p><span class="math display">
-\mathrm{Var}(\bar{x}) = \frac{1}{n^2}\,\mathrm{Var}\!\left(\sum_{t=1}^{n} x_t\right)
-= \frac{1}{n^2} \sum_{t=1}^{n} \mathrm{Var}(x_t) = \frac{\sigma^2}{n}
+\mathbb{V}\mathrm{ar}(\bar{x}) = \frac{1}{n^2}\,\mathbb{V}\mathrm{ar}\!\left(\sum_{t=1}^{n} x_t\right)
+= \frac{1}{n^2} \sum_{t=1}^{n} \mathbb{V}\mathrm{ar}(x_t) = \frac{\sigma^2}{n}
 </span></p>
 <p>2つ目の等号は、「和の分散は分散の和」である。観測どうしの共分散が0のときだけ成り立つ。iidの「独立」を使っているのは、ここである。</p>
 </section>
@@ -2227,7 +2227,7 @@ x_t = \phi\,x_{t-1} + w_t
 <section id="マスを全部足す" class="slide level2">
 <h2>マスを全部足す</h2>
 <p><span class="math display">
-\mathrm{Var}(\bar{x}) = \frac{1}{n^2} \sum_{s=1}^{n} \sum_{t=1}^{n} \mathrm{Cov}(x_s, x_t)
+\mathbb{V}\mathrm{ar}(\bar{x}) = \frac{1}{n^2} \sum_{s=1}^{n} \sum_{t=1}^{n} \mathbb{C}\mathrm{ov}(x_s, x_t)
 </span></p>
 <ul>
 <li>iid（左）：色がつくのは対角線だけ。足すと <span class="math inline">n\sigma^2</span> で、いつもの式になる</li>
@@ -2238,7 +2238,7 @@ x_t = \phi\,x_{t-1} + w_t
 <section id="式を読む" class="slide level2">
 <h2>式を読む</h2>
 <p><span class="math display">
-\mathrm{Var}(\bar{x}) = \underbrace{\frac{\gamma(0)}{n}}_{\text{iidのときの式}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{n-1} \left(1 - \frac{h}{n}\right) \rho(h) \right\}}_{\text{従属性による倍率}}
+\mathbb{V}\mathrm{ar}(\bar{x}) = \underbrace{\frac{\gamma(0)}{n}}_{\text{iidのときの式}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{n-1} \left(1 - \frac{h}{n}\right) \rho(h) \right\}}_{\text{従属性による倍率}}
 </span></p>
 <ul>
 <li>1：対角線。<span class="math inline">2\rho(h)</span>：対角線から <span class="math inline">h</span> だけ離れた、上下2本の斜めの列</li>
@@ -2250,7 +2250,7 @@ x_t = \phi\,x_{t-1} + w_t
 <h2>AR(1)の標本平均の分散</h2>
 <p><span class="math inline">\rho(h) = \phi^h</span> を入れ、<span class="math inline">n</span> が大きいとして和をとる。</p>
 <p><span class="math display">
-\mathrm{Var}(\bar{x}) \approx \frac{\gamma(0)}{n} \cdot \frac{1 + \phi}{1 - \phi}
+\mathbb{V}\mathrm{ar}(\bar{x}) \approx \frac{\gamma(0)}{n} \cdot \frac{1 + \phi}{1 - \phi}
 </span></p>
 <p>iidのときの式 <span class="math inline">\gamma(0)/n</span> の、<span class="math inline">(1+\phi)/(1-\phi)</span> 倍になる。</p>
 <div class="credit">
@@ -2274,7 +2274,7 @@ x_t = \phi\,x_{t-1} + w_t
 <h2>実効サンプルサイズ</h2>
 <p>分散の式を、独立なときと同じ形に書き直す。</p>
 <p><span class="math display">
-\mathrm{Var}(\bar{x}) \approx \frac{\gamma(0)}{n_{\mathrm{eff}}}, \qquad n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
+\mathbb{V}\mathrm{ar}(\bar{x}) \approx \frac{\gamma(0)}{n_{\mathrm{eff}}}, \qquad n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </span></p>
 <p><span class="math inline">n_{\mathrm{eff}}</span> を実効サンプルサイズ（effective sample size）と呼ぶ。</p>
 </section>
@@ -2307,7 +2307,7 @@ x_t = \phi\,x_{t-1} + w_t
 <h2>AR(1)でない系列では</h2>
 <p>実データは、AR(1)とは限らない。一般の定常過程の式に戻る。</p>
 <p><span class="math display">
-\mathrm{Var}(\bar{x}) \approx \frac{\gamma(0)}{n} \left\{ 1 + 2 \sum_{h=1}^{\infty} \rho(h) \right\}
+\mathbb{V}\mathrm{ar}(\bar{x}) \approx \frac{\gamma(0)}{n} \left\{ 1 + 2 \sum_{h=1}^{\infty} \rho(h) \right\}
 </span></p>
 <p>波かっこの中（倍率）を、標本ACFから見積もりたい。</p>
 </section>

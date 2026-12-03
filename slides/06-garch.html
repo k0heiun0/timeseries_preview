@@ -1292,7 +1292,7 @@ margin-right: 0; }
 <h2>どちらもホワイトノイズ</h2>
 <p>第1回の定義では、次の3つを満たせば、ホワイトノイズである。</p>
 <p><span class="math display">
-\mathrm{E}[w_t] = 0, \qquad \mathrm{Var}(w_t) = \sigma_w^2, \qquad \mathrm{Cov}(w_s, w_t) = 0 \ (s \neq t)
+\mathbb{E}[w_t] = 0, \qquad \mathbb{V}\mathrm{ar}(w_t) = \sigma_w^2, \qquad \mathbb{C}\mathrm{ov}(w_s, w_t) = 0 \ (s \neq t)
 </span></p>
 <ul>
 <li>平均、分散、ACFのどれを見ても、2本は区別できない</li>
@@ -1328,7 +1328,7 @@ margin-right: 0; }
 </ul>
 <p>独立なら、2乗どうしも、絶対値どうしも無相関になる。</p>
 <p><span class="math display">
-w_s \ \text{と}\ w_t \ \text{が独立} \quad \Longrightarrow \quad \mathrm{Cov}(w_s^2,\, w_t^2) = 0
+w_s \ \text{と}\ w_t \ \text{が独立} \quad \Longrightarrow \quad \mathbb{C}\mathrm{ov}(w_s^2,\, w_t^2) = 0
 </span></p>
 <p>2乗に自己相関があれば、独立ではない。</p>
 </section>
@@ -1411,7 +1411,7 @@ w_s \ \text{と}\ w_t \ \text{が独立} \quad \Longrightarrow \quad \mathrm{Cov
 <h2>条件つき分散</h2>
 <p>過去の値 <span class="math inline">w_{t-1}, w_{t-2}, \dots</span> が分かったうえでの、<span class="math inline">w_t</span> の分散を、条件つき分散（conditional variance）と呼ぶ。</p>
 <p><span class="math display">
-\sigma_t^2 = \mathrm{Var}(w_t \mid w_{t-1}, w_{t-2}, \dots)
+\sigma_t^2 = \mathbb{V}\mathrm{ar}(w_t \mid w_{t-1}, w_{t-2}, \dots)
 </span></p>
 <ul>
 <li><span class="math inline">\sigma_t</span> を、ボラティリティ（volatility）と呼ぶ</li>
@@ -1458,7 +1458,7 @@ w_s \ \text{と}\ w_t \ \text{が独立} \quad \Longrightarrow \quad \mathrm{Cov
 <section id="予測できるものできないもの" class="slide level2">
 <h2>予測できるもの、できないもの</h2>
 <p><span class="math display">
-\mathrm{E}[w_t \mid \text{過去}] = 0, \qquad \mathrm{Var}(w_t \mid \text{過去}) = \sigma_t^2
+\mathbb{E}[w_t \mid \text{過去}] = 0, \qquad \mathbb{V}\mathrm{ar}(w_t \mid \text{過去}) = \sigma_t^2
 </span></p>
 <ul>
 <li>値の向きは、予測できない。過去を知っても、期待値は0のまま</li>
@@ -1550,8 +1550,8 @@ w_t = \sigma_t\, z_t, \qquad
 <section id="arch1はホワイトノイズである" class="slide level2">
 <h2>ARCH(1)は、ホワイトノイズである</h2>
 <ul>
-<li>平均：<span class="math inline">z_t</span> の平均が0なので、<span class="math inline">\mathrm{E}[w_t] = 0</span></li>
-<li>自己共分散：<span class="math inline">z_t</span> の向きは過去と無関係なので、<span class="math inline">\mathrm{Cov}(w_t, w_{t-h}) = 0</span></li>
+<li>平均：<span class="math inline">z_t</span> の平均が0なので、<span class="math inline">\mathbb{E}[w_t] = 0</span></li>
+<li>自己共分散：<span class="math inline">z_t</span> の向きは過去と無関係なので、<span class="math inline">\mathbb{C}\mathrm{ov}(w_t, w_{t-h}) = 0</span></li>
 <li>分散：次の枚で求める。一定である</li>
 </ul>
 <p>3つとも、ホワイトノイズの定義を満たす。ACFを見ても、iidなノイズと区別できない。</p>
@@ -1582,7 +1582,7 @@ w_t^2 = \omega + \alpha\, w_{t-1}^2 + v_t
 </ul>
 <p>したがって、2乗のACFは、AR(1)と同じ形になる。</p>
 <p><span class="math display">
-\mathrm{Corr}(w_t^2,\, w_{t+h}^2) = \alpha^h
+\mathbb{C}\mathrm{orr}(w_t^2,\, w_{t+h}^2) = \alpha^h
 </span></p>
 <div class="credit">
 <p>導出と、成り立つための条件（<span class="math inline">3\alpha^2 &lt; 1</span>）は、読み物の「2乗の自己相関」の項。</p>
@@ -2204,7 +2204,7 @@ w_t = \sigma_t\, z_t, \qquad
 <h2>裾の重い分布と、尖度</h2>
 <p>正規分布より極端な値が出やすい分布を、裾の重い分布（heavy-tailed distribution）と呼ぶ。裾の重さは、尖度（kurtosis）で測る。</p>
 <p><span class="math display">
-\text{尖度} = \frac{\mathrm{E}\left[ (w_t - \mu)^4 \right]}{\left\{ \mathrm{E}\left[ (w_t - \mu)^2 \right] \right\}^2}
+\text{尖度} = \frac{\mathbb{E}\left[ (w_t - \mu)^4 \right]}{\left\{ \mathbb{E}\left[ (w_t - \mu)^2 \right] \right\}^2}
 </span></p>
 <ul>
 <li>正規分布の尖度は3</li>
@@ -2464,7 +2464,7 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="乗を分散の観測値の代わりにする" class="slide level2">
 <h2>2乗を、分散の観測値の代わりにする</h2>
 <p><span class="math display">
-\mathrm{E}[w_t^2 \mid \text{過去}] = \sigma_t^2
+\mathbb{E}[w_t^2 \mid \text{過去}] = \sigma_t^2
 </span></p>
 <ul>
 <li>2乗は、分散を、大きなノイズつきで観測したものにあたる</li>

@@ -1333,7 +1333,7 @@ y_t &amp;= \underbrace{0.4\,x_{t-1}}_{x \text{ の過去}} + 0.5\,y_{t-1} + w_{y
 <h2>相互相関関数</h2>
 <p>2本の系列の、時点を <span class="math inline">h</span> だけずらした相関。</p>
 <p><span class="math display">
-\rho_{xy}(h) = \mathrm{Corr}(x_t,\ y_{t+h})
+\rho_{xy}(h) = \mathbb{C}\mathrm{orr}(x_t,\ y_{t+h})
 </span></p>
 <ul>
 <li>相互相関関数（cross-correlation function, CCF）と呼ぶ</li>
@@ -1439,7 +1439,7 @@ y_t &amp;= \underbrace{0.4\,x_{t-1}}_{x \text{ の過去}} + 0.5\,y_{t-1} + w_{y
 <h2>外に出やすい理由</h2>
 <p>無関係な2本の、標本の相関の分散は、近似的に次のようになる。</p>
 <p><span class="math display">
-\mathrm{Var}\left(\hat{\rho}_{xy}(0)\right) \approx \underbrace{\frac{1}{n}}_{\text{iidのとき}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{\infty} \rho_x(h)\,\rho_y(h) \right\}}_{\text{2本の自己相関による倍率}}
+\mathbb{V}\mathrm{ar}\left(\hat{\rho}_{xy}(0)\right) \approx \underbrace{\frac{1}{n}}_{\text{iidのとき}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{\infty} \rho_x(h)\,\rho_y(h) \right\}}_{\text{2本の自己相関による倍率}}
 </span></p>
 <ul>
 <li>第1回の実効サンプルサイズ、第5回の回帰の倍率と、同じ形である</li>
@@ -1560,7 +1560,7 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 <section id="varはiidの代わりに何を仮定しているか" class="slide level2">
 <h2>VARは、iidの代わりに何を仮定しているか</h2>
 <p><span class="math display">
-\mathrm{E}[\boldsymbol{w}_t] = \boldsymbol{0}, \qquad \mathrm{Cov}(\boldsymbol{w}_t) = \boldsymbol{\Sigma}_w, \qquad \mathrm{Cov}(\boldsymbol{w}_s, \boldsymbol{w}_t) = \boldsymbol{O} \ (s \neq t)
+\mathbb{E}[\boldsymbol{w}_t] = \boldsymbol{0}, \qquad \mathbb{C}\mathrm{ov}(\boldsymbol{w}_t) = \boldsymbol{\Sigma}_w, \qquad \mathbb{C}\mathrm{ov}(\boldsymbol{w}_s, \boldsymbol{w}_t) = \boldsymbol{O} \ (s \neq t)
 </span></p>
 <ul>
 <li>系列そのものは、iidではない。自分の過去にも、相手の過去にも従属する</li>

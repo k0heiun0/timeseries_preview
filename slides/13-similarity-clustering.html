@@ -1260,7 +1260,7 @@ margin-right: 0; }
 <section id="ユークリッド距離" class="slide level2">
 <h2>ユークリッド距離</h2>
 <p><span class="math display">
-d_{\mathrm{E}}(x, y) = \sqrt{\sum_{i=1}^{m} \underbrace{(x_i - y_i)^2}_{\text{同じ時点 } i \text{ の差の2乗}}}
+d_{\mathbb{E}}(x, y) = \sqrt{\sum_{i=1}^{m} \underbrace{(x_i - y_i)^2}_{\text{同じ時点 } i \text{ の差の2乗}}}
 </span></p>
 <ul>
 <li>ユークリッド距離（Euclidean distance）と呼ぶ</li>
@@ -1394,7 +1394,7 @@ D(i, j) = \underbrace{(x_i - y_j)^2}_{\text{このマスの数}} + \underbrace{\
 <li>だから、DTWの距離は、ユークリッド距離を超えない</li>
 </ul>
 <p><span class="math display">
-d_{\mathrm{DTW}}(x, y) \le d_{\mathrm{E}}(x, y)
+d_{\mathrm{DTW}}(x, y) \le d_{\mathbb{E}}(x, y)
 </span></p>
 </section>
 <section id="窓ずれてよい幅を制限する" class="slide level2">
@@ -1705,7 +1705,7 @@ d_{\mathrm{DTW}}(x, y) \le d_{\mathrm{E}}(x, y)
 <section id="調整ランド指数" class="slide level2">
 <h2>調整ランド指数</h2>
 <p><span class="math display">
-\mathrm{ARI} = \frac{\overbrace{\mathrm{RI}}^{\text{実際の一致}} - \overbrace{\mathrm{E}[\mathrm{RI}]}^{\text{でたらめでも起きる一致}}}{\underbrace{1}_{\text{完全な一致}} - \mathrm{E}[\mathrm{RI}]}
+\mathrm{ARI} = \frac{\overbrace{\mathrm{RI}}^{\text{実際の一致}} - \overbrace{\mathbb{E}[\mathrm{RI}]}^{\text{でたらめでも起きる一致}}}{\underbrace{1}_{\text{完全な一致}} - \mathbb{E}[\mathrm{RI}]}
 </span></p>
 <ul>
 <li>調整ランド指数（adjusted Rand index, ARI）と呼ぶ</li>

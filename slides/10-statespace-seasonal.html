@@ -1404,7 +1404,7 @@ y_t &amp;= \mu_t + \varepsilon_t, &amp; \varepsilon_t &amp;\sim N(0, \sigma_\var
 <h2>幅の形は、式で書ける</h2>
 <p>欠測の長さを <span class="math inline">d</span> とし、両端の水準が分かっているとする。左端から <span class="math inline">k</span> 時点目の水準の分散は、次のとおり。</p>
 <p><span class="math display">
-\mathrm{Var}(\mu_{k}) = \sigma_\eta^2 \, \frac{k\,(d - k)}{d}
+\mathbb{V}\mathrm{ar}(\mu_{k}) = \sigma_\eta^2 \, \frac{k\,(d - k)}{d}
 </span></p>
 <ul>
 <li>両端（<span class="math inline">k = 0</span>、<span class="math inline">k = d</span>）で0</li>
@@ -1872,7 +1872,7 @@ e_t = \frac{\overbrace{v_t}^{\text{予測の外れ}}}{\underbrace{\sqrt{F_t}}_{\
 <section id="幅は2つの不確かさの和" class="slide level2">
 <h2>幅は、2つの不確かさの和</h2>
 <p><span class="math display">
-\underbrace{\mathrm{Var}(y_t \mid \text{観測})}_{\text{埋めた値の分散}} = \underbrace{\mathrm{Var}(\mu_t + s_t \mid \text{観測})}_{\text{状態が分からない分}} + \underbrace{\sigma_\varepsilon^2}_{\text{観測のノイズの分}}
+\underbrace{\mathbb{V}\mathrm{ar}(y_t \mid \text{観測})}_{\text{埋めた値の分散}} = \underbrace{\mathbb{V}\mathrm{ar}(\mu_t + s_t \mid \text{観測})}_{\text{状態が分からない分}} + \underbrace{\sigma_\varepsilon^2}_{\text{観測のノイズの分}}
 </span></p>
 <ul>
 <li>第1項：トレンドと季節が、どこにあるか分からない分。欠測のまん中で大きい</li>

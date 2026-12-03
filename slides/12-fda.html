@@ -1498,11 +1498,11 @@ x_i(t) = \sum_{k=1}^{M} c_{ik}\,\phi_k(t)
 <section id="平均関数" class="slide level2">
 <h2>平均関数</h2>
 <p><span class="math display">
-\mu(t) = \mathrm{E}[x_i(t)], \qquad
+\mu(t) = \mathbb{E}[x_i(t)], \qquad
 \hat{\mu}(t) = \underbrace{\frac{1}{N} \sum_{i=1}^{N} x_i(t)}_{\text{時刻 } t \text{ で縦に切った平均}}
 </span></p>
 <ul>
-<li>第1回の平均関数 <span class="math inline">\mu_t = \mathrm{E}[x_t]</span> と同じものである</li>
+<li>第1回の平均関数 <span class="math inline">\mu_t = \mathbb{E}[x_t]</span> と同じものである</li>
 <li>第1回は、<span class="math inline">\mu_t</span> が時点によらないと仮定して、やっと推定できた</li>
 <li>今日は、時刻ごとに違ってよい。<span class="math inline">N</span> 本の平均を、時刻ごとにとるだけである</li>
 </ul>
@@ -1546,7 +1546,7 @@ x_i(t) = \sum_{k=1}^{M} c_{ik}\,\phi_k(t)
 <section id="共分散関数" class="slide level2">
 <h2>共分散関数</h2>
 <p><span class="math display">
-\gamma(s, t) = \mathrm{Cov}\left( x_i(s),\ x_i(t) \right), \qquad
+\gamma(s, t) = \mathbb{C}\mathrm{ov}\left( x_i(s),\ x_i(t) \right), \qquad
 \hat{\gamma}(s, t) = \frac{1}{N-1} \sum_{i=1}^{N} \underbrace{\{x_i(s) - \hat{\mu}(s)\}}_{\text{時刻 } s \text{ でのずれ}} \underbrace{\{x_i(t) - \hat{\mu}(t)\}}_{\text{時刻 } t \text{ でのずれ}}
 </span></p>
 <ul>
@@ -2272,7 +2272,7 @@ y_i = \alpha + \underbrace{b_1 z_{i1} + \dots + b_K z_{iK}}_{K \text{ 個のス�
 <section id="第1回の式がそのまま出てくる" class="slide level2">
 <h2>第1回の式が、そのまま出てくる</h2>
 <p><span class="math display">
-\mathrm{Var}(\bar{z}) \approx \underbrace{\frac{\nu_1}{N}}_{\text{独立な場合}} \times \underbrace{\frac{1 + \phi}{1 - \phi}}_{\text{従属による割り増し}}
+\mathbb{V}\mathrm{ar}(\bar{z}) \approx \underbrace{\frac{\nu_1}{N}}_{\text{独立な場合}} \times \underbrace{\frac{1 + \phi}{1 - \phi}}_{\text{従属による割り増し}}
 </span></p>
 <ul>
 <li><span class="math inline">\phi = 0.7</span> なら、割り増しは5.67倍。標準偏差では2.38倍で、実験の2.46倍とほぼ合う</li>

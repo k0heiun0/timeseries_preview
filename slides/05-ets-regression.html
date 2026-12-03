@@ -2033,7 +2033,7 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 <section id="倍率の式" class="slide level2">
 <h2>倍率の式</h2>
 <p><span class="math display">
-\mathrm{Var}(\hat{\beta}_1) \approx \underbrace{\frac{\sigma_\eta^2}{\sum_t (x_t - \bar{x})^2}}_{\text{いつもの回帰の式}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{\infty} \rho_x(h)\, \rho_\eta(h) \right\}}_{\text{自己相関による倍率}}
+\mathbb{V}\mathrm{ar}(\hat{\beta}_1) \approx \underbrace{\frac{\sigma_\eta^2}{\sum_t (x_t - \bar{x})^2}}_{\text{いつもの回帰の式}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{\infty} \rho_x(h)\, \rho_\eta(h) \right\}}_{\text{自己相関による倍率}}
 </span></p>
 <ul>
 <li><span class="math inline">\rho_x(h)</span> は <span class="math inline">x_t</span> の、<span class="math inline">\rho_\eta(h)</span> は誤差 <span class="math inline">\eta_t</span> の自己相関</li>
