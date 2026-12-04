@@ -1181,16 +1181,21 @@ margin-right: 0; }
 <td>ノートブックの最初のセルを実行する</td>
 </tr>
 <tr class="even">
-<td>5〜60分</td>
+<td>5〜50分</td>
 <td>理論</td>
-<td>聞く。合間に、完成したセルを実行する</td>
+<td>聞く。図と結果で進める</td>
 </tr>
 <tr class="odd">
-<td>60〜85分</td>
-<td>実データ解析</td>
-<td>セルを実行して結果を読む。設定を変えて回し直す</td>
+<td>50〜60分</td>
+<td>ノートブックで確かめる</td>
+<td>A節のセルを実行し、理論の部と同じ結果が出ることを見る</td>
 </tr>
 <tr class="even">
+<td>60〜85分</td>
+<td>実データ解析</td>
+<td>B節のセルを実行して結果を読む。設定を変えて回し直す</td>
+</tr>
+<tr class="odd">
 <td>85〜90分</td>
 <td>まとめ</td>
 <td>—</td>
@@ -1201,19 +1206,8 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2 fit-90">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルを実行する。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
-<span id="cb1-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-3"><a href></a></span>
-<span id="cb1-4"><a href></a><span class="fu">options</span>(</span>
-<span id="cb1-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
-<span id="cb1-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
-<span id="cb1-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
-<span id="cb1-8"><a href></a>)</span>
-<span id="cb1-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;tsibbledata&quot;</span>, <span class="st">&quot;fable&quot;</span>, <span class="st">&quot;feasts&quot;</span>, <span class="st">&quot;KFAS&quot;</span>))</span>
-<span id="cb1-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>ノートブックを開き、0節のセルだけを実行する。インストールに時間がかかるので、最初に始めておく。</p>
+<p>ほかのセルは、理論の部のあとで実行する。コードも、そこでまとめて見る。</p>
 </section>
 <section id="このセルがしていること" class="slide level2">
 <h2>このセルがしていること</h2>
@@ -1222,7 +1216,7 @@ margin-right: 0; }
 <li>パッケージを取ってくる場所と日付を固定する（全員が同じ版を使うため）</li>
 <li>今日使う5つのパッケージを入れる。新しいのは、状態空間モデルの<code>KFAS</code></li>
 </ul>
-<p>インストールが終わるまで、次のセルは動かない。待つあいだに話を進める。</p>
+<p>インストールが終わるのを待つあいだに、理論の話を進める。</p>
 <div class="credit">
 <p>TODO(要確認)：このノートブックのColabでの実行（インストールにかかる時間、数値の一致）は、まだ確かめていない。</p>
 </div>
@@ -1405,37 +1399,9 @@ K = \frac{\overbrace{P}^{\text{事前の不確かさ}}}{\underbrace{P}_{\text{�
 <li>事後の分散の式に、観測の値 <span class="math inline">y</span> は出てこない。観測がいくつであっても、細くなり方は同じ</li>
 </ul>
 </section>
-<section id="関数にする" class="slide level2 to-notebook fit-80">
-<h2>関数にする</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href></a><span class="co"># ベイズ更新：事前分布 N(m, P) と、観測 y（ノイズの分散 s2_eps）から、事後分布を出す</span></span>
-<span id="cb2-2"><a href></a>bayes_update <span class="ot">&lt;-</span> <span class="cf">function</span>(m, P, y, s2_eps) {</span>
-<span id="cb2-3"><a href></a>  K <span class="ot">&lt;-</span> P <span class="sc">/</span> (P <span class="sc">+</span> s2_eps)                <span class="co"># 観測をどれだけ信じるか（カルマンゲイン）</span></span>
-<span id="cb2-4"><a href></a>  <span class="fu">list</span>(<span class="at">K =</span> K,</span>
-<span id="cb2-5"><a href></a>       <span class="at">mean =</span> m <span class="sc">+</span> K <span class="sc">*</span> (y <span class="sc">-</span> m),         <span class="co"># 事後の平均：事前の平均を、外れの K 倍だけ直す</span></span>
-<span id="cb2-6"><a href></a>       <span class="at">var  =</span> (<span class="dv">1</span> <span class="sc">-</span> K) <span class="sc">*</span> P)             <span class="co"># 事後の分散：事前の分散の (1 - K) 倍</span></span>
-<span id="cb2-7"><a href></a>}</span>
-<span id="cb2-8"><a href></a><span class="co"># 事前分布、観測、事後分布を描く</span></span>
-<span id="cb2-9"><a href></a>plot_update <span class="ot">&lt;-</span> <span class="cf">function</span>(m, P, y, s2_eps) {</span>
-<span id="cb2-10"><a href></a>  post <span class="ot">&lt;-</span> <span class="fu">bayes_update</span>(m, P, y, s2_eps)</span>
-<span id="cb2-11"><a href></a>  half <span class="ot">&lt;-</span> <span class="dv">4</span> <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fu">max</span>(P, s2_eps))</span>
-<span id="cb2-12"><a href></a>  x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(m, y) <span class="sc">-</span> half, <span class="fu">max</span>(m, y) <span class="sc">+</span> half, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
-<span id="cb2-13"><a href></a>  d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb2-14"><a href></a>    <span class="fu">data.frame</span>(<span class="at">x =</span> x, <span class="at">curve =</span> <span class="st">&quot;1 prior&quot;</span>, <span class="at">density =</span> <span class="fu">dnorm</span>(x, m, <span class="fu">sqrt</span>(P))),</span>
-<span id="cb2-15"><a href></a>    <span class="fu">data.frame</span>(<span class="at">x =</span> x, <span class="at">curve =</span> <span class="st">&quot;2 observation model&quot;</span>, <span class="at">density =</span> <span class="fu">dnorm</span>(y, x, <span class="fu">sqrt</span>(s2_eps))),</span>
-<span id="cb2-16"><a href></a>    <span class="fu">data.frame</span>(<span class="at">x =</span> x, <span class="at">curve =</span> <span class="st">&quot;3 posterior&quot;</span>, <span class="at">density =</span> <span class="fu">dnorm</span>(x, post<span class="sc">$</span>mean, <span class="fu">sqrt</span>(post<span class="sc">$</span>var))))</span>
-<span id="cb2-17"><a href></a>  <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(x, density, <span class="at">colour =</span> curve)) <span class="sc">+</span></span>
-<span id="cb2-18"><a href></a>    <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb2-19"><a href></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> y, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb2-20"><a href></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Level mu&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Density (dashed line: observation y)&quot;</span>, <span class="at">colour =</span> <span class="cn">NULL</span>)</span>
-<span id="cb2-21"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
 <section id="回だけ更新する" class="slide level2">
 <h2>1回だけ更新する</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href></a><span class="fu">plot_update</span>(<span class="at">m =</span> <span class="dv">50</span>, <span class="at">P =</span> <span class="dv">4</span>, <span class="at">y =</span> <span class="dv">56</span>, <span class="at">s2_eps =</span> <span class="dv">4</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href></a><span class="fu">unlist</span>(<span class="fu">bayes_update</span>(<span class="at">m =</span> <span class="dv">50</span>, <span class="at">P =</span> <span class="dv">4</span>, <span class="at">y =</span> <span class="dv">56</span>, <span class="at">s2_eps =</span> <span class="dv">4</span>))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;    K mean  var 
 #&gt;  0.5 53.0  2.0</code></pre>
@@ -1443,15 +1409,8 @@ K = \frac{\overbrace{P}^{\text{事前の不確かさ}}}{\underbrace{P}_{\text{�
 </div>
 <p>事前の分散と観測の分散が同じなので、<span class="math inline">K = 0.5</span>。事後の平均は50と56のまん中、分散は半分になる。</p>
 </section>
-<section id="シミュレーションで確かめる" class="slide level2 to-notebook">
+<section id="シミュレーションで確かめる" class="slide level2">
 <h2>シミュレーションで確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb6-2"><a href></a>mu_draw <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fl">1e6</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>)          <span class="co"># 事前分布 N(50, 4) から、水準を引く</span></span>
-<span id="cb6-3"><a href></a>y_draw  <span class="ot">&lt;-</span> mu_draw <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fl">1e6</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">2</span>) <span class="co"># 観測 = 水準 + ノイズ</span></span>
-<span id="cb6-4"><a href></a>near <span class="ot">&lt;-</span> <span class="fu">abs</span>(y_draw <span class="sc">-</span> <span class="dv">56</span>) <span class="sc">&lt;</span> <span class="fl">0.1</span>                    <span class="co"># 観測が56の近くだった場合</span></span>
-<span id="cb6-5"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">sum</span>(near), <span class="at">mean =</span> <span class="fu">mean</span>(mu_draw[near]), <span class="at">var =</span> <span class="fu">var</span>(mu_draw[near])), <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <ul>
 <li>事前分布から水準を100万個引き、ノイズを足して観測を作る</li>
 <li>観測が56の近くだった場合だけを集める</li>
@@ -1465,7 +1424,7 @@ K = \frac{\overbrace{P}^{\text{事前の不確かさ}}}{\underbrace{P}_{\text{�
 <li>平均：50（事前の平均）か、56（観測）か、そのあいだか</li>
 <li>分散：4（事前の分散）より大きいか、小さいか</li>
 </ul>
-<p>予想を決めてから、セルを実行する。</p>
+<p>予想を決めてから、結果を見る。</p>
 </section>
 <section id="結果" class="slide level2">
 <h2>結果</h2>
@@ -1507,6 +1466,7 @@ K = \frac{\overbrace{P}^{\text{事前の不確かさ}}}{\underbrace{P}_{\text{�
 </div>
 </div>
 <p>赤が水準、灰色が観測。第5回で使ったのと同じ系列である。見えるのは灰色だけ。</p>
+<p><span class="math inline">\sigma_\eta^2 = 0.25</span>、<span class="math inline">\sigma_\varepsilon^2 = 4</span>。分散の比は <span class="math inline">q =</span> 0.0625。</p>
 </section>
 <section id="ローカルレベルモデル-1" class="slide level2">
 <h2>ローカルレベルモデル</h2>
@@ -1563,23 +1523,6 @@ q = \frac{\sigma_\eta^2}{\sigma_\varepsilon^2} = \frac{\text{水準のノイズ�
 <li>分散 <span class="math inline">\sigma_\varepsilon^2</span>、<span class="math inline">\sigma_\eta^2</span> は、時間がたっても変わらないと仮定する</li>
 </ul>
 <p>従属性は、見えない水準が引き受ける。</p>
-</section>
-<section id="系列を作る" class="slide level2 to-notebook">
-<h2>系列を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb8-2"><a href></a>n_sim <span class="ot">&lt;-</span> <span class="dv">200</span></span>
-<span id="cb8-3"><a href></a>s2_eta <span class="ot">&lt;-</span> <span class="fl">0.25</span>                                         <span class="co"># 水準のノイズの分散（標準偏差0.5）</span></span>
-<span id="cb8-4"><a href></a>s2_eps <span class="ot">&lt;-</span> <span class="dv">4</span>                                            <span class="co"># 観測のノイズの分散（標準偏差2）</span></span>
-<span id="cb8-5"><a href></a>mu <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">+</span> <span class="fu">cumsum</span>(<span class="fu">rnorm</span>(n_sim, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2_eta)))     <span class="co"># 水準：ランダムウォーク</span></span>
-<span id="cb8-6"><a href></a>y  <span class="ot">&lt;-</span> mu <span class="sc">+</span> <span class="fu">rnorm</span>(n_sim, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2_eps))             <span class="co"># 観測：水準 ＋ ノイズ</span></span>
-<span id="cb8-7"><a href></a>sim <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_sim, <span class="at">y =</span> y, <span class="at">mu =</span> mu, <span class="at">index =</span> t)</span>
-<span id="cb8-8"><a href></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t)) <span class="sc">+</span></span>
-<span id="cb8-9"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> y), <span class="at">colour =</span> <span class="st">&quot;grey50&quot;</span>) <span class="sc">+</span></span>
-<span id="cb8-10"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> mu), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb8-11"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (grey: observed y, red: level mu)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="math inline">\sigma_\eta^2 = 0.25</span>、<span class="math inline">\sigma_\varepsilon^2 = 4</span>。分散の比は <span class="math inline">q =</span> 0.0625。</p>
 </section>
 <section id="水準について知りたいことは3つある" class="slide level2">
 <h2>水準について、知りたいことは3つある</h2>
@@ -1715,51 +1658,6 @@ P_{t|t} = (1 - K_t)\,P_{t|t-1}
 </ul>
 <p>今日は、<span class="math inline">N(0, 100^2)</span> から始める。</p>
 </section>
-<section id="関数にする-1" class="slide level2 fit-70">
-<h2>関数にする</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a><span class="co"># ローカルレベルモデルのカルマンフィルタ</span></span>
-<span id="cb9-2"><a href></a><span class="co"># y：観測、s2_eps：観測のノイズの分散、s2_eta：水準のノイズの分散、N(m0, P0)：最初の時点の事前分布</span></span>
-<span id="cb9-3"><a href></a>kalman_filter <span class="ot">&lt;-</span> <span class="cf">function</span>(y, s2_eps, s2_eta, m0, P0) {</span>
-<span id="cb9-4"><a href></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(y)</span>
-<span id="cb9-5"><a href></a>  m_pred <span class="ot">&lt;-</span> P_pred <span class="ot">&lt;-</span> K <span class="ot">&lt;-</span> m_filt <span class="ot">&lt;-</span> P_filt <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
-<span id="cb9-6"><a href></a>  m <span class="ot">&lt;-</span> m0; P <span class="ot">&lt;-</span> P0</span>
-<span id="cb9-7"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
-<span id="cb9-8"><a href></a>    <span class="cf">if</span> (t <span class="sc">&gt;</span> <span class="dv">1</span>) P <span class="ot">&lt;-</span> P <span class="sc">+</span> s2_eta                           <span class="co"># 予測：分散が s2_eta だけ広がる</span></span>
-<span id="cb9-9"><a href></a>    m_pred[t] <span class="ot">&lt;-</span> m; P_pred[t] <span class="ot">&lt;-</span> P                       <span class="co"># 事前分布（y[t] を見る前）</span></span>
-<span id="cb9-10"><a href></a>    K[t] <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.na</span>(y[t])) <span class="dv">0</span> <span class="cf">else</span> P <span class="sc">/</span> (P <span class="sc">+</span> s2_eps)     <span class="co"># 観測がなければ、更新しない</span></span>
-<span id="cb9-11"><a href></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.na</span>(y[t])) m <span class="ot">&lt;-</span> m <span class="sc">+</span> K[t] <span class="sc">*</span> (y[t] <span class="sc">-</span> m)         <span class="co"># 更新：外れの K 倍だけ直す</span></span>
-<span id="cb9-12"><a href></a>    P <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> K[t]) <span class="sc">*</span> P</span>
-<span id="cb9-13"><a href></a>    m_filt[t] <span class="ot">&lt;-</span> m; P_filt[t] <span class="ot">&lt;-</span> P                       <span class="co"># 事後分布（y[t] を見たあと）</span></span>
-<span id="cb9-14"><a href></a>  }</span>
-<span id="cb9-15"><a href></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n, <span class="at">y =</span> y, m_pred, P_pred, K, m_filt, P_filt)</span>
-<span id="cb9-16"><a href></a>}</span>
-<span id="cb9-17"><a href></a><span class="co"># 定常状態のカルマンゲイン（q は分散の比 s2_eta / s2_eps）</span></span>
-<span id="cb9-18"><a href></a>steady_gain <span class="ot">&lt;-</span> <span class="cf">function</span>(q) (<span class="sc">-</span>q <span class="sc">+</span> <span class="fu">sqrt</span>(q<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> q)) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb9-19"><a href></a><span class="co"># 誤差</span></span>
-<span id="cb9-20"><a href></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(estimate, truth) <span class="fu">sqrt</span>(<span class="fu">mean</span>((estimate <span class="sc">-</span> truth)<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="関数を読む" class="slide level2">
-<h2>関数を読む</h2>
-<ul>
-<li><code>P &lt;- P + s2_eta</code>：予測。分散が広がる</li>
-<li><code>K[t] &lt;- P / (P + s2_eps)</code>：観測をどれだけ信じるかを決める</li>
-<li><code>m &lt;- m + K[t] * (y[t] - m)</code>：更新。外れの <span class="math inline">K_t</span> 倍だけ直す</li>
-<li><code>P &lt;- (1 - K[t]) * P</code>：更新。分散が小さくなる</li>
-</ul>
-<p>観測が<code>NA</code>の時点では、<span class="math inline">K_t = 0</span> にして、更新を飛ばす。これは、あとで予測に使う。</p>
-</section>
-<section id="実行する" class="slide level2 to-notebook">
-<h2>実行する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a>kf <span class="ot">&lt;-</span> <span class="fu">kalman_filter</span>(sim<span class="sc">$</span>y, s2_eps, s2_eta, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb10-2"><a href></a><span class="fu">round</span>(<span class="fu">head</span>(kf, <span class="dv">4</span>), <span class="dv">3</span>)</span>
-<span id="cb10-3"><a href></a><span class="fu">plot_level</span>(kf<span class="sc">$</span>t, kf<span class="sc">$</span>y, kf<span class="sc">$</span>m_filt, kf<span class="sc">$</span>P_filt, <span class="at">truth =</span> sim<span class="sc">$</span>mu) <span class="sc">+</span></span>
-<span id="cb10-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (blue: filtered level, red: true level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>分散には、系列を作ったときの値を使う。</p>
-</section>
 <section id="最初の4時点" class="slide level2">
 <h2>最初の4時点</h2>
 <div class="cell" data-layout-align="center">
@@ -1859,20 +1757,9 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 <p><span class="math inline">m_{t|t}</span> を <span class="math inline">\ell_t</span>、<span class="math inline">K</span> を <span class="math inline">\alpha</span> と書けば、単純指数平滑法 <span class="math inline">\ell_t = \ell_{t-1} + \alpha\,(y_t - \ell_{t-1})</span> である。</p>
 <p>単純指数平滑法は、ローカルレベルモデルのカルマンフィルタが、定常状態に入ったあとの姿だった。</p>
 </section>
-<section id="確かめる" class="slide level2 to-notebook fit-90">
-<h2>確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>alpha <span class="ot">&lt;-</span> <span class="fu">steady_gain</span>(s2_eta <span class="sc">/</span> s2_eps)</span>
-<span id="cb12-2"><a href></a>level <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_sim)</span>
-<span id="cb12-3"><a href></a>level[<span class="dv">1</span>] <span class="ot">&lt;-</span> sim<span class="sc">$</span>y[<span class="dv">1</span>]                                    <span class="co"># 最初の水準は、最初の観測にする</span></span>
-<span id="cb12-4"><a href></a><span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>n_sim) level[t] <span class="ot">&lt;-</span> level[t <span class="sc">-</span> <span class="dv">1</span>] <span class="sc">+</span> alpha <span class="sc">*</span> (sim<span class="sc">$</span>y[t] <span class="sc">-</span> level[t <span class="sc">-</span> <span class="dv">1</span>])</span>
-<span id="cb12-5"><a href></a>compare <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_sim, <span class="at">kalman =</span> kf<span class="sc">$</span>m_filt, <span class="at">ses =</span> level)</span>
-<span id="cb12-6"><a href></a><span class="fu">round</span>(compare[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">200</span>), ], <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="math inline">\alpha</span> を定常状態の <span class="math inline">K</span> にした単純指数平滑法と、カルマンフィルタを並べる。</p>
-</section>
 <section id="結果-1" class="slide level2">
 <h2>結果</h2>
+<p><span class="math inline">\alpha</span> を定常状態の <span class="math inline">K</span> にした単純指数平滑法と、カルマンフィルタを並べた。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;       t kalman    ses
@@ -1945,22 +1832,9 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </ul>
 <p>観測が十分にあれば、最初に何を信じていたかは、効かなくなる。観測が少ないあいだは、事前分布が効く。</p>
 </section>
-<section id="kfasで同じことをする" class="slide level2 to-notebook">
-<h2>KFASで同じことをする</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a>model <span class="ot">&lt;-</span> <span class="fu">SSModel</span>(sim<span class="sc">$</span>y <span class="sc">~</span> <span class="fu">SSMtrend</span>(<span class="dv">1</span>, <span class="at">Q =</span> s2_eta, <span class="at">a1 =</span> <span class="dv">0</span>, <span class="at">P1 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>), <span class="at">H =</span> s2_eps)</span>
-<span id="cb14-2"><a href></a>kfs <span class="ot">&lt;-</span> <span class="fu">KFS</span>(model, <span class="at">filtering =</span> <span class="st">&quot;state&quot;</span>, <span class="at">smoothing =</span> <span class="st">&quot;state&quot;</span>)</span>
-<span id="cb14-3"><a href></a><span class="fu">c</span>(<span class="at">mean_filt =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>att) <span class="sc">-</span> kf<span class="sc">$</span>m_filt)),     <span class="co"># att：フィルタの平均</span></span>
-<span id="cb14-4"><a href></a>  <span class="at">var_filt  =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>Ptt) <span class="sc">-</span> kf<span class="sc">$</span>P_filt)),     <span class="co"># Ptt：フィルタの分散</span></span>
-<span id="cb14-5"><a href></a>  <span class="at">mean_pred =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>a)[<span class="dv">1</span><span class="sc">:</span>n_sim] <span class="sc">-</span> kf<span class="sc">$</span>m_pred)))   <span class="co"># a：予測の平均</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li><code>SSModel()</code>でモデルを作る。<code>Q</code>が <span class="math inline">\sigma_\eta^2</span>、<code>H</code>が <span class="math inline">\sigma_\varepsilon^2</span>、<code>a1</code>と<code>P1</code>が最初の事前分布</li>
-<li><code>KFS()</code>が、カルマンフィルタと平滑化を実行する</li>
-</ul>
-</section>
 <section id="自分で書いた関数と一致する" class="slide level2">
 <h2>自分で書いた関数と、一致する</h2>
+<p>KFASパッケージで同じモデルのカルマンフィルタを計算し、自分で書いた関数の結果と比べた。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;    mean_filt     var_filt    mean_pred 
@@ -2025,34 +1899,6 @@ m_{t|n} = m_{t|t} + J_t \underbrace{\left( m_{t+1|n} - m_{t+1|t} \right)}_{\text
 <p>導出と、分散 <span class="math inline">P_{t|n}</span> の式は、読み物の「平滑化」の項。</p>
 </div>
 </section>
-<section id="関数にする-2" class="slide level2 fit-90">
-<h2>関数にする</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a><span class="co"># 平滑化：カルマンフィルタの結果 kf を、最後の時点から前へ向かって直す</span></span>
-<span id="cb16-2"><a href></a>kalman_smoother <span class="ot">&lt;-</span> <span class="cf">function</span>(kf) {</span>
-<span id="cb16-3"><a href></a>  n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(kf)</span>
-<span id="cb16-4"><a href></a>  m_smooth <span class="ot">&lt;-</span> kf<span class="sc">$</span>m_filt; P_smooth <span class="ot">&lt;-</span> kf<span class="sc">$</span>P_filt             <span class="co"># 最後の時点は、フィルタと同じ</span></span>
-<span id="cb16-5"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> (n <span class="sc">-</span> <span class="dv">1</span>)<span class="sc">:</span><span class="dv">1</span>) {</span>
-<span id="cb16-6"><a href></a>    J <span class="ot">&lt;-</span> kf<span class="sc">$</span>P_filt[t] <span class="sc">/</span> kf<span class="sc">$</span>P_pred[t <span class="sc">+</span> <span class="dv">1</span>]</span>
-<span id="cb16-7"><a href></a>    m_smooth[t] <span class="ot">&lt;-</span> kf<span class="sc">$</span>m_filt[t] <span class="sc">+</span> J <span class="sc">*</span> (m_smooth[t <span class="sc">+</span> <span class="dv">1</span>] <span class="sc">-</span> kf<span class="sc">$</span>m_pred[t <span class="sc">+</span> <span class="dv">1</span>])</span>
-<span id="cb16-8"><a href></a>    P_smooth[t] <span class="ot">&lt;-</span> kf<span class="sc">$</span>P_filt[t] <span class="sc">+</span> J<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (P_smooth[t <span class="sc">+</span> <span class="dv">1</span>] <span class="sc">-</span> kf<span class="sc">$</span>P_pred[t <span class="sc">+</span> <span class="dv">1</span>])</span>
-<span id="cb16-9"><a href></a>  }</span>
-<span id="cb16-10"><a href></a>  <span class="fu">cbind</span>(kf, m_smooth, P_smooth)</span>
-<span id="cb16-11"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>フィルタの結果だけを使う。観測 <span class="math inline">y_t</span> は、もう使わない。</p>
-</section>
-<section id="実行する-1" class="slide level2 to-notebook">
-<h2>実行する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>ks <span class="ot">&lt;-</span> <span class="fu">kalman_smoother</span>(kf)</span>
-<span id="cb17-2"><a href></a><span class="fu">c</span>(<span class="at">mean_smooth =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>alphahat) <span class="sc">-</span> ks<span class="sc">$</span>m_smooth)),   <span class="co"># alphahat：平滑化の平均</span></span>
-<span id="cb17-3"><a href></a>  <span class="at">var_smooth  =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>V) <span class="sc">-</span> ks<span class="sc">$</span>P_smooth)))          <span class="co"># V：平滑化の分散</span></span>
-<span id="cb17-4"><a href></a><span class="fu">plot_level</span>(ks<span class="sc">$</span>t, ks<span class="sc">$</span>y, ks<span class="sc">$</span>m_smooth, ks<span class="sc">$</span>P_smooth, <span class="at">truth =</span> sim<span class="sc">$</span>mu) <span class="sc">+</span></span>
-<span id="cb17-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (blue: smoothed level, red: true level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>KFASの平滑化（<code>alphahat</code>、<code>V</code>）とも比べる。</p>
-</section>
 <section id="平滑化の結果" class="slide level2">
 <h2>平滑化の結果</h2>
 <div class="cell" data-layout-align="center">
@@ -2082,8 +1928,6 @@ m_{t|n} = m_{t|t} + J_t \underbrace{\left( m_{t+1|n} - m_{t+1|t} \right)}_{\text
 <section id="数で比べる" class="slide level2">
 <h2>数で比べる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">rmse_filter =</span> <span class="fu">rmse</span>(ks<span class="sc">$</span>m_filt, sim<span class="sc">$</span>mu), <span class="at">rmse_smoother =</span> <span class="fu">rmse</span>(ks<span class="sc">$</span>m_smooth, sim<span class="sc">$</span>mu),</span>
-<span id="cb18-2"><a href></a>        <span class="at">sd_filter =</span> <span class="fu">sqrt</span>(ks<span class="sc">$</span>P_filt[<span class="dv">100</span>]), <span class="at">sd_smoother =</span> <span class="fu">sqrt</span>(ks<span class="sc">$</span>P_smooth[<span class="dv">100</span>])), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   rmse_filter rmse_smoother     sd_filter   sd_smoother 
 #&gt;         0.905         0.620         0.940         0.704</code></pre>
@@ -2101,24 +1945,6 @@ m_{t|n} = m_{t|t} + J_t \underbrace{\left( m_{t+1|n} - m_{t+1|t} \right)}_{\text
 <li>人工データでは、本当の水準が分かる。本当に95%入るかを、数えられる</li>
 </ul>
 <p>長さ100の系列を500本作り、帯が本当の水準を含んだ割合を数える。</p>
-</section>
-<section id="くり返す" class="slide level2 to-notebook fit-80">
-<h2>くり返す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb20-2"><a href></a>one <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
-<span id="cb20-3"><a href></a>  mu <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">+</span> <span class="fu">cumsum</span>(<span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2_eta)))</span>
-<span id="cb20-4"><a href></a>  y  <span class="ot">&lt;-</span> mu <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2_eps))</span>
-<span id="cb20-5"><a href></a>  ks <span class="ot">&lt;-</span> <span class="fu">kalman_smoother</span>(<span class="fu">kalman_filter</span>(y, s2_eps, s2_eta, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb20-6"><a href></a>  <span class="fu">c</span>(<span class="at">rmse_filter    =</span> <span class="fu">rmse</span>(ks<span class="sc">$</span>m_filt, mu),</span>
-<span id="cb20-7"><a href></a>    <span class="at">rmse_smoother  =</span> <span class="fu">rmse</span>(ks<span class="sc">$</span>m_smooth, mu),</span>
-<span id="cb20-8"><a href></a>    <span class="at">cover_filter   =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(ks<span class="sc">$</span>m_filt <span class="sc">-</span> mu) <span class="sc">&lt;</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sqrt</span>(ks<span class="sc">$</span>P_filt)),</span>
-<span id="cb20-9"><a href></a>    <span class="at">cover_smoother =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(ks<span class="sc">$</span>m_smooth <span class="sc">-</span> mu) <span class="sc">&lt;</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sqrt</span>(ks<span class="sc">$</span>P_smooth)))</span>
-<span id="cb20-10"><a href></a>}</span>
-<span id="cb20-11"><a href></a>rep_result <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(<span class="fu">replicate</span>(<span class="dv">500</span>, <span class="fu">one</span>()))</span>
-<span id="cb20-12"><a href></a>ks100 <span class="ot">&lt;-</span> <span class="fu">kalman_smoother</span>(<span class="fu">kalman_filter</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">100</span>), s2_eps, s2_eta, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb20-13"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(rep_result, <span class="at">sd_filter =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(ks100<span class="sc">$</span>P_filt)), <span class="at">sd_smoother =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(ks100<span class="sc">$</span>P_smooth))), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </section>
 <section id="結果-2" class="slide level2">
 <h2>結果</h2>
@@ -2207,27 +2033,9 @@ e_t = \frac{v_t}{\sqrt{F_t}} \;\sim\; N(0, 1)
 </ul>
 <p>実データ解析では、<span class="math inline">e_t</span> を調べて、モデルが合っているかを確かめる。</p>
 </section>
-<section id="推定する" class="slide level2 to-notebook fit-80">
-<h2>推定する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a>neg_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(par) {                       <span class="co"># par は、2つの分散の対数</span></span>
-<span id="cb22-2"><a href></a>  kf <span class="ot">&lt;-</span> <span class="fu">kalman_filter</span>(sim<span class="sc">$</span>y, <span class="fu">exp</span>(par[<span class="dv">1</span>]), <span class="fu">exp</span>(par[<span class="dv">2</span>]), <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb22-3"><a href></a>  <span class="sc">-</span><span class="fu">loglik_ll</span>(kf, <span class="fu">exp</span>(par[<span class="dv">1</span>]))</span>
-<span id="cb22-4"><a href></a>}</span>
-<span id="cb22-5"><a href></a>opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">log</span>(<span class="fu">c</span>(<span class="fu">var</span>(sim<span class="sc">$</span>y), <span class="fu">var</span>(sim<span class="sc">$</span>y)) <span class="sc">/</span> <span class="dv">2</span>), neg_loglik, <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
-<span id="cb22-6"><a href></a>fit_sim <span class="ot">&lt;-</span> <span class="fu">fit_ll</span>(sim<span class="sc">$</span>y, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb22-7"><a href></a>mle <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">true =</span> <span class="fu">c</span>(s2_eps, s2_eta),</span>
-<span id="cb22-8"><a href></a>             <span class="at">mine =</span> <span class="fu">exp</span>(opt<span class="sc">$</span>par),</span>
-<span id="cb22-9"><a href></a>             <span class="at">KFAS =</span> <span class="fu">c</span>(fit_sim<span class="sc">$</span>s2_eps, fit_sim<span class="sc">$</span>s2_eta))</span>
-<span id="cb22-10"><a href></a><span class="fu">colnames</span>(mle) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;s2_eps&quot;</span>, <span class="st">&quot;s2_eta&quot;</span>)</span>
-<span id="cb22-11"><a href></a>mle <span class="ot">&lt;-</span> <span class="fu">cbind</span>(mle, <span class="at">q =</span> mle[, <span class="st">&quot;s2_eta&quot;</span>] <span class="sc">/</span> mle[, <span class="st">&quot;s2_eps&quot;</span>])</span>
-<span id="cb22-12"><a href></a><span class="fu">cbind</span>(mle, <span class="at">K_steady =</span> <span class="fu">steady_gain</span>(mle[, <span class="st">&quot;q&quot;</span>])) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span>
-<span id="cb22-13"><a href></a><span class="fu">c</span>(<span class="at">loglik_mine =</span> <span class="sc">-</span>opt<span class="sc">$</span>value, <span class="at">loglik_KFAS =</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(fit_sim<span class="sc">$</span>model)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>自分で書いた対数尤度を<code>optim()</code>で最大にした結果（<code>mine</code>）と、KFASの<code>fitSSM()</code>の結果を並べる。</p>
-</section>
 <section id="結果-3" class="slide level2">
 <h2>結果</h2>
+<p>自分で書いた対数尤度を最大にした結果（<code>mine</code>）と、KFASパッケージで推定した結果（<code>KFAS</code>）を並べた。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;      s2_eps s2_eta     q K_steady
@@ -2245,24 +2053,6 @@ e_t = \frac{v_t}{\sqrt{F_t}} \;\sim\; N(0, 1)
 <li>本当の値（4と0.25）とは少し違う。200個のデータからの推定だからである</li>
 <li>定常状態の <span class="math inline">K</span> は0.208。本当の値は0.221</li>
 </ul>
-</section>
-<section id="kfasで推定する関数" class="slide level2 fit-90">
-<h2>KFASで推定する関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href></a><span class="co"># 対数尤度：1時点先の予測の外れ v と、その分散 f_var から計算する</span></span>
-<span id="cb25-2"><a href></a>loglik_ll <span class="ot">&lt;-</span> <span class="cf">function</span>(kf, s2_eps) {</span>
-<span id="cb25-3"><a href></a>  v <span class="ot">&lt;-</span> kf<span class="sc">$</span>y <span class="sc">-</span> kf<span class="sc">$</span>m_pred</span>
-<span id="cb25-4"><a href></a>  f_var <span class="ot">&lt;-</span> kf<span class="sc">$</span>P_pred <span class="sc">+</span> s2_eps</span>
-<span id="cb25-5"><a href></a>  <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">sum</span>(<span class="fu">log</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> f_var) <span class="sc">+</span> v<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> f_var, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb25-6"><a href></a>}</span>
-<span id="cb25-7"><a href></a><span class="co"># KFASで、2つの分散を最尤法で推定する</span></span>
-<span id="cb25-8"><a href></a>fit_ll <span class="ot">&lt;-</span> <span class="cf">function</span>(y, m0, P0) {</span>
-<span id="cb25-9"><a href></a>  model <span class="ot">&lt;-</span> <span class="fu">SSModel</span>(y <span class="sc">~</span> <span class="fu">SSMtrend</span>(<span class="dv">1</span>, <span class="at">Q =</span> <span class="cn">NA</span>, <span class="at">a1 =</span> m0, <span class="at">P1 =</span> P0), <span class="at">H =</span> <span class="cn">NA</span>)   <span class="co"># NA が、推定する分散</span></span>
-<span id="cb25-10"><a href></a>  fit <span class="ot">&lt;-</span> <span class="fu">fitSSM</span>(model, <span class="at">inits =</span> <span class="fu">log</span>(<span class="fu">c</span>(<span class="fu">var</span>(y), <span class="fu">var</span>(y)) <span class="sc">/</span> <span class="dv">2</span>), <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
-<span id="cb25-11"><a href></a>  <span class="fu">list</span>(<span class="at">model =</span> fit<span class="sc">$</span>model, <span class="at">s2_eps =</span> fit<span class="sc">$</span>model<span class="sc">$</span>H[<span class="dv">1</span>], <span class="at">s2_eta =</span> fit<span class="sc">$</span>model<span class="sc">$</span>Q[<span class="dv">1</span>])</span>
-<span id="cb25-12"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>Q = NA</code>、<code>H = NA</code>と書くと、その分散を<code>fitSSM()</code>が推定する。</p>
 </section></section>
 <section>
 <section id="予測とその幅" class="title-slide slide level1 center">
@@ -2304,23 +2094,6 @@ e_t = \frac{v_t}{\sqrt{F_t}} \;\sim\; N(0, 1)
 </ul>
 <div class="credit">
 <p>導出は、読み物の「予測分布」の項。</p>
-</div>
-</section>
-<section id="確かめる-1" class="slide level2 to-notebook fit-80">
-<h2>確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a>h_sim <span class="ot">&lt;-</span> <span class="dv">10</span></span>
-<span id="cb26-2"><a href></a>kf_fc <span class="ot">&lt;-</span> <span class="fu">kalman_filter</span>(<span class="fu">c</span>(sim<span class="sc">$</span>y, <span class="fu">rep</span>(<span class="cn">NA</span>, h_sim)), fit_sim<span class="sc">$</span>s2_eps, fit_sim<span class="sc">$</span>s2_eta, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb26-3"><a href></a>mine <span class="ot">&lt;-</span> <span class="fu">tail</span>(kf_fc, h_sim)</span>
-<span id="cb26-4"><a href></a>pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_sim<span class="sc">$</span>model, <span class="at">n.ahead =</span> h_sim, <span class="at">interval =</span> <span class="st">&quot;prediction&quot;</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span>
-<span id="cb26-5"><a href></a><span class="fu">data.frame</span>(<span class="at">step =</span> <span class="dv">1</span><span class="sc">:</span>h_sim,</span>
-<span id="cb26-6"><a href></a>           <span class="at">mean_mine =</span> mine<span class="sc">$</span>m_pred,</span>
-<span id="cb26-7"><a href></a>           <span class="at">sd_mine   =</span> <span class="fu">sqrt</span>(mine<span class="sc">$</span>P_pred <span class="sc">+</span> fit_sim<span class="sc">$</span>s2_eps),            <span class="co"># 観測の予測なので、観測のノイズを足す</span></span>
-<span id="cb26-8"><a href></a>           <span class="at">mean_KFAS =</span> <span class="fu">as.numeric</span>(pred[, <span class="st">&quot;fit&quot;</span>]),</span>
-<span id="cb26-9"><a href></a>           <span class="at">sd_KFAS   =</span> <span class="fu">as.numeric</span>(pred[, <span class="st">&quot;upr&quot;</span>] <span class="sc">-</span> pred[, <span class="st">&quot;fit&quot;</span>]) <span class="sc">/</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span>
-<span id="cb26-10"><a href></a><span class="fu">plot_level</span>(kf_fc<span class="sc">$</span>t, kf_fc<span class="sc">$</span>y, kf_fc<span class="sc">$</span>m_pred, kf_fc<span class="sc">$</span>P_pred <span class="sc">+</span> fit_sim<span class="sc">$</span>s2_eps) <span class="sc">+</span></span>
-<span id="cb26-11"><a href></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">150</span>, n_sim <span class="sc">+</span> h_sim)) <span class="sc">+</span></span>
-<span id="cb26-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (blue: one-step and multi-step prediction of y)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="kfasの予測と一致する" class="slide level2">
@@ -2388,23 +2161,6 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </ul>
 <div class="credit">
 <p>導出は、読み物の「ARIMA・ETSとの関係」の項。</p>
-</div>
-</section>
-<section id="つを当てはめる" class="slide level2 to-notebook fit-80">
-<h2>3つを当てはめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href></a>fit3 <span class="ot">&lt;-</span> sim <span class="sc">|&gt;</span></span>
-<span id="cb28-2"><a href></a>  <span class="fu">model</span>(<span class="at">ets   =</span> <span class="fu">ETS</span>(y <span class="sc">~</span> <span class="fu">error</span>(<span class="st">&quot;A&quot;</span>) <span class="sc">+</span> <span class="fu">trend</span>(<span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">season</span>(<span class="st">&quot;N&quot;</span>)),</span>
-<span id="cb28-3"><a href></a>        <span class="at">arima =</span> <span class="fu">ARIMA</span>(y <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>)))</span>
-<span id="cb28-4"><a href></a>est3 <span class="ot">&lt;-</span> <span class="fu">tidy</span>(fit3)</span>
-<span id="cb28-5"><a href></a>gain3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">local_level =</span> <span class="fu">steady_gain</span>(fit_sim<span class="sc">$</span>s2_eta <span class="sc">/</span> fit_sim<span class="sc">$</span>s2_eps),</span>
-<span id="cb28-6"><a href></a>           <span class="at">ets_alpha   =</span> est3<span class="sc">$</span>estimate[est3<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;alpha&quot;</span>],</span>
-<span id="cb28-7"><a href></a>           <span class="at">arima_1_plus_theta =</span> <span class="dv">1</span> <span class="sc">+</span> est3<span class="sc">$</span>estimate[est3<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;ma1&quot;</span>])</span>
-<span id="cb28-8"><a href></a><span class="fu">round</span>(gain3, <span class="dv">3</span>)</span>
-<span id="cb28-9"><a href></a>fc3 <span class="ot">&lt;-</span> fit3 <span class="sc">|&gt;</span> <span class="fu">forecast</span>(<span class="at">h =</span> <span class="dv">1</span>)</span>
-<span id="cb28-10"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">local_level =</span> <span class="fu">as.numeric</span>(pred[<span class="dv">1</span>, <span class="st">&quot;fit&quot;</span>]),</span>
-<span id="cb28-11"><a href></a>        <span class="at">ets   =</span> fc3<span class="sc">$</span>.mean[fc3<span class="sc">$</span>.model <span class="sc">==</span> <span class="st">&quot;ets&quot;</span>],</span>
-<span id="cb28-12"><a href></a>        <span class="at">arima =</span> fc3<span class="sc">$</span>.mean[fc3<span class="sc">$</span>.model <span class="sc">==</span> <span class="st">&quot;arima&quot;</span>]), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="観測を信じる重みはほぼ同じ" class="slide level2">
@@ -2476,7 +2232,299 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <li>定常状態では、単純指数平滑法と同じ式になる</li>
 <li>平滑化は、あとの観測も使う。予測は、更新を飛ばす</li>
 </ul>
-<p>ここからは、実データで同じ道具を使う。</p>
+<p>ここからは、ノートブックで理論の部の結果を確かめ、そのあと実データで同じ道具を使う。</p>
+</section></section>
+<section>
+<section id="ノートブックで確かめる" class="title-slide slide level1 center">
+<h1>ノートブックで確かめる</h1>
+
+</section>
+<section id="ここからはノートブックを使う" class="slide level2">
+<h2>ここからは、ノートブックを使う</h2>
+<ul>
+<li>理論の部の図と数は、ノートブックのA節のコードで作った</li>
+<li>A節を上から実行し、同じ図と数が出ることを確かめる</li>
+<li>コードは完成している。各セルが、理論の部のどの図や表を作るかを見る</li>
+</ul>
+<p>乱数の種を固定してあるので、数は理論の部と同じになる。</p>
+</section>
+<section id="節-セットアップ" class="slide level2 to-notebook fit-90">
+<h2>0節 セットアップ</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
+<span id="cb11-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-3"><a href></a></span>
+<span id="cb11-4"><a href></a><span class="fu">options</span>(</span>
+<span id="cb11-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
+<span id="cb11-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
+<span id="cb11-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
+<span id="cb11-8"><a href></a>)</span>
+<span id="cb11-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;tsibbledata&quot;</span>, <span class="st">&quot;fable&quot;</span>, <span class="st">&quot;feasts&quot;</span>, <span class="st">&quot;KFAS&quot;</span>))</span>
+<span id="cb11-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>授業の最初に実行したセル。今日使う5つのパッケージを入れる。</p>
+</section>
+<section id="a-1-関数にする" class="slide level2 to-notebook fit-80">
+<h2>A-1 関数にする</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a><span class="co"># ベイズ更新：事前分布 N(m, P) と、観測 y（ノイズの分散 s2_eps）から、事後分布を出す</span></span>
+<span id="cb12-2"><a href></a>bayes_update <span class="ot">&lt;-</span> <span class="cf">function</span>(m, P, y, s2_eps) {</span>
+<span id="cb12-3"><a href></a>  K <span class="ot">&lt;-</span> P <span class="sc">/</span> (P <span class="sc">+</span> s2_eps)                <span class="co"># 観測をどれだけ信じるか（カルマンゲイン）</span></span>
+<span id="cb12-4"><a href></a>  <span class="fu">list</span>(<span class="at">K =</span> K,</span>
+<span id="cb12-5"><a href></a>       <span class="at">mean =</span> m <span class="sc">+</span> K <span class="sc">*</span> (y <span class="sc">-</span> m),         <span class="co"># 事後の平均：事前の平均を、外れの K 倍だけ直す</span></span>
+<span id="cb12-6"><a href></a>       <span class="at">var  =</span> (<span class="dv">1</span> <span class="sc">-</span> K) <span class="sc">*</span> P)             <span class="co"># 事後の分散：事前の分散の (1 - K) 倍</span></span>
+<span id="cb12-7"><a href></a>}</span>
+<span id="cb12-8"><a href></a><span class="co"># 事前分布、観測、事後分布を描く</span></span>
+<span id="cb12-9"><a href></a>plot_update <span class="ot">&lt;-</span> <span class="cf">function</span>(m, P, y, s2_eps) {</span>
+<span id="cb12-10"><a href></a>  post <span class="ot">&lt;-</span> <span class="fu">bayes_update</span>(m, P, y, s2_eps)</span>
+<span id="cb12-11"><a href></a>  half <span class="ot">&lt;-</span> <span class="dv">4</span> <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fu">max</span>(P, s2_eps))</span>
+<span id="cb12-12"><a href></a>  x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(m, y) <span class="sc">-</span> half, <span class="fu">max</span>(m, y) <span class="sc">+</span> half, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb12-13"><a href></a>  d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb12-14"><a href></a>    <span class="fu">data.frame</span>(<span class="at">x =</span> x, <span class="at">curve =</span> <span class="st">&quot;1 prior&quot;</span>, <span class="at">density =</span> <span class="fu">dnorm</span>(x, m, <span class="fu">sqrt</span>(P))),</span>
+<span id="cb12-15"><a href></a>    <span class="fu">data.frame</span>(<span class="at">x =</span> x, <span class="at">curve =</span> <span class="st">&quot;2 observation model&quot;</span>, <span class="at">density =</span> <span class="fu">dnorm</span>(y, x, <span class="fu">sqrt</span>(s2_eps))),</span>
+<span id="cb12-16"><a href></a>    <span class="fu">data.frame</span>(<span class="at">x =</span> x, <span class="at">curve =</span> <span class="st">&quot;3 posterior&quot;</span>, <span class="at">density =</span> <span class="fu">dnorm</span>(x, post<span class="sc">$</span>mean, <span class="fu">sqrt</span>(post<span class="sc">$</span>var))))</span>
+<span id="cb12-17"><a href></a>  <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(x, density, <span class="at">colour =</span> curve)) <span class="sc">+</span></span>
+<span id="cb12-18"><a href></a>    <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb12-19"><a href></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> y, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
+<span id="cb12-20"><a href></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Level mu&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Density (dashed line: observation y)&quot;</span>, <span class="at">colour =</span> <span class="cn">NULL</span>)</span>
+<span id="cb12-21"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>bayes_update()</code>が、事後分布の <span class="math inline">K</span>、平均、分散を返す。<code>plot_update()</code>が、「観測を1つ見る前と、見たあと」の図を描く。</p>
+</section>
+<section id="a-1-1回だけ更新する" class="slide level2 to-notebook">
+<h2>A-1 1回だけ更新する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a><span class="fu">plot_update</span>(<span class="at">m =</span> <span class="dv">50</span>, <span class="at">P =</span> <span class="dv">4</span>, <span class="at">y =</span> <span class="dv">56</span>, <span class="at">s2_eps =</span> <span class="dv">4</span>)</span>
+<span id="cb13-2"><a href></a><span class="fu">unlist</span>(<span class="fu">bayes_update</span>(<span class="at">m =</span> <span class="dv">50</span>, <span class="at">P =</span> <span class="dv">4</span>, <span class="at">y =</span> <span class="dv">56</span>, <span class="at">s2_eps =</span> <span class="dv">4</span>))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「1回だけ更新する」の数を作る。</p>
+</section>
+<section id="a-1-シミュレーションで確かめる" class="slide level2 to-notebook">
+<h2>A-1 シミュレーションで確かめる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb14-2"><a href></a>mu_draw <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fl">1e6</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">2</span>)          <span class="co"># 事前分布 N(50, 4) から、水準を引く</span></span>
+<span id="cb14-3"><a href></a>y_draw  <span class="ot">&lt;-</span> mu_draw <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fl">1e6</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">2</span>) <span class="co"># 観測 = 水準 + ノイズ</span></span>
+<span id="cb14-4"><a href></a>near <span class="ot">&lt;-</span> <span class="fu">abs</span>(y_draw <span class="sc">-</span> <span class="dv">56</span>) <span class="sc">&lt;</span> <span class="fl">0.1</span>                    <span class="co"># 観測が56の近くだった場合</span></span>
+<span id="cb14-5"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">sum</span>(near), <span class="at">mean =</span> <span class="fu">mean</span>(mu_draw[near]), <span class="at">var =</span> <span class="fu">var</span>(mu_draw[near])), <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「シミュレーションで確かめる」の実験。「結果」の数を作る。</p>
+</section>
+<section id="a-2-系列を作る" class="slide level2 to-notebook">
+<h2>A-2 系列を作る</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb15-2"><a href></a>n_sim <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb15-3"><a href></a>s2_eta <span class="ot">&lt;-</span> <span class="fl">0.25</span>                                         <span class="co"># 水準のノイズの分散（標準偏差0.5）</span></span>
+<span id="cb15-4"><a href></a>s2_eps <span class="ot">&lt;-</span> <span class="dv">4</span>                                            <span class="co"># 観測のノイズの分散（標準偏差2）</span></span>
+<span id="cb15-5"><a href></a>mu <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">+</span> <span class="fu">cumsum</span>(<span class="fu">rnorm</span>(n_sim, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2_eta)))     <span class="co"># 水準：ランダムウォーク</span></span>
+<span id="cb15-6"><a href></a>y  <span class="ot">&lt;-</span> mu <span class="sc">+</span> <span class="fu">rnorm</span>(n_sim, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2_eps))             <span class="co"># 観測：水準 ＋ ノイズ</span></span>
+<span id="cb15-7"><a href></a>sim <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_sim, <span class="at">y =</span> y, <span class="at">mu =</span> mu, <span class="at">index =</span> t)</span>
+<span id="cb15-8"><a href></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t)) <span class="sc">+</span></span>
+<span id="cb15-9"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> y), <span class="at">colour =</span> <span class="st">&quot;grey50&quot;</span>) <span class="sc">+</span></span>
+<span id="cb15-10"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> mu), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb15-11"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (grey: observed y, red: level mu)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「見えない水準と、見える観測」の図の系列を作る。</p>
+</section>
+<section id="a-3-カルマンフィルタの関数" class="slide level2 to-notebook fit-70">
+<h2>A-3 カルマンフィルタの関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a><span class="co"># ローカルレベルモデルのカルマンフィルタ</span></span>
+<span id="cb16-2"><a href></a><span class="co"># y：観測、s2_eps：観測のノイズの分散、s2_eta：水準のノイズの分散、N(m0, P0)：最初の時点の事前分布</span></span>
+<span id="cb16-3"><a href></a>kalman_filter <span class="ot">&lt;-</span> <span class="cf">function</span>(y, s2_eps, s2_eta, m0, P0) {</span>
+<span id="cb16-4"><a href></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(y)</span>
+<span id="cb16-5"><a href></a>  m_pred <span class="ot">&lt;-</span> P_pred <span class="ot">&lt;-</span> K <span class="ot">&lt;-</span> m_filt <span class="ot">&lt;-</span> P_filt <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
+<span id="cb16-6"><a href></a>  m <span class="ot">&lt;-</span> m0; P <span class="ot">&lt;-</span> P0</span>
+<span id="cb16-7"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb16-8"><a href></a>    <span class="cf">if</span> (t <span class="sc">&gt;</span> <span class="dv">1</span>) P <span class="ot">&lt;-</span> P <span class="sc">+</span> s2_eta                           <span class="co"># 予測：分散が s2_eta だけ広がる</span></span>
+<span id="cb16-9"><a href></a>    m_pred[t] <span class="ot">&lt;-</span> m; P_pred[t] <span class="ot">&lt;-</span> P                       <span class="co"># 事前分布（y[t] を見る前）</span></span>
+<span id="cb16-10"><a href></a>    K[t] <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.na</span>(y[t])) <span class="dv">0</span> <span class="cf">else</span> P <span class="sc">/</span> (P <span class="sc">+</span> s2_eps)     <span class="co"># 観測がなければ、更新しない</span></span>
+<span id="cb16-11"><a href></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.na</span>(y[t])) m <span class="ot">&lt;-</span> m <span class="sc">+</span> K[t] <span class="sc">*</span> (y[t] <span class="sc">-</span> m)         <span class="co"># 更新：外れの K 倍だけ直す</span></span>
+<span id="cb16-12"><a href></a>    P <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> K[t]) <span class="sc">*</span> P</span>
+<span id="cb16-13"><a href></a>    m_filt[t] <span class="ot">&lt;-</span> m; P_filt[t] <span class="ot">&lt;-</span> P                       <span class="co"># 事後分布（y[t] を見たあと）</span></span>
+<span id="cb16-14"><a href></a>  }</span>
+<span id="cb16-15"><a href></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n, <span class="at">y =</span> y, m_pred, P_pred, K, m_filt, P_filt)</span>
+<span id="cb16-16"><a href></a>}</span>
+<span id="cb16-17"><a href></a><span class="co"># 定常状態のカルマンゲイン（q は分散の比 s2_eta / s2_eps）</span></span>
+<span id="cb16-18"><a href></a>steady_gain <span class="ot">&lt;-</span> <span class="cf">function</span>(q) (<span class="sc">-</span>q <span class="sc">+</span> <span class="fu">sqrt</span>(q<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> q)) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb16-19"><a href></a><span class="co"># 誤差</span></span>
+<span id="cb16-20"><a href></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(estimate, truth) <span class="fu">sqrt</span>(<span class="fu">mean</span>((estimate <span class="sc">-</span> truth)<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="a-3-関数を読む" class="slide level2">
+<h2>A-3 関数を読む</h2>
+<ul>
+<li><code>P &lt;- P + s2_eta</code>：予測。分散が広がる</li>
+<li><code>K[t] &lt;- P / (P + s2_eps)</code>：観測をどれだけ信じるかを決める</li>
+<li><code>m &lt;- m + K[t] * (y[t] - m)</code>：更新。外れの <span class="math inline">K_t</span> 倍だけ直す</li>
+<li><code>P &lt;- (1 - K[t]) * P</code>：更新。分散が小さくなる</li>
+</ul>
+<p>観測が<code>NA</code>の時点では、<span class="math inline">K_t = 0</span> にして、更新を飛ばす。これは、予測に使う。</p>
+</section>
+<section id="a-3-実行する" class="slide level2 to-notebook">
+<h2>A-3 実行する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>kf <span class="ot">&lt;-</span> <span class="fu">kalman_filter</span>(sim<span class="sc">$</span>y, s2_eps, s2_eta, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb17-2"><a href></a><span class="fu">round</span>(<span class="fu">head</span>(kf, <span class="dv">4</span>), <span class="dv">3</span>)</span>
+<span id="cb17-3"><a href></a><span class="fu">plot_level</span>(kf<span class="sc">$</span>t, kf<span class="sc">$</span>y, kf<span class="sc">$</span>m_filt, kf<span class="sc">$</span>P_filt, <span class="at">truth =</span> sim<span class="sc">$</span>mu) <span class="sc">+</span></span>
+<span id="cb17-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (blue: filtered level, red: true level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>分散には、系列を作ったときの値を使う。「最初の4時点」の数と、「フィルタの結果」の図を作る。</p>
+</section>
+<section id="a-3-単純指数平滑法と並べる" class="slide level2 to-notebook fit-90">
+<h2>A-3 単純指数平滑法と並べる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a>alpha <span class="ot">&lt;-</span> <span class="fu">steady_gain</span>(s2_eta <span class="sc">/</span> s2_eps)</span>
+<span id="cb18-2"><a href></a>level <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_sim)</span>
+<span id="cb18-3"><a href></a>level[<span class="dv">1</span>] <span class="ot">&lt;-</span> sim<span class="sc">$</span>y[<span class="dv">1</span>]                                    <span class="co"># 最初の水準は、最初の観測にする</span></span>
+<span id="cb18-4"><a href></a><span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>n_sim) level[t] <span class="ot">&lt;-</span> level[t <span class="sc">-</span> <span class="dv">1</span>] <span class="sc">+</span> alpha <span class="sc">*</span> (sim<span class="sc">$</span>y[t] <span class="sc">-</span> level[t <span class="sc">-</span> <span class="dv">1</span>])</span>
+<span id="cb18-5"><a href></a>compare <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_sim, <span class="at">kalman =</span> kf<span class="sc">$</span>m_filt, <span class="at">ses =</span> level)</span>
+<span id="cb18-6"><a href></a><span class="fu">round</span>(compare[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">200</span>), ], <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><span class="math inline">\alpha</span> を定常状態の <span class="math inline">K</span> にした単純指数平滑法と、カルマンフィルタを並べる。</p>
+</section>
+<section id="a-4-kfasで同じことをする" class="slide level2 to-notebook">
+<h2>A-4 KFASで同じことをする</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a>model <span class="ot">&lt;-</span> <span class="fu">SSModel</span>(sim<span class="sc">$</span>y <span class="sc">~</span> <span class="fu">SSMtrend</span>(<span class="dv">1</span>, <span class="at">Q =</span> s2_eta, <span class="at">a1 =</span> <span class="dv">0</span>, <span class="at">P1 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>), <span class="at">H =</span> s2_eps)</span>
+<span id="cb19-2"><a href></a>kfs <span class="ot">&lt;-</span> <span class="fu">KFS</span>(model, <span class="at">filtering =</span> <span class="st">&quot;state&quot;</span>, <span class="at">smoothing =</span> <span class="st">&quot;state&quot;</span>)</span>
+<span id="cb19-3"><a href></a><span class="fu">c</span>(<span class="at">mean_filt =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>att) <span class="sc">-</span> kf<span class="sc">$</span>m_filt)),     <span class="co"># att：フィルタの平均</span></span>
+<span id="cb19-4"><a href></a>  <span class="at">var_filt  =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>Ptt) <span class="sc">-</span> kf<span class="sc">$</span>P_filt)),     <span class="co"># Ptt：フィルタの分散</span></span>
+<span id="cb19-5"><a href></a>  <span class="at">mean_pred =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>a)[<span class="dv">1</span><span class="sc">:</span>n_sim] <span class="sc">-</span> kf<span class="sc">$</span>m_pred)))   <span class="co"># a：予測の平均</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><code>SSModel()</code>でモデルを作る。<code>Q</code>が <span class="math inline">\sigma_\eta^2</span>、<code>H</code>が <span class="math inline">\sigma_\varepsilon^2</span>、<code>a1</code>と<code>P1</code>が最初の事前分布</li>
+<li><code>KFS()</code>が、カルマンフィルタと平滑化を実行する</li>
+</ul>
+</section>
+<section id="a-5-平滑化の関数" class="slide level2 to-notebook fit-90">
+<h2>A-5 平滑化の関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a><span class="co"># 平滑化：カルマンフィルタの結果 kf を、最後の時点から前へ向かって直す</span></span>
+<span id="cb20-2"><a href></a>kalman_smoother <span class="ot">&lt;-</span> <span class="cf">function</span>(kf) {</span>
+<span id="cb20-3"><a href></a>  n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(kf)</span>
+<span id="cb20-4"><a href></a>  m_smooth <span class="ot">&lt;-</span> kf<span class="sc">$</span>m_filt; P_smooth <span class="ot">&lt;-</span> kf<span class="sc">$</span>P_filt             <span class="co"># 最後の時点は、フィルタと同じ</span></span>
+<span id="cb20-5"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> (n <span class="sc">-</span> <span class="dv">1</span>)<span class="sc">:</span><span class="dv">1</span>) {</span>
+<span id="cb20-6"><a href></a>    J <span class="ot">&lt;-</span> kf<span class="sc">$</span>P_filt[t] <span class="sc">/</span> kf<span class="sc">$</span>P_pred[t <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb20-7"><a href></a>    m_smooth[t] <span class="ot">&lt;-</span> kf<span class="sc">$</span>m_filt[t] <span class="sc">+</span> J <span class="sc">*</span> (m_smooth[t <span class="sc">+</span> <span class="dv">1</span>] <span class="sc">-</span> kf<span class="sc">$</span>m_pred[t <span class="sc">+</span> <span class="dv">1</span>])</span>
+<span id="cb20-8"><a href></a>    P_smooth[t] <span class="ot">&lt;-</span> kf<span class="sc">$</span>P_filt[t] <span class="sc">+</span> J<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (P_smooth[t <span class="sc">+</span> <span class="dv">1</span>] <span class="sc">-</span> kf<span class="sc">$</span>P_pred[t <span class="sc">+</span> <span class="dv">1</span>])</span>
+<span id="cb20-9"><a href></a>  }</span>
+<span id="cb20-10"><a href></a>  <span class="fu">cbind</span>(kf, m_smooth, P_smooth)</span>
+<span id="cb20-11"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>フィルタの結果だけを使う。観測 <span class="math inline">y_t</span> は、もう使わない。</p>
+</section>
+<section id="a-5-実行する" class="slide level2 to-notebook">
+<h2>A-5 実行する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a>ks <span class="ot">&lt;-</span> <span class="fu">kalman_smoother</span>(kf)</span>
+<span id="cb21-2"><a href></a><span class="fu">c</span>(<span class="at">mean_smooth =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>alphahat) <span class="sc">-</span> ks<span class="sc">$</span>m_smooth)),   <span class="co"># alphahat：平滑化の平均</span></span>
+<span id="cb21-3"><a href></a>  <span class="at">var_smooth  =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">as.numeric</span>(kfs<span class="sc">$</span>V) <span class="sc">-</span> ks<span class="sc">$</span>P_smooth)))          <span class="co"># V：平滑化の分散</span></span>
+<span id="cb21-4"><a href></a><span class="fu">plot_level</span>(ks<span class="sc">$</span>t, ks<span class="sc">$</span>y, ks<span class="sc">$</span>m_smooth, ks<span class="sc">$</span>P_smooth, <span class="at">truth =</span> sim<span class="sc">$</span>mu) <span class="sc">+</span></span>
+<span id="cb21-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (blue: smoothed level, red: true level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>KFASの平滑化（<code>alphahat</code>、<code>V</code>）とも比べる。「平滑化の結果」の図を作る。</p>
+</section>
+<section id="a-5-数で比べる" class="slide level2 to-notebook">
+<h2>A-5 数で比べる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">rmse_filter =</span> <span class="fu">rmse</span>(ks<span class="sc">$</span>m_filt, sim<span class="sc">$</span>mu), <span class="at">rmse_smoother =</span> <span class="fu">rmse</span>(ks<span class="sc">$</span>m_smooth, sim<span class="sc">$</span>mu),</span>
+<span id="cb22-2"><a href></a>        <span class="at">sd_filter =</span> <span class="fu">sqrt</span>(ks<span class="sc">$</span>P_filt[<span class="dv">100</span>]), <span class="at">sd_smoother =</span> <span class="fu">sqrt</span>(ks<span class="sc">$</span>P_smooth[<span class="dv">100</span>])), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「数で比べる」の数を作る。</p>
+</section>
+<section id="a-5-くり返す" class="slide level2 to-notebook fit-80">
+<h2>A-5 くり返す</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb23-2"><a href></a>one <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb23-3"><a href></a>  mu <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">+</span> <span class="fu">cumsum</span>(<span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2_eta)))</span>
+<span id="cb23-4"><a href></a>  y  <span class="ot">&lt;-</span> mu <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(s2_eps))</span>
+<span id="cb23-5"><a href></a>  ks <span class="ot">&lt;-</span> <span class="fu">kalman_smoother</span>(<span class="fu">kalman_filter</span>(y, s2_eps, s2_eta, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb23-6"><a href></a>  <span class="fu">c</span>(<span class="at">rmse_filter    =</span> <span class="fu">rmse</span>(ks<span class="sc">$</span>m_filt, mu),</span>
+<span id="cb23-7"><a href></a>    <span class="at">rmse_smoother  =</span> <span class="fu">rmse</span>(ks<span class="sc">$</span>m_smooth, mu),</span>
+<span id="cb23-8"><a href></a>    <span class="at">cover_filter   =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(ks<span class="sc">$</span>m_filt <span class="sc">-</span> mu) <span class="sc">&lt;</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sqrt</span>(ks<span class="sc">$</span>P_filt)),</span>
+<span id="cb23-9"><a href></a>    <span class="at">cover_smoother =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(ks<span class="sc">$</span>m_smooth <span class="sc">-</span> mu) <span class="sc">&lt;</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sqrt</span>(ks<span class="sc">$</span>P_smooth)))</span>
+<span id="cb23-10"><a href></a>}</span>
+<span id="cb23-11"><a href></a>rep_result <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(<span class="fu">replicate</span>(<span class="dv">500</span>, <span class="fu">one</span>()))</span>
+<span id="cb23-12"><a href></a>ks100 <span class="ot">&lt;-</span> <span class="fu">kalman_smoother</span>(<span class="fu">kalman_filter</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">100</span>), s2_eps, s2_eta, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb23-13"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(rep_result, <span class="at">sd_filter =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(ks100<span class="sc">$</span>P_filt)), <span class="at">sd_smoother =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(ks100<span class="sc">$</span>P_smooth))), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「幅は、信じてよいか」の実験。500本でくり返す。</p>
+</section>
+<section id="a-6-kfasで推定する関数" class="slide level2 to-notebook fit-90">
+<h2>A-6 KFASで推定する関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a><span class="co"># 対数尤度：1時点先の予測の外れ v と、その分散 f_var から計算する</span></span>
+<span id="cb24-2"><a href></a>loglik_ll <span class="ot">&lt;-</span> <span class="cf">function</span>(kf, s2_eps) {</span>
+<span id="cb24-3"><a href></a>  v <span class="ot">&lt;-</span> kf<span class="sc">$</span>y <span class="sc">-</span> kf<span class="sc">$</span>m_pred</span>
+<span id="cb24-4"><a href></a>  f_var <span class="ot">&lt;-</span> kf<span class="sc">$</span>P_pred <span class="sc">+</span> s2_eps</span>
+<span id="cb24-5"><a href></a>  <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">sum</span>(<span class="fu">log</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> f_var) <span class="sc">+</span> v<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> f_var, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-6"><a href></a>}</span>
+<span id="cb24-7"><a href></a><span class="co"># KFASで、2つの分散を最尤法で推定する</span></span>
+<span id="cb24-8"><a href></a>fit_ll <span class="ot">&lt;-</span> <span class="cf">function</span>(y, m0, P0) {</span>
+<span id="cb24-9"><a href></a>  model <span class="ot">&lt;-</span> <span class="fu">SSModel</span>(y <span class="sc">~</span> <span class="fu">SSMtrend</span>(<span class="dv">1</span>, <span class="at">Q =</span> <span class="cn">NA</span>, <span class="at">a1 =</span> m0, <span class="at">P1 =</span> P0), <span class="at">H =</span> <span class="cn">NA</span>)   <span class="co"># NA が、推定する分散</span></span>
+<span id="cb24-10"><a href></a>  fit <span class="ot">&lt;-</span> <span class="fu">fitSSM</span>(model, <span class="at">inits =</span> <span class="fu">log</span>(<span class="fu">c</span>(<span class="fu">var</span>(y), <span class="fu">var</span>(y)) <span class="sc">/</span> <span class="dv">2</span>), <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
+<span id="cb24-11"><a href></a>  <span class="fu">list</span>(<span class="at">model =</span> fit<span class="sc">$</span>model, <span class="at">s2_eps =</span> fit<span class="sc">$</span>model<span class="sc">$</span>H[<span class="dv">1</span>], <span class="at">s2_eta =</span> fit<span class="sc">$</span>model<span class="sc">$</span>Q[<span class="dv">1</span>])</span>
+<span id="cb24-12"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>loglik_ll()</code>が対数尤度を計算する。<code>Q = NA</code>、<code>H = NA</code>と書くと、その分散を<code>fitSSM()</code>が推定する。</p>
+</section>
+<section id="a-6-推定する" class="slide level2 to-notebook fit-80">
+<h2>A-6 推定する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href></a>neg_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(par) {                       <span class="co"># par は、2つの分散の対数</span></span>
+<span id="cb25-2"><a href></a>  kf <span class="ot">&lt;-</span> <span class="fu">kalman_filter</span>(sim<span class="sc">$</span>y, <span class="fu">exp</span>(par[<span class="dv">1</span>]), <span class="fu">exp</span>(par[<span class="dv">2</span>]), <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb25-3"><a href></a>  <span class="sc">-</span><span class="fu">loglik_ll</span>(kf, <span class="fu">exp</span>(par[<span class="dv">1</span>]))</span>
+<span id="cb25-4"><a href></a>}</span>
+<span id="cb25-5"><a href></a>opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">log</span>(<span class="fu">c</span>(<span class="fu">var</span>(sim<span class="sc">$</span>y), <span class="fu">var</span>(sim<span class="sc">$</span>y)) <span class="sc">/</span> <span class="dv">2</span>), neg_loglik, <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
+<span id="cb25-6"><a href></a>fit_sim <span class="ot">&lt;-</span> <span class="fu">fit_ll</span>(sim<span class="sc">$</span>y, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb25-7"><a href></a>mle <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">true =</span> <span class="fu">c</span>(s2_eps, s2_eta),</span>
+<span id="cb25-8"><a href></a>             <span class="at">mine =</span> <span class="fu">exp</span>(opt<span class="sc">$</span>par),</span>
+<span id="cb25-9"><a href></a>             <span class="at">KFAS =</span> <span class="fu">c</span>(fit_sim<span class="sc">$</span>s2_eps, fit_sim<span class="sc">$</span>s2_eta))</span>
+<span id="cb25-10"><a href></a><span class="fu">colnames</span>(mle) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;s2_eps&quot;</span>, <span class="st">&quot;s2_eta&quot;</span>)</span>
+<span id="cb25-11"><a href></a>mle <span class="ot">&lt;-</span> <span class="fu">cbind</span>(mle, <span class="at">q =</span> mle[, <span class="st">&quot;s2_eta&quot;</span>] <span class="sc">/</span> mle[, <span class="st">&quot;s2_eps&quot;</span>])</span>
+<span id="cb25-12"><a href></a><span class="fu">cbind</span>(mle, <span class="at">K_steady =</span> <span class="fu">steady_gain</span>(mle[, <span class="st">&quot;q&quot;</span>])) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb25-13"><a href></a><span class="fu">c</span>(<span class="at">loglik_mine =</span> <span class="sc">-</span>opt<span class="sc">$</span>value, <span class="at">loglik_KFAS =</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(fit_sim<span class="sc">$</span>model)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>自分で書いた対数尤度を<code>optim()</code>で最大にした結果（<code>mine</code>）と、KFASの<code>fitSSM()</code>の結果を並べる。</p>
+</section>
+<section id="a-7-予測する" class="slide level2 to-notebook fit-80">
+<h2>A-7 予測する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a>h_sim <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb26-2"><a href></a>kf_fc <span class="ot">&lt;-</span> <span class="fu">kalman_filter</span>(<span class="fu">c</span>(sim<span class="sc">$</span>y, <span class="fu">rep</span>(<span class="cn">NA</span>, h_sim)), fit_sim<span class="sc">$</span>s2_eps, fit_sim<span class="sc">$</span>s2_eta, <span class="at">m0 =</span> <span class="dv">0</span>, <span class="at">P0 =</span> <span class="dv">100</span><span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb26-3"><a href></a>mine <span class="ot">&lt;-</span> <span class="fu">tail</span>(kf_fc, h_sim)</span>
+<span id="cb26-4"><a href></a>pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_sim<span class="sc">$</span>model, <span class="at">n.ahead =</span> h_sim, <span class="at">interval =</span> <span class="st">&quot;prediction&quot;</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span>
+<span id="cb26-5"><a href></a><span class="fu">data.frame</span>(<span class="at">step =</span> <span class="dv">1</span><span class="sc">:</span>h_sim,</span>
+<span id="cb26-6"><a href></a>           <span class="at">mean_mine =</span> mine<span class="sc">$</span>m_pred,</span>
+<span id="cb26-7"><a href></a>           <span class="at">sd_mine   =</span> <span class="fu">sqrt</span>(mine<span class="sc">$</span>P_pred <span class="sc">+</span> fit_sim<span class="sc">$</span>s2_eps),            <span class="co"># 観測の予測なので、観測のノイズを足す</span></span>
+<span id="cb26-8"><a href></a>           <span class="at">mean_KFAS =</span> <span class="fu">as.numeric</span>(pred[, <span class="st">&quot;fit&quot;</span>]),</span>
+<span id="cb26-9"><a href></a>           <span class="at">sd_KFAS   =</span> <span class="fu">as.numeric</span>(pred[, <span class="st">&quot;upr&quot;</span>] <span class="sc">-</span> pred[, <span class="st">&quot;fit&quot;</span>]) <span class="sc">/</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb26-10"><a href></a><span class="fu">plot_level</span>(kf_fc<span class="sc">$</span>t, kf_fc<span class="sc">$</span>y, kf_fc<span class="sc">$</span>m_pred, kf_fc<span class="sc">$</span>P_pred <span class="sc">+</span> fit_sim<span class="sc">$</span>s2_eps) <span class="sc">+</span></span>
+<span id="cb26-11"><a href></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">150</span>, n_sim <span class="sc">+</span> h_sim)) <span class="sc">+</span></span>
+<span id="cb26-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (blue: one-step and multi-step prediction of y)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「先へ行くほど、幅が広がる」の図と、「KFASの予測と、一致する」の表を作る。</p>
+</section>
+<section id="a-8-3つを当てはめる" class="slide level2 to-notebook fit-80">
+<h2>A-8 3つを当てはめる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href></a>fit3 <span class="ot">&lt;-</span> sim <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href></a>  <span class="fu">model</span>(<span class="at">ets   =</span> <span class="fu">ETS</span>(y <span class="sc">~</span> <span class="fu">error</span>(<span class="st">&quot;A&quot;</span>) <span class="sc">+</span> <span class="fu">trend</span>(<span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">season</span>(<span class="st">&quot;N&quot;</span>)),</span>
+<span id="cb27-3"><a href></a>        <span class="at">arima =</span> <span class="fu">ARIMA</span>(y <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>)))</span>
+<span id="cb27-4"><a href></a>est3 <span class="ot">&lt;-</span> <span class="fu">tidy</span>(fit3)</span>
+<span id="cb27-5"><a href></a>gain3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">local_level =</span> <span class="fu">steady_gain</span>(fit_sim<span class="sc">$</span>s2_eta <span class="sc">/</span> fit_sim<span class="sc">$</span>s2_eps),</span>
+<span id="cb27-6"><a href></a>           <span class="at">ets_alpha   =</span> est3<span class="sc">$</span>estimate[est3<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;alpha&quot;</span>],</span>
+<span id="cb27-7"><a href></a>           <span class="at">arima_1_plus_theta =</span> <span class="dv">1</span> <span class="sc">+</span> est3<span class="sc">$</span>estimate[est3<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;ma1&quot;</span>])</span>
+<span id="cb27-8"><a href></a><span class="fu">round</span>(gain3, <span class="dv">3</span>)</span>
+<span id="cb27-9"><a href></a>fc3 <span class="ot">&lt;-</span> fit3 <span class="sc">|&gt;</span> <span class="fu">forecast</span>(<span class="at">h =</span> <span class="dv">1</span>)</span>
+<span id="cb27-10"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">local_level =</span> <span class="fu">as.numeric</span>(pred[<span class="dv">1</span>, <span class="st">&quot;fit&quot;</span>]),</span>
+<span id="cb27-11"><a href></a>        <span class="at">ets   =</span> fc3<span class="sc">$</span>.mean[fc3<span class="sc">$</span>.model <span class="sc">==</span> <span class="st">&quot;ets&quot;</span>],</span>
+<span id="cb27-12"><a href></a>        <span class="at">arima =</span> fc3<span class="sc">$</span>.mean[fc3<span class="sc">$</span>.model <span class="sc">==</span> <span class="st">&quot;arima&quot;</span>]), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「観測を信じる重みは、ほぼ同じ」の表の数を作る。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2506,30 +2554,30 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="データを確かめる" class="slide level2 fit-80">
 <h2>データを確かめる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href></a><span class="fu">class</span>(Nile)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href></a><span class="fu">class</span>(Nile)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] &quot;ts&quot;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href></a><span class="fu">c</span>(<span class="at">start =</span> <span class="fu">start</span>(Nile)[<span class="dv">1</span>], <span class="at">end =</span> <span class="fu">end</span>(Nile)[<span class="dv">1</span>], <span class="at">frequency =</span> <span class="fu">frequency</span>(Nile))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href></a><span class="fu">c</span>(<span class="at">start =</span> <span class="fu">start</span>(Nile)[<span class="dv">1</span>], <span class="at">end =</span> <span class="fu">end</span>(Nile)[<span class="dv">1</span>], <span class="at">frequency =</span> <span class="fu">frequency</span>(Nile))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;     start       end frequency 
 #&gt;      1871      1970         1</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href></a>nile_all <span class="ot">&lt;-</span> <span class="fu">as_tsibble</span>(Nile) <span class="sc">|&gt;</span></span>
-<span id="cb33-2"><a href></a>  <span class="fu">rename</span>(<span class="at">year =</span> index, <span class="at">flow =</span> value)</span>
-<span id="cb33-3"><a href></a><span class="fu">glimpse</span>(nile_all)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href></a>nile_all <span class="ot">&lt;-</span> <span class="fu">as_tsibble</span>(Nile) <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href></a>  <span class="fu">rename</span>(<span class="at">year =</span> index, <span class="at">flow =</span> value)</span>
+<span id="cb32-3"><a href></a><span class="fu">glimpse</span>(nile_all)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Rows: 100
 #&gt; Columns: 2
 #&gt; $ year &lt;dbl&gt; 1871, 1872, 1873, 1874, 1875, 1876, 1877, 1878, 1879, 1880, 1881,…
 #&gt; $ flow &lt;dbl&gt; 1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 93…</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href></a><span class="fu">interval</span>(nile_all)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href></a><span class="fu">interval</span>(nile_all)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; &lt;interval[1]&gt;
 #&gt; [1] 1Y</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href></a><span class="fu">c</span>(<span class="at">rows =</span> <span class="fu">nrow</span>(nile_all), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(nile_all<span class="sc">$</span>flow)), <span class="at">gaps =</span> <span class="fu">has_gaps</span>(nile_all)<span class="sc">$</span>.gaps)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href></a><span class="fu">c</span>(<span class="at">rows =</span> <span class="fu">nrow</span>(nile_all), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(nile_all<span class="sc">$</span>flow)), <span class="at">gaps =</span> <span class="fu">has_gaps</span>(nile_all)<span class="sc">$</span>.gaps)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;    rows missing    gaps 
 #&gt;     100       0       0</code></pre>
@@ -2560,13 +2608,13 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="設定" class="slide level2 to-notebook">
 <h2>設定</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
-<span id="cb39-2"><a href></a>year_from  <span class="ot">&lt;-</span> <span class="dv">1871</span>    <span class="co"># 始まりの年：1871〜1900</span></span>
-<span id="cb39-3"><a href></a>year_to    <span class="ot">&lt;-</span> <span class="dv">1970</span>    <span class="co"># 終わりの年：1950〜1970</span></span>
-<span id="cb39-4"><a href></a>h          <span class="ot">&lt;-</span> <span class="dv">10</span>      <span class="co"># テストデータの年数：5 か 10</span></span>
-<span id="cb39-5"><a href></a>prior_mean <span class="ot">&lt;-</span> <span class="dv">1000</span>    <span class="co"># 最初の年の事前分布の平均：0〜2000</span></span>
-<span id="cb39-6"><a href></a>prior_sd   <span class="ot">&lt;-</span> <span class="dv">1000</span>    <span class="co"># 最初の年の事前分布の標準偏差：30〜1000（小さいほど、事前分布を強く信じる）</span></span>
-<span id="cb39-7"><a href></a>q_my       <span class="ot">&lt;-</span> <span class="dv">1</span>       <span class="co"># 自分で決める分散の比 q：0.001〜10（大きいほど、観測を強く信じる）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
+<span id="cb38-2"><a href></a>year_from  <span class="ot">&lt;-</span> <span class="dv">1871</span>    <span class="co"># 始まりの年：1871〜1900</span></span>
+<span id="cb38-3"><a href></a>year_to    <span class="ot">&lt;-</span> <span class="dv">1970</span>    <span class="co"># 終わりの年：1950〜1970</span></span>
+<span id="cb38-4"><a href></a>h          <span class="ot">&lt;-</span> <span class="dv">10</span>      <span class="co"># テストデータの年数：5 か 10</span></span>
+<span id="cb38-5"><a href></a>prior_mean <span class="ot">&lt;-</span> <span class="dv">1000</span>    <span class="co"># 最初の年の事前分布の平均：0〜2000</span></span>
+<span id="cb38-6"><a href></a>prior_sd   <span class="ot">&lt;-</span> <span class="dv">1000</span>    <span class="co"># 最初の年の事前分布の標準偏差：30〜1000（小さいほど、事前分布を強く信じる）</span></span>
+<span id="cb38-7"><a href></a>q_my       <span class="ot">&lt;-</span> <span class="dv">1</span>       <span class="co"># 自分で決める分散の比 q：0.001〜10（大きいほど、観測を強く信じる）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>最初の事前分布は <span class="math inline">N(1000, 1000^2)</span>。流量は1000前後だろうが、よく分からない、という見込みである</li>
@@ -2576,15 +2624,15 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="前処理" class="slide level2">
 <h2>前処理</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href></a>nile <span class="ot">&lt;-</span> nile_all <span class="sc">|&gt;</span></span>
-<span id="cb40-2"><a href></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> year_from, year <span class="sc">&lt;=</span> year_to) <span class="sc">|&gt;</span></span>
-<span id="cb40-3"><a href></a>  <span class="fu">mutate</span>(<span class="at">y =</span> flow)</span>
-<span id="cb40-4"><a href></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(nile)</span>
-<span id="cb40-5"><a href></a>train <span class="ot">&lt;-</span> nile <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">&lt;=</span> year_to <span class="sc">-</span> h)</span>
-<span id="cb40-6"><a href></a>test  <span class="ot">&lt;-</span> nile <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">&gt;</span>  year_to <span class="sc">-</span> h)</span>
-<span id="cb40-7"><a href></a>m0 <span class="ot">&lt;-</span> prior_mean       <span class="co"># 最初の年の事前分布の平均</span></span>
-<span id="cb40-8"><a href></a>P0 <span class="ot">&lt;-</span> prior_sd<span class="sc">^</span><span class="dv">2</span>       <span class="co"># 最初の年の事前分布の分散</span></span>
-<span id="cb40-9"><a href></a><span class="fu">c</span>(<span class="at">n =</span> n, <span class="at">train =</span> <span class="fu">nrow</span>(train), <span class="at">test =</span> <span class="fu">nrow</span>(test))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href></a>nile <span class="ot">&lt;-</span> nile_all <span class="sc">|&gt;</span></span>
+<span id="cb39-2"><a href></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> year_from, year <span class="sc">&lt;=</span> year_to) <span class="sc">|&gt;</span></span>
+<span id="cb39-3"><a href></a>  <span class="fu">mutate</span>(<span class="at">y =</span> flow)</span>
+<span id="cb39-4"><a href></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(nile)</span>
+<span id="cb39-5"><a href></a>train <span class="ot">&lt;-</span> nile <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">&lt;=</span> year_to <span class="sc">-</span> h)</span>
+<span id="cb39-6"><a href></a>test  <span class="ot">&lt;-</span> nile <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">&gt;</span>  year_to <span class="sc">-</span> h)</span>
+<span id="cb39-7"><a href></a>m0 <span class="ot">&lt;-</span> prior_mean       <span class="co"># 最初の年の事前分布の平均</span></span>
+<span id="cb39-8"><a href></a>P0 <span class="ot">&lt;-</span> prior_sd<span class="sc">^</span><span class="dv">2</span>       <span class="co"># 最初の年の事前分布の分散</span></span>
+<span id="cb39-9"><a href></a><span class="fu">c</span>(<span class="at">n =</span> n, <span class="at">train =</span> <span class="fu">nrow</span>(train), <span class="at">test =</span> <span class="fu">nrow</span>(test))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;     n train  test 
 #&gt;   100    90    10</code></pre>
@@ -2595,11 +2643,11 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="ナイル川の流量" class="slide level2">
 <h2>ナイル川の流量</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href></a><span class="fu">ggplot</span>(nile, <span class="fu">aes</span>(year, y)) <span class="sc">+</span></span>
-<span id="cb42-2"><a href></a>  <span class="fu">annotate</span>(<span class="st">&quot;rect&quot;</span>, <span class="at">xmin =</span> year_to <span class="sc">-</span> h <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">xmax =</span> year_to <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>,</span>
-<span id="cb42-3"><a href></a>           <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">fill =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb42-4"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb42-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow of the Nile (10^8 m^3)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href></a><span class="fu">ggplot</span>(nile, <span class="fu">aes</span>(year, y)) <span class="sc">+</span></span>
+<span id="cb41-2"><a href></a>  <span class="fu">annotate</span>(<span class="st">&quot;rect&quot;</span>, <span class="at">xmin =</span> year_to <span class="sc">-</span> h <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">xmax =</span> year_to <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>,</span>
+<span id="cb41-3"><a href></a>           <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">fill =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb41-4"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb41-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow of the Nile (10^8 m^3)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2621,10 +2669,10 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="分散を推定する-1" class="slide level2">
 <h2>分散を推定する</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_ll</span>(train<span class="sc">$</span>y, m0, P0)</span>
-<span id="cb43-2"><a href></a>q_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>s2_eta <span class="sc">/</span> fit<span class="sc">$</span>s2_eps</span>
-<span id="cb43-3"><a href></a>est <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">s2_eps =</span> fit<span class="sc">$</span>s2_eps, <span class="at">s2_eta =</span> fit<span class="sc">$</span>s2_eta, <span class="at">q =</span> q_hat, <span class="at">K_steady =</span> <span class="fu">steady_gain</span>(q_hat))</span>
-<span id="cb43-4"><a href></a><span class="fu">round</span>(est, <span class="dv">4</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_ll</span>(train<span class="sc">$</span>y, m0, P0)</span>
+<span id="cb42-2"><a href></a>q_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>s2_eta <span class="sc">/</span> fit<span class="sc">$</span>s2_eps</span>
+<span id="cb42-3"><a href></a>est <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">s2_eps =</span> fit<span class="sc">$</span>s2_eps, <span class="at">s2_eta =</span> fit<span class="sc">$</span>s2_eta, <span class="at">q =</span> q_hat, <span class="at">K_steady =</span> <span class="fu">steady_gain</span>(q_hat))</span>
+<span id="cb42-4"><a href></a><span class="fu">round</span>(est, <span class="dv">4</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
@@ -2645,12 +2693,12 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="単純指数平滑法と比べる" class="slide level2">
 <h2>単純指数平滑法と比べる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href></a>alpha_ets <span class="ot">&lt;-</span> train <span class="sc">|&gt;</span></span>
-<span id="cb45-2"><a href></a>  <span class="fu">model</span>(<span class="at">ets =</span> <span class="fu">ETS</span>(y <span class="sc">~</span> <span class="fu">error</span>(<span class="st">&quot;A&quot;</span>) <span class="sc">+</span> <span class="fu">trend</span>(<span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">season</span>(<span class="st">&quot;N&quot;</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb45-3"><a href></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
-<span id="cb45-4"><a href></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">&quot;alpha&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb45-5"><a href></a>  <span class="fu">pull</span>(estimate)</span>
-<span id="cb45-6"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">K_steady =</span> <span class="fu">steady_gain</span>(q_hat), <span class="at">alpha_ets =</span> alpha_ets), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href></a>alpha_ets <span class="ot">&lt;-</span> train <span class="sc">|&gt;</span></span>
+<span id="cb44-2"><a href></a>  <span class="fu">model</span>(<span class="at">ets =</span> <span class="fu">ETS</span>(y <span class="sc">~</span> <span class="fu">error</span>(<span class="st">&quot;A&quot;</span>) <span class="sc">+</span> <span class="fu">trend</span>(<span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">season</span>(<span class="st">&quot;N&quot;</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb44-3"><a href></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
+<span id="cb44-4"><a href></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">&quot;alpha&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-5"><a href></a>  <span class="fu">pull</span>(estimate)</span>
+<span id="cb44-6"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">K_steady =</span> <span class="fu">steady_gain</span>(q_hat), <span class="at">alpha_ets =</span> alpha_ets), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
@@ -2663,13 +2711,13 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="フィルタと平滑化-1" class="slide level2 fit-80">
 <h2>フィルタと平滑化</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href></a>kfs <span class="ot">&lt;-</span> <span class="fu">KFS</span>(fit<span class="sc">$</span>model, <span class="at">filtering =</span> <span class="st">&quot;state&quot;</span>, <span class="at">smoothing =</span> <span class="st">&quot;state&quot;</span>)</span>
-<span id="cb47-2"><a href></a>state <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">year =</span> train<span class="sc">$</span>year, <span class="at">y =</span> train<span class="sc">$</span>y,</span>
-<span id="cb47-3"><a href></a>                    <span class="at">m_filt   =</span> <span class="fu">as.numeric</span>(kfs<span class="sc">$</span>att),      <span class="at">P_filt   =</span> <span class="fu">as.numeric</span>(kfs<span class="sc">$</span>Ptt),</span>
-<span id="cb47-4"><a href></a>                    <span class="at">m_smooth =</span> <span class="fu">as.numeric</span>(kfs<span class="sc">$</span>alphahat), <span class="at">P_smooth =</span> <span class="fu">as.numeric</span>(kfs<span class="sc">$</span>V))</span>
-<span id="cb47-5"><a href></a>ks_my <span class="ot">&lt;-</span> <span class="fu">kalman_smoother</span>(<span class="fu">kalman_filter</span>(train<span class="sc">$</span>y, fit<span class="sc">$</span>s2_eps, fit<span class="sc">$</span>s2_eta, m0, P0))</span>
-<span id="cb47-6"><a href></a><span class="fu">c</span>(<span class="at">filter   =</span> <span class="fu">max</span>(<span class="fu">abs</span>(ks_my<span class="sc">$</span>m_filt <span class="sc">-</span> state<span class="sc">$</span>m_filt)),      <span class="co"># 自分で書いた関数との差</span></span>
-<span id="cb47-7"><a href></a>  <span class="at">smoother =</span> <span class="fu">max</span>(<span class="fu">abs</span>(ks_my<span class="sc">$</span>m_smooth <span class="sc">-</span> state<span class="sc">$</span>m_smooth)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href></a>kfs <span class="ot">&lt;-</span> <span class="fu">KFS</span>(fit<span class="sc">$</span>model, <span class="at">filtering =</span> <span class="st">&quot;state&quot;</span>, <span class="at">smoothing =</span> <span class="st">&quot;state&quot;</span>)</span>
+<span id="cb46-2"><a href></a>state <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">year =</span> train<span class="sc">$</span>year, <span class="at">y =</span> train<span class="sc">$</span>y,</span>
+<span id="cb46-3"><a href></a>                    <span class="at">m_filt   =</span> <span class="fu">as.numeric</span>(kfs<span class="sc">$</span>att),      <span class="at">P_filt   =</span> <span class="fu">as.numeric</span>(kfs<span class="sc">$</span>Ptt),</span>
+<span id="cb46-4"><a href></a>                    <span class="at">m_smooth =</span> <span class="fu">as.numeric</span>(kfs<span class="sc">$</span>alphahat), <span class="at">P_smooth =</span> <span class="fu">as.numeric</span>(kfs<span class="sc">$</span>V))</span>
+<span id="cb46-5"><a href></a>ks_my <span class="ot">&lt;-</span> <span class="fu">kalman_smoother</span>(<span class="fu">kalman_filter</span>(train<span class="sc">$</span>y, fit<span class="sc">$</span>s2_eps, fit<span class="sc">$</span>s2_eta, m0, P0))</span>
+<span id="cb46-6"><a href></a><span class="fu">c</span>(<span class="at">filter   =</span> <span class="fu">max</span>(<span class="fu">abs</span>(ks_my<span class="sc">$</span>m_filt <span class="sc">-</span> state<span class="sc">$</span>m_filt)),      <span class="co"># 自分で書いた関数との差</span></span>
+<span id="cb46-7"><a href></a>  <span class="at">smoother =</span> <span class="fu">max</span>(<span class="fu">abs</span>(ks_my<span class="sc">$</span>m_smooth <span class="sc">-</span> state<span class="sc">$</span>m_smooth)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
@@ -2682,8 +2730,8 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="フィルタで推定した水準" class="slide level2">
 <h2>フィルタで推定した水準</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href></a><span class="fu">plot_level</span>(state<span class="sc">$</span>year, state<span class="sc">$</span>y, state<span class="sc">$</span>m_filt, state<span class="sc">$</span>P_filt) <span class="sc">+</span></span>
-<span id="cb49-2"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow (blue: filtered level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href></a><span class="fu">plot_level</span>(state<span class="sc">$</span>year, state<span class="sc">$</span>y, state<span class="sc">$</span>m_filt, state<span class="sc">$</span>P_filt) <span class="sc">+</span></span>
+<span id="cb48-2"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow (blue: filtered level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2696,8 +2744,8 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="平滑化で推定した水準" class="slide level2">
 <h2>平滑化で推定した水準</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href></a><span class="fu">plot_level</span>(state<span class="sc">$</span>year, state<span class="sc">$</span>y, state<span class="sc">$</span>m_smooth, state<span class="sc">$</span>P_smooth) <span class="sc">+</span></span>
-<span id="cb50-2"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow (blue: smoothed level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href></a><span class="fu">plot_level</span>(state<span class="sc">$</span>year, state<span class="sc">$</span>y, state<span class="sc">$</span>m_smooth, state<span class="sc">$</span>P_smooth) <span class="sc">+</span></span>
+<span id="cb49-2"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow (blue: smoothed level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2756,10 +2804,10 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="外れのacf" class="slide level2">
 <h2>外れのACF</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href></a>resid <span class="sc">|&gt;</span></span>
-<span id="cb52-2"><a href></a>  <span class="fu">ACF</span>(e, <span class="at">lag_max =</span> <span class="dv">20</span>) <span class="sc">|&gt;</span></span>
-<span id="cb52-3"><a href></a>  <span class="fu">autoplot</span>() <span class="sc">+</span></span>
-<span id="cb52-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (year)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sample ACF of standardized errors&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href></a>resid <span class="sc">|&gt;</span></span>
+<span id="cb51-2"><a href></a>  <span class="fu">ACF</span>(e, <span class="at">lag_max =</span> <span class="dv">20</span>) <span class="sc">|&gt;</span></span>
+<span id="cb51-3"><a href></a>  <span class="fu">autoplot</span>() <span class="sc">+</span></span>
+<span id="cb51-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (year)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sample ACF of standardized errors&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2767,8 +2815,8 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href></a>lb <span class="ot">&lt;-</span> resid <span class="sc">|&gt;</span> <span class="fu">features</span>(e, ljung_box, <span class="at">lag =</span> <span class="dv">10</span>)</span>
-<span id="cb53-2"><a href></a>lb</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href></a>lb <span class="ot">&lt;-</span> resid <span class="sc">|&gt;</span> <span class="fu">features</span>(e, ljung_box, <span class="at">lag =</span> <span class="dv">10</span>)</span>
+<span id="cb52-2"><a href></a>lb</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; # A tibble: 1 × 2
 #&gt;   lb_stat lb_pvalue
@@ -2789,18 +2837,18 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="分散の比を自分で決める" class="slide level2 fit-90">
 <h2>分散の比を、自分で決める</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href></a>kf_my <span class="ot">&lt;-</span> <span class="fu">kalman_filter</span>(train<span class="sc">$</span>y, fit<span class="sc">$</span>s2_eps, q_my <span class="sc">*</span> fit<span class="sc">$</span>s2_eps, m0, P0)</span>
-<span id="cb55-2"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">K_ml =</span> <span class="fu">steady_gain</span>(q_hat), <span class="at">K_my =</span> <span class="fu">steady_gain</span>(q_my)), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href></a>kf_my <span class="ot">&lt;-</span> <span class="fu">kalman_filter</span>(train<span class="sc">$</span>y, fit<span class="sc">$</span>s2_eps, q_my <span class="sc">*</span> fit<span class="sc">$</span>s2_eps, m0, P0)</span>
+<span id="cb54-2"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">K_ml =</span> <span class="fu">steady_gain</span>(q_hat), <span class="at">K_my =</span> <span class="fu">steady_gain</span>(q_my)), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;  K_ml  K_my 
 #&gt; 0.248 0.618</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href></a>both <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(<span class="at">year =</span> train<span class="sc">$</span>year, <span class="at">model =</span> <span class="st">&quot;ll (maximum likelihood)&quot;</span>, <span class="at">level =</span> state<span class="sc">$</span>m_filt),</span>
-<span id="cb57-2"><a href></a>              <span class="fu">data.frame</span>(<span class="at">year =</span> train<span class="sc">$</span>year, <span class="at">model =</span> <span class="st">&quot;ll_my (q = q_my)&quot;</span>, <span class="at">level =</span> kf_my<span class="sc">$</span>m_filt))</span>
-<span id="cb57-3"><a href></a><span class="fu">ggplot</span>(both, <span class="fu">aes</span>(year, level, <span class="at">colour =</span> model)) <span class="sc">+</span></span>
-<span id="cb57-4"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> train, <span class="fu">aes</span>(year, y), <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb57-5"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb57-6"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow and filtered level&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Model&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href></a>both <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(<span class="at">year =</span> train<span class="sc">$</span>year, <span class="at">model =</span> <span class="st">&quot;ll (maximum likelihood)&quot;</span>, <span class="at">level =</span> state<span class="sc">$</span>m_filt),</span>
+<span id="cb56-2"><a href></a>              <span class="fu">data.frame</span>(<span class="at">year =</span> train<span class="sc">$</span>year, <span class="at">model =</span> <span class="st">&quot;ll_my (q = q_my)&quot;</span>, <span class="at">level =</span> kf_my<span class="sc">$</span>m_filt))</span>
+<span id="cb56-3"><a href></a><span class="fu">ggplot</span>(both, <span class="fu">aes</span>(year, level, <span class="at">colour =</span> model)) <span class="sc">+</span></span>
+<span id="cb56-4"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> train, <span class="fu">aes</span>(year, y), <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
+<span id="cb56-5"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb56-6"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow and filtered level&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Model&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2822,20 +2870,20 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="予測を比べる" class="slide level2 fit-80">
 <h2>予測を比べる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href></a>fc <span class="ot">&lt;-</span> train <span class="sc">|&gt;</span></span>
-<span id="cb58-2"><a href></a>  <span class="fu">model</span>(<span class="at">mean  =</span> <span class="fu">MEAN</span>(y),</span>
-<span id="cb58-3"><a href></a>        <span class="at">naive =</span> <span class="fu">NAIVE</span>(y),</span>
-<span id="cb58-4"><a href></a>        <span class="at">ets   =</span> <span class="fu">ETS</span>(y <span class="sc">~</span> <span class="fu">error</span>(<span class="st">&quot;A&quot;</span>) <span class="sc">+</span> <span class="fu">trend</span>(<span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">season</span>(<span class="st">&quot;N&quot;</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb58-5"><a href></a>  <span class="fu">forecast</span>(<span class="at">h =</span> h)</span>
-<span id="cb58-6"><a href></a>fc_ll <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">year =</span> test<span class="sc">$</span>year, <span class="fu">forecast_ll</span>(train<span class="sc">$</span>y, h, m0, P0, q_my))</span>
-<span id="cb58-7"><a href></a>fc_all <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">as.data.frame</span>(fc)[, <span class="fu">c</span>(<span class="st">&quot;year&quot;</span>, <span class="st">&quot;.model&quot;</span>, <span class="st">&quot;.mean&quot;</span>)],</span>
-<span id="cb58-8"><a href></a>                <span class="fu">data.frame</span>(<span class="at">year =</span> fc_ll<span class="sc">$</span>year, <span class="at">.model =</span> <span class="st">&quot;ll&quot;</span>, <span class="at">.mean =</span> fc_ll<span class="sc">$</span>ll),</span>
-<span id="cb58-9"><a href></a>                <span class="fu">data.frame</span>(<span class="at">year =</span> fc_ll<span class="sc">$</span>year, <span class="at">.model =</span> <span class="st">&quot;ll_my&quot;</span>, <span class="at">.mean =</span> fc_ll<span class="sc">$</span>ll_my))</span>
-<span id="cb58-10"><a href></a><span class="fu">ggplot</span>(nile <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">&gt;</span> year_to <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> h), <span class="fu">aes</span>(year)) <span class="sc">+</span></span>
-<span id="cb58-11"><a href></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> fc_ll, <span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper), <span class="at">fill =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
-<span id="cb58-12"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> y)) <span class="sc">+</span></span>
-<span id="cb58-13"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> fc_all, <span class="fu">aes</span>(<span class="at">y =</span> .mean, <span class="at">colour =</span> .model)) <span class="sc">+</span></span>
-<span id="cb58-14"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow (band: 95% prediction interval of ll)&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Method&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href></a>fc <span class="ot">&lt;-</span> train <span class="sc">|&gt;</span></span>
+<span id="cb57-2"><a href></a>  <span class="fu">model</span>(<span class="at">mean  =</span> <span class="fu">MEAN</span>(y),</span>
+<span id="cb57-3"><a href></a>        <span class="at">naive =</span> <span class="fu">NAIVE</span>(y),</span>
+<span id="cb57-4"><a href></a>        <span class="at">ets   =</span> <span class="fu">ETS</span>(y <span class="sc">~</span> <span class="fu">error</span>(<span class="st">&quot;A&quot;</span>) <span class="sc">+</span> <span class="fu">trend</span>(<span class="st">&quot;N&quot;</span>) <span class="sc">+</span> <span class="fu">season</span>(<span class="st">&quot;N&quot;</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb57-5"><a href></a>  <span class="fu">forecast</span>(<span class="at">h =</span> h)</span>
+<span id="cb57-6"><a href></a>fc_ll <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">year =</span> test<span class="sc">$</span>year, <span class="fu">forecast_ll</span>(train<span class="sc">$</span>y, h, m0, P0, q_my))</span>
+<span id="cb57-7"><a href></a>fc_all <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">as.data.frame</span>(fc)[, <span class="fu">c</span>(<span class="st">&quot;year&quot;</span>, <span class="st">&quot;.model&quot;</span>, <span class="st">&quot;.mean&quot;</span>)],</span>
+<span id="cb57-8"><a href></a>                <span class="fu">data.frame</span>(<span class="at">year =</span> fc_ll<span class="sc">$</span>year, <span class="at">.model =</span> <span class="st">&quot;ll&quot;</span>, <span class="at">.mean =</span> fc_ll<span class="sc">$</span>ll),</span>
+<span id="cb57-9"><a href></a>                <span class="fu">data.frame</span>(<span class="at">year =</span> fc_ll<span class="sc">$</span>year, <span class="at">.model =</span> <span class="st">&quot;ll_my&quot;</span>, <span class="at">.mean =</span> fc_ll<span class="sc">$</span>ll_my))</span>
+<span id="cb57-10"><a href></a><span class="fu">ggplot</span>(nile <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">&gt;</span> year_to <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> h), <span class="fu">aes</span>(year)) <span class="sc">+</span></span>
+<span id="cb57-11"><a href></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> fc_ll, <span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper), <span class="at">fill =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb57-12"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> y)) <span class="sc">+</span></span>
+<span id="cb57-13"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> fc_all, <span class="fu">aes</span>(<span class="at">y =</span> .mean, <span class="at">colour =</span> .model)) <span class="sc">+</span></span>
+<span id="cb57-14"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow (band: 95% prediction interval of ll)&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Method&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>比べるのは、平均法、ナイーブ法、単純指数平滑法（<code>ets</code>）、ローカルレベルモデル（<code>ll</code>）、自分で決めたもの（<code>ll_my</code>）。</p>
 </section>
@@ -2855,10 +2903,10 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 <section id="誤差" class="slide level2">
 <h2>誤差</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href></a>acc <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">as.data.frame</span>(<span class="fu">accuracy</span>(fc, nile))[, <span class="fu">c</span>(<span class="st">&quot;.model&quot;</span>, <span class="st">&quot;RMSE&quot;</span>, <span class="st">&quot;MAE&quot;</span>)],</span>
-<span id="cb59-2"><a href></a>             <span class="fu">acc_row</span>(<span class="st">&quot;ll&quot;</span>, fc_ll<span class="sc">$</span>ll, test<span class="sc">$</span>y),</span>
-<span id="cb59-3"><a href></a>             <span class="fu">acc_row</span>(<span class="st">&quot;ll_my&quot;</span>, fc_ll<span class="sc">$</span>ll_my, test<span class="sc">$</span>y))</span>
-<span id="cb59-4"><a href></a>acc</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href></a>acc <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">as.data.frame</span>(<span class="fu">accuracy</span>(fc, nile))[, <span class="fu">c</span>(<span class="st">&quot;.model&quot;</span>, <span class="st">&quot;RMSE&quot;</span>, <span class="st">&quot;MAE&quot;</span>)],</span>
+<span id="cb58-2"><a href></a>             <span class="fu">acc_row</span>(<span class="st">&quot;ll&quot;</span>, fc_ll<span class="sc">$</span>ll, test<span class="sc">$</span>y),</span>
+<span id="cb58-3"><a href></a>             <span class="fu">acc_row</span>(<span class="st">&quot;ll_my&quot;</span>, fc_ll<span class="sc">$</span>ll_my, test<span class="sc">$</span>y))</span>
+<span id="cb58-4"><a href></a>acc</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   .model     RMSE      MAE
 #&gt; 1    ets 141.5469 113.3022
@@ -2867,8 +2915,8 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 #&gt; 4     ll 141.5924 113.2110
 #&gt; 5  ll_my 141.1837 117.9795</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href></a>cover <span class="ot">&lt;-</span> <span class="fu">mean</span>(test<span class="sc">$</span>y <span class="sc">&gt;=</span> fc_ll<span class="sc">$</span>lower <span class="sc">&amp;</span> test<span class="sc">$</span>y <span class="sc">&lt;=</span> fc_ll<span class="sc">$</span>upper)   <span class="co"># 95%の予測区間に入った割合</span></span>
-<span id="cb61-2"><a href></a>cover</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href></a>cover <span class="ot">&lt;-</span> <span class="fu">mean</span>(test<span class="sc">$</span>y <span class="sc">&gt;=</span> fc_ll<span class="sc">$</span>lower <span class="sc">&amp;</span> test<span class="sc">$</span>y <span class="sc">&lt;=</span> fc_ll<span class="sc">$</span>upper)   <span class="co"># 95%の予測区間に入った割合</span></span>
+<span id="cb60-2"><a href></a>cover</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] 1</code></pre>
 </div>

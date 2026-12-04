@@ -1194,16 +1194,21 @@ margin-right: 0; }
 <td>ノートブックの最初のセルを実行する</td>
 </tr>
 <tr class="even">
-<td>5〜60分</td>
+<td>5〜50分</td>
 <td>理論</td>
-<td>聞く。合間に、完成したセルを実行する</td>
+<td>聞く。図と結果で進める</td>
 </tr>
 <tr class="odd">
-<td>60〜85分</td>
-<td>実データ解析</td>
-<td>セルを実行して結果を読む。設定を変えて回し直す</td>
+<td>50〜60分</td>
+<td>ノートブックで確かめる</td>
+<td>A節のセルを実行し、理論の部と同じ結果が出ることを見る</td>
 </tr>
 <tr class="even">
+<td>60〜85分</td>
+<td>実データ解析</td>
+<td>B節のセルを実行して結果を読む。設定を変えて回し直す</td>
+</tr>
+<tr class="odd">
 <td>85〜90分</td>
 <td>まとめ</td>
 <td>—</td>
@@ -1214,19 +1219,8 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2 fit-90">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルを実行する。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
-<span id="cb1-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-3"><a href></a></span>
-<span id="cb1-4"><a href></a><span class="fu">options</span>(</span>
-<span id="cb1-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
-<span id="cb1-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
-<span id="cb1-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
-<span id="cb1-8"><a href></a>)</span>
-<span id="cb1-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;feasts&quot;</span>, <span class="st">&quot;rugarch&quot;</span>))</span>
-<span id="cb1-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>ノートブックを開き、0節のセルだけを実行する。インストールに時間がかかるので、最初に始めておく。</p>
+<p>ほかのセルは、理論の部のあとで実行する。コードも、そこでまとめて見る。</p>
 </section>
 <section id="このセルがしていること" class="slide level2">
 <h2>このセルがしていること</h2>
@@ -1235,7 +1229,7 @@ margin-right: 0; }
 <li>パッケージを取ってくる場所と日付を固定する（全員が同じ版を使うため）</li>
 <li>今日使う3つのパッケージを入れる</li>
 </ul>
-<p>インストールが終わるまで、次のセルは動かない。待つあいだに話を進める。</p>
+<p>インストールが終わるのを待つあいだに、理論の話を進める。</p>
 <div class="credit">
 <p>TODO(要確認)：Colabでのインストールにかかる時間は、まだ測っていない。<code>rugarch</code>は、いっしょに入るパッケージが多い。</p>
 </div>
@@ -1261,10 +1255,6 @@ margin-right: 0; }
 <section id="平均と分散はほぼ同じ" class="slide level2">
 <h2>平均と分散は、ほぼ同じ</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href></a>sim <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href></a>  <span class="fu">group_by</span>(series) <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a href></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(w), <span class="at">variance =</span> <span class="fu">var</span>(w))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; # A tibble: 2 × 3
 #&gt;   series           mean variance
@@ -1376,25 +1366,7 @@ w_s \ \text{と}\ w_t \ \text{が独立} \quad \Longrightarrow \quad \mathbb{C}\
 <li>動きの向き（上がるか、下がるか）は、続かない</li>
 </ul>
 </section>
-<section id="本を作る" class="slide level2 to-notebook">
-<h2>2本を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb4-2"><a href></a>n <span class="ot">&lt;-</span> <span class="dv">1500</span></span>
-<span id="cb4-3"><a href></a>z <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb4-4"><a href></a>g <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(z, <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">beta =</span> <span class="fl">0.80</span>)</span>
-<span id="cb4-5"><a href></a>sim <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>n, <span class="dv">2</span>),</span>
-<span id="cb4-6"><a href></a>               <span class="at">series =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;1 iid noise&quot;</span>, <span class="st">&quot;2 GARCH(1,1)&quot;</span>), <span class="at">each =</span> n),</span>
-<span id="cb4-7"><a href></a>               <span class="at">w =</span> <span class="fu">c</span>(z, g<span class="sc">$</span>w),</span>
-<span id="cb4-8"><a href></a>               <span class="at">key =</span> series, <span class="at">index =</span> t)</span>
-<span id="cb4-9"><a href></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t, w)) <span class="sc">+</span></span>
-<span id="cb4-10"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb4-11"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>series, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb4-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value w_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>z</code>がiidなノイズ。下の系列は、<code>z</code>に、時点ごとに変わる倍率をかけて作った。ノートブックのA-1を実行する。</p>
-</section>
-<section id="揺れの大きさを決めていたもの" class="slide level2">
+<section id="揺れの大きさを決めていたもの" class="slide level2 fit-90">
 <h2>揺れの大きさを決めていたもの</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1405,7 +1377,7 @@ w_s \ \text{と}\ w_t \ \text{が独立} \quad \Longrightarrow \quad \mathbb{C}\
 </div>
 </div>
 </div>
-<p>灰色が <span class="math inline">|w_t|</span>、赤が、かけた倍率 <span class="math inline">\sigma_t</span>。<span class="math inline">\sigma_t</span> が大きい時期に、<span class="math inline">|w_t|</span> も大きい。</p>
+<p>下の系列は、iidなノイズに、時点ごとに変わる倍率をかけて作った。灰色が <span class="math inline">|w_t|</span>、赤が、かけた倍率 <span class="math inline">\sigma_t</span>。<span class="math inline">\sigma_t</span> が大きい時期に、<span class="math inline">|w_t|</span> も大きい。</p>
 </section>
 <section id="条件つき分散" class="slide level2">
 <h2>条件つき分散</h2>
@@ -1588,20 +1560,9 @@ w_t^2 = \omega + \alpha\, w_{t-1}^2 + v_t
 <p>導出と、成り立つための条件（<span class="math inline">3\alpha^2 &lt; 1</span>）は、読み物の「2乗の自己相関」の項。</p>
 </div>
 </section>
-<section id="確かめる" class="slide level2 to-notebook fit-90">
-<h2>確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb5-2"><a href></a>a1 <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(<span class="fu">rnorm</span>(<span class="dv">50000</span>), <span class="at">omega =</span> <span class="fl">0.7</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>)</span>
-<span id="cb5-3"><a href></a><span class="fu">c</span>(<span class="at">variance_sample =</span> <span class="fu">var</span>(a1<span class="sc">$</span>w), <span class="at">variance_theory =</span> <span class="fl">0.7</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.3</span>))</span>
-<span id="cb5-4"><a href></a>theory <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">lag =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">acf =</span> <span class="fl">0.3</span><span class="sc">^</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>))</span>
-<span id="cb5-5"><a href></a><span class="fu">plot_acf</span>(a1<span class="sc">$</span>w<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag_max =</span> <span class="dv">10</span>, <span class="at">ylab =</span> <span class="st">&quot;ACF of w_t^2 (bar: sample, red: theory)&quot;</span>) <span class="sc">+</span></span>
-<span id="cb5-6"><a href></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> theory, <span class="fu">aes</span>(lag, acf), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="math inline">\omega = 0.7</span>、<span class="math inline">\alpha = 0.3</span> のARCH(1)を、長さ50000で作る。ノートブックのA-2を実行する。</p>
-</section>
 <section id="乗のacf標本と理論" class="slide level2">
 <h2>2乗のACF：標本と理論</h2>
+<p><span class="math inline">\omega = 0.7</span>、<span class="math inline">\alpha = 0.3</span> のARCH(1)を、長さ50000で作った。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1646,7 +1607,7 @@ w_t^2 = \omega + \alpha\, w_{t-1}^2 + v_t
 <li>第4回のリュング・ボックス検定は、残差のACFが、まとめて0とみなせるかを調べた</li>
 <li>同じ検定を、残差の2乗に使う</li>
 </ul>
-<p>2乗のACFの図で、「何本かの棒が、まとめて破線の外にあるか」を数にしたものにあたる。ノートブックのA-3に、この検定のセルもある。</p>
+<p>2乗のACFの図で、「何本かの棒が、まとめて破線の外にあるか」を数にしたものにあたる。この検定も、あとでノートブックで見る。</p>
 <div class="credit">
 <p>McLeod, A. I. and Li, W. K. (1983) Diagnostic checking ARMA time series models using squared-residual autocorrelations. Journal of Time Series Analysis 4, 269–273.　TODO(要確認)：書誌情報</p>
 </div>
@@ -1677,25 +1638,9 @@ w_t^2 = a_0 + a_1 w_{t-1}^2 + \dots + a_q w_{t-q}^2 + u_t
 <p>Engle (1982)。TODO(要確認)：統計量の形と、近似が成り立つ条件。</p>
 </div>
 </section>
-<section id="関数" class="slide level2 to-notebook fit-90">
-<h2>関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href></a><span class="co"># ARCH-LM検定：2乗を、自分の過去 q 個に回帰する</span></span>
-<span id="cb6-2"><a href></a>arch_lm <span class="ot">&lt;-</span> <span class="cf">function</span>(e, <span class="at">q =</span> <span class="dv">5</span>) {</span>
-<span id="cb6-3"><a href></a>  X <span class="ot">&lt;-</span> <span class="fu">embed</span>(e<span class="sc">^</span><span class="dv">2</span>, q <span class="sc">+</span> <span class="dv">1</span>)                    <span class="co"># 1列目が今の値、2列目以降が 1〜q 時点前の値</span></span>
-<span id="cb6-4"><a href></a>  r2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">lm</span>(X[, <span class="dv">1</span>] <span class="sc">~</span> X[, <span class="sc">-</span><span class="dv">1</span>]))<span class="sc">$</span>r.squared</span>
-<span id="cb6-5"><a href></a>  statistic <span class="ot">&lt;-</span> <span class="fu">nrow</span>(X) <span class="sc">*</span> r2</span>
-<span id="cb6-6"><a href></a>  <span class="fu">c</span>(<span class="at">r_squared =</span> r2, <span class="at">statistic =</span> statistic,</span>
-<span id="cb6-7"><a href></a>    <span class="at">p_value =</span> <span class="fu">pchisq</span>(statistic, <span class="at">df =</span> q, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb6-8"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>embed()</code>が、今の値と、1〜<span class="math inline">q</span> 時点前の値を、横に並べた行列を作る。</p>
-</section>
 <section id="本に使う" class="slide level2">
 <h2>2本に使う</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href></a><span class="fu">rbind</span>(<span class="at">iid   =</span> <span class="fu">arch_lm</span>(z),</span>
-<span id="cb7-2"><a href></a>      <span class="at">garch =</span> <span class="fu">arch_lm</span>(g<span class="sc">$</span>w))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;          r_squared  statistic      p_value
 #&gt; iid   0.0009164985   1.370165 9.275488e-01
@@ -1707,18 +1652,9 @@ w_t^2 = a_0 + a_1 w_{t-1}^2 + \dots + a_q w_{t-q}^2 + u_t
 <li>下の系列：p値はほぼ0。ARCH効果がある</li>
 </ul>
 </section>
-<section id="回ではたまたまかもしれない" class="slide level2 fit-90">
+<section id="回ではたまたまかもしれない" class="slide level2">
 <h2>1回では、たまたまかもしれない</h2>
 <p>長さ500の系列を1000本ずつ作り、有意水準5%で棄却された割合を出す。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb9-2"><a href></a>reject_rate <span class="ot">&lt;-</span> <span class="cf">function</span>(make) {</span>
-<span id="cb9-3"><a href></a>  <span class="fu">mean</span>(<span class="fu">replicate</span>(<span class="dv">1000</span>, <span class="fu">arch_lm</span>(<span class="fu">make</span>())[[<span class="st">&quot;p_value&quot;</span>]] <span class="sc">&lt;</span> <span class="fl">0.05</span>))</span>
-<span id="cb9-4"><a href></a>}</span>
-<span id="cb9-5"><a href></a><span class="fu">c</span>(<span class="at">iid_normal =</span> <span class="fu">reject_rate</span>(<span class="cf">function</span>() <span class="fu">rnorm</span>(<span class="dv">500</span>)),</span>
-<span id="cb9-6"><a href></a>  <span class="at">iid_t      =</span> <span class="fu">reject_rate</span>(<span class="cf">function</span>() <span class="fu">rt</span>(<span class="dv">500</span>, <span class="at">df =</span> <span class="dv">5</span>)),</span>
-<span id="cb9-7"><a href></a>  <span class="at">garch      =</span> <span class="fu">reject_rate</span>(<span class="cf">function</span>() <span class="fu">sim_garch</span>(<span class="fu">rnorm</span>(<span class="dv">500</span>), <span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.80</span>)<span class="sc">$</span>w))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </section>
 <section id="予想してください" class="slide level2">
 <h2>予想してください</h2>
@@ -1727,7 +1663,7 @@ w_t^2 = a_0 + a_1 w_{t-1}^2 + \dots + a_q w_{t-q}^2 + u_t
 <li><code>iid_t</code>：自由度5のt分布のiidなノイズ。極端な値が出やすい。何%か</li>
 <li><code>garch</code>：さきほどの下の系列と同じ作り方。何%か</li>
 </ul>
-<p>予想を決めてから、ノートブックのA-3のセルを実行する。</p>
+<p>予想を決めてから、結果を見る。</p>
 </section>
 <section id="結果" class="slide level2">
 <h2>結果</h2>
@@ -1880,27 +1816,6 @@ w_t = \sigma_t\, z_t, \qquad
 </table>
 <p>GARCHは、ホワイトノイズの中身を、もう一段くわしく書いたモデルである。</p>
 </section>
-<section id="系列を作る関数" class="slide level2 fit-90">
-<h2>系列を作る関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a><span class="co"># GARCH(1,1) の系列を作る</span></span>
-<span id="cb11-2"><a href></a><span class="co">#   w_t = sigma_t * z_t,   sigma_t^2 = omega + alpha * w_{t-1}^2 + beta * sigma_{t-1}^2</span></span>
-<span id="cb11-3"><a href></a><span class="co"># z は iid のノイズ（平均0、分散1）。beta = 0 なら ARCH(1) になる</span></span>
-<span id="cb11-4"><a href></a>sim_garch <span class="ot">&lt;-</span> <span class="cf">function</span>(z, omega, alpha, <span class="at">beta =</span> <span class="dv">0</span>) {</span>
-<span id="cb11-5"><a href></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(z)</span>
-<span id="cb11-6"><a href></a>  s2 <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)                           <span class="co"># 条件つき分散 sigma_t^2</span></span>
-<span id="cb11-7"><a href></a>  w <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
-<span id="cb11-8"><a href></a>  s2[<span class="dv">1</span>] <span class="ot">&lt;-</span> omega <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> alpha <span class="sc">-</span> beta)        <span class="co"># 最初は、長い目で見た分散から始める</span></span>
-<span id="cb11-9"><a href></a>  w[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(s2[<span class="dv">1</span>]) <span class="sc">*</span> z[<span class="dv">1</span>]</span>
-<span id="cb11-10"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>n) {</span>
-<span id="cb11-11"><a href></a>    s2[t] <span class="ot">&lt;-</span> omega <span class="sc">+</span> alpha <span class="sc">*</span> w[t <span class="sc">-</span> <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> beta <span class="sc">*</span> s2[t <span class="sc">-</span> <span class="dv">1</span>]</span>
-<span id="cb11-12"><a href></a>    w[t] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(s2[t]) <span class="sc">*</span> z[t]</span>
-<span id="cb11-13"><a href></a>  }</span>
-<span id="cb11-14"><a href></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n, <span class="at">w =</span> w, <span class="at">sigma =</span> <span class="fu">sqrt</span>(s2))</span>
-<span id="cb11-15"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>式を、そのまま1時点ずつ計算している。最初の2本の系列の下側は、この関数で作った。</p>
-</section>
 <section id="係数の決め方最尤法" class="slide level2">
 <h2>係数の決め方：最尤法</h2>
 <p><span class="math inline">z_t</span> が標準正規分布なら、過去が分かったうえでの <span class="math inline">w_t</span> の分布は <span class="math inline">N(0, \sigma_t^2)</span> である。対数尤度は、次のようになる。</p>
@@ -1912,43 +1827,9 @@ w_t = \sigma_t\, z_t, \qquad
 <p>尤度の組み立て方は、読み物の「最尤法による推定」の項。</p>
 </div>
 </section>
-<section id="当てはめる関数" class="slide level2 fit-70">
-<h2>当てはめる関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a><span class="co"># GARCH(1,1) を最尤法で当てはめる。使うパッケージ（rugarch）は、この関数の中だけで呼ぶ</span></span>
-<span id="cb12-2"><a href></a><span class="co">#   ar   ：平均のモデルのARの次数（0なら定数だけ）</span></span>
-<span id="cb12-3"><a href></a><span class="co">#   dist ：ノイズ z の分布（&quot;norm&quot;：正規分布、&quot;std&quot;：t分布）</span></span>
-<span id="cb12-4"><a href></a>fit_garch <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">ar =</span> <span class="dv">0</span>, <span class="at">dist =</span> <span class="st">&quot;norm&quot;</span>) {</span>
-<span id="cb12-5"><a href></a>  spec <span class="ot">&lt;-</span> rugarch<span class="sc">::</span><span class="fu">ugarchspec</span>(</span>
-<span id="cb12-6"><a href></a>    <span class="at">variance.model =</span> <span class="fu">list</span>(<span class="at">model =</span> <span class="st">&quot;sGARCH&quot;</span>, <span class="at">garchOrder =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)),</span>
-<span id="cb12-7"><a href></a>    <span class="at">mean.model =</span> <span class="fu">list</span>(<span class="at">armaOrder =</span> <span class="fu">c</span>(ar, <span class="dv">0</span>), <span class="at">include.mean =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb12-8"><a href></a>    <span class="at">distribution.model =</span> dist)</span>
-<span id="cb12-9"><a href></a>  fit <span class="ot">&lt;-</span> rugarch<span class="sc">::</span><span class="fu">ugarchfit</span>(spec, x, <span class="at">solver =</span> <span class="st">&quot;hybrid&quot;</span>)</span>
-<span id="cb12-10"><a href></a>  est <span class="ot">&lt;-</span> rugarch<span class="sc">::</span><span class="fu">coef</span>(fit)</span>
-<span id="cb12-11"><a href></a>  loglik <span class="ot">&lt;-</span> rugarch<span class="sc">::</span><span class="fu">likelihood</span>(fit)</span>
-<span id="cb12-12"><a href></a>  <span class="fu">list</span>(<span class="at">coef =</span> est,                                    <span class="co"># 推定値（mu, ar1, omega, alpha1, beta1, shape）</span></span>
-<span id="cb12-13"><a href></a>       <span class="at">se =</span> fit<span class="sc">@</span>fit<span class="sc">$</span>matcoef[, <span class="dv">2</span>],                     <span class="co"># 標準誤差</span></span>
-<span id="cb12-14"><a href></a>       <span class="at">e =</span> <span class="fu">as.numeric</span>(rugarch<span class="sc">::</span><span class="fu">residuals</span>(fit)),       <span class="co"># 平均のモデルの残差</span></span>
-<span id="cb12-15"><a href></a>       <span class="at">sigma =</span> <span class="fu">as.numeric</span>(rugarch<span class="sc">::</span><span class="fu">sigma</span>(fit)),       <span class="co"># 推定したボラティリティ sigma_t</span></span>
-<span id="cb12-16"><a href></a>       <span class="at">loglik =</span> loglik,                               <span class="co"># 対数尤度</span></span>
-<span id="cb12-17"><a href></a>       <span class="at">aic =</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> loglik <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">length</span>(est))           <span class="co"># AIC</span></span>
-<span id="cb12-18"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>rugarch</code>パッケージを使う。<code>library()</code>では読み込まず、<code>rugarch::</code>を付けて呼ぶ。</p>
-</section>
-<section id="人工データで推定する" class="slide level2 to-notebook">
-<h2>人工データで推定する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb13-2"><a href></a>g <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(<span class="fu">rnorm</span>(<span class="dv">3000</span>), <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">beta =</span> <span class="fl">0.80</span>)</span>
-<span id="cb13-3"><a href></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(g<span class="sc">$</span>w)</span>
-<span id="cb13-4"><a href></a><span class="fu">round</span>(<span class="fu">cbind</span>(<span class="at">true =</span> <span class="fu">c</span>(<span class="at">mu =</span> <span class="dv">0</span>, <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha1 =</span> <span class="fl">0.15</span>, <span class="at">beta1 =</span> <span class="fl">0.80</span>),</span>
-<span id="cb13-5"><a href></a>            <span class="at">estimate =</span> fit<span class="sc">$</span>coef, <span class="at">se =</span> fit<span class="sc">$</span>se), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><span class="math inline">\omega = 0.05</span>、<span class="math inline">\alpha = 0.15</span>、<span class="math inline">\beta = 0.80</span> で長さ3000の系列を作り、係数を推定する。ノートブックのA-4を実行する。</p>
-</section>
 <section id="推定の結果" class="slide level2">
 <h2>推定の結果</h2>
+<p><span class="math inline">\omega = 0.05</span>、<span class="math inline">\alpha = 0.15</span>、<span class="math inline">\beta = 0.80</span> で長さ3000の系列を作り、係数を推定した。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;        true estimate    se
@@ -2034,33 +1915,6 @@ w_t = \sigma_t\, z_t, \qquad
 <li>100時点先では、もとの1.6%しか残らない</li>
 </ul>
 <p>遠い先については、「長い目で見た分散」としか言えない。第3回の、AR(1)の予測が平均に近づくのと、同じ形である。</p>
-</section>
-<section id="計算する関数" class="slide level2 to-notebook fit-80">
-<h2>計算する関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a><span class="co"># 平均のモデル（定数、またはAR(1)）の残差</span></span>
-<span id="cb17-2"><a href></a>mean_resid <span class="ot">&lt;-</span> <span class="cf">function</span>(x, est) {</span>
-<span id="cb17-3"><a href></a>  phi <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="st">&quot;ar1&quot;</span> <span class="sc">%in%</span> <span class="fu">names</span>(est)) est[[<span class="st">&quot;ar1&quot;</span>]] <span class="cf">else</span> <span class="dv">0</span></span>
-<span id="cb17-4"><a href></a>  d <span class="ot">&lt;-</span> x <span class="sc">-</span> est[[<span class="st">&quot;mu&quot;</span>]]</span>
-<span id="cb17-5"><a href></a>  d <span class="sc">-</span> phi <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">0</span>, d[<span class="sc">-</span><span class="fu">length</span>(d)])</span>
-<span id="cb17-6"><a href></a>}</span>
-<span id="cb17-7"><a href></a><span class="co"># 残差 e と係数から、条件つき分散 sigma_t^2 を順に計算する（var0 は最初の時点の分散）</span></span>
-<span id="cb17-8"><a href></a>garch_filter <span class="ot">&lt;-</span> <span class="cf">function</span>(e, est, var0) {</span>
-<span id="cb17-9"><a href></a>  s2 <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(e))</span>
-<span id="cb17-10"><a href></a>  s2[<span class="dv">1</span>] <span class="ot">&lt;-</span> var0</span>
-<span id="cb17-11"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(e)) {</span>
-<span id="cb17-12"><a href></a>    s2[t] <span class="ot">&lt;-</span> est[[<span class="st">&quot;omega&quot;</span>]] <span class="sc">+</span> est[[<span class="st">&quot;alpha1&quot;</span>]] <span class="sc">*</span> e[t <span class="sc">-</span> <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> est[[<span class="st">&quot;beta1&quot;</span>]] <span class="sc">*</span> s2[t <span class="sc">-</span> <span class="dv">1</span>]</span>
-<span id="cb17-13"><a href></a>  }</span>
-<span id="cb17-14"><a href></a>  s2</span>
-<span id="cb17-15"><a href></a>}</span>
-<span id="cb17-16"><a href></a><span class="co"># h時点先の分散の予測（s2_next は1時点先の分散）</span></span>
-<span id="cb17-17"><a href></a>garch_ahead <span class="ot">&lt;-</span> <span class="cf">function</span>(s2_next, est, h) {</span>
-<span id="cb17-18"><a href></a>  persistence <span class="ot">&lt;-</span> est[[<span class="st">&quot;alpha1&quot;</span>]] <span class="sc">+</span> est[[<span class="st">&quot;beta1&quot;</span>]]</span>
-<span id="cb17-19"><a href></a>  var_long <span class="ot">&lt;-</span> est[[<span class="st">&quot;omega&quot;</span>]] <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> persistence)</span>
-<span id="cb17-20"><a href></a>  var_long <span class="sc">+</span> persistence<span class="sc">^</span>(h <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (s2_next <span class="sc">-</span> var_long)</span>
-<span id="cb17-21"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>ノートブックのA-5を実行する。<code>garch_filter()</code>は、実データ解析でも使う。</p>
 </section>
 <section id="予測区間の幅が日によって変わる" class="slide level2">
 <h2>予測区間の幅が、日によって変わる</h2>
@@ -2150,16 +2004,6 @@ w_t = \sigma_t\, z_t, \qquad
 </tbody>
 </table>
 </section>
-<section id="人工データで確かめる" class="slide level2 to-notebook">
-<h2>人工データで確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a>z_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>e <span class="sc">/</span> fit<span class="sc">$</span>sigma</span>
-<span id="cb18-2"><a href></a><span class="fu">plot_acf</span>(z_hat<span class="sc">^</span><span class="dv">2</span>, <span class="at">ylab =</span> <span class="st">&quot;Sample ACF of squared standardized residuals&quot;</span>)</span>
-<span id="cb18-3"><a href></a><span class="fu">rbind</span>(<span class="at">w     =</span> <span class="fu">arch_lm</span>(g<span class="sc">$</span>w),</span>
-<span id="cb18-4"><a href></a>      <span class="at">z_hat =</span> <span class="fu">arch_lm</span>(z_hat))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>ノートブックのA-6を実行する。</p>
-</section>
 <section id="標準化残差の2乗のacf" class="slide level2">
 <h2>標準化残差の2乗のACF</h2>
 <div class="cell" data-layout-align="center">
@@ -2243,16 +2087,10 @@ w_t = \sigma_t\, z_t, \qquad
 <section id="尖度を測る" class="slide level2">
 <h2>尖度を測る</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a><span class="co"># 尖度（正規分布なら3）</span></span>
-<span id="cb19-2"><a href></a>kurtosis <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">4</span>) <span class="sc">/</span> <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a><span class="fu">c</span>(<span class="at">arch1_sample =</span> <span class="fu">kurtosis</span>(a1<span class="sc">$</span>w), <span class="at">arch1_theory =</span> <span class="dv">3</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.3</span><span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> <span class="fl">0.3</span><span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; arch1_sample arch1_theory 
 #&gt;     3.692903     3.739726</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a><span class="fu">c</span>(<span class="at">garch_w =</span> <span class="fu">kurtosis</span>(g<span class="sc">$</span>w), <span class="at">garch_z_hat =</span> <span class="fu">kurtosis</span>(z_hat))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;     garch_w garch_z_hat 
 #&gt;    4.554079    2.974132</code></pre>
@@ -2302,25 +2140,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 </ul>
 <p><code>rugarch</code>では、この分布を<code>&quot;std&quot;</code>、<span class="math inline">\nu</span> を<code>shape</code>と呼ぶ。</p>
 </section>
-<section id="人工データで比べる" class="slide level2 to-notebook fit-80">
-<h2>人工データで比べる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb24-2"><a href></a>z_t <span class="ot">&lt;-</span> <span class="fu">rt</span>(<span class="dv">3000</span>, <span class="at">df =</span> <span class="dv">5</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">3</span> <span class="sc">/</span> <span class="dv">5</span>)     <span class="co"># 自由度5のt分布（分散は5/3）を、分散1にそろえる</span></span>
-<span id="cb24-3"><a href></a>g_t <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(z_t, <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">beta =</span> <span class="fl">0.80</span>)</span>
-<span id="cb24-4"><a href></a>fit_n <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(g_t<span class="sc">$</span>w, <span class="at">dist =</span> <span class="st">&quot;norm&quot;</span>)</span>
-<span id="cb24-5"><a href></a>fit_t <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(g_t<span class="sc">$</span>w, <span class="at">dist =</span> <span class="st">&quot;std&quot;</span>)</span>
-<span id="cb24-6"><a href></a><span class="fu">data.frame</span>(<span class="at">dist =</span> <span class="fu">c</span>(<span class="st">&quot;norm&quot;</span>, <span class="st">&quot;std&quot;</span>),</span>
-<span id="cb24-7"><a href></a>           <span class="at">alpha1 =</span> <span class="fu">c</span>(fit_n<span class="sc">$</span>coef[[<span class="st">&quot;alpha1&quot;</span>]], fit_t<span class="sc">$</span>coef[[<span class="st">&quot;alpha1&quot;</span>]]),</span>
-<span id="cb24-8"><a href></a>           <span class="at">beta1 =</span> <span class="fu">c</span>(fit_n<span class="sc">$</span>coef[[<span class="st">&quot;beta1&quot;</span>]], fit_t<span class="sc">$</span>coef[[<span class="st">&quot;beta1&quot;</span>]]),</span>
-<span id="cb24-9"><a href></a>           <span class="at">shape =</span> <span class="fu">c</span>(<span class="cn">NA</span>, fit_t<span class="sc">$</span>coef[[<span class="st">&quot;shape&quot;</span>]]),</span>
-<span id="cb24-10"><a href></a>           <span class="at">aic =</span> <span class="fu">c</span>(fit_n<span class="sc">$</span>aic, fit_t<span class="sc">$</span>aic),</span>
-<span id="cb24-11"><a href></a>           <span class="at">kurtosis_z_hat =</span> <span class="fu">c</span>(<span class="fu">kurtosis</span>(fit_n<span class="sc">$</span>e <span class="sc">/</span> fit_n<span class="sc">$</span>sigma), <span class="fu">kurtosis</span>(fit_t<span class="sc">$</span>e <span class="sc">/</span> fit_t<span class="sc">$</span>sigma)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>ノイズを自由度5のt分布にしたGARCHを作り、2つのモデルを当てはめる。ノートブックのA-7を実行する。</p>
-</section>
 <section id="つのモデルの結果" class="slide level2 fit-90">
 <h2>2つのモデルの結果</h2>
+<p>ノイズを自由度5のt分布にしたGARCHを作り、正規分布とt分布の2つのモデルを当てはめた。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   dist    alpha1     beta1    shape      aic kurtosis_z_hat
@@ -2396,25 +2218,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 </ol>
 <p>2でARCH効果がなければ、GARCHは要らない。第4回までのモデルで足りている。</p>
 </section>
-<section id="人工データで確かめる-1" class="slide level2 to-notebook fit-70">
-<h2>人工データで確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb26-2"><a href></a>w <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(<span class="fu">rnorm</span>(<span class="dv">3000</span>), <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">beta =</span> <span class="fl">0.80</span>)<span class="sc">$</span>w</span>
-<span id="cb26-3"><a href></a>x <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">+</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">filter</span>(w, <span class="fl">0.3</span>, <span class="at">method =</span> <span class="st">&quot;recursive&quot;</span>))</span>
-<span id="cb26-4"><a href></a>fit0 <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(x, <span class="at">ar =</span> <span class="dv">0</span>)</span>
-<span id="cb26-5"><a href></a>fit1 <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(x, <span class="at">ar =</span> <span class="dv">1</span>)</span>
-<span id="cb26-6"><a href></a><span class="fu">round</span>(<span class="fu">cbind</span>(<span class="at">true =</span> <span class="fu">c</span>(<span class="at">mu =</span> <span class="fl">0.5</span>, <span class="at">ar1 =</span> <span class="fl">0.3</span>, <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha1 =</span> <span class="fl">0.15</span>, <span class="at">beta1 =</span> <span class="fl">0.80</span>),</span>
-<span id="cb26-7"><a href></a>            <span class="at">estimate =</span> fit1<span class="sc">$</span>coef, <span class="at">se =</span> fit1<span class="sc">$</span>se), <span class="dv">3</span>)</span>
-<span id="cb26-8"><a href></a><span class="co"># 標準化残差のリュング・ボックス検定のp値（ラグ10）と、AIC</span></span>
-<span id="cb26-9"><a href></a><span class="fu">data.frame</span>(<span class="at">ar =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb26-10"><a href></a>           <span class="at">p_ljung_box =</span> <span class="fu">c</span>(<span class="fu">Box.test</span>(fit0<span class="sc">$</span>e <span class="sc">/</span> fit0<span class="sc">$</span>sigma, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)<span class="sc">$</span>p.value,</span>
-<span id="cb26-11"><a href></a>                           <span class="fu">Box.test</span>(fit1<span class="sc">$</span>e <span class="sc">/</span> fit1<span class="sc">$</span>sigma, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>, <span class="at">fitdf =</span> <span class="dv">1</span>)<span class="sc">$</span>p.value),</span>
-<span id="cb26-12"><a href></a>           <span class="at">aic =</span> <span class="fu">c</span>(fit0<span class="sc">$</span>aic, fit1<span class="sc">$</span>aic))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
 <section id="結果-1" class="slide level2 fit-90">
 <h2>結果</h2>
+<p>AR(1)とGARCH(1,1)を組み合わせた人工の系列に、平均を定数だけにしたモデル（<code>ar = 0</code>）と、AR(1)にしたモデル（<code>ar = 1</code>）を当てはめた。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;        true estimate    se
@@ -2515,53 +2321,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 </table>
 <p>第2回のベンチマークを、2乗の系列に使ったものである。テスト期間の毎日について、前の日までの値から、1時点先を予測する。</p>
 </section>
-<section id="予測を作る関数" class="slide level2 fit-70">
-<h2>予測を作る関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href></a><span class="co"># z の分布の97.5%点（正規分布なら1.96。t分布は、分散を1にそろえたもの）</span></span>
-<span id="cb29-2"><a href></a>q975 <span class="ot">&lt;-</span> <span class="cf">function</span>(est) {</span>
-<span id="cb29-3"><a href></a>  <span class="cf">if</span> (<span class="st">&quot;shape&quot;</span> <span class="sc">%in%</span> <span class="fu">names</span>(est)) {</span>
-<span id="cb29-4"><a href></a>    nu <span class="ot">&lt;-</span> est[[<span class="st">&quot;shape&quot;</span>]]</span>
-<span id="cb29-5"><a href></a>    <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> nu) <span class="sc">*</span> <span class="fu">sqrt</span>((nu <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">/</span> nu)</span>
-<span id="cb29-6"><a href></a>  } <span class="cf">else</span> {</span>
-<span id="cb29-7"><a href></a>    <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
-<span id="cb29-8"><a href></a>  }</span>
-<span id="cb29-9"><a href></a>}</span>
-<span id="cb29-10"><a href></a><span class="co"># テスト期間（n_train より後）の毎日について、1時点先の分散を3つの方法で予測する</span></span>
-<span id="cb29-11"><a href></a>forecast_var <span class="ot">&lt;-</span> <span class="cf">function</span>(x, n_train, <span class="at">ar =</span> <span class="dv">0</span>, <span class="at">dist =</span> <span class="st">&quot;norm&quot;</span>) {</span>
-<span id="cb29-12"><a href></a>  fit <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(x[<span class="dv">1</span><span class="sc">:</span>n_train], ar, dist)          <span class="co"># 係数は訓練データだけで推定する</span></span>
-<span id="cb29-13"><a href></a>  e <span class="ot">&lt;-</span> <span class="fu">mean_resid</span>(x, fit<span class="sc">$</span>coef)                      <span class="co"># 全期間の残差</span></span>
-<span id="cb29-14"><a href></a>  var_train <span class="ot">&lt;-</span> <span class="fu">mean</span>(e[<span class="dv">1</span><span class="sc">:</span>n_train]<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb29-15"><a href></a>  s2 <span class="ot">&lt;-</span> <span class="fu">garch_filter</span>(e, fit<span class="sc">$</span>coef, <span class="at">var0 =</span> var_train)</span>
-<span id="cb29-16"><a href></a>  test <span class="ot">&lt;-</span> (n_train <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">length</span>(x)</span>
-<span id="cb29-17"><a href></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> test, <span class="at">e =</span> e[test],</span>
-<span id="cb29-18"><a href></a>             <span class="at">mean  =</span> var_train,                     <span class="co"># 平均法：訓練データの分散</span></span>
-<span id="cb29-19"><a href></a>             <span class="at">naive =</span> e[test <span class="sc">-</span> <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>,                 <span class="co"># ナイーブ法：前の日の残差の2乗</span></span>
-<span id="cb29-20"><a href></a>             <span class="at">garch =</span> s2[test],                      <span class="co"># GARCH(1,1)</span></span>
-<span id="cb29-21"><a href></a>             <span class="at">q =</span> <span class="fu">q975</span>(fit<span class="sc">$</span>coef))</span>
-<span id="cb29-22"><a href></a>}</span>
-<span id="cb29-23"><a href></a><span class="co"># 評価：2乗との差のRMSEと、95%予測区間に入った割合</span></span>
-<span id="cb29-24"><a href></a>score_var <span class="ot">&lt;-</span> <span class="cf">function</span>(fc) {</span>
-<span id="cb29-25"><a href></a>  methods <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;naive&quot;</span>, <span class="st">&quot;garch&quot;</span>)</span>
-<span id="cb29-26"><a href></a>  <span class="fu">data.frame</span>(<span class="at">method =</span> methods,</span>
-<span id="cb29-27"><a href></a>             <span class="at">RMSE =</span> <span class="fu">sapply</span>(methods, <span class="cf">function</span>(m) <span class="fu">sqrt</span>(<span class="fu">mean</span>((fc[[m]] <span class="sc">-</span> fc<span class="sc">$</span>e<span class="sc">^</span><span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span>))),</span>
-<span id="cb29-28"><a href></a>             <span class="at">coverage =</span> <span class="fu">sapply</span>(methods, <span class="cf">function</span>(m) <span class="fu">mean</span>(<span class="fu">abs</span>(fc<span class="sc">$</span>e) <span class="sc">&lt;=</span> fc<span class="sc">$</span>q <span class="sc">*</span> <span class="fu">sqrt</span>(fc[[m]]))),</span>
-<span id="cb29-29"><a href></a>             <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
-<span id="cb29-30"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="人工データで評価する" class="slide level2 to-notebook">
-<h2>人工データで評価する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href></a>fc <span class="ot">&lt;-</span> <span class="fu">forecast_var</span>(g<span class="sc">$</span>w, <span class="at">n_train =</span> <span class="dv">2000</span>)</span>
-<span id="cb30-2"><a href></a><span class="fu">score_var</span>(fc)</span>
-<span id="cb30-3"><a href></a><span class="co"># 本当の分散が分かっているので、それとの差のRMSEも出せる</span></span>
-<span id="cb30-4"><a href></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;naive&quot;</span>, <span class="st">&quot;garch&quot;</span>), <span class="cf">function</span>(m) <span class="fu">sqrt</span>(<span class="fu">mean</span>((fc[[m]] <span class="sc">-</span> g<span class="sc">$</span>sigma[fc<span class="sc">$</span>t]<span class="sc">^</span><span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>長さ3000の系列の、最後の1000個をテストデータにする。ノートブックのA-9を実行する。</p>
-</section>
 <section id="評価の結果" class="slide level2">
 <h2>評価の結果</h2>
+<p>長さ3000の系列の、最後の1000個をテストデータにした。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   method     RMSE coverage
@@ -2589,11 +2351,6 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <h2>時期を分けて数える</h2>
 <p>区間に入った割合は、平均法が0.963、GARCHが0.953。全体の割合では、2つを区別できない。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href></a>fc <span class="sc">|&gt;</span></span>
-<span id="cb33-2"><a href></a>  <span class="fu">mutate</span>(<span class="at">period =</span> <span class="fu">ifelse</span>(garch <span class="sc">&gt;</span> <span class="fu">median</span>(garch), <span class="st">&quot;volatile half&quot;</span>, <span class="st">&quot;calm half&quot;</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb33-3"><a href></a>  <span class="fu">group_by</span>(period) <span class="sc">|&gt;</span></span>
-<span id="cb33-4"><a href></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e) <span class="sc">&lt;=</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(mean)),</span>
-<span id="cb33-5"><a href></a>            <span class="at">garch =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e) <span class="sc">&lt;=</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(garch)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; # A tibble: 2 × 3
 #&gt;   period         mean garch
@@ -2620,7 +2377,302 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <li>ARCH効果は検定で確かめる。当てはまりは、標準化残差とその2乗で確かめる</li>
 <li>分散の予測は、2乗との差と、予測区間に入った割合で評価する</li>
 </ul>
-<p>ここからは、実データで同じ道具を使う。</p>
+<p>ここからは、ノートブックで理論の部の結果を確かめ、そのあと実データで同じ道具を使う。</p>
+</section></section>
+<section>
+<section id="ノートブックで確かめる" class="title-slide slide level1 center">
+<h1>ノートブックで確かめる</h1>
+
+</section>
+<section id="ここからはノートブックを使う" class="slide level2">
+<h2>ここからは、ノートブックを使う</h2>
+<ul>
+<li>理論の部の図と数は、ノートブックのA節のコードで作った</li>
+<li>A節を上から実行し、同じ図と数が出ることを確かめる</li>
+<li>コードは完成している。各セルが、理論の部のどの図や表を作るかを見る</li>
+</ul>
+<p>乱数の種を固定してあるので、数は理論の部と同じになる。</p>
+</section>
+<section id="節-セットアップ" class="slide level2 to-notebook fit-90">
+<h2>0節 セットアップ</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
+<span id="cb15-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb15-3"><a href></a></span>
+<span id="cb15-4"><a href></a><span class="fu">options</span>(</span>
+<span id="cb15-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
+<span id="cb15-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
+<span id="cb15-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
+<span id="cb15-8"><a href></a>)</span>
+<span id="cb15-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;feasts&quot;</span>, <span class="st">&quot;rugarch&quot;</span>))</span>
+<span id="cb15-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>授業の最初に実行したセル。今日使う3つのパッケージを入れる。</p>
+</section>
+<section id="a-1-系列を作る関数" class="slide level2 to-notebook fit-80">
+<h2>A-1 系列を作る関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a><span class="co"># GARCH(1,1) の系列を作る</span></span>
+<span id="cb16-2"><a href></a><span class="co">#   w_t = sigma_t * z_t,   sigma_t^2 = omega + alpha * w_{t-1}^2 + beta * sigma_{t-1}^2</span></span>
+<span id="cb16-3"><a href></a><span class="co"># z は iid のノイズ（平均0、分散1）。beta = 0 なら ARCH(1) になる</span></span>
+<span id="cb16-4"><a href></a>sim_garch <span class="ot">&lt;-</span> <span class="cf">function</span>(z, omega, alpha, <span class="at">beta =</span> <span class="dv">0</span>) {</span>
+<span id="cb16-5"><a href></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(z)</span>
+<span id="cb16-6"><a href></a>  s2 <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)                           <span class="co"># 条件つき分散 sigma_t^2</span></span>
+<span id="cb16-7"><a href></a>  w <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
+<span id="cb16-8"><a href></a>  s2[<span class="dv">1</span>] <span class="ot">&lt;-</span> omega <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> alpha <span class="sc">-</span> beta)        <span class="co"># 最初は、長い目で見た分散から始める</span></span>
+<span id="cb16-9"><a href></a>  w[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(s2[<span class="dv">1</span>]) <span class="sc">*</span> z[<span class="dv">1</span>]</span>
+<span id="cb16-10"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>n) {</span>
+<span id="cb16-11"><a href></a>    s2[t] <span class="ot">&lt;-</span> omega <span class="sc">+</span> alpha <span class="sc">*</span> w[t <span class="sc">-</span> <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> beta <span class="sc">*</span> s2[t <span class="sc">-</span> <span class="dv">1</span>]</span>
+<span id="cb16-12"><a href></a>    w[t] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(s2[t]) <span class="sc">*</span> z[t]</span>
+<span id="cb16-13"><a href></a>  }</span>
+<span id="cb16-14"><a href></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n, <span class="at">w =</span> w, <span class="at">sigma =</span> <span class="fu">sqrt</span>(s2))</span>
+<span id="cb16-15"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>式を、そのまま1時点ずつ計算している。<code>beta = 0</code>ならARCH(1)になる。</p>
+</section>
+<section id="a-1-2本を作る" class="slide level2 to-notebook">
+<h2>A-1 2本を作る</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb17-2"><a href></a>n <span class="ot">&lt;-</span> <span class="dv">1500</span></span>
+<span id="cb17-3"><a href></a>z <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb17-4"><a href></a>g <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(z, <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">beta =</span> <span class="fl">0.80</span>)</span>
+<span id="cb17-5"><a href></a>sim <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>n, <span class="dv">2</span>),</span>
+<span id="cb17-6"><a href></a>               <span class="at">series =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;1 iid noise&quot;</span>, <span class="st">&quot;2 GARCH(1,1)&quot;</span>), <span class="at">each =</span> n),</span>
+<span id="cb17-7"><a href></a>               <span class="at">w =</span> <span class="fu">c</span>(z, g<span class="sc">$</span>w),</span>
+<span id="cb17-8"><a href></a>               <span class="at">key =</span> series, <span class="at">index =</span> t)</span>
+<span id="cb17-9"><a href></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t, w)) <span class="sc">+</span></span>
+<span id="cb17-10"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb17-11"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>series, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb17-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value w_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>z</code>がiidなノイズ。下の系列は、<code>z</code>に、時点ごとに変わる倍率をかけて作った。「2本の系列」の図を作る。</p>
+</section>
+<section id="a-2-arch1を作る" class="slide level2 to-notebook fit-90">
+<h2>A-2 ARCH(1)を作る</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb18-2"><a href></a>a1 <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(<span class="fu">rnorm</span>(<span class="dv">50000</span>), <span class="at">omega =</span> <span class="fl">0.7</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>)</span>
+<span id="cb18-3"><a href></a><span class="fu">c</span>(<span class="at">variance_sample =</span> <span class="fu">var</span>(a1<span class="sc">$</span>w), <span class="at">variance_theory =</span> <span class="fl">0.7</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.3</span>))</span>
+<span id="cb18-4"><a href></a>theory <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">lag =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">acf =</span> <span class="fl">0.3</span><span class="sc">^</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>))</span>
+<span id="cb18-5"><a href></a><span class="fu">plot_acf</span>(a1<span class="sc">$</span>w<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag_max =</span> <span class="dv">10</span>, <span class="at">ylab =</span> <span class="st">&quot;ACF of w_t^2 (bar: sample, red: theory)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb18-6"><a href></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> theory, <span class="fu">aes</span>(lag, acf), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「2乗のACF：標本と理論」の図の系列と、理論の値を作る。</p>
+</section>
+<section id="a-3-arch-lm検定の関数" class="slide level2 to-notebook fit-90">
+<h2>A-3 ARCH-LM検定の関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a><span class="co"># ARCH-LM検定：2乗を、自分の過去 q 個に回帰する</span></span>
+<span id="cb19-2"><a href></a>arch_lm <span class="ot">&lt;-</span> <span class="cf">function</span>(e, <span class="at">q =</span> <span class="dv">5</span>) {</span>
+<span id="cb19-3"><a href></a>  X <span class="ot">&lt;-</span> <span class="fu">embed</span>(e<span class="sc">^</span><span class="dv">2</span>, q <span class="sc">+</span> <span class="dv">1</span>)                    <span class="co"># 1列目が今の値、2列目以降が 1〜q 時点前の値</span></span>
+<span id="cb19-4"><a href></a>  r2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">lm</span>(X[, <span class="dv">1</span>] <span class="sc">~</span> X[, <span class="sc">-</span><span class="dv">1</span>]))<span class="sc">$</span>r.squared</span>
+<span id="cb19-5"><a href></a>  statistic <span class="ot">&lt;-</span> <span class="fu">nrow</span>(X) <span class="sc">*</span> r2</span>
+<span id="cb19-6"><a href></a>  <span class="fu">c</span>(<span class="at">r_squared =</span> r2, <span class="at">statistic =</span> statistic,</span>
+<span id="cb19-7"><a href></a>    <span class="at">p_value =</span> <span class="fu">pchisq</span>(statistic, <span class="at">df =</span> q, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb19-8"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>embed()</code>が、今の値と、1〜<span class="math inline">q</span> 時点前の値を、横に並べた行列を作る。</p>
+</section>
+<section id="a-3-2本に使う" class="slide level2 to-notebook">
+<h2>A-3 2本に使う</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a><span class="fu">rbind</span>(<span class="at">iid   =</span> <span class="fu">arch_lm</span>(z),</span>
+<span id="cb20-2"><a href></a>      <span class="at">garch =</span> <span class="fu">arch_lm</span>(g<span class="sc">$</span>w))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a><span class="fu">c</span>(<span class="at">iid   =</span> <span class="fu">Box.test</span>(z<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)<span class="sc">$</span>p.value,</span>
+<span id="cb21-2"><a href></a>  <span class="at">garch =</span> <span class="fu">Box.test</span>(g<span class="sc">$</span>w<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)<span class="sc">$</span>p.value)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>上がARCH-LM検定、下が2乗のリュング・ボックス検定。</p>
+</section>
+<section id="a-3-1000本でくり返す" class="slide level2 to-notebook fit-90">
+<h2>A-3 1000本でくり返す</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb22-2"><a href></a>reject_rate <span class="ot">&lt;-</span> <span class="cf">function</span>(make) {</span>
+<span id="cb22-3"><a href></a>  <span class="fu">mean</span>(<span class="fu">replicate</span>(<span class="dv">1000</span>, <span class="fu">arch_lm</span>(<span class="fu">make</span>())[[<span class="st">&quot;p_value&quot;</span>]] <span class="sc">&lt;</span> <span class="fl">0.05</span>))</span>
+<span id="cb22-4"><a href></a>}</span>
+<span id="cb22-5"><a href></a><span class="fu">c</span>(<span class="at">iid_normal =</span> <span class="fu">reject_rate</span>(<span class="cf">function</span>() <span class="fu">rnorm</span>(<span class="dv">500</span>)),</span>
+<span id="cb22-6"><a href></a>  <span class="at">iid_t      =</span> <span class="fu">reject_rate</span>(<span class="cf">function</span>() <span class="fu">rt</span>(<span class="dv">500</span>, <span class="at">df =</span> <span class="dv">5</span>)),</span>
+<span id="cb22-7"><a href></a>  <span class="at">garch      =</span> <span class="fu">reject_rate</span>(<span class="cf">function</span>() <span class="fu">sim_garch</span>(<span class="fu">rnorm</span>(<span class="dv">500</span>), <span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.80</span>)<span class="sc">$</span>w))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「1回では、たまたまかもしれない」の結果の表を作る。</p>
+</section>
+<section id="a-4-当てはめる関数" class="slide level2 to-notebook fit-70">
+<h2>A-4 当てはめる関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href></a><span class="co"># GARCH(1,1) を最尤法で当てはめる。使うパッケージ（rugarch）は、この関数の中だけで呼ぶ</span></span>
+<span id="cb23-2"><a href></a><span class="co">#   ar   ：平均のモデルのARの次数（0なら定数だけ）</span></span>
+<span id="cb23-3"><a href></a><span class="co">#   dist ：ノイズ z の分布（&quot;norm&quot;：正規分布、&quot;std&quot;：t分布）</span></span>
+<span id="cb23-4"><a href></a>fit_garch <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">ar =</span> <span class="dv">0</span>, <span class="at">dist =</span> <span class="st">&quot;norm&quot;</span>) {</span>
+<span id="cb23-5"><a href></a>  spec <span class="ot">&lt;-</span> rugarch<span class="sc">::</span><span class="fu">ugarchspec</span>(</span>
+<span id="cb23-6"><a href></a>    <span class="at">variance.model =</span> <span class="fu">list</span>(<span class="at">model =</span> <span class="st">&quot;sGARCH&quot;</span>, <span class="at">garchOrder =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)),</span>
+<span id="cb23-7"><a href></a>    <span class="at">mean.model =</span> <span class="fu">list</span>(<span class="at">armaOrder =</span> <span class="fu">c</span>(ar, <span class="dv">0</span>), <span class="at">include.mean =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-8"><a href></a>    <span class="at">distribution.model =</span> dist)</span>
+<span id="cb23-9"><a href></a>  fit <span class="ot">&lt;-</span> rugarch<span class="sc">::</span><span class="fu">ugarchfit</span>(spec, x, <span class="at">solver =</span> <span class="st">&quot;hybrid&quot;</span>)</span>
+<span id="cb23-10"><a href></a>  est <span class="ot">&lt;-</span> rugarch<span class="sc">::</span><span class="fu">coef</span>(fit)</span>
+<span id="cb23-11"><a href></a>  loglik <span class="ot">&lt;-</span> rugarch<span class="sc">::</span><span class="fu">likelihood</span>(fit)</span>
+<span id="cb23-12"><a href></a>  <span class="fu">list</span>(<span class="at">coef =</span> est,                                    <span class="co"># 推定値（mu, ar1, omega, alpha1, beta1, shape）</span></span>
+<span id="cb23-13"><a href></a>       <span class="at">se =</span> fit<span class="sc">@</span>fit<span class="sc">$</span>matcoef[, <span class="dv">2</span>],                     <span class="co"># 標準誤差</span></span>
+<span id="cb23-14"><a href></a>       <span class="at">e =</span> <span class="fu">as.numeric</span>(rugarch<span class="sc">::</span><span class="fu">residuals</span>(fit)),       <span class="co"># 平均のモデルの残差</span></span>
+<span id="cb23-15"><a href></a>       <span class="at">sigma =</span> <span class="fu">as.numeric</span>(rugarch<span class="sc">::</span><span class="fu">sigma</span>(fit)),       <span class="co"># 推定したボラティリティ sigma_t</span></span>
+<span id="cb23-16"><a href></a>       <span class="at">loglik =</span> loglik,                               <span class="co"># 対数尤度</span></span>
+<span id="cb23-17"><a href></a>       <span class="at">aic =</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> loglik <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">length</span>(est))           <span class="co"># AIC</span></span>
+<span id="cb23-18"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>rugarch</code>パッケージを使う。<code>library()</code>では読み込まず、<code>rugarch::</code>を付けて呼ぶ。</p>
+</section>
+<section id="a-4-人工データで推定する" class="slide level2 to-notebook">
+<h2>A-4 人工データで推定する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb24-2"><a href></a>g <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(<span class="fu">rnorm</span>(<span class="dv">3000</span>), <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">beta =</span> <span class="fl">0.80</span>)</span>
+<span id="cb24-3"><a href></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(g<span class="sc">$</span>w)</span>
+<span id="cb24-4"><a href></a><span class="fu">round</span>(<span class="fu">cbind</span>(<span class="at">true =</span> <span class="fu">c</span>(<span class="at">mu =</span> <span class="dv">0</span>, <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha1 =</span> <span class="fl">0.15</span>, <span class="at">beta1 =</span> <span class="fl">0.80</span>),</span>
+<span id="cb24-5"><a href></a>            <span class="at">estimate =</span> fit<span class="sc">$</span>coef, <span class="at">se =</span> fit<span class="sc">$</span>se), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「推定の結果」の表を作る。</p>
+</section>
+<section id="a-5-計算する関数" class="slide level2 to-notebook fit-80">
+<h2>A-5 計算する関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href></a><span class="co"># 平均のモデル（定数、またはAR(1)）の残差</span></span>
+<span id="cb25-2"><a href></a>mean_resid <span class="ot">&lt;-</span> <span class="cf">function</span>(x, est) {</span>
+<span id="cb25-3"><a href></a>  phi <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="st">&quot;ar1&quot;</span> <span class="sc">%in%</span> <span class="fu">names</span>(est)) est[[<span class="st">&quot;ar1&quot;</span>]] <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb25-4"><a href></a>  d <span class="ot">&lt;-</span> x <span class="sc">-</span> est[[<span class="st">&quot;mu&quot;</span>]]</span>
+<span id="cb25-5"><a href></a>  d <span class="sc">-</span> phi <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">0</span>, d[<span class="sc">-</span><span class="fu">length</span>(d)])</span>
+<span id="cb25-6"><a href></a>}</span>
+<span id="cb25-7"><a href></a><span class="co"># 残差 e と係数から、条件つき分散 sigma_t^2 を順に計算する（var0 は最初の時点の分散）</span></span>
+<span id="cb25-8"><a href></a>garch_filter <span class="ot">&lt;-</span> <span class="cf">function</span>(e, est, var0) {</span>
+<span id="cb25-9"><a href></a>  s2 <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(e))</span>
+<span id="cb25-10"><a href></a>  s2[<span class="dv">1</span>] <span class="ot">&lt;-</span> var0</span>
+<span id="cb25-11"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(e)) {</span>
+<span id="cb25-12"><a href></a>    s2[t] <span class="ot">&lt;-</span> est[[<span class="st">&quot;omega&quot;</span>]] <span class="sc">+</span> est[[<span class="st">&quot;alpha1&quot;</span>]] <span class="sc">*</span> e[t <span class="sc">-</span> <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> est[[<span class="st">&quot;beta1&quot;</span>]] <span class="sc">*</span> s2[t <span class="sc">-</span> <span class="dv">1</span>]</span>
+<span id="cb25-13"><a href></a>  }</span>
+<span id="cb25-14"><a href></a>  s2</span>
+<span id="cb25-15"><a href></a>}</span>
+<span id="cb25-16"><a href></a><span class="co"># h時点先の分散の予測（s2_next は1時点先の分散）</span></span>
+<span id="cb25-17"><a href></a>garch_ahead <span class="ot">&lt;-</span> <span class="cf">function</span>(s2_next, est, h) {</span>
+<span id="cb25-18"><a href></a>  persistence <span class="ot">&lt;-</span> est[[<span class="st">&quot;alpha1&quot;</span>]] <span class="sc">+</span> est[[<span class="st">&quot;beta1&quot;</span>]]</span>
+<span id="cb25-19"><a href></a>  var_long <span class="ot">&lt;-</span> est[[<span class="st">&quot;omega&quot;</span>]] <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> persistence)</span>
+<span id="cb25-20"><a href></a>  var_long <span class="sc">+</span> persistence<span class="sc">^</span>(h <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (s2_next <span class="sc">-</span> var_long)</span>
+<span id="cb25-21"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>garch_filter()</code>は、実データ解析でも使う。</p>
+</section>
+<section id="a-6-人工データで確かめる" class="slide level2 to-notebook">
+<h2>A-6 人工データで確かめる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a>z_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>e <span class="sc">/</span> fit<span class="sc">$</span>sigma</span>
+<span id="cb26-2"><a href></a><span class="fu">plot_acf</span>(z_hat<span class="sc">^</span><span class="dv">2</span>, <span class="at">ylab =</span> <span class="st">&quot;Sample ACF of squared standardized residuals&quot;</span>)</span>
+<span id="cb26-3"><a href></a><span class="fu">rbind</span>(<span class="at">w     =</span> <span class="fu">arch_lm</span>(g<span class="sc">$</span>w),</span>
+<span id="cb26-4"><a href></a>      <span class="at">z_hat =</span> <span class="fu">arch_lm</span>(z_hat))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「標準化残差の2乗のACF」の図を作る。</p>
+</section>
+<section id="a-7-尖度を測る" class="slide level2 to-notebook">
+<h2>A-7 尖度を測る</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href></a><span class="co"># 尖度（正規分布なら3）</span></span>
+<span id="cb27-2"><a href></a>kurtosis <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">4</span>) <span class="sc">/</span> <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href></a><span class="fu">c</span>(<span class="at">arch1_sample =</span> <span class="fu">kurtosis</span>(a1<span class="sc">$</span>w), <span class="at">arch1_theory =</span> <span class="dv">3</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.3</span><span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> <span class="fl">0.3</span><span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb28-2"><a href></a><span class="fu">c</span>(<span class="at">garch_w =</span> <span class="fu">kurtosis</span>(g<span class="sc">$</span>w), <span class="at">garch_z_hat =</span> <span class="fu">kurtosis</span>(z_hat))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「尖度を測る」の数を作る。</p>
+</section>
+<section id="a-7-人工データで比べる" class="slide level2 to-notebook fit-80">
+<h2>A-7 人工データで比べる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb29-2"><a href></a>z_t <span class="ot">&lt;-</span> <span class="fu">rt</span>(<span class="dv">3000</span>, <span class="at">df =</span> <span class="dv">5</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">3</span> <span class="sc">/</span> <span class="dv">5</span>)     <span class="co"># 自由度5のt分布（分散は5/3）を、分散1にそろえる</span></span>
+<span id="cb29-3"><a href></a>g_t <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(z_t, <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">beta =</span> <span class="fl">0.80</span>)</span>
+<span id="cb29-4"><a href></a>fit_n <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(g_t<span class="sc">$</span>w, <span class="at">dist =</span> <span class="st">&quot;norm&quot;</span>)</span>
+<span id="cb29-5"><a href></a>fit_t <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(g_t<span class="sc">$</span>w, <span class="at">dist =</span> <span class="st">&quot;std&quot;</span>)</span>
+<span id="cb29-6"><a href></a><span class="fu">data.frame</span>(<span class="at">dist =</span> <span class="fu">c</span>(<span class="st">&quot;norm&quot;</span>, <span class="st">&quot;std&quot;</span>),</span>
+<span id="cb29-7"><a href></a>           <span class="at">alpha1 =</span> <span class="fu">c</span>(fit_n<span class="sc">$</span>coef[[<span class="st">&quot;alpha1&quot;</span>]], fit_t<span class="sc">$</span>coef[[<span class="st">&quot;alpha1&quot;</span>]]),</span>
+<span id="cb29-8"><a href></a>           <span class="at">beta1 =</span> <span class="fu">c</span>(fit_n<span class="sc">$</span>coef[[<span class="st">&quot;beta1&quot;</span>]], fit_t<span class="sc">$</span>coef[[<span class="st">&quot;beta1&quot;</span>]]),</span>
+<span id="cb29-9"><a href></a>           <span class="at">shape =</span> <span class="fu">c</span>(<span class="cn">NA</span>, fit_t<span class="sc">$</span>coef[[<span class="st">&quot;shape&quot;</span>]]),</span>
+<span id="cb29-10"><a href></a>           <span class="at">aic =</span> <span class="fu">c</span>(fit_n<span class="sc">$</span>aic, fit_t<span class="sc">$</span>aic),</span>
+<span id="cb29-11"><a href></a>           <span class="at">kurtosis_z_hat =</span> <span class="fu">c</span>(<span class="fu">kurtosis</span>(fit_n<span class="sc">$</span>e <span class="sc">/</span> fit_n<span class="sc">$</span>sigma), <span class="fu">kurtosis</span>(fit_t<span class="sc">$</span>e <span class="sc">/</span> fit_t<span class="sc">$</span>sigma)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「2つのモデルの結果」の表を作る。</p>
+</section>
+<section id="a-8-人工データで確かめる" class="slide level2 to-notebook fit-70">
+<h2>A-8 人工データで確かめる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb30-2"><a href></a>w <span class="ot">&lt;-</span> <span class="fu">sim_garch</span>(<span class="fu">rnorm</span>(<span class="dv">3000</span>), <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">beta =</span> <span class="fl">0.80</span>)<span class="sc">$</span>w</span>
+<span id="cb30-3"><a href></a>x <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">+</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">filter</span>(w, <span class="fl">0.3</span>, <span class="at">method =</span> <span class="st">&quot;recursive&quot;</span>))</span>
+<span id="cb30-4"><a href></a>fit0 <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(x, <span class="at">ar =</span> <span class="dv">0</span>)</span>
+<span id="cb30-5"><a href></a>fit1 <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(x, <span class="at">ar =</span> <span class="dv">1</span>)</span>
+<span id="cb30-6"><a href></a><span class="fu">round</span>(<span class="fu">cbind</span>(<span class="at">true =</span> <span class="fu">c</span>(<span class="at">mu =</span> <span class="fl">0.5</span>, <span class="at">ar1 =</span> <span class="fl">0.3</span>, <span class="at">omega =</span> <span class="fl">0.05</span>, <span class="at">alpha1 =</span> <span class="fl">0.15</span>, <span class="at">beta1 =</span> <span class="fl">0.80</span>),</span>
+<span id="cb30-7"><a href></a>            <span class="at">estimate =</span> fit1<span class="sc">$</span>coef, <span class="at">se =</span> fit1<span class="sc">$</span>se), <span class="dv">3</span>)</span>
+<span id="cb30-8"><a href></a><span class="co"># 標準化残差のリュング・ボックス検定のp値（ラグ10）と、AIC</span></span>
+<span id="cb30-9"><a href></a><span class="fu">data.frame</span>(<span class="at">ar =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb30-10"><a href></a>           <span class="at">p_ljung_box =</span> <span class="fu">c</span>(<span class="fu">Box.test</span>(fit0<span class="sc">$</span>e <span class="sc">/</span> fit0<span class="sc">$</span>sigma, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)<span class="sc">$</span>p.value,</span>
+<span id="cb30-11"><a href></a>                           <span class="fu">Box.test</span>(fit1<span class="sc">$</span>e <span class="sc">/</span> fit1<span class="sc">$</span>sigma, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>, <span class="at">fitdf =</span> <span class="dv">1</span>)<span class="sc">$</span>p.value),</span>
+<span id="cb30-12"><a href></a>           <span class="at">aic =</span> <span class="fu">c</span>(fit0<span class="sc">$</span>aic, fit1<span class="sc">$</span>aic))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>ARMA-GARCHの節の「結果」の表を作る。</p>
+</section>
+<section id="a-9-予測を作る関数" class="slide level2 to-notebook fit-70">
+<h2>A-9 予測を作る関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href></a><span class="co"># z の分布の97.5%点（正規分布なら1.96。t分布は、分散を1にそろえたもの）</span></span>
+<span id="cb31-2"><a href></a>q975 <span class="ot">&lt;-</span> <span class="cf">function</span>(est) {</span>
+<span id="cb31-3"><a href></a>  <span class="cf">if</span> (<span class="st">&quot;shape&quot;</span> <span class="sc">%in%</span> <span class="fu">names</span>(est)) {</span>
+<span id="cb31-4"><a href></a>    nu <span class="ot">&lt;-</span> est[[<span class="st">&quot;shape&quot;</span>]]</span>
+<span id="cb31-5"><a href></a>    <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> nu) <span class="sc">*</span> <span class="fu">sqrt</span>((nu <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">/</span> nu)</span>
+<span id="cb31-6"><a href></a>  } <span class="cf">else</span> {</span>
+<span id="cb31-7"><a href></a>    <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
+<span id="cb31-8"><a href></a>  }</span>
+<span id="cb31-9"><a href></a>}</span>
+<span id="cb31-10"><a href></a><span class="co"># テスト期間（n_train より後）の毎日について、1時点先の分散を3つの方法で予測する</span></span>
+<span id="cb31-11"><a href></a>forecast_var <span class="ot">&lt;-</span> <span class="cf">function</span>(x, n_train, <span class="at">ar =</span> <span class="dv">0</span>, <span class="at">dist =</span> <span class="st">&quot;norm&quot;</span>) {</span>
+<span id="cb31-12"><a href></a>  fit <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(x[<span class="dv">1</span><span class="sc">:</span>n_train], ar, dist)          <span class="co"># 係数は訓練データだけで推定する</span></span>
+<span id="cb31-13"><a href></a>  e <span class="ot">&lt;-</span> <span class="fu">mean_resid</span>(x, fit<span class="sc">$</span>coef)                      <span class="co"># 全期間の残差</span></span>
+<span id="cb31-14"><a href></a>  var_train <span class="ot">&lt;-</span> <span class="fu">mean</span>(e[<span class="dv">1</span><span class="sc">:</span>n_train]<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb31-15"><a href></a>  s2 <span class="ot">&lt;-</span> <span class="fu">garch_filter</span>(e, fit<span class="sc">$</span>coef, <span class="at">var0 =</span> var_train)</span>
+<span id="cb31-16"><a href></a>  test <span class="ot">&lt;-</span> (n_train <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">length</span>(x)</span>
+<span id="cb31-17"><a href></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> test, <span class="at">e =</span> e[test],</span>
+<span id="cb31-18"><a href></a>             <span class="at">mean  =</span> var_train,                     <span class="co"># 平均法：訓練データの分散</span></span>
+<span id="cb31-19"><a href></a>             <span class="at">naive =</span> e[test <span class="sc">-</span> <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>,                 <span class="co"># ナイーブ法：前の日の残差の2乗</span></span>
+<span id="cb31-20"><a href></a>             <span class="at">garch =</span> s2[test],                      <span class="co"># GARCH(1,1)</span></span>
+<span id="cb31-21"><a href></a>             <span class="at">q =</span> <span class="fu">q975</span>(fit<span class="sc">$</span>coef))</span>
+<span id="cb31-22"><a href></a>}</span>
+<span id="cb31-23"><a href></a><span class="co"># 評価：2乗との差のRMSEと、95%予測区間に入った割合</span></span>
+<span id="cb31-24"><a href></a>score_var <span class="ot">&lt;-</span> <span class="cf">function</span>(fc) {</span>
+<span id="cb31-25"><a href></a>  methods <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;naive&quot;</span>, <span class="st">&quot;garch&quot;</span>)</span>
+<span id="cb31-26"><a href></a>  <span class="fu">data.frame</span>(<span class="at">method =</span> methods,</span>
+<span id="cb31-27"><a href></a>             <span class="at">RMSE =</span> <span class="fu">sapply</span>(methods, <span class="cf">function</span>(m) <span class="fu">sqrt</span>(<span class="fu">mean</span>((fc[[m]] <span class="sc">-</span> fc<span class="sc">$</span>e<span class="sc">^</span><span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span>))),</span>
+<span id="cb31-28"><a href></a>             <span class="at">coverage =</span> <span class="fu">sapply</span>(methods, <span class="cf">function</span>(m) <span class="fu">mean</span>(<span class="fu">abs</span>(fc<span class="sc">$</span>e) <span class="sc">&lt;=</span> fc<span class="sc">$</span>q <span class="sc">*</span> <span class="fu">sqrt</span>(fc[[m]]))),</span>
+<span id="cb31-29"><a href></a>             <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
+<span id="cb31-30"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="a-9-人工データで評価する" class="slide level2 to-notebook">
+<h2>A-9 人工データで評価する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href></a>fc <span class="ot">&lt;-</span> <span class="fu">forecast_var</span>(g<span class="sc">$</span>w, <span class="at">n_train =</span> <span class="dv">2000</span>)</span>
+<span id="cb32-2"><a href></a><span class="fu">score_var</span>(fc)</span>
+<span id="cb32-3"><a href></a><span class="co"># 本当の分散が分かっているので、それとの差のRMSEも出せる</span></span>
+<span id="cb32-4"><a href></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;naive&quot;</span>, <span class="st">&quot;garch&quot;</span>), <span class="cf">function</span>(m) <span class="fu">sqrt</span>(<span class="fu">mean</span>((fc[[m]] <span class="sc">-</span> g<span class="sc">$</span>sigma[fc<span class="sc">$</span>t]<span class="sc">^</span><span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「評価の結果」の表を作る。</p>
+</section>
+<section id="a-9-時期を分けて数える" class="slide level2 to-notebook">
+<h2>A-9 時期を分けて数える</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href></a>fc <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a href></a>  <span class="fu">mutate</span>(<span class="at">period =</span> <span class="fu">ifelse</span>(garch <span class="sc">&gt;</span> <span class="fu">median</span>(garch), <span class="st">&quot;volatile half&quot;</span>, <span class="st">&quot;calm half&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb33-3"><a href></a>  <span class="fu">group_by</span>(period) <span class="sc">|&gt;</span></span>
+<span id="cb33-4"><a href></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e) <span class="sc">&lt;=</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(mean)),</span>
+<span id="cb33-5"><a href></a>            <span class="at">garch =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e) <span class="sc">&lt;=</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(garch)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「時期を分けて数える」の表を作る。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2647,11 +2699,11 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="データを確かめる" class="slide level2 fit-80">
 <h2>データを確かめる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href></a><span class="fu">class</span>(EuStockMarkets)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href></a><span class="fu">class</span>(EuStockMarkets)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] &quot;mts&quot;    &quot;ts&quot;     &quot;matrix&quot; &quot;array&quot;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href></a><span class="fu">glimpse</span>(<span class="fu">as.data.frame</span>(EuStockMarkets))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href></a><span class="fu">glimpse</span>(<span class="fu">as.data.frame</span>(EuStockMarkets))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Rows: 1,860
 #&gt; Columns: 4
@@ -2660,11 +2712,11 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 #&gt; $ CAC  &lt;dbl&gt; 1772.8, 1750.5, 1718.0, 1708.1, 1723.1, 1714.3, 1734.5, 1757.4, 1…
 #&gt; $ FTSE &lt;dbl&gt; 2443.6, 2460.2, 2448.2, 2470.4, 2484.7, 2466.8, 2487.9, 2508.4, 2…</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href></a><span class="fu">tsp</span>(EuStockMarkets)          <span class="co"># 始まりの時点、終わりの時点、1年あたりの観測の数</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href></a><span class="fu">tsp</span>(EuStockMarkets)          <span class="co"># 始まりの時点、終わりの時点、1年あたりの観測の数</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] 1991.496 1998.646  260.000</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href></a><span class="fu">sum</span>(<span class="fu">is.na</span>(EuStockMarkets))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href></a><span class="fu">sum</span>(<span class="fu">is.na</span>(EuStockMarkets))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] 0</code></pre>
 </div>
@@ -2694,13 +2746,13 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="設定" class="slide level2 to-notebook">
 <h2>設定</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
-<span id="cb43-2"><a href></a>market    <span class="ot">&lt;-</span> <span class="st">&quot;DAX&quot;</span>    <span class="co"># 株価指数：&quot;DAX&quot;（ドイツ） &quot;SMI&quot;（スイス） &quot;CAC&quot;（フランス） &quot;FTSE&quot;（イギリス）</span></span>
-<span id="cb43-3"><a href></a>year_from <span class="ot">&lt;-</span> <span class="dv">1991</span>     <span class="co"># 始まりの年：1991〜1993</span></span>
-<span id="cb43-4"><a href></a>year_to   <span class="ot">&lt;-</span> <span class="dv">1998</span>     <span class="co"># 終わりの年：1996〜1998</span></span>
-<span id="cb43-5"><a href></a>ar_order  <span class="ot">&lt;-</span> <span class="dv">0</span>        <span class="co"># 平均のモデル：0（定数だけ）か 1（AR(1)）</span></span>
-<span id="cb43-6"><a href></a>dist      <span class="ot">&lt;-</span> <span class="st">&quot;norm&quot;</span>   <span class="co"># ノイズ z の分布：&quot;norm&quot;（正規分布）か &quot;std&quot;（t分布）</span></span>
-<span id="cb43-7"><a href></a>h         <span class="ot">&lt;-</span> <span class="dv">250</span>      <span class="co"># テストデータの日数：125（約半年）か 250（約1年）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
+<span id="cb42-2"><a href></a>market    <span class="ot">&lt;-</span> <span class="st">&quot;DAX&quot;</span>    <span class="co"># 株価指数：&quot;DAX&quot;（ドイツ） &quot;SMI&quot;（スイス） &quot;CAC&quot;（フランス） &quot;FTSE&quot;（イギリス）</span></span>
+<span id="cb42-3"><a href></a>year_from <span class="ot">&lt;-</span> <span class="dv">1991</span>     <span class="co"># 始まりの年：1991〜1993</span></span>
+<span id="cb42-4"><a href></a>year_to   <span class="ot">&lt;-</span> <span class="dv">1998</span>     <span class="co"># 終わりの年：1996〜1998</span></span>
+<span id="cb42-5"><a href></a>ar_order  <span class="ot">&lt;-</span> <span class="dv">0</span>        <span class="co"># 平均のモデル：0（定数だけ）か 1（AR(1)）</span></span>
+<span id="cb42-6"><a href></a>dist      <span class="ot">&lt;-</span> <span class="st">&quot;norm&quot;</span>   <span class="co"># ノイズ z の分布：&quot;norm&quot;（正規分布）か &quot;std&quot;（t分布）</span></span>
+<span id="cb42-7"><a href></a>h         <span class="ot">&lt;-</span> <span class="dv">250</span>      <span class="co"># テストデータの日数：125（約半年）か 250（約1年）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>このセルの値を変えると、以降の解析がすべて変わる</li>
@@ -2710,15 +2762,15 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="前処理" class="slide level2 fit-90">
 <h2>前処理</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href></a>stock <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">time =</span> <span class="fu">as.numeric</span>(<span class="fu">time</span>(EuStockMarkets)),      <span class="co"># 年の目盛り（1991.5 など）</span></span>
-<span id="cb44-2"><a href></a>                <span class="at">price =</span> <span class="fu">as.numeric</span>(EuStockMarkets[, market])) <span class="sc">|&gt;</span></span>
-<span id="cb44-3"><a href></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">floor</span>(time),</span>
-<span id="cb44-4"><a href></a>         <span class="at">ret =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">difference</span>(<span class="fu">log</span>(price))) <span class="sc">|&gt;</span>               <span class="co"># 対数収益率（%）</span></span>
-<span id="cb44-5"><a href></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ret), year <span class="sc">&gt;=</span> year_from, year <span class="sc">&lt;=</span> year_to) <span class="sc">|&gt;</span>  <span class="co"># 1行目は前の日がないので外す</span></span>
-<span id="cb44-6"><a href></a>  <span class="fu">mutate</span>(<span class="at">day =</span> <span class="fu">row_number</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb44-7"><a href></a>  <span class="fu">as_tsibble</span>(<span class="at">index =</span> day)</span>
-<span id="cb44-8"><a href></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(stock)</span>
-<span id="cb44-9"><a href></a>n</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href></a>stock <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">time =</span> <span class="fu">as.numeric</span>(<span class="fu">time</span>(EuStockMarkets)),      <span class="co"># 年の目盛り（1991.5 など）</span></span>
+<span id="cb43-2"><a href></a>                <span class="at">price =</span> <span class="fu">as.numeric</span>(EuStockMarkets[, market])) <span class="sc">|&gt;</span></span>
+<span id="cb43-3"><a href></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">floor</span>(time),</span>
+<span id="cb43-4"><a href></a>         <span class="at">ret =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">difference</span>(<span class="fu">log</span>(price))) <span class="sc">|&gt;</span>               <span class="co"># 対数収益率（%）</span></span>
+<span id="cb43-5"><a href></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ret), year <span class="sc">&gt;=</span> year_from, year <span class="sc">&lt;=</span> year_to) <span class="sc">|&gt;</span>  <span class="co"># 1行目は前の日がないので外す</span></span>
+<span id="cb43-6"><a href></a>  <span class="fu">mutate</span>(<span class="at">day =</span> <span class="fu">row_number</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb43-7"><a href></a>  <span class="fu">as_tsibble</span>(<span class="at">index =</span> day)</span>
+<span id="cb43-8"><a href></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(stock)</span>
+<span id="cb43-9"><a href></a>n</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] 1859</code></pre>
 </div>
@@ -2735,9 +2787,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="終値" class="slide level2">
 <h2>終値</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href></a><span class="fu">ggplot</span>(stock, <span class="fu">aes</span>(time, price)) <span class="sc">+</span></span>
-<span id="cb46-2"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb46-3"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Closing price (index points)&quot;</span>, <span class="at">title =</span> market)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href></a><span class="fu">ggplot</span>(stock, <span class="fu">aes</span>(time, price)) <span class="sc">+</span></span>
+<span id="cb45-2"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb45-3"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Closing price (index points)&quot;</span>, <span class="at">title =</span> market)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2750,9 +2802,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="収益率" class="slide level2">
 <h2>収益率</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href></a><span class="fu">ggplot</span>(stock, <span class="fu">aes</span>(time, ret)) <span class="sc">+</span></span>
-<span id="cb47-2"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb47-3"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Log return (%)&quot;</span>, <span class="at">title =</span> market)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href></a><span class="fu">ggplot</span>(stock, <span class="fu">aes</span>(time, ret)) <span class="sc">+</span></span>
+<span id="cb46-2"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb46-3"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Log return (%)&quot;</span>, <span class="at">title =</span> market)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2765,10 +2817,10 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="収益率のacf" class="slide level2">
 <h2>収益率のACF</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href></a>stock <span class="sc">|&gt;</span></span>
-<span id="cb48-2"><a href></a>  <span class="fu">ACF</span>(ret, <span class="at">lag_max =</span> <span class="dv">30</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-3"><a href></a>  <span class="fu">autoplot</span>() <span class="sc">+</span></span>
-<span id="cb48-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (trading day)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sample ACF of log return&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href></a>stock <span class="sc">|&gt;</span></span>
+<span id="cb47-2"><a href></a>  <span class="fu">ACF</span>(ret, <span class="at">lag_max =</span> <span class="dv">30</span>) <span class="sc">|&gt;</span></span>
+<span id="cb47-3"><a href></a>  <span class="fu">autoplot</span>() <span class="sc">+</span></span>
+<span id="cb47-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (trading day)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sample ACF of log return&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2781,10 +2833,10 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="収益率の2乗のacf" class="slide level2">
 <h2>収益率の2乗のACF</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href></a>stock <span class="sc">|&gt;</span></span>
-<span id="cb49-2"><a href></a>  <span class="fu">ACF</span>(ret<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag_max =</span> <span class="dv">30</span>) <span class="sc">|&gt;</span></span>
-<span id="cb49-3"><a href></a>  <span class="fu">autoplot</span>() <span class="sc">+</span></span>
-<span id="cb49-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (trading day)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sample ACF of squared log return&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href></a>stock <span class="sc">|&gt;</span></span>
+<span id="cb48-2"><a href></a>  <span class="fu">ACF</span>(ret<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag_max =</span> <span class="dv">30</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-3"><a href></a>  <span class="fu">autoplot</span>() <span class="sc">+</span></span>
+<span id="cb48-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (trading day)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sample ACF of squared log return&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2806,12 +2858,12 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="平均のモデルとarch効果の検定" class="slide level2">
 <h2>平均のモデルと、ARCH効果の検定</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href></a>fit_mean <span class="ot">&lt;-</span> <span class="fu">arima</span>(stock<span class="sc">$</span>ret, <span class="at">order =</span> <span class="fu">c</span>(ar_order, <span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb50-2"><a href></a>e <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">residuals</span>(fit_mean))</span>
-<span id="cb50-3"><a href></a><span class="co"># 残差のリュング・ボックス検定、残差の2乗のリュング・ボックス検定、ARCH-LM検定のp値</span></span>
-<span id="cb50-4"><a href></a><span class="fu">c</span>(<span class="at">ljung_box    =</span> <span class="fu">Box.test</span>(e, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>, <span class="at">fitdf =</span> ar_order)<span class="sc">$</span>p.value,</span>
-<span id="cb50-5"><a href></a>  <span class="at">ljung_box_sq =</span> <span class="fu">Box.test</span>(e<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)<span class="sc">$</span>p.value,</span>
-<span id="cb50-6"><a href></a>  <span class="at">arch_lm      =</span> <span class="fu">arch_lm</span>(e)[[<span class="st">&quot;p_value&quot;</span>]])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href></a>fit_mean <span class="ot">&lt;-</span> <span class="fu">arima</span>(stock<span class="sc">$</span>ret, <span class="at">order =</span> <span class="fu">c</span>(ar_order, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb49-2"><a href></a>e <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">residuals</span>(fit_mean))</span>
+<span id="cb49-3"><a href></a><span class="co"># 残差のリュング・ボックス検定、残差の2乗のリュング・ボックス検定、ARCH-LM検定のp値</span></span>
+<span id="cb49-4"><a href></a><span class="fu">c</span>(<span class="at">ljung_box    =</span> <span class="fu">Box.test</span>(e, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>, <span class="at">fitdf =</span> ar_order)<span class="sc">$</span>p.value,</span>
+<span id="cb49-5"><a href></a>  <span class="at">ljung_box_sq =</span> <span class="fu">Box.test</span>(e<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)<span class="sc">$</span>p.value,</span>
+<span id="cb49-6"><a href></a>  <span class="at">arch_lm      =</span> <span class="fu">arch_lm</span>(e)[[<span class="st">&quot;p_value&quot;</span>]])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;    ljung_box ljung_box_sq      arch_lm 
 #&gt; 7.836711e-01 0.000000e+00 1.177043e-13</code></pre>
@@ -2865,24 +2917,24 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="比べるコード" class="slide level2 fit-80">
 <h2>比べるコード</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href></a><span class="co"># ARモデル（次数はAICで選ぶ）を当てはめ、残差を返す</span></span>
-<span id="cb52-2"><a href></a>ar_resid <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb52-3"><a href></a>  e <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">ar</span>(x, <span class="at">order.max =</span> <span class="dv">10</span>)<span class="sc">$</span>resid)</span>
-<span id="cb52-4"><a href></a>  e[<span class="sc">!</span><span class="fu">is.na</span>(e)]</span>
-<span id="cb52-5"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href></a><span class="co"># ARモデル（次数はAICで選ぶ）を当てはめ、残差を返す</span></span>
+<span id="cb51-2"><a href></a>ar_resid <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb51-3"><a href></a>  e <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">ar</span>(x, <span class="at">order.max =</span> <span class="dv">10</span>)<span class="sc">$</span>resid)</span>
+<span id="cb51-4"><a href></a>  e[<span class="sc">!</span><span class="fu">is.na</span>(e)]</span>
+<span id="cb51-5"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href></a>resids <span class="ot">&lt;-</span> <span class="fu">list</span>(e, <span class="fu">ar_resid</span>(LakeHuron), <span class="fu">ar_resid</span>(Nile), <span class="fu">ar_resid</span>(<span class="fu">log</span>(lynx)),</span>
-<span id="cb53-2"><a href></a>               <span class="fu">ar_resid</span>(nottem), <span class="fu">ar_resid</span>(treering))</span>
-<span id="cb53-3"><a href></a><span class="fu">names</span>(resids) <span class="ot">&lt;-</span> <span class="fu">c</span>(market, <span class="st">&quot;LakeHuron&quot;</span>, <span class="st">&quot;Nile&quot;</span>, <span class="st">&quot;log(lynx)&quot;</span>, <span class="st">&quot;nottem&quot;</span>, <span class="st">&quot;treering&quot;</span>)</span>
-<span id="cb53-4"><a href></a>nonfin <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">series =</span> <span class="fu">names</span>(resids),</span>
-<span id="cb53-5"><a href></a>                     <span class="at">n =</span> <span class="fu">sapply</span>(resids, length),</span>
-<span id="cb53-6"><a href></a>                     <span class="at">statistic =</span> <span class="fu">sapply</span>(resids, <span class="cf">function</span>(e) <span class="fu">arch_lm</span>(e)[[<span class="st">&quot;statistic&quot;</span>]]),</span>
-<span id="cb53-7"><a href></a>                     <span class="at">p_value =</span> <span class="fu">sapply</span>(resids, <span class="cf">function</span>(e) <span class="fu">arch_lm</span>(e)[[<span class="st">&quot;p_value&quot;</span>]]),</span>
-<span id="cb53-8"><a href></a>                     <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
-<span id="cb53-9"><a href></a>nonfin<span class="sc">$</span>statistic <span class="ot">&lt;-</span> <span class="fu">round</span>(nonfin<span class="sc">$</span>statistic, <span class="dv">1</span>)</span>
-<span id="cb53-10"><a href></a>nonfin<span class="sc">$</span>p_value <span class="ot">&lt;-</span> <span class="fu">round</span>(nonfin<span class="sc">$</span>p_value, <span class="dv">4</span>)</span>
-<span id="cb53-11"><a href></a>nonfin</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href></a>resids <span class="ot">&lt;-</span> <span class="fu">list</span>(e, <span class="fu">ar_resid</span>(LakeHuron), <span class="fu">ar_resid</span>(Nile), <span class="fu">ar_resid</span>(<span class="fu">log</span>(lynx)),</span>
+<span id="cb52-2"><a href></a>               <span class="fu">ar_resid</span>(nottem), <span class="fu">ar_resid</span>(treering))</span>
+<span id="cb52-3"><a href></a><span class="fu">names</span>(resids) <span class="ot">&lt;-</span> <span class="fu">c</span>(market, <span class="st">&quot;LakeHuron&quot;</span>, <span class="st">&quot;Nile&quot;</span>, <span class="st">&quot;log(lynx)&quot;</span>, <span class="st">&quot;nottem&quot;</span>, <span class="st">&quot;treering&quot;</span>)</span>
+<span id="cb52-4"><a href></a>nonfin <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">series =</span> <span class="fu">names</span>(resids),</span>
+<span id="cb52-5"><a href></a>                     <span class="at">n =</span> <span class="fu">sapply</span>(resids, length),</span>
+<span id="cb52-6"><a href></a>                     <span class="at">statistic =</span> <span class="fu">sapply</span>(resids, <span class="cf">function</span>(e) <span class="fu">arch_lm</span>(e)[[<span class="st">&quot;statistic&quot;</span>]]),</span>
+<span id="cb52-7"><a href></a>                     <span class="at">p_value =</span> <span class="fu">sapply</span>(resids, <span class="cf">function</span>(e) <span class="fu">arch_lm</span>(e)[[<span class="st">&quot;p_value&quot;</span>]]),</span>
+<span id="cb52-8"><a href></a>                     <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
+<span id="cb52-9"><a href></a>nonfin<span class="sc">$</span>statistic <span class="ot">&lt;-</span> <span class="fu">round</span>(nonfin<span class="sc">$</span>statistic, <span class="dv">1</span>)</span>
+<span id="cb52-10"><a href></a>nonfin<span class="sc">$</span>p_value <span class="ot">&lt;-</span> <span class="fu">round</span>(nonfin<span class="sc">$</span>p_value, <span class="dv">4</span>)</span>
+<span id="cb52-11"><a href></a>nonfin</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="検定の結果" class="slide level2">
@@ -2924,8 +2976,8 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="garch11を当てはめる" class="slide level2">
 <h2>GARCH(1,1)を当てはめる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(stock<span class="sc">$</span>ret, <span class="at">ar =</span> ar_order, <span class="at">dist =</span> dist)</span>
-<span id="cb55-2"><a href></a><span class="fu">round</span>(<span class="fu">cbind</span>(<span class="at">estimate =</span> fit<span class="sc">$</span>coef, <span class="at">se =</span> fit<span class="sc">$</span>se), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_garch</span>(stock<span class="sc">$</span>ret, <span class="at">ar =</span> ar_order, <span class="at">dist =</span> dist)</span>
+<span id="cb54-2"><a href></a><span class="fu">round</span>(<span class="fu">cbind</span>(<span class="at">estimate =</span> fit<span class="sc">$</span>coef, <span class="at">se =</span> fit<span class="sc">$</span>se), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;        estimate    se
 #&gt; mu        0.065 0.022
@@ -2933,10 +2985,10 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 #&gt; alpha1    0.068 0.015
 #&gt; beta1     0.888 0.024</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href></a>est <span class="ot">&lt;-</span> fit<span class="sc">$</span>coef</span>
-<span id="cb57-2"><a href></a><span class="fu">c</span>(<span class="at">persistence =</span> est[[<span class="st">&quot;alpha1&quot;</span>]] <span class="sc">+</span> est[[<span class="st">&quot;beta1&quot;</span>]],</span>
-<span id="cb57-3"><a href></a>  <span class="at">sd_long =</span> <span class="fu">sqrt</span>(est[[<span class="st">&quot;omega&quot;</span>]] <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> est[[<span class="st">&quot;alpha1&quot;</span>]] <span class="sc">-</span> est[[<span class="st">&quot;beta1&quot;</span>]])),</span>
-<span id="cb57-4"><a href></a>  <span class="at">sd_sample =</span> <span class="fu">sd</span>(stock<span class="sc">$</span>ret))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href></a>est <span class="ot">&lt;-</span> fit<span class="sc">$</span>coef</span>
+<span id="cb56-2"><a href></a><span class="fu">c</span>(<span class="at">persistence =</span> est[[<span class="st">&quot;alpha1&quot;</span>]] <span class="sc">+</span> est[[<span class="st">&quot;beta1&quot;</span>]],</span>
+<span id="cb56-3"><a href></a>  <span class="at">sd_long =</span> <span class="fu">sqrt</span>(est[[<span class="st">&quot;omega&quot;</span>]] <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> est[[<span class="st">&quot;alpha1&quot;</span>]] <span class="sc">-</span> est[[<span class="st">&quot;beta1&quot;</span>]])),</span>
+<span id="cb56-4"><a href></a>  <span class="at">sd_sample =</span> <span class="fu">sd</span>(stock<span class="sc">$</span>ret))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; persistence     sd_long   sd_sample 
 #&gt;   0.9560224   1.0399642   1.0300837</code></pre>
@@ -2954,10 +3006,10 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="推定したボラティリティ" class="slide level2">
 <h2>推定したボラティリティ</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href></a><span class="fu">ggplot</span>(stock <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">sigma =</span> fit<span class="sc">$</span>sigma), <span class="fu">aes</span>(time)) <span class="sc">+</span></span>
-<span id="cb59-2"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">abs</span>(ret)), <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb59-3"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> sigma), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb59-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;|log return| (grey) and sigma_t (red), %&quot;</span>, <span class="at">title =</span> market)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href></a><span class="fu">ggplot</span>(stock <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">sigma =</span> fit<span class="sc">$</span>sigma), <span class="fu">aes</span>(time)) <span class="sc">+</span></span>
+<span id="cb58-2"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">abs</span>(ret)), <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
+<span id="cb58-3"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> sigma), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb58-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;|log return| (grey) and sigma_t (red), %&quot;</span>, <span class="at">title =</span> market)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2979,8 +3031,8 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="診断標準化残差の2乗" class="slide level2">
 <h2>診断：標準化残差の2乗</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href></a>z_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>e <span class="sc">/</span> fit<span class="sc">$</span>sigma</span>
-<span id="cb60-2"><a href></a><span class="fu">plot_acf</span>(z_hat<span class="sc">^</span><span class="dv">2</span>, <span class="at">ylab =</span> <span class="st">&quot;Sample ACF of squared standardized residuals&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href></a>z_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>e <span class="sc">/</span> fit<span class="sc">$</span>sigma</span>
+<span id="cb59-2"><a href></a><span class="fu">plot_acf</span>(z_hat<span class="sc">^</span><span class="dv">2</span>, <span class="at">ylab =</span> <span class="st">&quot;Sample ACF of squared standardized residuals&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2988,9 +3040,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href></a><span class="fu">c</span>(<span class="at">ljung_box    =</span> <span class="fu">Box.test</span>(z_hat, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>, <span class="at">fitdf =</span> ar_order)<span class="sc">$</span>p.value,</span>
-<span id="cb61-2"><a href></a>  <span class="at">ljung_box_sq =</span> <span class="fu">Box.test</span>(z_hat<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)<span class="sc">$</span>p.value,</span>
-<span id="cb61-3"><a href></a>  <span class="at">arch_lm      =</span> <span class="fu">arch_lm</span>(z_hat)[[<span class="st">&quot;p_value&quot;</span>]])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href></a><span class="fu">c</span>(<span class="at">ljung_box    =</span> <span class="fu">Box.test</span>(z_hat, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>, <span class="at">fitdf =</span> ar_order)<span class="sc">$</span>p.value,</span>
+<span id="cb60-2"><a href></a>  <span class="at">ljung_box_sq =</span> <span class="fu">Box.test</span>(z_hat<span class="sc">^</span><span class="dv">2</span>, <span class="at">lag =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)<span class="sc">$</span>p.value,</span>
+<span id="cb60-3"><a href></a>  <span class="at">arch_lm      =</span> <span class="fu">arch_lm</span>(z_hat)[[<span class="st">&quot;p_value&quot;</span>]])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;    ljung_box ljung_box_sq      arch_lm 
 #&gt;    0.9764349    0.9998978    0.9875284</code></pre>
@@ -3008,19 +3060,19 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="標準化残差の分布" class="slide level2">
 <h2>標準化残差の分布</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href></a><span class="fu">c</span>(<span class="at">kurtosis_return =</span> <span class="fu">kurtosis</span>(stock<span class="sc">$</span>ret), <span class="at">kurtosis_z_hat =</span> <span class="fu">kurtosis</span>(z_hat))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href></a><span class="fu">c</span>(<span class="at">kurtosis_return =</span> <span class="fu">kurtosis</span>(stock<span class="sc">$</span>ret), <span class="at">kurtosis_z_hat =</span> <span class="fu">kurtosis</span>(z_hat))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; kurtosis_return  kurtosis_z_hat 
 #&gt;        9.279689       15.953028</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href></a><span class="fu">range</span>(z_hat)                 <span class="co"># 標準化残差の最小と最大</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href></a><span class="fu">range</span>(z_hat)                 <span class="co"># 標準化残差の最小と最大</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] -12.338776   4.421415</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">z_hat =</span> z_hat), <span class="fu">aes</span>(<span class="at">sample =</span> z_hat)) <span class="sc">+</span></span>
-<span id="cb67-2"><a href></a>  <span class="fu">stat_qq</span>(<span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb67-3"><a href></a>  <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb67-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Normal quantile&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Standardized residual&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">z_hat =</span> z_hat), <span class="fu">aes</span>(<span class="at">sample =</span> z_hat)) <span class="sc">+</span></span>
+<span id="cb66-2"><a href></a>  <span class="fu">stat_qq</span>(<span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb66-3"><a href></a>  <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb66-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Normal quantile&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Standardized residual&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -3050,9 +3102,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="つのモデルをaicで比べる" class="slide level2">
 <h2>4つのモデルをAICで比べる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href></a>models <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">ar =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">dist =</span> <span class="fu">c</span>(<span class="st">&quot;norm&quot;</span>, <span class="st">&quot;std&quot;</span>), <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb68-2"><a href></a>models<span class="sc">$</span>aic <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="cf">function</span>(i) <span class="fu">fit_garch</span>(stock<span class="sc">$</span>ret, models<span class="sc">$</span>ar[i], models<span class="sc">$</span>dist[i])<span class="sc">$</span>aic)</span>
-<span id="cb68-3"><a href></a>models</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href></a>models <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">ar =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">dist =</span> <span class="fu">c</span>(<span class="st">&quot;norm&quot;</span>, <span class="st">&quot;std&quot;</span>), <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb67-2"><a href></a>models<span class="sc">$</span>aic <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="cf">function</span>(i) <span class="fu">fit_garch</span>(stock<span class="sc">$</span>ret, models<span class="sc">$</span>ar[i], models<span class="sc">$</span>dist[i])<span class="sc">$</span>aic)</span>
+<span id="cb67-3"><a href></a>models</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   ar dist      aic
 #&gt; 1  0 norm 5197.593
@@ -3070,9 +3122,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="分散の予測を評価する-1" class="slide level2">
 <h2>分散の予測を評価する</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href></a>fc <span class="ot">&lt;-</span> <span class="fu">forecast_var</span>(stock<span class="sc">$</span>ret, <span class="at">n_train =</span> n <span class="sc">-</span> h, <span class="at">ar =</span> ar_order, <span class="at">dist =</span> dist)</span>
-<span id="cb70-2"><a href></a>acc <span class="ot">&lt;-</span> <span class="fu">score_var</span>(fc)</span>
-<span id="cb70-3"><a href></a>acc</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href></a>fc <span class="ot">&lt;-</span> <span class="fu">forecast_var</span>(stock<span class="sc">$</span>ret, <span class="at">n_train =</span> n <span class="sc">-</span> h, <span class="at">ar =</span> ar_order, <span class="at">dist =</span> dist)</span>
+<span id="cb69-2"><a href></a>acc <span class="ot">&lt;-</span> <span class="fu">score_var</span>(fc)</span>
+<span id="cb69-3"><a href></a>acc</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   method     RMSE coverage
 #&gt; 1   mean 3.937289    0.808
@@ -3085,11 +3137,11 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="予測区間の幅" class="slide level2">
 <h2>予測区間の幅</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href></a><span class="fu">ggplot</span>(fc <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">time =</span> stock<span class="sc">$</span>time[t]), <span class="fu">aes</span>(time)) <span class="sc">+</span></span>
-<span id="cb72-2"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">abs</span>(e)), <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb72-3"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(mean), <span class="at">colour =</span> <span class="st">&quot;mean&quot;</span>)) <span class="sc">+</span></span>
-<span id="cb72-4"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(garch), <span class="at">colour =</span> <span class="st">&quot;garch&quot;</span>)) <span class="sc">+</span></span>
-<span id="cb72-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;|residual| (grey) and 95% interval half-width, %&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Method&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href></a><span class="fu">ggplot</span>(fc <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">time =</span> stock<span class="sc">$</span>time[t]), <span class="fu">aes</span>(time)) <span class="sc">+</span></span>
+<span id="cb71-2"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">abs</span>(e)), <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
+<span id="cb71-3"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(mean), <span class="at">colour =</span> <span class="st">&quot;mean&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb71-4"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(garch), <span class="at">colour =</span> <span class="st">&quot;garch&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb71-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;|residual| (grey) and 95% interval half-width, %&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Method&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -3120,23 +3172,23 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad \nu &gt; 2
 <section id="時系列交差検証" class="slide level2 fit-90">
 <h2>時系列交差検証</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href></a>fc_cv <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">1</span>, <span class="cf">function</span>(k) {</span>
-<span id="cb73-2"><a href></a>  x <span class="ot">&lt;-</span> stock<span class="sc">$</span>ret[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> h)]              <span class="co"># k = 1 が、B-8と同じ分け方</span></span>
-<span id="cb73-3"><a href></a>  <span class="fu">cbind</span>(<span class="at">fold =</span> <span class="dv">4</span> <span class="sc">-</span> k, <span class="fu">forecast_var</span>(x, <span class="at">n_train =</span> <span class="fu">length</span>(x) <span class="sc">-</span> h, <span class="at">ar =</span> ar_order, <span class="at">dist =</span> dist))</span>
-<span id="cb73-4"><a href></a>}))</span>
-<span id="cb73-5"><a href></a>acc_cv <span class="ot">&lt;-</span> <span class="fu">score_var</span>(fc_cv)</span>
-<span id="cb73-6"><a href></a>acc_cv</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href></a>fc_cv <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">1</span>, <span class="cf">function</span>(k) {</span>
+<span id="cb72-2"><a href></a>  x <span class="ot">&lt;-</span> stock<span class="sc">$</span>ret[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> h)]              <span class="co"># k = 1 が、B-8と同じ分け方</span></span>
+<span id="cb72-3"><a href></a>  <span class="fu">cbind</span>(<span class="at">fold =</span> <span class="dv">4</span> <span class="sc">-</span> k, <span class="fu">forecast_var</span>(x, <span class="at">n_train =</span> <span class="fu">length</span>(x) <span class="sc">-</span> h, <span class="at">ar =</span> ar_order, <span class="at">dist =</span> dist))</span>
+<span id="cb72-4"><a href></a>}))</span>
+<span id="cb72-5"><a href></a>acc_cv <span class="ot">&lt;-</span> <span class="fu">score_var</span>(fc_cv)</span>
+<span id="cb72-6"><a href></a>acc_cv</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   method     RMSE  coverage
 #&gt; 1   mean 2.626086 0.8920000
 #&gt; 2  naive 3.248924 0.6920000
 #&gt; 3  garch 2.485748 0.9253333</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href></a><span class="co"># 回ごとの、区間に入った割合</span></span>
-<span id="cb75-2"><a href></a>fc_cv <span class="sc">|&gt;</span></span>
-<span id="cb75-3"><a href></a>  <span class="fu">group_by</span>(fold) <span class="sc">|&gt;</span></span>
-<span id="cb75-4"><a href></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e) <span class="sc">&lt;=</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(mean)),</span>
-<span id="cb75-5"><a href></a>            <span class="at">garch =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e) <span class="sc">&lt;=</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(garch)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href></a><span class="co"># 回ごとの、区間に入った割合</span></span>
+<span id="cb74-2"><a href></a>fc_cv <span class="sc">|&gt;</span></span>
+<span id="cb74-3"><a href></a>  <span class="fu">group_by</span>(fold) <span class="sc">|&gt;</span></span>
+<span id="cb74-4"><a href></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e) <span class="sc">&lt;=</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(mean)),</span>
+<span id="cb74-5"><a href></a>            <span class="at">garch =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(e) <span class="sc">&lt;=</span> q <span class="sc">*</span> <span class="fu">sqrt</span>(garch)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; # A tibble: 3 × 3
 #&gt;    fold  mean garch

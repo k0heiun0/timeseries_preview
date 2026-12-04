@@ -1170,16 +1170,21 @@ margin-right: 0; }
 <td>ノートブックの最初のセルを実行する</td>
 </tr>
 <tr class="even">
-<td>5〜60分</td>
+<td>5〜50分</td>
 <td>理論</td>
-<td>聞く。合間に、完成したセルを実行する</td>
+<td>聞く。図と結果で進める</td>
 </tr>
 <tr class="odd">
-<td>60〜85分</td>
-<td>実データ解析</td>
-<td>セルを実行して結果を読む。設定を変えて回し直す</td>
+<td>50〜60分</td>
+<td>ノートブックで確かめる</td>
+<td>A節のセルを実行し、理論の部と同じ結果が出ることを見る</td>
 </tr>
 <tr class="even">
+<td>60〜85分</td>
+<td>実データ解析</td>
+<td>B節のセルを実行して結果を読む。設定を変えて回し直す</td>
+</tr>
+<tr class="odd">
 <td>85〜90分</td>
 <td>まとめ</td>
 <td>—</td>
@@ -1190,19 +1195,8 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2 fit-90">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルを実行する。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
-<span id="cb1-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-3"><a href></a></span>
-<span id="cb1-4"><a href></a><span class="fu">options</span>(</span>
-<span id="cb1-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
-<span id="cb1-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
-<span id="cb1-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
-<span id="cb1-8"><a href></a>)</span>
-<span id="cb1-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;fable&quot;</span>, <span class="st">&quot;feasts&quot;</span>))</span>
-<span id="cb1-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>ノートブックを開き、0節のセルだけを実行する。インストールに時間がかかるので、最初に始めておく。</p>
+<p>ほかのセルは、理論の部のあとで実行する。コードも、そこでまとめて見る。</p>
 </section>
 <section id="このセルがしていること" class="slide level2">
 <h2>このセルがしていること</h2>
@@ -1211,7 +1205,7 @@ margin-right: 0; }
 <li>パッケージを取ってくる場所と日付を固定する（全員が同じ版を使うため）</li>
 <li>今日使う3つのパッケージを入れる</li>
 </ul>
-<p>インストールが終わるまで、次のセルは動かない。待つあいだに話を進める。</p>
+<p>インストールが終わるのを待つあいだに、理論の話を進める。</p>
 <div class="credit">
 <p>TODO(要確認)：この回のノートブックは、Colabでまだ実行していない。インストールにかかる時間を、Colabで確かめて書く。</p>
 </div>
@@ -1298,47 +1292,15 @@ x_t - \mu = \phi_1 (x_{t-1} - \mu) + \dots + w_t + \dots
 </ul>
 <p>従属性は、すべて式が引き受ける。式で説明したあとに残るものだけが、でたらめである。</p>
 </section>
-<section id="今日の4つの例" class="slide level2 to-notebook">
+<section id="今日の4つの例" class="slide level2">
 <h2>今日の4つの例</h2>
-<p>ノートブックのA-1へ。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href></a>models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb2-2"><a href></a>  <span class="st">&quot;1 AR(1)&quot;</span>     <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.7</span>,          <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>)),   <span class="co"># x_t = 0.7 x_{t-1} + w_t</span></span>
-<span id="cb2-3"><a href></a>  <span class="st">&quot;2 MA(1)&quot;</span>     <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),   <span class="at">ma =</span> <span class="fl">0.7</span>),          <span class="co"># x_t = w_t + 0.7 w_{t-1}</span></span>
-<span id="cb2-4"><a href></a>  <span class="st">&quot;3 AR(2)&quot;</span>     <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>), <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>)),   <span class="co"># x_t = x_{t-1} - 0.5 x_{t-2} + w_t</span></span>
-<span id="cb2-5"><a href></a>  <span class="st">&quot;4 ARMA(1,1)&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.7</span>,          <span class="at">ma =</span> <span class="fl">0.5</span>)           <span class="co"># x_t = 0.7 x_{t-1} + w_t + 0.5 w_{t-1}</span></span>
-<span id="cb2-6"><a href></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>ar</code>が <span class="math inline">\phi</span>、<code>ma</code>が <span class="math inline">\theta</span>。</p>
-</section>
-<section id="ショックの残り方を計算する" class="slide level2 to-notebook">
-<h2>ショックの残り方を計算する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href></a>shock <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(models), <span class="cf">function</span>(m)</span>
-<span id="cb3-2"><a href></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> m, <span class="at">j =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">15</span>,</span>
-<span id="cb3-3"><a href></a>             <span class="at">psi =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">ARMAtoMA</span>(models[[m]]<span class="sc">$</span>ar, models[[m]]<span class="sc">$</span>ma, <span class="at">lag.max =</span> <span class="dv">15</span>)))))</span>
-<span id="cb3-4"><a href></a><span class="fu">ggplot</span>(shock, <span class="fu">aes</span>(j, psi)) <span class="sc">+</span></span>
-<span id="cb3-5"><a href></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb3-6"><a href></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
-<span id="cb3-7"><a href></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb3-8"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
-<span id="cb3-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Steps after the shock j&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Effect of one shock (psi_j)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>ARMAtoMA()</code>が、ショックの残り方 <span class="math inline">\psi_1, \psi_2, \dots</span> を計算する。最初の図は、このセルの出力である。</p>
-</section>
-<section id="つのモデルから系列を作る" class="slide level2">
-<h2>4つのモデルから、系列を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
-<span id="cb4-2"><a href></a>n <span class="ot">&lt;-</span> <span class="dv">300</span></span>
-<span id="cb4-3"><a href></a>sim <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(models), <span class="cf">function</span>(m)</span>
-<span id="cb4-4"><a href></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> m, <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n, <span class="at">x =</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(models[[m]], <span class="at">n =</span> n)))))</span>
-<span id="cb4-5"><a href></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
-<span id="cb4-6"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb4-7"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>) <span class="sc">+</span></span>
-<span id="cb4-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>arima.sim()</code>が、ARMAモデルから系列を作る。</p>
+<ul>
+<li>AR(1)：<span class="math inline">x_t = 0.7\,x_{t-1} + w_t</span></li>
+<li>MA(1)：<span class="math inline">x_t = w_t + 0.7\,w_{t-1}</span></li>
+<li>AR(2)：<span class="math inline">x_t = x_{t-1} - 0.5\,x_{t-2} + w_t</span></li>
+<li>ARMA(1,1)：<span class="math inline">x_t = 0.7\,x_{t-1} + w_t + 0.5\,w_{t-1}</span></li>
+</ul>
+<p>最初の図のショックの残り方は、この4つの式から計算した。</p>
 </section>
 <section id="本の系列" class="slide level2">
 <h2>4本の系列</h2>
@@ -1351,6 +1313,7 @@ x_t - \mu = \phi_1 (x_{t-1} - \mu) + \dots + w_t + \dots
 </div>
 </div>
 </div>
+<p>4つのモデルから、長さ300の系列を1本ずつ作った。</p>
 </section>
 <section id="系列の図では見分けにくい" class="slide level2">
 <h2>系列の図では、見分けにくい</h2>
@@ -1429,44 +1392,6 @@ x_{t-2} &amp;= \textcolor{0066cc}{w_{t-2}} + \theta\,w_{t-3}
 </ul>
 <div class="credit">
 <p>導出は、読み物の「AR(p)のACF」の項。周期をもつ系列は、第7回（スペクトル密度）で、周波数の側から見直す。</p>
-</div>
-</section>
-<section id="関数標本と理論を並べる" class="slide level2 fit-80">
-<h2>関数：標本と理論を並べる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href></a><span class="co"># 標本ACFと理論ACFを、ラグごとに並べた表にする（type = &quot;pacf&quot; なら偏自己相関）</span></span>
-<span id="cb5-2"><a href></a>acf_compare <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">ar =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="at">lag_max =</span> <span class="dv">20</span>, <span class="at">type =</span> <span class="st">&quot;acf&quot;</span>) {</span>
-<span id="cb5-3"><a href></a>  white <span class="ot">&lt;-</span> <span class="fu">length</span>(ar) <span class="sc">+</span> <span class="fu">length</span>(ma) <span class="sc">==</span> <span class="dv">0</span>     <span class="co"># 係数が1つもなければ、ホワイトノイズ（理論値はすべて0）</span></span>
-<span id="cb5-4"><a href></a>  <span class="cf">if</span> (type <span class="sc">==</span> <span class="st">&quot;acf&quot;</span>) {</span>
-<span id="cb5-5"><a href></a>    sample_value <span class="ot">&lt;-</span> <span class="fu">acf</span>(x, <span class="at">lag.max =</span> lag_max, <span class="at">plot =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>acf[<span class="sc">-</span><span class="dv">1</span>]</span>
-<span id="cb5-6"><a href></a>    theory_value <span class="ot">&lt;-</span> <span class="cf">if</span> (white) <span class="fu">rep</span>(<span class="dv">0</span>, lag_max) <span class="cf">else</span> <span class="fu">ARMAacf</span>(ar, ma, <span class="at">lag.max =</span> lag_max)[<span class="sc">-</span><span class="dv">1</span>]</span>
-<span id="cb5-7"><a href></a>  } <span class="cf">else</span> {</span>
-<span id="cb5-8"><a href></a>    sample_value <span class="ot">&lt;-</span> <span class="fu">pacf</span>(x, <span class="at">lag.max =</span> lag_max, <span class="at">plot =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>acf[, <span class="dv">1</span>, <span class="dv">1</span>]</span>
-<span id="cb5-9"><a href></a>    theory_value <span class="ot">&lt;-</span> <span class="cf">if</span> (white) <span class="fu">rep</span>(<span class="dv">0</span>, lag_max) <span class="cf">else</span> <span class="fu">ARMAacf</span>(ar, ma, <span class="at">lag.max =</span> lag_max, <span class="at">pacf =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-10"><a href></a>  }</span>
-<span id="cb5-11"><a href></a>  <span class="fu">data.frame</span>(<span class="at">lag =</span> <span class="dv">1</span><span class="sc">:</span>lag_max, <span class="at">sample =</span> <span class="fu">as.numeric</span>(sample_value),</span>
-<span id="cb5-12"><a href></a>             <span class="at">theory =</span> <span class="fu">as.numeric</span>(theory_value), <span class="at">n =</span> <span class="fu">length</span>(x))</span>
-<span id="cb5-13"><a href></a>}</span>
-<span id="cb5-14"><a href></a><span class="co"># 図にする（棒：標本、赤い点：理論、青い破線：±1.96/√n）</span></span>
-<span id="cb5-15"><a href></a>plot_compare <span class="ot">&lt;-</span> <span class="cf">function</span>(d, <span class="at">y_lab =</span> <span class="st">&quot;ACF (bar: sample, red: theory)&quot;</span>) {</span>
-<span id="cb5-16"><a href></a>  <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(lag)) <span class="sc">+</span></span>
-<span id="cb5-17"><a href></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb5-18"><a href></a>    <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y =</span> sample), <span class="at">width =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
-<span id="cb5-19"><a href></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> theory), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="fl">1.8</span>) <span class="sc">+</span></span>
-<span id="cb5-20"><a href></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fl">1.96</span> <span class="sc">/</span> <span class="fu">sqrt</span>(d<span class="sc">$</span>n[<span class="dv">1</span>]), <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb5-21"><a href></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (step)&quot;</span>, <span class="at">y =</span> y_lab)</span>
-<span id="cb5-22"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>ARMAacf()</code>が、係数から理論ACFを計算する。</p>
-</section>
-<section id="重ねる" class="slide level2 to-notebook">
-<h2>重ねる</h2>
-<p>ノートブックのA-2へ。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href></a>cmp_acf <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(models), <span class="cf">function</span>(m)</span>
-<span id="cb6-2"><a href></a>  <span class="fu">cbind</span>(<span class="at">model =</span> m, <span class="fu">acf_compare</span>(sim<span class="sc">$</span>x[sim<span class="sc">$</span>model <span class="sc">==</span> m], models[[m]]<span class="sc">$</span>ar, models[[m]]<span class="sc">$</span>ma))))</span>
-<span id="cb6-3"><a href></a><span class="fu">plot_compare</span>(cmp_acf) <span class="sc">+</span></span>
-<span id="cb6-4"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="pacfでも重ねる" class="slide level2">
@@ -1552,26 +1477,7 @@ x_{t-2} &amp;= \textcolor{0066cc}{w_{t-2}} + \theta\,w_{t-3}
 <li>下の段（PACF）が切れていれば、AR</li>
 <li>切れたラグが、次数</li>
 </ul>
-<p>1つずつ決めてから、ノートブックのA-2の最後のセルを実行する。</p>
-</section>
-<section id="答えのセル" class="slide level2 fit-80">
-<h2>答えのセル</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
-<span id="cb7-2"><a href></a>mystery <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb7-3"><a href></a>  <span class="st">&quot;A&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),  <span class="at">ma =</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">0.5</span>)),   <span class="co"># MA(2)</span></span>
-<span id="cb7-4"><a href></a>  <span class="st">&quot;B&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="sc">-</span><span class="fl">0.7</span>,        <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>)),    <span class="co"># AR(1)、係数が負</span></span>
-<span id="cb7-5"><a href></a>  <span class="st">&quot;C&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.4</span>), <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>))     <span class="co"># AR(2)</span></span>
-<span id="cb7-6"><a href></a>)</span>
-<span id="cb7-7"><a href></a>quiz <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(mystery), <span class="cf">function</span>(m) {</span>
-<span id="cb7-8"><a href></a>  x <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(mystery[[m]], <span class="at">n =</span> <span class="dv">500</span>))</span>
-<span id="cb7-9"><a href></a>  <span class="fu">rbind</span>(<span class="fu">cbind</span>(<span class="at">series =</span> m, <span class="at">type =</span> <span class="st">&quot;ACF&quot;</span>,  <span class="fu">acf_compare</span>(x, mystery[[m]]<span class="sc">$</span>ar, mystery[[m]]<span class="sc">$</span>ma, <span class="dv">12</span>)),</span>
-<span id="cb7-10"><a href></a>        <span class="fu">cbind</span>(<span class="at">series =</span> m, <span class="at">type =</span> <span class="st">&quot;PACF&quot;</span>, <span class="fu">acf_compare</span>(x, mystery[[m]]<span class="sc">$</span>ar, mystery[[m]]<span class="sc">$</span>ma, <span class="dv">12</span>, <span class="at">type =</span> <span class="st">&quot;pacf&quot;</span>)))</span>
-<span id="cb7-11"><a href></a>}))</span>
-<span id="cb7-12"><a href></a><span class="fu">plot_compare</span>(quiz, <span class="st">&quot;ACF / PACF (bar: sample, red: theory)&quot;</span>) <span class="sc">+</span></span>
-<span id="cb7-13"><a href></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2</span>, <span class="dv">12</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb7-14"><a href></a>  <span class="fu">facet_grid</span>(type <span class="sc">~</span> series)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>1つずつ決めてから、答えを見る。</p>
 </section>
 <section id="答え" class="slide level2">
 <h2>答え</h2>
@@ -1620,21 +1526,6 @@ x_{t-2} &amp;= \textcolor{0066cc}{w_{t-2}} + \theta\,w_{t-3}
 <li><span class="math inline">\phi = 1.02</span>：縦軸の目盛りに注意。値がどこまでも大きくなる</li>
 </ul>
 <p>式は同じ形なのに、係数によって、まったく違う系列になる。</p>
-</section>
-<section id="同じノイズで4本を作る" class="slide level2 to-notebook">
-<h2>同じノイズで、4本を作る</h2>
-<p>ノートブックのA-3へ。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb8-2"><a href></a>w <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>)</span>
-<span id="cb8-3"><a href></a>paths <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="dv">1</span>, <span class="fl">1.02</span>), <span class="cf">function</span>(phi)</span>
-<span id="cb8-4"><a href></a>  <span class="fu">data.frame</span>(<span class="at">phi =</span> <span class="fu">sprintf</span>(<span class="st">&quot;phi = %.2f&quot;</span>, phi), <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">200</span>,</span>
-<span id="cb8-5"><a href></a>             <span class="at">x =</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">filter</span>(w, phi, <span class="at">method =</span> <span class="st">&quot;recursive&quot;</span>)))))</span>
-<span id="cb8-6"><a href></a><span class="fu">ggplot</span>(paths, <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
-<span id="cb8-7"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb8-8"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>phi, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>) <span class="sc">+</span></span>
-<span id="cb8-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </section>
 <section id="ショックの残り方で考える" class="slide level2">
 <h2>ショックの残り方で考える</h2>
@@ -1697,7 +1588,7 @@ x_t = \underbrace{w_t}_{\text{今のショック}} + \underbrace{\psi_1 w_{t-1}}
 </div>
 </div>
 </div>
-<p>灰色の三角形の中が、定常になる係数の組。点は、ノートブックで試す4組である。</p>
+<p>灰色の三角形の中が、定常になる係数の組。点は、このあと確かめる4組である。</p>
 </section>
 <section id="三角形を読む" class="slide level2">
 <h2>三角形を読む</h2>
@@ -1707,31 +1598,6 @@ x_t = \underbrace{w_t}_{\text{今のショック}} + \underbrace{\psi_1 w_{t-1}}
 <li>今日のAR(2)（<span class="math inline">\phi_1 = 1</span>、<span class="math inline">\phi_2 = -0.5</span>）は、三角形の中で、破線より下にある</li>
 </ul>
 <p>AR(1)の「<span class="math inline">|\phi| &lt; 1</span>」が、AR(2)ではこの三角形になる。</p>
-</section>
-<section id="根の絶対値を出す関数" class="slide level2">
-<h2>根の絶対値を出す関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a><span class="co"># AR多項式 1 - phi_1 z - ... - phi_p z^p の根の絶対値（すべて1より大きければ、定常）</span></span>
-<span id="cb9-2"><a href></a>ar_roots <span class="ot">&lt;-</span> <span class="cf">function</span>(ar) <span class="fu">Mod</span>(<span class="fu">polyroot</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span>ar)))</span>
-<span id="cb9-3"><a href></a><span class="co"># MA多項式 1 + theta_1 z + ... + theta_q z^q の根の絶対値（すべて1より大きければ、反転可能）</span></span>
-<span id="cb9-4"><a href></a>ma_roots <span class="ot">&lt;-</span> <span class="cf">function</span>(ma) <span class="fu">Mod</span>(<span class="fu">polyroot</span>(<span class="fu">c</span>(<span class="dv">1</span>, ma)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>polyroot()</code>が方程式の根を求め、<code>Mod()</code>が絶対値をとる。</p>
-</section>
-<section id="組を確かめる" class="slide level2 to-notebook">
-<h2>4組を確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb10-2"><a href></a>w <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>)</span>
-<span id="cb10-3"><a href></a>cand2 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>), <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.4</span>), <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">0.5</span>), <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">1.05</span>))</span>
-<span id="cb10-4"><a href></a><span class="fu">data.frame</span>(</span>
-<span id="cb10-5"><a href></a>  <span class="at">phi1 =</span> <span class="fu">sapply</span>(cand2, <span class="st">`</span><span class="at">[</span><span class="st">`</span>, <span class="dv">1</span>),</span>
-<span id="cb10-6"><a href></a>  <span class="at">phi2 =</span> <span class="fu">sapply</span>(cand2, <span class="st">`</span><span class="at">[</span><span class="st">`</span>, <span class="dv">2</span>),</span>
-<span id="cb10-7"><a href></a>  <span class="at">min_root =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(cand2, <span class="cf">function</span>(a) <span class="fu">min</span>(<span class="fu">ar_roots</span>(a))), <span class="dv">3</span>),          <span class="co"># 根の絶対値の小さいほう</span></span>
-<span id="cb10-8"><a href></a>  <span class="at">stationary =</span> <span class="fu">sapply</span>(cand2, <span class="cf">function</span>(a) <span class="fu">all</span>(<span class="fu">ar_roots</span>(a) <span class="sc">&gt;</span> <span class="dv">1</span>)),</span>
-<span id="cb10-9"><a href></a>  <span class="at">max_abs_x =</span> <span class="fu">signif</span>(<span class="fu">sapply</span>(cand2, <span class="cf">function</span>(a) <span class="fu">max</span>(<span class="fu">abs</span>(stats<span class="sc">::</span><span class="fu">filter</span>(w, a, <span class="at">method =</span> <span class="st">&quot;recursive&quot;</span>)))), <span class="dv">3</span>)</span>
-<span id="cb10-10"><a href></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </section>
 <section id="結果" class="slide level2">
 <h2>結果</h2>
@@ -1784,17 +1650,6 @@ x_t = \underbrace{w_t}_{\text{今のショック}} + \underbrace{\psi_1 w_{t-1}}
 <li>ノイズの分散を合わせれば、系列の分散も同じになる</li>
 </ul>
 </section>
-<section id="つを比べる" class="slide level2 to-notebook">
-<h2>2つを比べる</h2>
-<p>ノートブックのA-4へ。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>twins <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb12-2"><a href></a>  <span class="fu">c</span>(<span class="dv">1</span><span class="sc">^</span><span class="dv">2</span>   <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.5</span><span class="sc">^</span><span class="dv">2</span>), <span class="fu">ARMAacf</span>(<span class="at">ma =</span> <span class="fl">0.5</span>, <span class="at">lag.max =</span> <span class="dv">3</span>)[<span class="sc">-</span><span class="dv">1</span>]),   <span class="co"># theta = 0.5、ノイズの標準偏差1</span></span>
-<span id="cb12-3"><a href></a>  <span class="fu">c</span>(<span class="fl">0.5</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span><span class="sc">^</span><span class="dv">2</span>),   <span class="fu">ARMAacf</span>(<span class="at">ma =</span> <span class="dv">2</span>,   <span class="at">lag.max =</span> <span class="dv">3</span>)[<span class="sc">-</span><span class="dv">1</span>]))   <span class="co"># theta = 2、ノイズの標準偏差0.5</span></span>
-<span id="cb12-4"><a href></a><span class="fu">dimnames</span>(twins) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">&quot;theta = 0.5&quot;</span>, <span class="st">&quot;theta = 2&quot;</span>), <span class="fu">c</span>(<span class="st">&quot;variance&quot;</span>, <span class="st">&quot;rho(1)&quot;</span>, <span class="st">&quot;rho(2)&quot;</span>, <span class="st">&quot;rho(3)&quot;</span>))</span>
-<span id="cb12-5"><a href></a>twins</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
 <section id="比べた結果" class="slide level2">
 <h2>比べた結果</h2>
 <div class="cell" data-layout-align="center">
@@ -1826,21 +1681,6 @@ w_t = x_t - \theta\,w_{t-1}
 <li><span class="math inline">w_0</span> は分からないので、仮に0とする</li>
 </ul>
 <p>仮に決めたことによる誤差が、そのあとどうなるかを見る。</p>
-</section>
-<section id="復元する関数" class="slide level2">
-<h2>復元する関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="co"># MA(1)のノイズを、観測した値から順に復元する（w_0 = 0 から始める）</span></span>
-<span id="cb14-2"><a href></a>recover_noise <span class="ot">&lt;-</span> <span class="cf">function</span>(x, theta) {</span>
-<span id="cb14-3"><a href></a>  w_hat <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(x))</span>
-<span id="cb14-4"><a href></a>  prev <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb14-5"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq_along</span>(x)) {</span>
-<span id="cb14-6"><a href></a>    w_hat[t] <span class="ot">&lt;-</span> x[t] <span class="sc">-</span> theta <span class="sc">*</span> prev</span>
-<span id="cb14-7"><a href></a>    prev <span class="ot">&lt;-</span> w_hat[t]</span>
-<span id="cb14-8"><a href></a>  }</span>
-<span id="cb14-9"><a href></a>  w_hat</span>
-<span id="cb14-10"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </section>
 <section id="復元の誤差" class="slide level2">
 <h2>復元の誤差</h2>
@@ -1924,31 +1764,7 @@ x_t = \underbrace{\pi_1 x_{t-1} + \pi_2 x_{t-2} + \cdots}_{\text{過去の値か
 </tr>
 </tbody>
 </table>
-<p>予測には、両方が要る。過去の値からノイズを復元し、そのノイズが先にどう残るかを計算する。</p>
-</section>
-<section id="復元を確かめる" class="slide level2 to-notebook fit-90">
-<h2>復元を確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb15-2"><a href></a>m <span class="ot">&lt;-</span> <span class="dv">40</span></span>
-<span id="cb15-3"><a href></a>w1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(m <span class="sc">+</span> <span class="dv">1</span>)                <span class="co"># theta = 0.5 のノイズ（標準偏差1）</span></span>
-<span id="cb15-4"><a href></a>x1 <span class="ot">&lt;-</span> w1[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> w1[<span class="sc">-</span>(m <span class="sc">+</span> <span class="dv">1</span>)]</span>
-<span id="cb15-5"><a href></a>w2 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(m <span class="sc">+</span> <span class="dv">1</span>, <span class="at">sd =</span> <span class="fl">0.5</span>)      <span class="co"># theta = 2 のノイズ（標準偏差0.5）</span></span>
-<span id="cb15-6"><a href></a>x2 <span class="ot">&lt;-</span> w2[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> w2[<span class="sc">-</span>(m <span class="sc">+</span> <span class="dv">1</span>)]</span>
-<span id="cb15-7"><a href></a>err <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb15-8"><a href></a>  <span class="fu">data.frame</span>(<span class="at">theta =</span> <span class="st">&quot;theta = 0.5&quot;</span>, <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>m, <span class="at">error =</span> <span class="fu">abs</span>(<span class="fu">recover_noise</span>(x1, <span class="fl">0.5</span>) <span class="sc">-</span> w1[<span class="sc">-</span><span class="dv">1</span>])),</span>
-<span id="cb15-9"><a href></a>  <span class="fu">data.frame</span>(<span class="at">theta =</span> <span class="st">&quot;theta = 2&quot;</span>,   <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>m, <span class="at">error =</span> <span class="fu">abs</span>(<span class="fu">recover_noise</span>(x2, <span class="dv">2</span>)   <span class="sc">-</span> w2[<span class="sc">-</span><span class="dv">1</span>])))</span>
-<span id="cb15-10"><a href></a><span class="fu">ggplot</span>(err, <span class="fu">aes</span>(t, error)) <span class="sc">+</span></span>
-<span id="cb15-11"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb15-12"><a href></a>  <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
-<span id="cb15-13"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>theta) <span class="sc">+</span></span>
-<span id="cb15-14"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;|recovered noise - true noise| (log scale)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section></section>
-<section>
-<section id="係数を推定する" class="title-slide slide level1 center">
-<h1>係数を推定する</h1>
-
+<p>予測には、両方が要る。過去の値からノイズを復元し、そのノイズが先にどう残るかを計算する。 # 係数を推定する</p>
 </section>
 <section id="arモデルは回帰の形をしている" class="slide level2">
 <h2>ARモデルは、回帰の形をしている</h2>
@@ -1974,19 +1790,9 @@ x_t = \underbrace{\pi_1 x_{t-1} + \pi_2 x_{t-2} + \cdots}_{\text{過去の値か
 <li>AR(p)なら、<span class="math inline">x_{t-1}, \dots, x_{t-p}</span> を説明変数にした重回帰になる</li>
 </ul>
 </section>
-<section id="回帰で推定する" class="slide level2 to-notebook">
+<section id="回帰で推定する" class="slide level2">
 <h2>回帰で推定する</h2>
-<p>ノートブックのA-5へ。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a>ar1 <span class="ot">&lt;-</span> sim<span class="sc">$</span>x[sim<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;1 AR(1)&quot;</span>]</span>
-<span id="cb16-2"><a href></a>lagged <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> ar1[<span class="sc">-</span><span class="dv">1</span>], <span class="at">x_prev =</span> ar1[<span class="sc">-</span>n])    <span class="co"># x_t と x_{t-1} を横に並べる</span></span>
-<span id="cb16-3"><a href></a><span class="fu">coef</span>(<span class="fu">lm</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> x_prev, <span class="at">data =</span> lagged))</span>
-<span id="cb16-4"><a href></a><span class="fu">ggplot</span>(lagged, <span class="fu">aes</span>(x_prev, x)) <span class="sc">+</span></span>
-<span id="cb16-5"><a href></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb16-6"><a href></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">formula =</span> y <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb16-7"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;x_{t-1}&quot;</span>, <span class="at">y =</span> <span class="st">&quot;x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>推定値は0.738。本当の値は0.7である。</p>
+<p>最小二乗法で推定した値は0.738。本当の値は0.7である。</p>
 </section>
 <section id="maモデルでは説明変数が見えない" class="slide level2">
 <h2>MAモデルでは、説明変数が見えない</h2>
@@ -2021,20 +1827,6 @@ x_t = w_t + \theta\,w_{t-1}
 <li>復元したノイズは、1時点先の予測の誤差にあたる。ARのときと同じものを、最も小さくしている</li>
 </ul>
 </section>
-<section id="乗和を計算する" class="slide level2 to-notebook">
-<h2>2乗和を計算する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>ma1 <span class="ot">&lt;-</span> sim<span class="sc">$</span>x[sim<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;2 MA(1)&quot;</span>]</span>
-<span id="cb17-2"><a href></a>css <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">theta =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.95</span>, <span class="fl">0.95</span>, <span class="fl">0.01</span>))</span>
-<span id="cb17-3"><a href></a>css<span class="sc">$</span>ss <span class="ot">&lt;-</span> <span class="fu">sapply</span>(css<span class="sc">$</span>theta, <span class="cf">function</span>(th) <span class="fu">sum</span>(<span class="fu">recover_noise</span>(ma1, th)<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb17-4"><a href></a>css<span class="sc">$</span>theta[<span class="fu">which.min</span>(css<span class="sc">$</span>ss)]</span>
-<span id="cb17-5"><a href></a><span class="fu">ggplot</span>(css, <span class="fu">aes</span>(theta, ss)) <span class="sc">+</span></span>
-<span id="cb17-6"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb17-7"><a href></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.7</span>, <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb17-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;theta&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sum of squared recovered noise&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>recover_noise()</code>は、反転可能性の節で作った関数である。</p>
-</section>
 <section id="最尤法の考え方" class="slide level2">
 <h2>最尤法の考え方</h2>
 <ul>
@@ -2057,23 +1849,6 @@ x_t = w_t + \theta\,w_{t-1}
 <div class="credit">
 <p>AR(1)の尤度の導出と、最初の時点の扱い（この式との違い）は、読み物の「最尤法」の項。</p>
 </div>
-</section>
-<section id="fableで推定する" class="slide level2 to-notebook fit-80">
-<h2>fableで推定する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a>sim_ts <span class="ot">&lt;-</span> <span class="fu">as_tsibble</span>(sim, <span class="at">key =</span> model, <span class="at">index =</span> t)</span>
-<span id="cb18-2"><a href></a>fits <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb18-3"><a href></a>  sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;1 AR(1)&quot;</span>)     <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">arma =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>))),</span>
-<span id="cb18-4"><a href></a>  sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;2 MA(1)&quot;</span>)     <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">arma =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>))),</span>
-<span id="cb18-5"><a href></a>  sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;3 AR(2)&quot;</span>)     <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">arma =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>))),</span>
-<span id="cb18-6"><a href></a>  sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;4 ARMA(1,1)&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">arma =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)))</span>
-<span id="cb18-7"><a href></a>)</span>
-<span id="cb18-8"><a href></a>est <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(fits, <span class="cf">function</span>(f) <span class="fu">as.data.frame</span>(<span class="fu">tidy</span>(f))[, <span class="fu">c</span>(<span class="st">&quot;model&quot;</span>, <span class="st">&quot;term&quot;</span>, <span class="st">&quot;estimate&quot;</span>, <span class="st">&quot;std.error&quot;</span>)]))</span>
-<span id="cb18-9"><a href></a>est<span class="sc">$</span>true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">0.7</span>, <span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">0.7</span>, <span class="fl">0.5</span>)</span>
-<span id="cb18-10"><a href></a>est[, <span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(est[, <span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">3</span>)</span>
-<span id="cb18-11"><a href></a>est</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>pdq(p, 0, q)</code>の<code>p</code>がARの次数、<code>q</code>がMAの次数。まん中の0は、第4回で使う。<code>x ~ 0</code>は、平均を0とする指定である。</p>
 </section>
 <section id="推定の結果" class="slide level2">
 <h2>推定の結果</h2>
@@ -2178,24 +1953,6 @@ x_t = w_t + \theta\,w_{t-1}
 </div>
 <p>AICもBICも、<span class="math inline">p =</span> 2で最も小さい。</p>
 </section>
-<section id="当てはめて表にする" class="slide level2 to-notebook fit-90">
-<h2>当てはめて、表にする</h2>
-<p>ノートブックのA-6へ。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a>ar2_ts <span class="ot">&lt;-</span> sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;3 AR(2)&quot;</span>)</span>
-<span id="cb21-2"><a href></a>fits_p <span class="ot">&lt;-</span> ar2_ts <span class="sc">|&gt;</span></span>
-<span id="cb21-3"><a href></a>  <span class="fu">model</span>(<span class="at">p0 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
-<span id="cb21-4"><a href></a>        <span class="at">p1 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
-<span id="cb21-5"><a href></a>        <span class="at">p2 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
-<span id="cb21-6"><a href></a>        <span class="at">p3 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
-<span id="cb21-7"><a href></a>        <span class="at">p4 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
-<span id="cb21-8"><a href></a>        <span class="at">p5 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>)))</span>
-<span id="cb21-9"><a href></a>ic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">glance</span>(fits_p))[, <span class="fu">c</span>(<span class="st">&quot;.model&quot;</span>, <span class="st">&quot;sigma2&quot;</span>, <span class="st">&quot;log_lik&quot;</span>, <span class="st">&quot;AIC&quot;</span>, <span class="st">&quot;BIC&quot;</span>)]</span>
-<span id="cb21-10"><a href></a>ic<span class="sc">$</span>p <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span></span>
-<span id="cb21-11"><a href></a>ic<span class="sc">$</span>minus2loglik <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> ic<span class="sc">$</span>log_lik</span>
-<span id="cb21-12"><a href></a><span class="fu">round</span>(ic[, <span class="fu">c</span>(<span class="st">&quot;p&quot;</span>, <span class="st">&quot;sigma2&quot;</span>, <span class="st">&quot;minus2loglik&quot;</span>, <span class="st">&quot;AIC&quot;</span>, <span class="st">&quot;BIC&quot;</span>)], <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
 <section id="規準の表" class="slide level2">
 <h2>規準の表</h2>
 <div class="cell" data-layout-align="center">
@@ -2217,17 +1974,6 @@ x_t = w_t + \theta\,w_{t-1}
 </section>
 <section id="本ではたまたまかもしれない" class="slide level2">
 <h2>1本では、たまたまかもしれない</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb23-2"><a href></a>pick <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">200</span>, {</span>
-<span id="cb23-3"><a href></a>  x <span class="ot">&lt;-</span> <span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>)), <span class="at">n =</span> <span class="dv">100</span>)</span>
-<span id="cb23-4"><a href></a>  f <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>, <span class="cf">function</span>(p) <span class="fu">arima</span>(x, <span class="at">order =</span> <span class="fu">c</span>(p, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">include.mean =</span> <span class="cn">FALSE</span>, <span class="at">method =</span> <span class="st">&quot;ML&quot;</span>))</span>
-<span id="cb23-5"><a href></a>  <span class="fu">c</span>(<span class="at">AIC =</span> <span class="fu">which.min</span>(<span class="fu">sapply</span>(f, AIC)) <span class="sc">-</span> <span class="dv">1</span>, <span class="at">BIC =</span> <span class="fu">which.min</span>(<span class="fu">sapply</span>(f, BIC)) <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb23-6"><a href></a>})</span>
-<span id="cb23-7"><a href></a>picked <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">AIC =</span> <span class="fu">table</span>(<span class="fu">factor</span>(pick[<span class="st">&quot;AIC&quot;</span>, ], <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>)),</span>
-<span id="cb23-8"><a href></a>                <span class="at">BIC =</span> <span class="fu">table</span>(<span class="fu">factor</span>(pick[<span class="st">&quot;BIC&quot;</span>, ], <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>)))</span>
-<span id="cb23-9"><a href></a>picked</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <p>長さ100のAR(2)を200本作り、AICとBICが選んだ次数を数える。</p>
 </section>
 <section id="予想してください-1" class="slide level2">
@@ -2238,7 +1984,7 @@ x_t = w_t + \theta\,w_{t-1}
 <li>BICは、AICより多く当てるか、少なく当てるか</li>
 <li>外すときは、小さいほうに外すか、大きいほうに外すか</li>
 </ul>
-<p>予想を決めてから、ノートブックのセルを実行する。</p>
+<p>予想を決めてから、結果を見る。</p>
 </section>
 <section id="結果-1" class="slide level2">
 <h2>結果</h2>
@@ -2280,7 +2026,7 @@ x_t = w_t + \theta\,w_{t-1}
 </div>
 </div>
 </div>
-<p>平均が10のAR(1)（<span class="math inline">\phi = 0.8</span>）。黒が本当の値。最後の20個を隠して、3つの方法で予測した。</p>
+<p>平均が10のAR(1)（<span class="math inline">\phi = 0.8</span>）。黒が本当の値。最後の20個を隠して、3つの方法で予測した。評価のしかたは、第2回と同じである。</p>
 </section>
 <section id="図を読む-6" class="slide level2">
 <h2>図を読む</h2>
@@ -2313,26 +2059,6 @@ x_t = w_t + \theta\,w_{t-1}
 <li>AR(1)は、そのあいだのどこにいるかを、データから決める</li>
 </ul>
 <p>第2回の2つのベンチマークは、AR(1)の特別な場合だった。</p>
-</section>
-<section id="予測する-1" class="slide level2 to-notebook fit-90">
-<h2>予測する</h2>
-<p>ノートブックのA-7へ。</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb25-2"><a href></a>n_fc <span class="ot">&lt;-</span> <span class="dv">200</span></span>
-<span id="cb25-3"><a href></a>h <span class="ot">&lt;-</span> <span class="dv">20</span></span>
-<span id="cb25-4"><a href></a>sim_fc <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_fc, <span class="at">y =</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.8</span>), <span class="at">n =</span> n_fc)), <span class="at">index =</span> t)</span>
-<span id="cb25-5"><a href></a>train <span class="ot">&lt;-</span> sim_fc <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&lt;=</span> n_fc <span class="sc">-</span> h)</span>
-<span id="cb25-6"><a href></a>fit <span class="ot">&lt;-</span> train <span class="sc">|&gt;</span></span>
-<span id="cb25-7"><a href></a>  <span class="fu">model</span>(<span class="at">mean  =</span> <span class="fu">MEAN</span>(y),</span>
-<span id="cb25-8"><a href></a>        <span class="at">naive =</span> <span class="fu">NAIVE</span>(y),</span>
-<span id="cb25-9"><a href></a>        <span class="at">ar1   =</span> <span class="fu">ARIMA</span>(y <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>)))</span>
-<span id="cb25-10"><a href></a>fc <span class="ot">&lt;-</span> fit <span class="sc">|&gt;</span> <span class="fu">forecast</span>(<span class="at">h =</span> h)</span>
-<span id="cb25-11"><a href></a><span class="fu">autoplot</span>(fc, sim_fc <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&gt;</span> n_fc <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> h), <span class="at">level =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb25-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value y_t&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Method&quot;</span>)</span>
-<span id="cb25-13"><a href></a><span class="fu">accuracy</span>(fc, sim_fc) <span class="sc">|&gt;</span> <span class="fu">select</span>(.model, RMSE, MAE)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>y ~ 1</code>は、平均を推定する指定。評価のしかたは、第2回と同じである。</p>
 </section>
 <section id="誤差" class="slide level2">
 <h2>誤差</h2>
@@ -2417,8 +2143,331 @@ x_t = w_t + \theta\,w_{t-1}
 </ul>
 <p>平均法の点が線より上にあるのは、平均の推定の誤差である（第1回の、標本平均の分散）。</p>
 </section>
-<section id="くり返しのセル" class="slide level2 fit-70">
-<h2>くり返しのセル</h2>
+<section id="理論の部のまとめ" class="slide level2">
+<h2>理論の部のまとめ</h2>
+<ul>
+<li>ARは過去の値、MAは過去のノイズから、今日の値を作る</li>
+<li>ACFとPACFの切れ方が、モデルの指紋になる</li>
+<li>定常条件はARの係数に、反転可能性はMAの係数にかかる</li>
+<li>係数は最尤法で推定し、次数はAICやBICで選ぶ</li>
+<li>予測は、最後の値から平均へ戻っていく</li>
+</ul>
+<p>ここからは、ノートブックで理論の部の結果を確かめ、そのあと実データで同じ道具を使う。</p>
+</section></section>
+<section>
+<section id="ノートブックで確かめる" class="title-slide slide level1 center">
+<h1>ノートブックで確かめる</h1>
+
+</section>
+<section id="ここからはノートブックを使う" class="slide level2">
+<h2>ここからは、ノートブックを使う</h2>
+<ul>
+<li>理論の部の図と数は、ノートブックのA節のコードで作った</li>
+<li>A節を上から実行し、同じ図と数が出ることを確かめる</li>
+<li>コードは完成している。各セルが、理論の部のどの図や表を作るかを見る</li>
+</ul>
+<p>乱数の種を固定してあるので、数は理論の部と同じになる。</p>
+</section>
+<section id="節-セットアップ" class="slide level2 to-notebook fit-90">
+<h2>0節 セットアップ</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
+<span id="cb8-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-3"><a href></a></span>
+<span id="cb8-4"><a href></a><span class="fu">options</span>(</span>
+<span id="cb8-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
+<span id="cb8-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
+<span id="cb8-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
+<span id="cb8-8"><a href></a>)</span>
+<span id="cb8-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;fable&quot;</span>, <span class="st">&quot;feasts&quot;</span>))</span>
+<span id="cb8-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>授業の最初に実行したセル。今日使う3つのパッケージを入れる。</p>
+</section>
+<section id="a-1-今日の4つの例" class="slide level2 to-notebook">
+<h2>A-1 今日の4つの例</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a>models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb9-2"><a href></a>  <span class="st">&quot;1 AR(1)&quot;</span>     <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.7</span>,          <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>)),   <span class="co"># x_t = 0.7 x_{t-1} + w_t</span></span>
+<span id="cb9-3"><a href></a>  <span class="st">&quot;2 MA(1)&quot;</span>     <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),   <span class="at">ma =</span> <span class="fl">0.7</span>),          <span class="co"># x_t = w_t + 0.7 w_{t-1}</span></span>
+<span id="cb9-4"><a href></a>  <span class="st">&quot;3 AR(2)&quot;</span>     <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>), <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>)),   <span class="co"># x_t = x_{t-1} - 0.5 x_{t-2} + w_t</span></span>
+<span id="cb9-5"><a href></a>  <span class="st">&quot;4 ARMA(1,1)&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.7</span>,          <span class="at">ma =</span> <span class="fl">0.5</span>)           <span class="co"># x_t = 0.7 x_{t-1} + w_t + 0.5 w_{t-1}</span></span>
+<span id="cb9-6"><a href></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>ar</code>が <span class="math inline">\phi</span>、<code>ma</code>が <span class="math inline">\theta</span>。</p>
+</section>
+<section id="a-1-ショックの残り方を計算する" class="slide level2 to-notebook">
+<h2>A-1 ショックの残り方を計算する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a>shock <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(models), <span class="cf">function</span>(m)</span>
+<span id="cb10-2"><a href></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> m, <span class="at">j =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">15</span>,</span>
+<span id="cb10-3"><a href></a>             <span class="at">psi =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">ARMAtoMA</span>(models[[m]]<span class="sc">$</span>ar, models[[m]]<span class="sc">$</span>ma, <span class="at">lag.max =</span> <span class="dv">15</span>)))))</span>
+<span id="cb10-4"><a href></a><span class="fu">ggplot</span>(shock, <span class="fu">aes</span>(j, psi)) <span class="sc">+</span></span>
+<span id="cb10-5"><a href></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb10-8"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
+<span id="cb10-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Steps after the shock j&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Effect of one shock (psi_j)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>ARMAtoMA()</code>が、ショックの残り方 <span class="math inline">\psi_1, \psi_2, \dots</span> を計算する。「1回のショックは、どう残るか」の図を作る。</p>
+</section>
+<section id="a-1-4つのモデルから系列を作る" class="slide level2 to-notebook">
+<h2>A-1 4つのモデルから、系列を作る</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb11-2"><a href></a>n <span class="ot">&lt;-</span> <span class="dv">300</span></span>
+<span id="cb11-3"><a href></a>sim <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(models), <span class="cf">function</span>(m)</span>
+<span id="cb11-4"><a href></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> m, <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n, <span class="at">x =</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(models[[m]], <span class="at">n =</span> n)))))</span>
+<span id="cb11-5"><a href></a><span class="fu">ggplot</span>(sim, <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
+<span id="cb11-6"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb11-7"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>) <span class="sc">+</span></span>
+<span id="cb11-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>arima.sim()</code>が、ARMAモデルから系列を作る。「4本の系列」の図を作る。</p>
+</section>
+<section id="a-2-標本と理論を並べる関数" class="slide level2 to-notebook fit-80">
+<h2>A-2 標本と理論を並べる関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a><span class="co"># 標本ACFと理論ACFを、ラグごとに並べた表にする（type = &quot;pacf&quot; なら偏自己相関）</span></span>
+<span id="cb12-2"><a href></a>acf_compare <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">ar =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="at">lag_max =</span> <span class="dv">20</span>, <span class="at">type =</span> <span class="st">&quot;acf&quot;</span>) {</span>
+<span id="cb12-3"><a href></a>  white <span class="ot">&lt;-</span> <span class="fu">length</span>(ar) <span class="sc">+</span> <span class="fu">length</span>(ma) <span class="sc">==</span> <span class="dv">0</span>     <span class="co"># 係数が1つもなければ、ホワイトノイズ（理論値はすべて0）</span></span>
+<span id="cb12-4"><a href></a>  <span class="cf">if</span> (type <span class="sc">==</span> <span class="st">&quot;acf&quot;</span>) {</span>
+<span id="cb12-5"><a href></a>    sample_value <span class="ot">&lt;-</span> <span class="fu">acf</span>(x, <span class="at">lag.max =</span> lag_max, <span class="at">plot =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>acf[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb12-6"><a href></a>    theory_value <span class="ot">&lt;-</span> <span class="cf">if</span> (white) <span class="fu">rep</span>(<span class="dv">0</span>, lag_max) <span class="cf">else</span> <span class="fu">ARMAacf</span>(ar, ma, <span class="at">lag.max =</span> lag_max)[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb12-7"><a href></a>  } <span class="cf">else</span> {</span>
+<span id="cb12-8"><a href></a>    sample_value <span class="ot">&lt;-</span> <span class="fu">pacf</span>(x, <span class="at">lag.max =</span> lag_max, <span class="at">plot =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>acf[, <span class="dv">1</span>, <span class="dv">1</span>]</span>
+<span id="cb12-9"><a href></a>    theory_value <span class="ot">&lt;-</span> <span class="cf">if</span> (white) <span class="fu">rep</span>(<span class="dv">0</span>, lag_max) <span class="cf">else</span> <span class="fu">ARMAacf</span>(ar, ma, <span class="at">lag.max =</span> lag_max, <span class="at">pacf =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-10"><a href></a>  }</span>
+<span id="cb12-11"><a href></a>  <span class="fu">data.frame</span>(<span class="at">lag =</span> <span class="dv">1</span><span class="sc">:</span>lag_max, <span class="at">sample =</span> <span class="fu">as.numeric</span>(sample_value),</span>
+<span id="cb12-12"><a href></a>             <span class="at">theory =</span> <span class="fu">as.numeric</span>(theory_value), <span class="at">n =</span> <span class="fu">length</span>(x))</span>
+<span id="cb12-13"><a href></a>}</span>
+<span id="cb12-14"><a href></a><span class="co"># 図にする（棒：標本、赤い点：理論、青い破線：±1.96/√n）</span></span>
+<span id="cb12-15"><a href></a>plot_compare <span class="ot">&lt;-</span> <span class="cf">function</span>(d, <span class="at">y_lab =</span> <span class="st">&quot;ACF (bar: sample, red: theory)&quot;</span>) {</span>
+<span id="cb12-16"><a href></a>  <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(lag)) <span class="sc">+</span></span>
+<span id="cb12-17"><a href></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
+<span id="cb12-18"><a href></a>    <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y =</span> sample), <span class="at">width =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb12-19"><a href></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> theory), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="fl">1.8</span>) <span class="sc">+</span></span>
+<span id="cb12-20"><a href></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fl">1.96</span> <span class="sc">/</span> <span class="fu">sqrt</span>(d<span class="sc">$</span>n[<span class="dv">1</span>]), <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
+<span id="cb12-21"><a href></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (step)&quot;</span>, <span class="at">y =</span> y_lab)</span>
+<span id="cb12-22"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>ARMAacf()</code>が、係数から理論ACFを計算する。</p>
+</section>
+<section id="a-2-acfを重ねる" class="slide level2 to-notebook">
+<h2>A-2 ACFを重ねる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a>cmp_acf <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(models), <span class="cf">function</span>(m)</span>
+<span id="cb13-2"><a href></a>  <span class="fu">cbind</span>(<span class="at">model =</span> m, <span class="fu">acf_compare</span>(sim<span class="sc">$</span>x[sim<span class="sc">$</span>model <span class="sc">==</span> m], models[[m]]<span class="sc">$</span>ar, models[[m]]<span class="sc">$</span>ma))))</span>
+<span id="cb13-3"><a href></a><span class="fu">plot_compare</span>(cmp_acf) <span class="sc">+</span></span>
+<span id="cb13-4"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「標本ACFに、理論ACFを重ねる」の図を作る。</p>
+</section>
+<section id="a-2-当ててみる" class="slide level2 to-notebook fit-80">
+<h2>A-2 当ててみる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb14-2"><a href></a>mystery <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb14-3"><a href></a>  <span class="st">&quot;A&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),  <span class="at">ma =</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">0.5</span>)),   <span class="co"># MA(2)</span></span>
+<span id="cb14-4"><a href></a>  <span class="st">&quot;B&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="sc">-</span><span class="fl">0.7</span>,        <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>)),    <span class="co"># AR(1)、係数が負</span></span>
+<span id="cb14-5"><a href></a>  <span class="st">&quot;C&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.4</span>), <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>))     <span class="co"># AR(2)</span></span>
+<span id="cb14-6"><a href></a>)</span>
+<span id="cb14-7"><a href></a>quiz <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(mystery), <span class="cf">function</span>(m) {</span>
+<span id="cb14-8"><a href></a>  x <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(mystery[[m]], <span class="at">n =</span> <span class="dv">500</span>))</span>
+<span id="cb14-9"><a href></a>  <span class="fu">rbind</span>(<span class="fu">cbind</span>(<span class="at">series =</span> m, <span class="at">type =</span> <span class="st">&quot;ACF&quot;</span>,  <span class="fu">acf_compare</span>(x, mystery[[m]]<span class="sc">$</span>ar, mystery[[m]]<span class="sc">$</span>ma, <span class="dv">12</span>)),</span>
+<span id="cb14-10"><a href></a>        <span class="fu">cbind</span>(<span class="at">series =</span> m, <span class="at">type =</span> <span class="st">&quot;PACF&quot;</span>, <span class="fu">acf_compare</span>(x, mystery[[m]]<span class="sc">$</span>ar, mystery[[m]]<span class="sc">$</span>ma, <span class="dv">12</span>, <span class="at">type =</span> <span class="st">&quot;pacf&quot;</span>)))</span>
+<span id="cb14-11"><a href></a>}))</span>
+<span id="cb14-12"><a href></a><span class="fu">plot_compare</span>(quiz, <span class="st">&quot;ACF / PACF (bar: sample, red: theory)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb14-13"><a href></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2</span>, <span class="dv">12</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb14-14"><a href></a>  <span class="fu">facet_grid</span>(type <span class="sc">~</span> series)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「当ててみる」と「答え」の図のもとになる、3本の系列A、B、Cを作る。赤い点が答えである。</p>
+</section>
+<section id="a-3-同じノイズで4本を作る" class="slide level2 to-notebook">
+<h2>A-3 同じノイズで、4本を作る</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb15-2"><a href></a>w <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>)</span>
+<span id="cb15-3"><a href></a>paths <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="dv">1</span>, <span class="fl">1.02</span>), <span class="cf">function</span>(phi)</span>
+<span id="cb15-4"><a href></a>  <span class="fu">data.frame</span>(<span class="at">phi =</span> <span class="fu">sprintf</span>(<span class="st">&quot;phi = %.2f&quot;</span>, phi), <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">200</span>,</span>
+<span id="cb15-5"><a href></a>             <span class="at">x =</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">filter</span>(w, phi, <span class="at">method =</span> <span class="st">&quot;recursive&quot;</span>)))))</span>
+<span id="cb15-6"><a href></a><span class="fu">ggplot</span>(paths, <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
+<span id="cb15-7"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb15-8"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>phi, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>) <span class="sc">+</span></span>
+<span id="cb15-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「係数を変えると、系列はどうなるか」の図を作る。</p>
+</section>
+<section id="a-3-根の絶対値を出す関数" class="slide level2 to-notebook">
+<h2>A-3 根の絶対値を出す関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a><span class="co"># AR多項式 1 - phi_1 z - ... - phi_p z^p の根の絶対値（すべて1より大きければ、定常）</span></span>
+<span id="cb16-2"><a href></a>ar_roots <span class="ot">&lt;-</span> <span class="cf">function</span>(ar) <span class="fu">Mod</span>(<span class="fu">polyroot</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span>ar)))</span>
+<span id="cb16-3"><a href></a><span class="co"># MA多項式 1 + theta_1 z + ... + theta_q z^q の根の絶対値（すべて1より大きければ、反転可能）</span></span>
+<span id="cb16-4"><a href></a>ma_roots <span class="ot">&lt;-</span> <span class="cf">function</span>(ma) <span class="fu">Mod</span>(<span class="fu">polyroot</span>(<span class="fu">c</span>(<span class="dv">1</span>, ma)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>polyroot()</code>が方程式の根を求め、<code>Mod()</code>が絶対値をとる。</p>
+</section>
+<section id="a-3-4組を確かめる" class="slide level2 to-notebook">
+<h2>A-3 4組を確かめる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb17-2"><a href></a>w <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>)</span>
+<span id="cb17-3"><a href></a>cand2 <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>), <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.4</span>), <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">0.5</span>), <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">1.05</span>))</span>
+<span id="cb17-4"><a href></a><span class="fu">data.frame</span>(</span>
+<span id="cb17-5"><a href></a>  <span class="at">phi1 =</span> <span class="fu">sapply</span>(cand2, <span class="st">`</span><span class="at">[</span><span class="st">`</span>, <span class="dv">1</span>),</span>
+<span id="cb17-6"><a href></a>  <span class="at">phi2 =</span> <span class="fu">sapply</span>(cand2, <span class="st">`</span><span class="at">[</span><span class="st">`</span>, <span class="dv">2</span>),</span>
+<span id="cb17-7"><a href></a>  <span class="at">min_root =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(cand2, <span class="cf">function</span>(a) <span class="fu">min</span>(<span class="fu">ar_roots</span>(a))), <span class="dv">3</span>),          <span class="co"># 根の絶対値の小さいほう</span></span>
+<span id="cb17-8"><a href></a>  <span class="at">stationary =</span> <span class="fu">sapply</span>(cand2, <span class="cf">function</span>(a) <span class="fu">all</span>(<span class="fu">ar_roots</span>(a) <span class="sc">&gt;</span> <span class="dv">1</span>)),</span>
+<span id="cb17-9"><a href></a>  <span class="at">max_abs_x =</span> <span class="fu">signif</span>(<span class="fu">sapply</span>(cand2, <span class="cf">function</span>(a) <span class="fu">max</span>(<span class="fu">abs</span>(stats<span class="sc">::</span><span class="fu">filter</span>(w, a, <span class="at">method =</span> <span class="st">&quot;recursive&quot;</span>)))), <span class="dv">3</span>)</span>
+<span id="cb17-10"><a href></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「AR(2)が定常になる範囲」の4つの点と、そのあとの「結果」の表を作る。</p>
+</section>
+<section id="a-4-2つを比べる" class="slide level2 to-notebook">
+<h2>A-4 2つを比べる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a>twins <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb18-2"><a href></a>  <span class="fu">c</span>(<span class="dv">1</span><span class="sc">^</span><span class="dv">2</span>   <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.5</span><span class="sc">^</span><span class="dv">2</span>), <span class="fu">ARMAacf</span>(<span class="at">ma =</span> <span class="fl">0.5</span>, <span class="at">lag.max =</span> <span class="dv">3</span>)[<span class="sc">-</span><span class="dv">1</span>]),   <span class="co"># theta = 0.5、ノイズの標準偏差1</span></span>
+<span id="cb18-3"><a href></a>  <span class="fu">c</span>(<span class="fl">0.5</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span><span class="sc">^</span><span class="dv">2</span>),   <span class="fu">ARMAacf</span>(<span class="at">ma =</span> <span class="dv">2</span>,   <span class="at">lag.max =</span> <span class="dv">3</span>)[<span class="sc">-</span><span class="dv">1</span>]))   <span class="co"># theta = 2、ノイズの標準偏差0.5</span></span>
+<span id="cb18-4"><a href></a><span class="fu">dimnames</span>(twins) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">&quot;theta = 0.5&quot;</span>, <span class="st">&quot;theta = 2&quot;</span>), <span class="fu">c</span>(<span class="st">&quot;variance&quot;</span>, <span class="st">&quot;rho(1)&quot;</span>, <span class="st">&quot;rho(2)&quot;</span>, <span class="st">&quot;rho(3)&quot;</span>))</span>
+<span id="cb18-5"><a href></a>twins</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「比べた結果」の表を作る。</p>
+</section>
+<section id="a-4-復元する関数" class="slide level2 to-notebook">
+<h2>A-4 復元する関数</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a><span class="co"># MA(1)のノイズを、観測した値から順に復元する（w_0 = 0 から始める）</span></span>
+<span id="cb19-2"><a href></a>recover_noise <span class="ot">&lt;-</span> <span class="cf">function</span>(x, theta) {</span>
+<span id="cb19-3"><a href></a>  w_hat <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(x))</span>
+<span id="cb19-4"><a href></a>  prev <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb19-5"><a href></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq_along</span>(x)) {</span>
+<span id="cb19-6"><a href></a>    w_hat[t] <span class="ot">&lt;-</span> x[t] <span class="sc">-</span> theta <span class="sc">*</span> prev</span>
+<span id="cb19-7"><a href></a>    prev <span class="ot">&lt;-</span> w_hat[t]</span>
+<span id="cb19-8"><a href></a>  }</span>
+<span id="cb19-9"><a href></a>  w_hat</span>
+<span id="cb19-10"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="a-4-復元を確かめる" class="slide level2 to-notebook fit-90">
+<h2>A-4 復元を確かめる</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb20-2"><a href></a>m <span class="ot">&lt;-</span> <span class="dv">40</span></span>
+<span id="cb20-3"><a href></a>w1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(m <span class="sc">+</span> <span class="dv">1</span>)                <span class="co"># theta = 0.5 のノイズ（標準偏差1）</span></span>
+<span id="cb20-4"><a href></a>x1 <span class="ot">&lt;-</span> w1[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> w1[<span class="sc">-</span>(m <span class="sc">+</span> <span class="dv">1</span>)]</span>
+<span id="cb20-5"><a href></a>w2 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(m <span class="sc">+</span> <span class="dv">1</span>, <span class="at">sd =</span> <span class="fl">0.5</span>)      <span class="co"># theta = 2 のノイズ（標準偏差0.5）</span></span>
+<span id="cb20-6"><a href></a>x2 <span class="ot">&lt;-</span> w2[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> w2[<span class="sc">-</span>(m <span class="sc">+</span> <span class="dv">1</span>)]</span>
+<span id="cb20-7"><a href></a>err <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb20-8"><a href></a>  <span class="fu">data.frame</span>(<span class="at">theta =</span> <span class="st">&quot;theta = 0.5&quot;</span>, <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>m, <span class="at">error =</span> <span class="fu">abs</span>(<span class="fu">recover_noise</span>(x1, <span class="fl">0.5</span>) <span class="sc">-</span> w1[<span class="sc">-</span><span class="dv">1</span>])),</span>
+<span id="cb20-9"><a href></a>  <span class="fu">data.frame</span>(<span class="at">theta =</span> <span class="st">&quot;theta = 2&quot;</span>,   <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>m, <span class="at">error =</span> <span class="fu">abs</span>(<span class="fu">recover_noise</span>(x2, <span class="dv">2</span>)   <span class="sc">-</span> w2[<span class="sc">-</span><span class="dv">1</span>])))</span>
+<span id="cb20-10"><a href></a><span class="fu">ggplot</span>(err, <span class="fu">aes</span>(t, error)) <span class="sc">+</span></span>
+<span id="cb20-11"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb20-12"><a href></a>  <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb20-13"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>theta) <span class="sc">+</span></span>
+<span id="cb20-14"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;|recovered noise - true noise| (log scale)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「復元の誤差」の図を作る。</p>
+</section>
+<section id="a-5-回帰で推定する" class="slide level2 to-notebook">
+<h2>A-5 回帰で推定する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a>ar1 <span class="ot">&lt;-</span> sim<span class="sc">$</span>x[sim<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;1 AR(1)&quot;</span>]</span>
+<span id="cb21-2"><a href></a>lagged <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> ar1[<span class="sc">-</span><span class="dv">1</span>], <span class="at">x_prev =</span> ar1[<span class="sc">-</span>n])    <span class="co"># x_t と x_{t-1} を横に並べる</span></span>
+<span id="cb21-3"><a href></a><span class="fu">coef</span>(<span class="fu">lm</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> x_prev, <span class="at">data =</span> lagged))</span>
+<span id="cb21-4"><a href></a><span class="fu">ggplot</span>(lagged, <span class="fu">aes</span>(x_prev, x)) <span class="sc">+</span></span>
+<span id="cb21-5"><a href></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb21-6"><a href></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">formula =</span> y <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb21-7"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;x_{t-1}&quot;</span>, <span class="at">y =</span> <span class="st">&quot;x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「ARモデルは、回帰の形をしている」の図を作る。</p>
+</section>
+<section id="a-5-2乗和を計算する" class="slide level2 to-notebook">
+<h2>A-5 2乗和を計算する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a>ma1 <span class="ot">&lt;-</span> sim<span class="sc">$</span>x[sim<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;2 MA(1)&quot;</span>]</span>
+<span id="cb22-2"><a href></a>css <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">theta =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.95</span>, <span class="fl">0.95</span>, <span class="fl">0.01</span>))</span>
+<span id="cb22-3"><a href></a>css<span class="sc">$</span>ss <span class="ot">&lt;-</span> <span class="fu">sapply</span>(css<span class="sc">$</span>theta, <span class="cf">function</span>(th) <span class="fu">sum</span>(<span class="fu">recover_noise</span>(ma1, th)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb22-4"><a href></a>css<span class="sc">$</span>theta[<span class="fu">which.min</span>(css<span class="sc">$</span>ss)]</span>
+<span id="cb22-5"><a href></a><span class="fu">ggplot</span>(css, <span class="fu">aes</span>(theta, ss)) <span class="sc">+</span></span>
+<span id="cb22-6"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb22-7"><a href></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.7</span>, <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
+<span id="cb22-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;theta&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sum of squared recovered noise&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>recover_noise()</code>は、A-4で作った関数である。「θを仮に決めて、復元したノイズの2乗和を見る」の図を作る。</p>
+</section>
+<section id="a-5-fableで推定する" class="slide level2 to-notebook fit-80">
+<h2>A-5 fableで推定する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href></a>sim_ts <span class="ot">&lt;-</span> <span class="fu">as_tsibble</span>(sim, <span class="at">key =</span> model, <span class="at">index =</span> t)</span>
+<span id="cb23-2"><a href></a>fits <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb23-3"><a href></a>  sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;1 AR(1)&quot;</span>)     <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">arma =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>))),</span>
+<span id="cb23-4"><a href></a>  sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;2 MA(1)&quot;</span>)     <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">arma =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>))),</span>
+<span id="cb23-5"><a href></a>  sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;3 AR(2)&quot;</span>)     <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">arma =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>))),</span>
+<span id="cb23-6"><a href></a>  sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;4 ARMA(1,1)&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">arma =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)))</span>
+<span id="cb23-7"><a href></a>)</span>
+<span id="cb23-8"><a href></a>est <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(fits, <span class="cf">function</span>(f) <span class="fu">as.data.frame</span>(<span class="fu">tidy</span>(f))[, <span class="fu">c</span>(<span class="st">&quot;model&quot;</span>, <span class="st">&quot;term&quot;</span>, <span class="st">&quot;estimate&quot;</span>, <span class="st">&quot;std.error&quot;</span>)]))</span>
+<span id="cb23-9"><a href></a>est<span class="sc">$</span>true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">0.7</span>, <span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">0.7</span>, <span class="fl">0.5</span>)</span>
+<span id="cb23-10"><a href></a>est[, <span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(est[, <span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">3</span>)</span>
+<span id="cb23-11"><a href></a>est</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>pdq(p, 0, q)</code>の<code>p</code>がARの次数、<code>q</code>がMAの次数。まん中の0は、第4回で使う。<code>x ~ 0</code>は、平均を0とする指定である。「推定の結果」の表を作る。</p>
+</section>
+<section id="a-6-当てはめて表にする" class="slide level2 to-notebook fit-90">
+<h2>A-6 当てはめて、表にする</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a>ar2_ts <span class="ot">&lt;-</span> sim_ts <span class="sc">|&gt;</span> <span class="fu">filter</span>(model <span class="sc">==</span> <span class="st">&quot;3 AR(2)&quot;</span>)</span>
+<span id="cb24-2"><a href></a>fits_p <span class="ot">&lt;-</span> ar2_ts <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href></a>  <span class="fu">model</span>(<span class="at">p0 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
+<span id="cb24-4"><a href></a>        <span class="at">p1 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
+<span id="cb24-5"><a href></a>        <span class="at">p2 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
+<span id="cb24-6"><a href></a>        <span class="at">p3 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
+<span id="cb24-7"><a href></a>        <span class="at">p4 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">0</span>)),</span>
+<span id="cb24-8"><a href></a>        <span class="at">p5 =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>)))</span>
+<span id="cb24-9"><a href></a>ic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">glance</span>(fits_p))[, <span class="fu">c</span>(<span class="st">&quot;.model&quot;</span>, <span class="st">&quot;sigma2&quot;</span>, <span class="st">&quot;log_lik&quot;</span>, <span class="st">&quot;AIC&quot;</span>, <span class="st">&quot;BIC&quot;</span>)]</span>
+<span id="cb24-10"><a href></a>ic<span class="sc">$</span>p <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span></span>
+<span id="cb24-11"><a href></a>ic<span class="sc">$</span>minus2loglik <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> ic<span class="sc">$</span>log_lik</span>
+<span id="cb24-12"><a href></a><span class="fu">round</span>(ic[, <span class="fu">c</span>(<span class="st">&quot;p&quot;</span>, <span class="st">&quot;sigma2&quot;</span>, <span class="st">&quot;minus2loglik&quot;</span>, <span class="st">&quot;AIC&quot;</span>, <span class="st">&quot;BIC&quot;</span>)], <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「規準の表」を作る。</p>
+</section>
+<section id="a-6-200本でくり返す" class="slide level2 to-notebook">
+<h2>A-6 200本でくり返す</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb25-2"><a href></a>pick <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">200</span>, {</span>
+<span id="cb25-3"><a href></a>  x <span class="ot">&lt;-</span> <span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>)), <span class="at">n =</span> <span class="dv">100</span>)</span>
+<span id="cb25-4"><a href></a>  f <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>, <span class="cf">function</span>(p) <span class="fu">arima</span>(x, <span class="at">order =</span> <span class="fu">c</span>(p, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">include.mean =</span> <span class="cn">FALSE</span>, <span class="at">method =</span> <span class="st">&quot;ML&quot;</span>))</span>
+<span id="cb25-5"><a href></a>  <span class="fu">c</span>(<span class="at">AIC =</span> <span class="fu">which.min</span>(<span class="fu">sapply</span>(f, AIC)) <span class="sc">-</span> <span class="dv">1</span>, <span class="at">BIC =</span> <span class="fu">which.min</span>(<span class="fu">sapply</span>(f, BIC)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb25-6"><a href></a>})</span>
+<span id="cb25-7"><a href></a>picked <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">AIC =</span> <span class="fu">table</span>(<span class="fu">factor</span>(pick[<span class="st">&quot;AIC&quot;</span>, ], <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>)),</span>
+<span id="cb25-8"><a href></a>                <span class="at">BIC =</span> <span class="fu">table</span>(<span class="fu">factor</span>(pick[<span class="st">&quot;BIC&quot;</span>, ], <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>)))</span>
+<span id="cb25-9"><a href></a>picked</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>「予想してください」の後の「結果」の表を作る。</p>
+</section>
+<section id="a-7-予測する" class="slide level2 to-notebook fit-90">
+<h2>A-7 予測する</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb26-2"><a href></a>n_fc <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb26-3"><a href></a>h <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb26-4"><a href></a>sim_fc <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_fc, <span class="at">y =</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.8</span>), <span class="at">n =</span> n_fc)), <span class="at">index =</span> t)</span>
+<span id="cb26-5"><a href></a>train <span class="ot">&lt;-</span> sim_fc <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&lt;=</span> n_fc <span class="sc">-</span> h)</span>
+<span id="cb26-6"><a href></a>fit <span class="ot">&lt;-</span> train <span class="sc">|&gt;</span></span>
+<span id="cb26-7"><a href></a>  <span class="fu">model</span>(<span class="at">mean  =</span> <span class="fu">MEAN</span>(y),</span>
+<span id="cb26-8"><a href></a>        <span class="at">naive =</span> <span class="fu">NAIVE</span>(y),</span>
+<span id="cb26-9"><a href></a>        <span class="at">ar1   =</span> <span class="fu">ARIMA</span>(y <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>)))</span>
+<span id="cb26-10"><a href></a>fc <span class="ot">&lt;-</span> fit <span class="sc">|&gt;</span> <span class="fu">forecast</span>(<span class="at">h =</span> h)</span>
+<span id="cb26-11"><a href></a><span class="fu">autoplot</span>(fc, sim_fc <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&gt;</span> n_fc <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> h), <span class="at">level =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb26-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value y_t&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Method&quot;</span>)</span>
+<span id="cb26-13"><a href></a><span class="fu">accuracy</span>(fc, sim_fc) <span class="sc">|&gt;</span> <span class="fu">select</span>(.model, RMSE, MAE)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>y ~ 1</code>は、平均を推定する指定。「ARMAモデルの予測」の図を作る。</p>
+</section>
+<section id="a-7-1000本でくり返す" class="slide level2 to-notebook fit-70">
+<h2>A-7 1000本でくり返す</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
 <span id="cb27-2"><a href></a>phi <span class="ot">&lt;-</span> <span class="fl">0.8</span></span>
@@ -2445,17 +2494,7 @@ x_t = w_t + \theta\,w_{t-1}
 <span id="cb27-23"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Forecast horizon h (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;RMSE (point: simulated, line: theory)&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Method&quot;</span>)</span>
 <span id="cb27-24"><a href></a><span class="fu">round</span>(rmse_h[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)], <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="理論の部のまとめ" class="slide level2">
-<h2>理論の部のまとめ</h2>
-<ul>
-<li>ARは過去の値、MAは過去のノイズから、今日の値を作る</li>
-<li>ACFとPACFの切れ方が、モデルの指紋になる</li>
-<li>定常条件はARの係数に、反転可能性はMAの係数にかかる</li>
-<li>係数は最尤法で推定し、次数はAICやBICで選ぶ</li>
-<li>予測は、最後の値から平均へ戻っていく</li>
-</ul>
-<p>ここからは、実データで同じ道具を使う。</p>
+<p>「何時点先まで、役に立つか」の図を作る。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
