@@ -1785,7 +1785,7 @@ e_t = \frac{v_t}{\sqrt{F_t}} \;\sim\; N(0, 1)
 </span></p>
 <ul>
 <li>平均は、ナイーブ法と同じく水平。ただし、最後の観測ではなく、最後の水準の推定値を延ばす</li>
-<li>分散は、<span class="math inline">h</span> に比例して増える。第2回で見た、ランダムウォークの予測と同じ増え方</li>
+<li>分散は、<span class="math inline">h</span> とともに直線的に増える（増えるのは <span class="math inline">h\,\sigma_\eta^2</span> の項）。第2回で見た、ランダムウォークの予測と同じ増え方</li>
 </ul>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
@@ -2204,7 +2204,7 @@ y_t &amp;= Z\,\alpha_t + \varepsilon_t &amp; &amp;\text{（観測方程式）} \
 </ul>
 <p>使うのは、Rに付属する<code>Nile</code>。エジプトのアスワンで測った、ナイル川の年ごとの流量。1871年から1970年までの100年分で、単位は <span class="math inline">10^8\,\mathrm{m}^3</span>。1898年ごろに、水準が変わったように見えることが知られている（高い水準の最後の年が1898年、落ちた最初の年が1899年）。</p>
 <div class="credit">
-<p>Rのヘルプ（<code>?Nile</code>）による。出典は Durbin, J. and Koopman, S. J. (2001) Time Series Analysis by State Space Methods. Oxford University Press. 変化点は Cobb, G. W. (1978) Biometrika 65, 243–251.</p>
+<p>Rのヘルプ（<code>?Nile</code>）による。出典は Durbin, J. and Koopman, S. J. (2012) Time Series Analysis by State Space Methods, 2nd edition. Oxford University Press（Rのヘルプが挙げるのは2001年の初版）. 変化点は Cobb, G. W. (1978) Biometrika 65, 243–251.</p>
 </div>
 </section>
 <section id="データを確かめる" class="slide level2 fit-70">

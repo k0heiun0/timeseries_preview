@@ -1729,7 +1729,7 @@ I(\omega_j) = \sum_{h=-(n-1)}^{n-1} \underbrace{\hat{\gamma}(h)}_{\text{標本�
 </section>
 <section id="ピリオドグラムの分布" class="slide level2 fit-90">
 <h2>ピリオドグラムの分布</h2>
-<p><span class="math inline">n</span> が大きいとき、</p>
+<p><span class="math inline">n</span> が大きいとき、<span class="math inline">0 &lt; \omega_j &lt; 1/2</span> で</p>
 <p><span class="math display">
 I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \underbrace{\frac{\chi^2_2}{2}}_{\text{平均1、標準偏差1}}
 </span></p>
@@ -2277,7 +2277,7 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 </div>
 </div>
 </div>
-<p>黒が平滑化したピリオドグラム、赤がAR(10)のスペクトル密度（<code>ar()</code>で最小二乗法）。赤い線の山は、周波数0.1までに、テューバで2個、ユーフォニアムで1個。倍音の山はもっと多い。AR(2)には山を1つしか作れず、山の数だけ次数が要る。楽器の音は、ARモデルから出てきたものではない。</p>
+<p>黒が平滑化したピリオドグラム、赤がAR(10)のスペクトル密度（<code>ar()</code>で最小二乗法）。赤い線の山は、周波数0.1までに、テューバで2個、ユーフォニアムで1個。倍音の山はもっと多い。両端以外の山1つに次数が約2要る（AR(2)は1つまで）。楽器の音は、ARモデルから出てきたものではない。</p>
 </section>
 <section id="診断残差のスペクトル" class="slide level2 fit-80">
 <h2>診断：残差のスペクトル</h2>

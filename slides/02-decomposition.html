@@ -1637,13 +1637,13 @@ y_t = T_t + S_t + R_t
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">T</span> は訓練データの最後の日。比べる基準にする単純な予測を、ベンチマーク（benchmark）と呼ぶ。</p>
+<p><span class="math inline">T</span> は訓練データの最後の日。<span class="math inline">k</span> は <span class="math inline">T+h-7k \le T</span> となる最小の自然数。比べる基準にする単純な予測を、ベンチマーク（benchmark）と呼ぶ。</p>
 </section>
 <section id="誤差を測る" class="slide level2">
 <h2>誤差を測る</h2>
 <p><span class="math display">
-\mathrm{RMSE} = \sqrt{\frac{1}{h} \sum_{t} \left( \hat{y}_t - y_t \right)^2}, \qquad
-\mathrm{MAE} = \frac{1}{h} \sum_{t} \left| \hat{y}_t - y_t \right|
+\mathrm{RMSE} = \sqrt{\frac{1}{H} \sum_{t} \left( \hat{y}_t - y_t \right)^2}, \qquad
+\mathrm{MAE} = \frac{1}{H} \sum_{t} \left| \hat{y}_t - y_t \right|
 </span></p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
@@ -1655,7 +1655,7 @@ y_t = T_t + S_t + R_t
 #&gt; 3 snaive  3.40  2.73</code></pre>
 </div>
 </div>
-<p>平均絶対誤差（mean absolute error, MAE）は外れた幅の平均。RMSEは2乗するので、大きく外れた日を重く数える。<span class="math inline">h</span> はテストデータの日数。</p>
+<p>平均絶対誤差（mean absolute error, MAE）は外れた幅の平均。RMSEは2乗するので、大きく外れた日を重く数える。<span class="math inline">H</span> はテストデータの日数。</p>
 </section>
 <section id="結果を読む系列に合った方法が勝つ" class="slide level2">
 <h2>結果を読む：系列に合った方法が勝つ</h2>
@@ -2244,7 +2244,7 @@ x(t) = \sum_{k=1}^{K} c_k \, \phi_k(t)
 <pre><code>#&gt; [1] 365</code></pre>
 </div>
 </div>
-<p>30分ごとの48個の値を1日にまとめた（電力需要は合計でGWh、気温は最高値）。曜日ごとの上下を見たいので、1日を1時点にした。期間は2014年の365日。</p>
+<p>30分ごとの値を1日にまとめた（電力需要は合計でGWh、気温は最高値）。曜日ごとの上下を見たいので、1日を1時点にした。期間は2014年の365日。</p>
 </section>
 <section id="日の電力需要" class="slide level2">
 <h2>1日の電力需要</h2>

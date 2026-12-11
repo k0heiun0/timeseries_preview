@@ -1818,7 +1818,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <section id="標準のまとめ" class="slide level2">
 <h2>標準のまとめ</h2>
 <ul>
-<li>DTWは、表の中で最も安い道を、1マスずつ埋めて探す（動的計画法）。だから、ユークリッド距離を超えない。窓は、表の中の帯である</li>
+<li>DTWは、表の中で最も安い道を、1マスずつ埋めて探す（動的計画法）。対角線の道も候補なので、ユークリッド距離を超えない。窓は、表の中の帯である</li>
 <li>DTWは、ずれだけでなく、山の幅の違いも見ない</li>
 <li>ARIは、でたらめでも起きる一致を差し引いたランド指数。特徴量は、分解の成分の分散の比と自己相関で作る</li>
 <li>FPCAのスコアの距離は、ユークリッド距離を少ない数で近似する</li>
@@ -2582,7 +2582,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <li>1歩手前が決まれば、残りの費用は、このマスの数 <span class="math inline">(x_i - y_j)^2</span> だけで、手前の道の選び方によらない</li>
 <li>だから、3つのマスまでの最も安い合計のうち、いちばん小さいものに、このマスの数を足せばよい</li>
 </ul>
-<p>すべての道（<span class="math inline">m = 48</span> で約 <span class="math inline">10^{34}</span> 本）を調べなくても、<span class="math inline">48^2</span> 個のマスを埋めるだけで済む。</p>
+<p>すべての道（<span class="math inline">m = 48</span> で約 <span class="math inline">10^{35}</span> 本）を調べなくても、<span class="math inline">48^2</span> 個のマスを埋めるだけで済む。</p>
 </section>
 <section id="読み物のオマケにあるもの" class="slide level2">
 <h2>読み物のオマケにあるもの</h2>

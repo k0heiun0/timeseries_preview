@@ -1546,7 +1546,7 @@ x_t = \phi\,x_{t-1} + w_t, \qquad |\phi| &lt; 1
 <li>3行は上から <span class="math inline">\phi = 0, 0.5, 0.9</span>。<span class="math inline">\phi = 0.9</span> では、測った分散がiidの式の約18倍</li>
 <li><code>var_sim</code>：測った分散。<code>var_iid</code>：iidだと思ったときの式 <span class="math inline">\gamma(0)/n</span></li>
 <li>残りの2列（<code>var_theory</code>と<code>n_eff</code>）は、標準の部で出てくる式の値</li>
-<li>iidの式が成り立つのは、和の分散が分散の和になるとき、つまり観測どうしの共分散が0のときだけ</li>
+<li>iidの式が成り立つのは、和の分散が分散の和になるとき、たとえば観測どうしの共分散が0のとき</li>
 </ul>
 </section>
 <section id="従属なときは共分散が残る" class="slide level2 fit-80">
@@ -2521,7 +2521,7 @@ r_t = 100 \times \left( \log P_t - \log P_{t-1} \right)
 \mathbb{V}\mathrm{ar}(\bar{x}) = \frac{1}{n^2}\,\mathbb{V}\mathrm{ar}\!\left(\sum_{t=1}^{n} x_t\right)
 = \frac{1}{n^2} \sum_{t=1}^{n} \mathbb{V}\mathrm{ar}(x_t) = \frac{\sigma^2}{n}
 </span></p>
-<p>2つ目の等号は、「和の分散は分散の和」である。観測どうしの共分散が0のときだけ成り立つ。iidの「独立」を使っているのは、ここである。従属なら、共分散の項が残る（必須の部の「従属なときは、共分散が残る」）。</p>
+<p>2つ目の等号は、「和の分散は分散の和」である。観測どうしの共分散が0なら成り立つ。iidの「独立」を使っているのは、ここである。従属なら、共分散の項が残る（必須の部の「従属なときは、共分散が残る」）。</p>
 <div class="credit">
 <p>従属なときの導出は、読み物のオマケ「標本平均の分散」。</p>
 </div>

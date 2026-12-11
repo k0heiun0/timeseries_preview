@@ -1405,7 +1405,7 @@ x_t = \underbrace{\phi_1 x_{t-1} + \dots + \phi_p x_{t-p}}_{\text{ARの部分}} 
 </div>
 </div>
 </div>
-<p>AR(1)の <span class="math inline">\phi</span> を4通りに変えた（ノイズは同じ）。<span class="math inline">\phi = 0.5</span>、<span class="math inline">0.9</span> は同じ高さのまわりを動き、<span class="math inline">\phi = 1</span> はランダムウォーク（第1回）、<span class="math inline">\phi = 1.02</span> は発散する（縦軸に注意）。AR(1)が定常なのは <span class="math inline">|\phi| &lt; 1</span> のときだけ。係数が満たすべきこの種の条件を、定常条件（stationarity condition）と呼ぶ。AR(p)での判定と、MAにかかる別の条件は、標準の部で扱う。</p>
+<p>AR(1)の <span class="math inline">\phi</span> を4通りに変えた（ノイズは同じ）。<span class="math inline">\phi = 0.5</span>、<span class="math inline">0.9</span> は同じ高さのまわりを動き、<span class="math inline">\phi = 1</span> はランダムウォーク（第1回）、<span class="math inline">\phi = 1.02</span> は発散する（縦軸に注意）。過去のノイズから作るAR(1)が定常なのは <span class="math inline">|\phi| &lt; 1</span> のときだけ。係数が満たすべきこの種の条件を、定常条件（stationarity condition）と呼ぶ。AR(p)での判定と、MAにかかる別の条件は、標準の部で扱う。</p>
 </section>
 <section id="arモデルは回帰の形をしている" class="slide level2 fit-70">
 <h2>ARモデルは、回帰の形をしている</h2>
@@ -1579,7 +1579,7 @@ x_{t-2} &amp;= \textcolor{0066cc}{w_{t-2}} + \theta\,w_{t-3}
 <ul>
 <li><span class="math inline">x_t</span> と <span class="math inline">x_{t-1}</span> は、同じノイズ <span class="math inline">w_{t-1}</span> を含む。だから相関がある。<span class="math inline">x_t</span> と <span class="math inline">x_{t-2}</span> は、同じノイズを1つも含まない。だから相関は0</li>
 <li><span class="math inline">\theta = 0.7</span> なら、<span class="math inline">\rho(1) = 0.7 / 1.49 =</span> 0.47。標本ACFのラグ1は0.46</li>
-<li>MA(q)では、ラグ <span class="math inline">q</span> まで0でなく、ラグ <span class="math inline">q + 1</span> から先は0になる</li>
+<li>MA(q)では、ラグ <span class="math inline">q</span> で0でなく、ラグ <span class="math inline">q + 1</span> から先は0になる</li>
 </ul>
 <div class="credit">
 <p>導出は、読み物のオマケ「MA(1)のACF」。</p>
@@ -2689,7 +2689,7 @@ x_t = \underbrace{w_t}_{\text{今のショック}} + \underbrace{\psi_1 w_{t-1}}
 </span></p>
 <ul>
 <li>ノイズは互いに無相関なので、ショックの和の分散は、各項の分散の和になる</li>
-<li>ショックが消えていけば、和は有限で、分散はどの時点でも同じになる。消えなければ、過去のショックが積もり続け、分散は定まらない</li>
+<li>ショックが十分速く消えていけば、和は有限で、分散はどの時点でも同じになる。消えなければ、過去のショックが積もり続け、分散は定まらない</li>
 <li>AR(1)では、<span class="math inline">1 + \phi^2 + \phi^4 + \dots = 1/(1 - \phi^2)</span>。第1回の分散の式と同じになる</li>
 </ul>
 <div class="credit">
@@ -2727,7 +2727,7 @@ x_t = \underbrace{w_t}_{\text{今のショック}} + \underbrace{\psi_1 w_{t-1}}
 </table>
 <ul>
 <li>AR(1)の誤差は、これから入るノイズの和。先へ行くほど足されるノイズが増えるが、遠いものほど <span class="math inline">\phi</span> 倍ずつ小さい</li>
-<li>図の点が線より少し上にあるのは、実験では <span class="math inline">\phi</span> と <span class="math inline">\mu</span> を推定していて、その誤差が加わるから</li>
+<li>AR(1)の点が線より少し上なのは <span class="math inline">\phi</span> と <span class="math inline">\mu</span> の推定誤差のため。ほかの点のずれは実験のばらつき</li>
 </ul>
 <div class="credit">
 <p>導出は、読み物のオマケ「予測の誤差」。</p>

@@ -1358,7 +1358,7 @@ dtype: float64</code></pre>
 <ul>
 <li>特徴量の範囲を、「<code>lag1</code>が0.3より小さいか」のような問いで区切っていく</li>
 <li>区切りごとに、そこに入った訓練データの<code>y</code>の平均を答えにする。決定木（decision tree）と呼ぶ</li>
-<li>できる関数は、赤い線のような階段の形になる。1本だけでは、階段が粗い</li>
+<li>できる関数は階段の形になる。赤い線は、1本目の木を0.05倍して平均に足したもの（次の枚）なので、高さが小さい</li>
 </ul>
 </section>
 <section id="外した分を次の木で当てる" class="slide level2">
@@ -1453,7 +1453,7 @@ lgb      1.09       1.01</code></pre>
 </div>
 </div>
 </div>
-<p>ドリフトつきランダムウォーク（第4回）を、50時点先まで予測した。点線は訓練データの最大値。勾配ブースティング（lgb）の予測の最後の値は99.3、本当の値は113.7、訓練データの最大値は99.9だった。木の答えは、区切りに入った訓練データの<code>y</code>の平均なので、訓練データの範囲の中にしかならない。木をいくつ足しても、大きくは出られない。</p>
+<p>ドリフトつきランダムウォーク（第4回）を、50時点先まで予測した。点線は訓練データの最大値。勾配ブースティング（lgb）の予測の最後の値は99.3、本当の値は113.7、訓練データの最大値は99.9だった。木は、区切りの値の最大より右では一定の値を返す。木をいくつ足しても、訓練データの範囲の外では、予測は端の値のまま変わらない（オマケの部）。</p>
 </section>
 <section id="第4回の道具を使う差分" class="slide level2 fit-80">
 <h2>第4回の道具を使う：差分</h2>
@@ -1525,7 +1525,7 @@ random walk with drift   1.27  18.84   18.44</code></pre>
 <li>ドリフトつきランダムウォーク：<code>kfold</code>は1.27、<code>future</code>は18.44。ランダムに分けると、隠した行と同じ高さの行が訓練データに入る。実際の予測では見たことのない高さの値が来て、木はそれを当てられない</li>
 <li><code>tscv</code>（18.84）は、<code>future</code>に近い。時間の順を守れば、この失敗を前もって知ることができた</li>
 </ul>
-<p>ランダムな交差検証が正しいのは、行がiidとみなせるときだけである。だから、いつも時間の順を守って評価する。</p>
+<p>ランダムな交差検証が使えるのは、定常で、必要なラグが特徴量に入っているときである。それは前もって分からないので、いつも時間の順を守って評価する。</p>
 </section>
 <section id="ラグ特徴量だけでは平らになる" class="slide level2 fit-80">
 <h2>ラグ特徴量だけでは、平らになる</h2>
@@ -1810,15 +1810,15 @@ dtype: float64</code></pre>
 <p>配布元のモデルのページの説明による（2026-11-24に確認）。Ansari, A. F. et al. (2024) Chronos: Learning the language of time series. arXiv:2403.07815.　TODO(要確認)：書誌情報</p>
 </div>
 </section>
-<section id="iidの代わりに何を仮定しているか" class="slide level2">
+<section id="iidの代わりに何を仮定しているか" class="slide level2 fit-80">
 <h2>iidの代わりに、何を仮定しているか</h2>
 <ul>
 <li>系列そのものは、iidではない。機械学習のモデルは、表の行どうしを独立なものとして扱い、従属性をラグ特徴量の列に押し込む</li>
-<li>仮定しているのは、「特徴量が決まれば、残りの <span class="math inline">\varepsilon_t</span> は独立で、関数 <span class="math inline">f</span> は時点によらず同じ」である</li>
+<li>仮定しているのは、「特徴量が決まれば、残りの <span class="math inline">\varepsilon_t</span> は独立で、関数 <span class="math inline">f</span> は時点によらず同じ」である。木では、特徴量が訓練の範囲内にあることも要る</li>
 <li>グローバルモデルは、さらに「どの系列も、同じ式に従う」と仮定する</li>
 <li>基盤モデルは、それを「世の中の時系列には、共通する型がある」まで広げている。手元の系列が、学習に使われた系列と似た型をしていれば、当たる</li>
 </ul>
-<p>仮定がなくなったわけではない。合っているかを手元のデータで確かめる。確かめ方は、第2回と同じである。</p>
+<p>仮定がなくなったわけではない。合っているかを、第2回と同じ方法で手元のデータで確かめる。</p>
 </section>
 <section id="標準のまとめ" class="slide level2">
 <h2>標準のまとめ</h2>
@@ -1826,7 +1826,7 @@ dtype: float64</code></pre>
 <li>フーリエ項の重みは回帰係数で、波の大きさと位置を決める。<span class="math inline">K</span> は、季節の形を表せるだけあればよい</li>
 <li>グローバルモデルは、行を増やす得と、「どの系列も同じ式」が外れる損の、つり合いで選ぶ</li>
 <li>深層学習も基盤モデルも、表に直して関数を学ぶ枠組みの中にある</li>
-<li>機械学習の仮定は、「特徴量が決まれば、残りは独立で、<span class="math inline">f</span> は時点によらず同じ」</li>
+<li>機械学習の仮定は、「特徴量が決まれば、残りは独立で、<span class="math inline">f</span> は時点によらず同じ」。木では、特徴量が訓練の範囲内にあることも</li>
 </ul>
 <p>ここからは、ノートブックで理論の部（必須と標準）の結果を確かめ、そのあと実データで同じ道具を使う。</p>
 </section></section>
@@ -2791,6 +2791,10 @@ global lgb         26.95              56</code></pre>
 </table>
 </div><div class="column" style="width:50%;">
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>回</th>
@@ -2820,7 +2824,7 @@ global lgb         26.95              56</code></pre>
 </tr>
 <tr class="even">
 <td>15</td>
-<td>特徴量が決まれば、残りは独立。関数 <span class="math inline">f</span> は時点によらず同じ</td>
+<td>特徴量が決まれば、残りは独立。<span class="math inline">f</span> は時点によらず同じ。木では、特徴量が訓練の範囲内</td>
 </tr>
 </tbody>
 </table>

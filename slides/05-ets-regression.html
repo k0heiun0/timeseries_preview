@@ -1791,7 +1791,7 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明する�
 </div>
 </div>
 <p><span class="math display">
-\mathbb{V}\mathrm{ar}(\hat{\beta}_1) \approx \underbrace{\frac{\sigma_\eta^2}{\sum_t (x_t - \bar{x})^2}}_{\text{いつもの回帰の式}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{\infty} \rho_x(h)\, \rho_\eta(h) \right\}}_{\text{自己相関による倍率}}
+\mathbb{V}\mathrm{ar}(\hat{\beta}_1) \approx \underbrace{\frac{\gamma_\eta(0)}{\sum_t (x_t - \bar{x})^2}}_{\text{いつもの回帰の式}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{\infty} \rho_x(h)\, \rho_\eta(h) \right\}}_{\text{自己相関による倍率}}
 </span></p>
 <div class="credit">
 <p>導出は、読み物のオマケの部「傾きの推定値の分散」。</p>
@@ -1800,7 +1800,7 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明する�
 <section id="倍率を読み確かめる" class="slide level2 fit-80">
 <h2>倍率を読み、確かめる</h2>
 <ul>
-<li><span class="math inline">\rho_x(h)</span>、<span class="math inline">\rho_\eta(h)</span> は <span class="math inline">x_t</span> と誤差の自己相関。第1回の標本平均の倍率 <span class="math inline">1 + 2 \sum \rho(h)</span> と同じ形。どちらもAR(1)なら <span class="math inline">(1 + \phi_x \phi_\eta) / (1 - \phi_x \phi_\eta)</span>（前の枚の図。横軸は <span class="math inline">x_t</span> の、線の種類は誤差のAR係数）</li>
+<li><span class="math inline">\gamma_\eta(0)</span> は誤差 <span class="math inline">\eta_t</span> の分散。<span class="math inline">\rho_x(h)</span>、<span class="math inline">\rho_\eta(h)</span> は <span class="math inline">x_t</span> と誤差の自己相関。第1回の標本平均の倍率 <span class="math inline">1 + 2 \sum \rho(h)</span> と同じ形。どちらもAR(1)なら <span class="math inline">(1 + \phi_x \phi_\eta) / (1 - \phi_x \phi_\eta)</span>（前の枚の図。横軸は <span class="math inline">x_t</span> の、線の種類は誤差のAR係数）</li>
 <li>誤差に自己相関がなければ（<span class="math inline">\rho_\eta(h) = 0</span>）、倍率は1。<span class="math inline">x_t</span> に自己相関がなくても（<span class="math inline">\rho_x(h) = 0</span>）、倍率は1</li>
 <li>両方に正の自己相関があるとき、倍率が1より大きくなる。時系列どうしの回帰では、どちらも自己相関するのがふつうである</li>
 </ul>

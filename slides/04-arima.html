@@ -1339,7 +1339,7 @@ y_t = \phi\,y_{t-1} + w_t, \qquad \phi = 1
 \underbrace{\nabla y_t}_{\text{差分}} = c + \underbrace{\delta}_{\phi - 1}\,\underbrace{y_{t-1}}_{\text{1時点前の値}} + w_t
 </span></p>
 <ul>
-<li><span class="math inline">\delta</span> が、散布図の赤い直線の傾き。<span class="math inline">\delta = 0</span> なら単位根がある、<span class="math inline">\delta &lt; 0</span> なら定常</li>
+<li><span class="math inline">\delta</span> が、散布図の赤い直線の傾き。<span class="math inline">\delta = 0</span> なら単位根がある、<span class="math inline">-2 &lt; \delta &lt; 0</span> なら定常</li>
 <li>帰無仮説：<span class="math inline">\delta = 0</span>（単位根がある）、対立仮説：<span class="math inline">\delta &lt; 0</span>（定常である）</li>
 <li>差分を1時点前の値に回帰し、傾きの <span class="math inline">t</span> 値が十分に小さければ（負で、絶対値が大きければ）棄却する</li>
 </ul>
@@ -1808,7 +1808,7 @@ e_t = y_t - \hat{y}_{t \mid t-1}
 <li><span class="math inline">d = 0</span>：<span class="math inline">c</span> は、系列の平均の高さを決める</li>
 <li><span class="math inline">d = 1</span>：<span class="math inline">c</span> は、差分の平均を決める。系列は毎時点その分だけ上がり（ドリフト）、予測は直線で伸びていく</li>
 </ul>
-<p>ARIMAは、系列そのものに、iidも定常も求めない。<span class="math inline">d</span> 回差分をとった系列が定常なARMAに従う、と仮定する。iidに近いことを期待するのは、いちばん奥にあるノイズ <span class="math inline">w_t</span> だけである。差分で定常性を、ARMAで独立性を、順に取り戻している。</p>
+<p>ARIMAは、系列そのものに、iidも定常も求めない。<span class="math inline">d</span> 回差分をとった系列が定常なARMAに従う、と仮定する。iidに近いことを期待するのは、いちばん奥にあるノイズ <span class="math inline">w_t</span> だけである。差分で定常性を、ARMAで無相関を、順に取り戻している。</p>
 <div class="credit">
 <p>導出は、読み物のオマケの部の「定数項とドリフト」。</p>
 </div>
@@ -1820,7 +1820,7 @@ Q = n(n+2) \sum_{h=1}^{L} \underbrace{\frac{\hat{\rho}_e(h)^2}{n - h}}_{\text{�
 </span></p>
 <ul>
 <li><span class="math inline">\hat{\rho}_e(h)</span>：残差の標本ACF。自己相関が残っていれば、<span class="math inline">Q</span> は大きくなる</li>
-<li>残差がホワイトノイズなら、<span class="math inline">Q</span> は近似的に、自由度 <span class="math inline">L - K</span> のカイ2乗分布に従う。<span class="math inline">K</span> は推定したARMAの係数の数（<span class="math inline">p + q</span>）</li>
+<li>残差がホワイトノイズなら、<span class="math inline">Q</span> は近似的に、自由度 <span class="math inline">L - K</span> のカイ2乗分布に従う。<span class="math inline">K</span> は推定したARMAの係数の数（<span class="math inline">p + q</span>、季節があれば <span class="math inline">P + Q</span> も足す）</li>
 <li>調べるのは相関だけ。無相関でも独立とは限らない（第1回の、株の収益率の絶対値）。残差の2乗に残る自己相関を扱うのが、第6回のGARCH</li>
 </ul>
 <div class="credit">
@@ -2490,9 +2490,9 @@ y_T \pm 1.96\,\underbrace{\sigma_w \sqrt{h}}_{\text{誤差の標準偏差}}
 <li>12か月のうち11か月で、予測が本当の値より高い</li>
 <li>外れる向きが、そろっている</li>
 </ul>
-<p><span class="math inline">h</span> 時点先の誤差は、<span class="math inline">w_{T+1}</span> から <span class="math inline">w_{T+h}</span> までの和だった。先の月の誤差は、手前の月の誤差と同じノイズを含む。12か月の当たり外れは、独立な12回の試行ではない。</p>
+<p><span class="math inline">h</span> 時点先の誤差は、<span class="math inline">w_{T+1}</span> から <span class="math inline">w_{T+h}</span> までの重みつきの和だった。先の月の誤差は、手前の月の誤差と同じノイズを含む。12か月の当たり外れは、独立な12回の試行ではない。</p>
 <div class="credit">
-<p>予測の誤差がノイズの和になることは、標準の部の道具。</p>
+<p>予測の誤差がノイズの重みつきの和になることは、標準の部の道具。</p>
 </div>
 </section>
 <section id="ベンチマークと比べる" class="slide level2 fit-70">

@@ -1596,13 +1596,13 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 <h2>直交化：ショックを分け直す</h2>
 <p><span class="math display">
 \begin{aligned}
-w_{x,t} &amp;= \underbrace{u_{1,t}}_{x \text{ のショック}} \\
-w_{y,t} &amp;= \underbrace{b\,u_{1,t}}_{x \text{ と一緒に動いた分}} + \underbrace{u_{2,t}}_{y \text{ だけのショック}}
+w_{x,t} &amp;= \underbrace{\sigma_x\,u_{1,t}}_{x \text{ のショック}} \\
+w_{y,t} &amp;= \underbrace{b\,u_{1,t}}_{x \text{ と一緒に動いた分}} + \underbrace{c\,u_{2,t}}_{y \text{ だけのショック}}
 \end{aligned}
 </span></p>
 <ul>
-<li>2本のノイズを、互いに無相関な2つのショック <span class="math inline">u_{1,t}</span>、<span class="math inline">u_{2,t}</span> に分け直す。これを直交化（orthogonalization）と呼ぶ</li>
-<li>上の式は、<span class="math inline">x</span> を先に置いた場合。一緒に動いた分は、<span class="math inline">x</span> のショックに数え、<span class="math inline">x</span> のショックは同じ時点で <span class="math inline">y</span> も動かす</li>
+<li>2本のノイズを、無相関で分散1のショック <span class="math inline">u_{1,t}</span>、<span class="math inline">u_{2,t}</span> に分け直す（<span class="math inline">\sigma_x</span> は <span class="math inline">w_{x,t}</span> の標準偏差）。直交化（orthogonalization）と呼ぶ</li>
+<li>上の式は、<span class="math inline">x</span> を先に置いた場合。一緒に動いた分は、<span class="math inline">x</span> のショックに数える</li>
 <li><span class="math inline">y</span> を先に置くと、一緒に動いた分は <span class="math inline">y</span> のショックに数える。分け方は、変数の並べ順で決まる</li>
 </ul>
 <div class="credit">
@@ -1821,11 +1821,11 @@ w_{y,t} &amp;= \underbrace{b\,u_{1,t}}_{x \text{ と一緒に動いた分}} + \u
 <section id="granger因果の検定2つの回帰を比べる" class="slide level2 fit-90">
 <h2>Granger因果の検定：2つの回帰を比べる</h2>
 <p><span class="math display">
-F = \frac{\overbrace{(\mathrm{RSS}_0 - \mathrm{RSS}_1)}^{x \text{ の過去を入れて減った分}} / p}{\underbrace{\mathrm{RSS}_1 / (n - 2p - 1)}_{\text{大きい式の、残差の分散}}}
+F = \frac{\overbrace{(\mathrm{RSS}_0 - \mathrm{RSS}_1)}^{x \text{ の過去を入れて減った分}} / p}{\underbrace{\mathrm{RSS}_1 / (m - 2p - 1)}_{\text{大きい式の、残差の分散}}}
 </span></p>
 <ul>
 <li><span class="math inline">\mathrm{RSS}_0</span>：小さい式（<span class="math inline">y</span> の過去だけ）、<span class="math inline">\mathrm{RSS}_1</span>：大きい式（<span class="math inline">y</span> の過去と <span class="math inline">x</span> の過去）の、残差の2乗和</li>
-<li>帰無仮説は「<span class="math inline">x</span> の過去の係数 <span class="math inline">p</span> 個が、すべて0」。<span class="math inline">F</span> が大きければ、棄却する。<span class="math inline">n</span> は、回帰に使える時点の数</li>
+<li>帰無仮説は「<span class="math inline">x</span> の過去の係数 <span class="math inline">p</span> 個が、すべて0」。<span class="math inline">F</span> が大きければ、棄却する。<span class="math inline">m</span> は、回帰に使える時点の数（長さ <span class="math inline">n</span> の系列なら <span class="math inline">m = n - p</span>）</li>
 <li>多変量解析で学んだ、回帰の <span class="math inline">F</span> 検定と同じ。<code>vars</code>のp値がわずかに違うのは、分母の自由度の数え方が違うため</li>
 </ul>
 </section>

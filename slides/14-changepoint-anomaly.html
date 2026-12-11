@@ -1378,8 +1378,8 @@ margin-right: 0; }
 <li>弱くすると見落としは減るが、誤りが増える。強くすると逆。どちらの誤りが困るかは、使い道で決まる</li>
 </ul>
 </section>
-<section id="区間の中に自己相関があると見つけすぎる" class="slide level2">
-<h2>区間の中に自己相関があると、見つけすぎる</h2>
+<section id="区間の中に正の自己相関があると見つけすぎる" class="slide level2">
+<h2>区間の中に正の自己相関があると、見つけすぎる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1506,7 +1506,7 @@ y_t = \underbrace{T_t + S_t}_{\text{ふつうの動き}} + \underbrace{R_t}_{\te
 \mathrm{MAD} = \underbrace{\mathrm{median}}_{\text{まん中の値}} \ \bigl| \, r_t - \mathrm{median}(r) \, \bigr|
 </span></p>
 <ul>
-<li>中央絶対偏差（median absolute deviation, MAD）：中央値からのずれの大きさを並べた、まん中の値。半分より少ない数の値がどれだけ遠くへ行っても、変わらない。さきほどの図では2.2で、2に近い</li>
+<li>中央絶対偏差（median absolute deviation, MAD）：中央値からのずれの大きさを並べた、まん中の値。半分より少ない数の値が遠くへ行っても、その遠さには左右されない。さきほどの図では2.2で、2に近い</li>
 <li>四分位範囲（interquartile range, IQR）：下から25%の値と75%の値の差。箱ひげ図の箱の長さ</li>
 <li>1.4826 × MAD と IQR / 1.349 は、正規分布のときに標準偏差と同じ大きさになる</li>
 </ul>
@@ -1596,7 +1596,7 @@ e_t = \underbrace{x_t}_{\text{実際の値}} - \underbrace{\hat{x}_{t \mid t-1}}
 <li>変化点は変わったまま戻らない。異常はその時点だけ外れる</li>
 <li>変化点：区間ごとの平均を引いた残差の2乗和と、変化点の数への罰則のつり合いで、数と場所を決める。変化点がなくても、分ければSSEは減る</li>
 <li>罰則の強さで、見つかる数が変わる。広い範囲で残る変化点を信じる。見落としと誤りは、片方を減らすと片方が増える</li>
-<li>区間の中に自己相関があると、変化点を見つけすぎる</li>
+<li>区間の中に正の自己相関があると、変化点を見つけすぎる</li>
 <li>異常：ふつうの動き（分解、1時点先の予測）を引いた残りが、幅の <span class="math inline">k</span> 倍より外の時点を拾う。幅は、異常で伸びにくいMADやIQRで測る</li>
 </ul>
 <p>ここから先の標準の部では、罰則とノイズの大きさの根拠を見て、見つけすぎる理由と対処、予測の誤差に出る異常の形を確かめる。</p>
@@ -1731,7 +1731,7 @@ e_t = \underbrace{x_t}_{\text{実際の値}} - \underbrace{\hat{x}_{t \mid t-1}}
 <ul>
 <li><span class="math inline">\phi = 0.7</span> なら、約5.7倍。区間の平均は、iidだと思ったときより、ずっと大きく散らばる</li>
 <li>平均の差を、iidのつもりの物差しで測ると、「大きな差」に見える</li>
-<li>さらに、隣どうしの差で測った <span class="math inline">\hat{\sigma}</span> も、自己相関があると小さく出る</li>
+<li>さらに、隣どうしの差で測った <span class="math inline">\hat{\sigma}</span> も、正の自己相関があると小さく出る</li>
 </ul>
 <div class="credit">
 <p>罰則を何倍にすれば釣り合うかの計算は、読み物のオマケの部。</p>
@@ -1825,7 +1825,7 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 <li>罰則 <span class="math inline">2 \log n</span> はBICの考え方から出る。ノイズの大きさは、隣どうしの差で測る</li>
 <li>分散の変化点は、当てはまりの悪さの測り方を替えるだけで、同じ考え方で探せる</li>
 <li>変化点のある系列は定常でなく、ACFがゆっくり小さくなる。差分をとると、変化点は1時点の飛びになる</li>
-<li>自己相関があると、標本平均が割り増しで散らばるので、見つけすぎる。対処には代償がある</li>
+<li>正の自己相関があると、標本平均が割り増しで散らばるので、見つけすぎる。対処には代償がある</li>
 <li>予測の誤差では、異常の次の時点に、逆向きの「こだま」が出る</li>
 </ul>
 <p>ここからは、ノートブックで理論の部（必須と標準）の結果を確かめ、そのあと実データで同じ道具を使う。</p>
@@ -2048,7 +2048,7 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 <span id="cb21-9"><a href></a><span class="fu">plot_cp</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">400</span>, x_ar, cp_ar) <span class="sc">+</span></span>
 <span id="cb21-10"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t (AR(1), no change point)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>必須の部の「区間の中に自己相関があると、見つけすぎる」の図を作る。</p>
+<p>必須の部の「区間の中に正の自己相関があると、見つけすぎる」の図を作る。</p>
 </section>
 <section id="a-6-200本でくり返す" class="slide level2 to-notebook fit-90">
 <h2>A-6 200本でくり返す</h2>
@@ -2681,7 +2681,7 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 <ul>
 <li>変化点の方法は、系列全体がiidだとは仮定しない。区間の中がiidだと仮定する</li>
 <li>異常の基準は、残りのふつうの部分が、同じ幅のノイズだと仮定する</li>
-<li>自己相関があると、変化点を見つけすぎる。幅が区間で変わると、異常がその区間に集まる</li>
+<li>正の自己相関があると、変化点を見つけすぎる。幅が区間で変わると、異常がその区間に集まる</li>
 </ul>
 <p>iidを仮定する場所を、系列そのものから、区間の中や残りへ移した。そこでも崩れていないかを、ACFと分散の変化点で確かめる。</p>
 </section>
