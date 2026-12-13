@@ -1174,11 +1174,11 @@ margin-right: 0; }
 </section>
 <section id="この回の組み立て" class="slide level2">
 <h2>この回の組み立て</h2>
-<table class="caption-top" style="width:100%;">
+<table class="caption-top">
 <colgroup>
-<col style="width: 8%">
-<col style="width: 69%">
-<col style="width: 21%">
+<col style="width: 12%">
+<col style="width: 50%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1190,12 +1190,12 @@ margin-right: 0; }
 <tbody>
 <tr class="odd">
 <td>必須</td>
-<td>3通りの測り方（形、特徴量、関数）、クラスタリングとARI、判別と正解率、訓練とテストの分け方</td>
-<td>覚える</td>
+<td>3通りの測り方（形、特徴量、関数）、クラスタリングとARI、判別と正解率、訓練とテストの分け方を、図と言葉で</td>
+<td>図で起きていることを、用語と結びつけて説明できる</td>
 </tr>
 <tr class="even">
 <td>標準</td>
-<td>DTWの計算、DTWが見ないもの、ARIと特徴量の式、スコアの距離、iidの代わりの仮定</td>
+<td>必須の部を式で書く。DTWの計算（動的計画法）、ARI・特徴量・スコアの距離・k-medoids法と最近傍法の式。DTWが見ないもの、iidの代わりの仮定</td>
 <td>筋道を追えればよい</td>
 </tr>
 <tr class="odd">
@@ -1230,7 +1230,7 @@ margin-right: 0; }
 <section>
 <section id="必須-測って分けて当てる" class="title-slide slide level1 center">
 <h1>必須　測って、分けて、当てる</h1>
-<p>全員が覚える部分。「似ている」を、形・特徴量・関数の3通りで測る。測った距離で系列を分け（クラスタリング）、ラベルを当てる（判別）。測り方を替えると、答えが変わる。</p>
+<p>全員が押さえる部分。「似ている」を、形・特徴量・関数の3通りで測る。測った距離で系列を分け（クラスタリング）、ラベルを当てる（判別）。測り方を替えると、答えが変わる。図と言葉で概念をつかみ、用語を添える。式で書くのは、次の標準の部。</p>
 </section>
 <section id="この2本は似ているか" class="slide level2 fit-90">
 <h2>この2本は、似ているか</h2>
@@ -1340,30 +1340,6 @@ d_{\mathbb{E}}(x, y) = \sqrt{\sum_{i=1}^{m} \underbrace{(x_i - y_i)^2}_{\text{�
 <li>距離行列だけで計算できる。DTWでは系列の「平均」の意味がはっきりしないので、k-means法でなく、代表を実在の1本にするこの方法を使う</li>
 </ul>
 </section>
-<section id="結果クロス表" class="slide level2">
-<h2>結果：クロス表</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output cell-output-stdout">
-<pre><code>#&gt;      cluster
-#&gt; group  1  2  3
-#&gt;     1 14 16  0
-#&gt;     2 15 15  0
-#&gt;     3  1 12 17</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>#&gt;      cluster
-#&gt; group  1  2  3
-#&gt;     1 30  0  0
-#&gt;     2  0 30  0
-#&gt;     3  0  0 30</code></pre>
-</div>
-</div>
-<ul>
-<li>ずれのある90本を、3つに分けた。行が本当のグループ、列が見つかったクラスター。上がユークリッド距離、下がDTW</li>
-<li>DTW：どのグループも、ちょうど1つのクラスターに入った。ユークリッド距離：どのグループも、2つ以上のクラスターに割れた</li>
-<li>クラスターの番号には、意味がない。見るのは、まとまり方である</li>
-</ul>
-</section>
 <section id="分け方の一致を1つの数にする" class="slide level2 fit-80">
 <h2>分け方の一致を、1つの数にする</h2>
 <div class="cell" data-layout-align="center">
@@ -1383,8 +1359,27 @@ d_{\mathbb{E}}(x, y) = \sqrt{\sum_{i=1}^{m} \underbrace{(x_i - y_i)^2}_{\text{�
 <p>ARIの式は、標準の部。</p>
 </div>
 </section>
-<section id="本当のグループとのari" class="slide level2">
-<h2>本当のグループとのARI</h2>
+<section id="結果距離を替えると分け方が変わる" class="slide level2 fit-80">
+<h2>結果：距離を替えると、分け方が変わる</h2>
+<div class="columns">
+<div class="column" style="width:38%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;      cluster
+#&gt; group  1  2  3
+#&gt;     1 14 16  0
+#&gt;     2 15 15  0
+#&gt;     3  1 12 17</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;      cluster
+#&gt; group  1  2  3
+#&gt;     1 30  0  0
+#&gt;     2  0 30  0
+#&gt;     3  0  0 30</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:62%;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;             aligned shifted
@@ -1394,10 +1389,11 @@ d_{\mathbb{E}}(x, y) = \sqrt{\sum_{i=1}^{m} \underbrace{(x_i - y_i)^2}_{\text{�
 </div>
 </div>
 <ul>
-<li>ずれがない（aligned）：どの距離でも1。完全に一致する</li>
-<li>ずれがある（shifted）：ユークリッド距離は 0.16、DTWは 1.00</li>
-<li>窓の幅が3のDTW：0.58。ずれ（最大8）より窓が狭いと、足りない</li>
+<li>左：ずれのある90本のクロス表。行が本当のグループ、列が見つかったクラスター。上がユークリッド距離、下がDTW。DTWでは、どのグループもちょうど1つのクラスターに入る</li>
+<li>上：本当のグループとのARI。ずれがなければ、どの距離でも1</li>
+<li>ずれがある（shifted）：ユークリッド距離は 0.16、DTWは 1.00。窓の幅が3のDTWは 0.58で、ずれ（最大8）より窓が狭いと足りない</li>
 </ul>
+</div></div>
 <p>同じ方法（k-medoids法）でも、距離を替えると、分け方が変わる。</p>
 </section>
 <section id="形では比べにくい12本" class="slide level2">
@@ -1562,18 +1558,12 @@ x_i(t) \approx \underbrace{\hat{\mu}(t)}_{\text{平均関数}} + \sum_{j=1}^{K} 
 <li>この例の本当のグループは2。ユークリッド距離ではグループ1、DTWではグループ2と答える</li>
 </ul>
 </section>
-<section id="関数判別と正解率" class="slide level2">
-<h2>関数判別と、正解率</h2>
-<ul>
-<li>関数判別（functional discriminant analysis）：訓練データの曲線にFPCAを使ってスコアを出し、スコアに線形判別分析（linear discriminant analysis, LDA）を使う。新しい曲線は、同じ固有関数でスコアにしてから当てる</li>
-<li>評価は、第2回と同じく、隠して、当てて、比べる。ラベルの分かっている系列の一部を取り分け（テストデータ）、ラベルを隠して、訓練データだけで当てる</li>
-</ul>
-<p><span class="math display">
-\text{正解率（accuracy）} = \frac{\text{当たった本数}}{\text{テストデータの本数}}
-</span></p>
-</section>
-<section id="つの方法の正解率" class="slide level2">
+<section id="つの方法の正解率" class="slide level2 fit-80">
 <h2>3つの方法の正解率</h2>
+<ul>
+<li>3つ目の方法、関数判別（functional discriminant analysis）：曲線をFPCAのスコアにし、スコアに線形判別分析（linear discriminant analysis, LDA）を使う</li>
+<li>評価は第2回と同じ。テストデータ（各グループ50本）のラベルを隠し、訓練データ（各グループ5本）だけで当てる。当たった割合が、正解率（accuracy）</li>
+</ul>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;           aligned shifted
@@ -1582,12 +1572,11 @@ x_i(t) \approx \underbrace{\hat{\mu}(t)}_{\text{平均関数}} + \sum_{j=1}^{K} 
 #&gt; lda_fpca        1    0.71</code></pre>
 </div>
 </div>
-<p>訓練データは各グループ5本、テストデータは各グループ50本。</p>
 <ul>
 <li>ずれがない：3つの方法とも、すべて当たる</li>
 <li>ずれがある：DTWの最近傍法は 1.00、ユークリッド距離の最近傍法は 0.91、関数判別は 0.71</li>
 </ul>
-<p>ユークリッド距離の最近傍法は、クラスタリングほどは崩れない。訓練データの中に、たまたま近いずれの1本があれば、当たるからである。</p>
+<p>ユークリッド距離の最近傍法がクラスタリングほど崩れないのは、訓練データに、たまたま近いずれの1本があれば当たるから。</p>
 </section>
 <section id="訓練とテストの分け方" class="slide level2 fit-80">
 <h2>訓練とテストの分け方</h2>
@@ -1622,24 +1611,71 @@ x_i(t) \approx \underbrace{\hat{\mu}(t)}_{\text{平均関数}} + \sum_{j=1}^{K} 
 </ul>
 <p>テストデータは、訓練データから離れた、ひとまとまりの期間にする。ランダムに分けてよいのは、系列どうしが独立なときである。</p>
 </section>
-<section id="必須のまとめ" class="slide level2 fit-90">
+<section id="必須のまとめ" class="slide level2 fit-70">
 <h2>必須のまとめ</h2>
-<ul>
-<li>形で測る：ユークリッド距離は同じ時点どうし、DTWは結び直した点どうしを比べる。窓で、ずれてよい幅を決める</li>
-<li>特徴量で測る：性質を数にして比べる。「いつ」は見ない</li>
-<li>関数として測る：FPCAのスコアの距離。同じ時刻どうしを比べる方法の1つ</li>
-<li>距離があれば、k-medoids法で分け（一致はARIで測る）、最近傍法で当てられる（正解率で測る）。測り方を替えると、答えが変わる</li>
-<li>1本の系列を切った曲線では、訓練とテストを、ひとまとまりの期間で分ける</li>
-</ul>
-<p>ここから先の標準の部では、DTWの距離の計算のしかたと、ARI・特徴量・スコアの距離の式を開け、今日の方法の仮定を確かめる。</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 42%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>概念</th>
+<th>図で見たこと</th>
+<th>いつ気にするか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ユークリッド距離</td>
+<td>同じ時点どうし。ずれた同じ形の山が遠い</td>
+<td>時刻がそろった系列を比べるとき</td>
+</tr>
+<tr class="even">
+<td>DTWと窓</td>
+<td>結び直すと、ずれた山の距離がほぼ0</td>
+<td>同じ形が、時間の方向にずれるとき</td>
+</tr>
+<tr class="odd">
+<td>特徴量</td>
+<td>性質の平面で分かれる。「いつ」は見ない</td>
+<td>形でなく性質で比べたいとき</td>
+</tr>
+<tr class="even">
+<td>FPCAのスコア</td>
+<td>3つの数で比べる。ずれがあると崩れる</td>
+<td>多くの曲線を、少ない数で比べるとき</td>
+</tr>
+<tr class="odd">
+<td>クラスタリングとARI</td>
+<td>距離を替えると、ARIが変わる</td>
+<td>ラベルなしで、まとめるとき</td>
+</tr>
+<tr class="even">
+<td>判別と正解率</td>
+<td>最近傍法は、距離を替えれば別の方法</td>
+<td>新しい1本のラベルを当てるとき</td>
+</tr>
+<tr class="odd">
+<td>訓練とテストの分け方</td>
+<td>ランダムに分けると、高く出る</td>
+<td>1本の系列を切って曲線にしたとき</td>
+</tr>
+</tbody>
+</table>
+<p>ここから先の標準の部では、これらを式で書き、周りの道具を足す。</p>
 </section></section>
 <section>
-<section id="標準-中身を開ける" class="title-slide slide level1 center">
-<h1>標準　中身を開ける</h1>
-<p>筋道を追えればよい部分。必須の部で結果だけを使ったDTWの計算のしかたと、ARI・特徴量・FPCAのスコアの距離の式を見る。最後に、今日の方法が、iidの代わりに何を仮定しているかを確かめる。</p>
+<section id="標準-式で書く" class="title-slide slide level1 center">
+<h1>標準　式で書く</h1>
+<p>筋道を追えればよい部分。必須の部で図と言葉にしたこと（DTW、窓、ARI、特徴量、スコアの距離、k-medoids法と最近傍法）を、式で書く。そのあと、DTWが見ないもの、特徴量の表を多変量データとして使うこと、今日の方法がiidの代わりに何を仮定しているかを確かめる。</p>
 </section>
-<section id="結び方は表の中の道である" class="slide level2 fit-90">
+<section id="結び方は表の中の道である" class="slide level2 fit-80">
 <h2>結び方は、表の中の道である</h2>
+<p><span class="math display">
+d_{\mathrm{DTW}}(x, y) = \sqrt{\min_{\pi} \underbrace{C(\pi)}_{\text{道 } \pi \text{ が通ったマスの数の合計}}}
+</span></p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <div class="cell" data-layout-align="center">
@@ -1652,10 +1688,10 @@ x_i(t) \approx \underbrace{\hat{\mu}(t)}_{\text{平均関数}} + \sum_{j=1}^{K} 
 </div>
 </div>
 </div><div class="column" style="width:55%;">
-<p><span class="math inline">x = (0, 1, 3, 1, 0, 0)</span>、<span class="math inline">y = (0, 0, 1, 3, 1, 0)</span>（山が1時点ずれている）。マス <span class="math inline">(i, j)</span> は「<span class="math inline">x_i</span> と <span class="math inline">y_j</span> を結ぶ」ことを表し、数は差の2乗。</p>
+<p><span class="math inline">x = (0, 1, 3, 1, 0, 0)</span>、<span class="math inline">y = (0, 0, 1, 3, 1, 0)</span>。マス <span class="math inline">(i, j)</span> は「<span class="math inline">x_i</span> と <span class="math inline">y_j</span> を結ぶ」こと。数は差の2乗。</p>
 <ul>
-<li>左下 <span class="math inline">(1, 1)</span> から右上 <span class="math inline">(m, m)</span> まで、1歩ずつ右・上・右上に進む。これが必須の部の「結び方の決まり」</li>
-<li>通ったマスの合計が最小の道を探す。対角線の道は同じ時点どうしを結ぶ。ユークリッド距離は、この道だけを許した場合</li>
+<li>道 <span class="math inline">\pi</span>：左下 <span class="math inline">(1, 1)</span> から右上 <span class="math inline">(m, m)</span> まで、右・上・右上に1歩ずつ進む。必須の部の「結び方の決まり」</li>
+<li>対角線の道は、同じ時点どうしを結ぶ。ユークリッド距離は、この道だけを許した場合</li>
 </ul>
 </div></div>
 </section>
@@ -1795,15 +1831,19 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <p>この近似が成り立つ理由は、オマケの部と、読み物のオマケの部。</p>
 </div>
 </section>
-<section id="判別の決まりを式で書く" class="slide level2 fit-90">
-<h2>判別の決まりを、式で書く</h2>
+<section id="分ける決まり当てる決まりを式で書く" class="slide level2 fit-80">
+<h2>分ける決まり、当てる決まりを、式で書く</h2>
 <p><span class="math display">
-\hat{g}(x) = g_{i^*}, \qquad i^* = \arg\min_{i} \; \underbrace{d(x, x_i)}_{\text{訓練データの } i \text{ 番目との距離}}
+\begin{aligned}
+\text{k-medoids法：} &amp; \min_{c_1, \dots, c_k} \sum_{i=1}^{n} \min_{g} d(x_i, c_g) \\
+\text{最近傍法：} &amp; \hat{g}(x) = g_{i^*}, \quad i^* = \arg\min_{i} d(x, x_i)
+\end{aligned}
 </span></p>
 <ul>
-<li>最近傍法：訓練データ <span class="math inline">x_1, \dots, x_n</span> とラベル <span class="math inline">g_1, \dots, g_n</span> から、新しい <span class="math inline">x</span> に、いちばん近い <span class="math inline">x_{i^*}</span> のラベルを答える</li>
-<li>関数判別でスコアを使う理由：曲線そのもの（48個の値）を変数にすると、変数どうしの相関が強く、LDAの分散共分散行列の推定が不安定になる。スコアは互いに無相関で、個数も少ない</li>
-<li>ずれのあるデータでは、3つのスコアが、グループの違いではなく、ずれの大きさを表すようになる。関数判別の正解率が落ちたのは、このため</li>
+<li>k-medoids法：代表 <span class="math inline">c_1, \dots, c_k</span> を系列の中から選ぶ。<span class="math inline">\min_g d(x_i, c_g)</span> は、<span class="math inline">x_i</span> からいちばん近い代表までの距離。その合計を最小にする</li>
+<li>最近傍法：訓練データ <span class="math inline">x_1, \dots, x_n</span>（ラベル <span class="math inline">g_1, \dots, g_n</span>）のうち、新しい <span class="math inline">x</span> との距離 <span class="math inline">d(x, x_i)</span> が最小の <span class="math inline">x_{i^*}</span> のラベルを答える。どちらも、式に出てくるのは距離 <span class="math inline">d</span> だけ</li>
+<li>関数判別でスコアを使う理由：曲線の48個の値は互いの相関が強く、LDAの分散共分散行列の推定が不安定になる。スコアは無相関で、個数も少ない</li>
+<li>ずれがあると、スコアがグループの違いでなく、ずれの大きさを表す。関数判別の正解率が落ちたのは、このため</li>
 </ul>
 </section>
 <section id="今日の方法はiidの代わりに何を仮定しているか" class="slide level2">
@@ -1815,13 +1855,14 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 </ul>
 <p>系列の中の従属性は使い、系列どうしの従属性は無視している。必須の部の最後の実験は、この残ったiidが崩れる例である。</p>
 </section>
-<section id="標準のまとめ" class="slide level2">
+<section id="標準のまとめ" class="slide level2 fit-90">
 <h2>標準のまとめ</h2>
 <ul>
-<li>DTWは、表の中で最も安い道を、1マスずつ埋めて探す（動的計画法）。対角線の道も候補なので、ユークリッド距離を超えない。窓は、表の中の帯である</li>
+<li>DTWは、表の中で最も安い道の費用。1マスずつ埋めて探す（動的計画法）。対角線の道も候補なので、ユークリッド距離を超えない。窓は、表の中の帯である</li>
 <li>DTWは、ずれだけでなく、山の幅の違いも見ない</li>
 <li>ARIは、でたらめでも起きる一致を差し引いたランド指数。特徴量は、分解の成分の分散の比と自己相関で作る</li>
 <li>FPCAのスコアの距離は、ユークリッド距離を少ない数で近似する</li>
+<li>k-medoids法も最近傍法も、式に出てくるのは距離だけ。距離を取り替えれば、別の方法になる</li>
 <li>今日の方法は、系列の中の従属性を使い、系列どうしを独立とみている</li>
 </ul>
 <p>ここからは、ノートブックで理論の部（必須と標準）の結果を確かめ、そのあと実データで同じ道具を使う。</p>
@@ -1942,7 +1983,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <span id="cb14-5"><a href></a><span class="fu">table</span>(<span class="at">group =</span> shifted<span class="sc">$</span>group, <span class="at">cluster =</span> cl_euclid)</span>
 <span id="cb14-6"><a href></a><span class="fu">table</span>(<span class="at">group =</span> shifted<span class="sc">$</span>group, <span class="at">cluster =</span> cl_dtw)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>ずれのある90本を、ユークリッド距離とDTWで、3つに分ける。必須の部の「結果：クロス表」を作る。</p>
+<p>ずれのある90本を、ユークリッド距離とDTWで、3つに分ける。必須の部の「結果：距離を替えると、分け方が変わる」の左のクロス表を作る。</p>
 </section>
 <section id="a-2-ariの関数" class="slide level2 to-notebook">
 <h2>A-2 ARIの関数</h2>
@@ -1967,7 +2008,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <span id="cb16-4"><a href></a>})</span>
 <span id="cb16-5"><a href></a><span class="fu">round</span>(ari_shape, <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>必須の部の「本当のグループとのARI」の表を作る。</p>
+<p>必須の部の「結果：距離を替えると、分け方が変わる」の右のARIの表を作る。</p>
 </section>
 <section id="a-3-特徴量を計算する関数" class="slide level2 to-notebook fit-90">
 <h2>A-3 特徴量を計算する関数</h2>
@@ -2093,7 +2134,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <span id="cb24-6"><a href></a>})</span>
 <span id="cb24-7"><a href></a><span class="fu">round</span>(acc_sim, <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>必須の部の「3つの方法の正解率」の表を作る。</p>
+<p>必須の部の「3つの方法の正解率」の表を作る。関数判別も、ここで計算する。</p>
 </section>
 <section id="a-6-実験のセル" class="slide level2 to-notebook fit-70">
 <h2>A-6 実験のセル</h2>
@@ -2511,11 +2552,6 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <section id="今日の道具と実データで分かったこと" class="slide level2 fit-70">
 <h2>今日の道具と、実データで分かったこと</h2>
 <table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>道具</th>
@@ -2550,9 +2586,9 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <td>ラベルを当てる。当て方を比べる</td>
 </tr>
 <tr class="even">
-<td>動的計画法、ARIと特徴量の式、スコアの距離の近似</td>
+<td>距離と指標の式、動的計画法</td>
 <td>標準</td>
-<td>距離と指標の中身</td>
+<td>必須の道具を、式で書く</td>
 </tr>
 </tbody>
 </table>
