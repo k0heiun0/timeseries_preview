@@ -1169,21 +1169,16 @@ margin-right: 0; }
 <td>ノートブックの最初のセルを実行する</td>
 </tr>
 <tr class="even">
-<td>5〜50分</td>
+<td>5〜60分</td>
 <td>理論（必須・標準）</td>
 <td>聞く。図と結果で進める</td>
 </tr>
 <tr class="odd">
-<td>50〜60分</td>
-<td>ノートブックで確かめる</td>
-<td>A節のセルを実行し、理論の部と同じ結果が出ることを見る</td>
-</tr>
-<tr class="even">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>B節のセルを実行して結果を読む。設定を変えて回し直す</td>
+<td>ノートブックの1節を実行して結果を読む。設定を替えて回し直す</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>85〜90分</td>
 <td>まとめ</td>
 <td>—</td>
@@ -1236,7 +1231,7 @@ margin-right: 0; }
 <ul>
 <li>ColabのOSの名前を表示し、パッケージを取ってくる場所と日付を固定する（全員が同じ版を使うため）</li>
 <li>今日使う3つのパッケージを入れる。<code>fda</code>は、第2回でも使った。待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、理論の部のあとで実行する。コードも、そこでまとめて見る</li>
+<li>ほかのセルは、最後の実データ解析の部で実行する</li>
 </ul>
 <div class="credit">
 <p>2026-12-05にColabで確かめた：インストールは約13秒で終わる。開講の直前にもう一度確かめる。</p>
@@ -1851,7 +1846,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 <p>山の高さは同じで、時刻だけがずれた5本。時刻ごとに平均すると（赤）、山が低く、広くなる。平均関数は「同じ時刻どうし」を比べるので、時間の進み方がずれていると形がくずれる。そのずれを直してから比べることを、位置合わせ（registration）と呼ぶ。今日は使わない。次回のDTWは、この考え方に近い。</p>
 </section>
-<section id="標準のまとめ" class="slide level2">
+<section id="標準のまとめ" class="slide level2 fit-90">
 <h2>標準のまとめ</h2>
 <ul>
 <li>平滑化は、基底関数の和と粗さの罰則。<span class="math inline">\lambda</span> はGCVの平均で選ぶ</li>
@@ -1860,278 +1855,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <li>係数関数をそのまま決めると多重共線性が起きるので、スコアに回帰する。<span class="math inline">K</span> はテストの誤差で決め、寄与率の大きさでは決めない</li>
 <li>曲線どうしが従属していると、平均の分散が <span class="math inline">(1+\phi)/(1-\phi)</span> 倍になる（第1回と同じ）。スコアのACFで確かめる</li>
 </ul>
-</section></section>
-<section>
-<section id="ノートブックで確かめる" class="title-slide slide level1 center">
-<h1>ノートブックで確かめる</h1>
-
-</section>
-<section id="ここからはノートブックを使う" class="slide level2">
-<h2>ここからは、ノートブックを使う</h2>
-<ul>
-<li>理論の部の図と数は、ノートブックのA節のコードで作った</li>
-<li>A節を上から実行し、同じ図と数が出ることを確かめる</li>
-<li>コードは完成している。各セルが、理論の部のどの図や表を作るかを見る</li>
-</ul>
-<p>乱数の種を固定してあるので、数は理論の部と同じになる。</p>
-</section>
-<section id="節-セットアップ" class="slide level2 to-notebook fit-90">
-<h2>0節 セットアップ</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
-<span id="cb4-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-3"><a href></a></span>
-<span id="cb4-4"><a href></a><span class="fu">options</span>(</span>
-<span id="cb4-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
-<span id="cb4-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
-<span id="cb4-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
-<span id="cb4-8"><a href></a>)</span>
-<span id="cb4-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;dplyr&quot;</span>, <span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;fda&quot;</span>))</span>
-<span id="cb4-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>授業の最初に実行したセル。今日使う3つのパッケージを入れる。</p>
-</section>
-<section id="a-1-曲線を作る" class="slide level2 to-notebook fit-80">
-<h2>A-1 曲線を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb5-2"><a href></a>N <span class="ot">&lt;-</span> <span class="dv">200</span>                                        <span class="co"># 曲線の本数</span></span>
-<span id="cb5-3"><a href></a>mu_true <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="sc">+</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> (tt <span class="sc">-</span> <span class="dv">9</span>) <span class="sc">/</span> <span class="dv">24</span>)      <span class="co"># 平均関数</span></span>
-<span id="cb5-4"><a href></a>xi1 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">24</span>), <span class="dv">48</span>)                    <span class="co"># 1日全体を上げ下げする形</span></span>
-<span id="cb5-5"><a href></a>xi2 <span class="ot">&lt;-</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> tt <span class="sc">/</span> <span class="dv">24</span>) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">12</span>)         <span class="co"># 午前を上げ、午後を下げる形</span></span>
-<span id="cb5-6"><a href></a>nu_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">2</span>)                              <span class="co"># 曲線ごとの数 z1, z2 の分散</span></span>
-<span id="cb5-7"><a href></a>z1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N, <span class="at">sd =</span> <span class="fu">sqrt</span>(nu_true[<span class="dv">1</span>]))</span>
-<span id="cb5-8"><a href></a>z2 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N, <span class="at">sd =</span> <span class="fu">sqrt</span>(nu_true[<span class="dv">2</span>]))</span>
-<span id="cb5-9"><a href></a>X_true <span class="ot">&lt;-</span> mu_true <span class="sc">+</span> <span class="fu">outer</span>(xi1, z1) <span class="sc">+</span> <span class="fu">outer</span>(xi2, z2)       <span class="co"># ノイズのない曲線（48行 × 200列）</span></span>
-<span id="cb5-10"><a href></a>Y_sim  <span class="ot">&lt;-</span> X_true <span class="sc">+</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">48</span> <span class="sc">*</span> N, <span class="at">sd =</span> <span class="fl">0.2</span>), <span class="dv">48</span>)    <span class="co"># 観測（ノイズつき）</span></span>
-<span id="cb5-11"><a href></a><span class="fu">dim</span>(Y_sim)</span>
-<span id="cb5-12"><a href></a><span class="fu">plot_curves</span>(Y_sim)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>Y_sim</code>は、48行 × 200列の行列。1列が1本の曲線である。必須の部の「200本の曲線」の図の曲線である。</p>
-</section>
-<section id="a-2-なめらかにする関数" class="slide level2 to-notebook fit-80">
-<h2>A-2 なめらかにする関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href></a><span class="co"># 基底関数（Bスプライン、30分に約1個）</span></span>
-<span id="cb6-2"><a href></a>basis <span class="ot">&lt;-</span> fda<span class="sc">::</span><span class="fu">create.bspline.basis</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">24</span>), <span class="at">nbasis =</span> <span class="dv">50</span>)</span>
-<span id="cb6-3"><a href></a><span class="co"># すべての曲線を、同じλでなめらかにする（Y は 時刻の数の行 × 本数。t は時刻、b は基底関数）</span></span>
-<span id="cb6-4"><a href></a>smooth_curves <span class="ot">&lt;-</span> <span class="cf">function</span>(Y, lambda, <span class="at">t =</span> tt, <span class="at">b =</span> basis) {</span>
-<span id="cb6-5"><a href></a>  fda<span class="sc">::</span><span class="fu">smooth.basis</span>(t, Y, fda<span class="sc">::</span><span class="fu">fdPar</span>(b, <span class="dv">2</span>, lambda))</span>
-<span id="cb6-6"><a href></a>}</span>
-<span id="cb6-7"><a href></a><span class="co"># GCV（曲線についての平均）が最小になるλを選ぶ</span></span>
-<span id="cb6-8"><a href></a>choose_lambda <span class="ot">&lt;-</span> <span class="cf">function</span>(Y, <span class="at">log10_lambda =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">3</span>, <span class="fl">0.5</span>), <span class="at">t =</span> tt, <span class="at">b =</span> basis) {</span>
-<span id="cb6-9"><a href></a>  gcv <span class="ot">&lt;-</span> <span class="fu">sapply</span>(log10_lambda, <span class="cf">function</span>(l) <span class="fu">mean</span>(<span class="fu">smooth_curves</span>(Y, <span class="dv">10</span><span class="sc">^</span>l, t, b)<span class="sc">$</span>gcv))</span>
-<span id="cb6-10"><a href></a>  <span class="fu">list</span>(<span class="at">lambda =</span> <span class="dv">10</span><span class="sc">^</span>log10_lambda[<span class="fu">which.min</span>(gcv)],</span>
-<span id="cb6-11"><a href></a>       <span class="at">table =</span> <span class="fu">data.frame</span>(<span class="at">log10_lambda =</span> log10_lambda, <span class="at">gcv =</span> gcv))</span>
-<span id="cb6-12"><a href></a>}</span>
-<span id="cb6-13"><a href></a><span class="co"># なめらかにした曲線の、時刻 t での値（時刻の数の行 × 本数）</span></span>
-<span id="cb6-14"><a href></a>curve_values <span class="ot">&lt;-</span> <span class="cf">function</span>(fd, <span class="at">t =</span> tt) fda<span class="sc">::</span><span class="fu">eval.fd</span>(t, fd)</span>
-<span id="cb6-15"><a href></a><span class="co"># 図：1本の曲線について、観測の点と、なめらかにした曲線（細かい刻みで描く）</span></span>
-<span id="cb6-16"><a href></a>plot_one <span class="ot">&lt;-</span> <span class="cf">function</span>(Y, fd, i, <span class="at">y_lab =</span> <span class="st">&quot;Value&quot;</span>, <span class="at">ax =</span> axis_day) {</span>
-<span id="cb6-17"><a href></a>  fine <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(ax<span class="sc">$</span>t), <span class="fu">max</span>(ax<span class="sc">$</span>t), <span class="at">by =</span> ax<span class="sc">$</span>fine_by)   <span class="co"># 細かい刻み</span></span>
-<span id="cb6-18"><a href></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb6-19"><a href></a>    <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">time =</span> ax<span class="sc">$</span>t, <span class="at">value =</span> Y[, i]), <span class="fu">aes</span>(time, value), <span class="at">colour =</span> <span class="st">&quot;grey50&quot;</span>) <span class="sc">+</span></span>
-<span id="cb6-20"><a href></a>    <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">time =</span> fine, <span class="at">value =</span> <span class="fu">as.numeric</span>(fda<span class="sc">::</span><span class="fu">eval.fd</span>(fine, fd[i]))),</span>
-<span id="cb6-21"><a href></a>              <span class="fu">aes</span>(time, value), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb6-22"><a href></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> ax<span class="sc">$</span>breaks) <span class="sc">+</span></span>
-<span id="cb6-23"><a href></a>    <span class="fu">labs</span>(<span class="at">x =</span> ax<span class="sc">$</span>x_lab, <span class="at">y =</span> y_lab)</span>
-<span id="cb6-24"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>第2回の<code>fda_fit</code>と同じ道具。違いは、行列<code>Y</code>を渡して、すべての曲線を一度に処理する点だけである。</p>
-</section>
-<section id="a-2-λを選んでなめらかにする" class="slide level2 to-notebook fit-90">
-<h2>A-2 λを選んで、なめらかにする</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href></a>sel <span class="ot">&lt;-</span> <span class="fu">choose_lambda</span>(Y_sim)</span>
-<span id="cb7-2"><a href></a>lambda <span class="ot">&lt;-</span> sel<span class="sc">$</span>lambda</span>
-<span id="cb7-3"><a href></a><span class="fu">log10</span>(lambda)</span>
-<span id="cb7-4"><a href></a>fd_sim <span class="ot">&lt;-</span> <span class="fu">smooth_curves</span>(Y_sim, lambda)<span class="sc">$</span>fd     <span class="co"># 200本の関数</span></span>
-<span id="cb7-5"><a href></a>X_sim  <span class="ot">&lt;-</span> <span class="fu">curve_values</span>(fd_sim)</span>
-<span id="cb7-6"><a href></a><span class="fu">plot_one</span>(Y_sim, fd_sim, <span class="dv">1</span>, <span class="st">&quot;Value (curve 1)&quot;</span>) <span class="sc">+</span></span>
-<span id="cb7-7"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">time =</span> tt, <span class="at">value =</span> X_true[, <span class="dv">1</span>]), <span class="fu">aes</span>(time, value), <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>)</span>
-<span id="cb7-8"><a href></a><span class="co"># ノイズのない曲線とのずれ：なめらかにする前と後</span></span>
-<span id="cb7-9"><a href></a><span class="fu">c</span>(<span class="at">observed =</span> <span class="fu">rmse</span>(Y_sim, X_true), <span class="at">smoothed =</span> <span class="fu">rmse</span>(X_sim, X_true))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>λを選び（標準の部の「GCVが最も小さいλ」）、必須の部の「なめらかにした曲線」の図を作る。</p>
-</section>
-<section id="a-3-平均関数を推定する" class="slide level2 to-notebook">
-<h2>A-3 平均関数を推定する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href></a>mu_hat <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(X_sim)                     <span class="co"># 時刻ごとに、200本を平均する</span></span>
-<span id="cb8-2"><a href></a><span class="fu">plot_curves</span>(X_sim, <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>) <span class="sc">+</span></span>
-<span id="cb8-3"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">time =</span> tt, <span class="at">value =</span> mu_hat, <span class="at">curve =</span> <span class="dv">0</span>), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb8-4"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">time =</span> tt, <span class="at">value =</span> mu_true, <span class="at">curve =</span> <span class="dv">0</span>), <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>)</span>
-<span id="cb8-5"><a href></a><span class="fu">rmse</span>(mu_hat, mu_true)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「時刻ごとに縦に切る：平均関数」の図の赤い線を作る。</p>
-</section>
-<section id="a-3-タイルを描く関数" class="slide level2 to-notebook fit-90">
-<h2>A-3 タイルを描く関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a><span class="co"># 共分散関数（時刻の数 × 時刻の数 の行列）を、タイルの図にする</span></span>
-<span id="cb9-2"><a href></a>plot_cov <span class="ot">&lt;-</span> <span class="cf">function</span>(G, <span class="at">fill_lab =</span> <span class="st">&quot;Covariance&quot;</span>, <span class="at">ax =</span> axis_day, <span class="at">unit =</span> <span class="st">&quot;hour&quot;</span>) {</span>
-<span id="cb9-3"><a href></a>  m <span class="ot">&lt;-</span> <span class="fu">length</span>(ax<span class="sc">$</span>t)</span>
-<span id="cb9-4"><a href></a>  <span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">s =</span> <span class="fu">rep</span>(ax<span class="sc">$</span>t, m), <span class="at">t =</span> <span class="fu">rep</span>(ax<span class="sc">$</span>t, <span class="at">each =</span> m), <span class="at">value =</span> <span class="fu">as.numeric</span>(G)), <span class="fu">aes</span>(s, t, <span class="at">fill =</span> value)) <span class="sc">+</span></span>
-<span id="cb9-5"><a href></a>    <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
-<span id="cb9-6"><a href></a>    <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">&quot;#2166AC&quot;</span>, <span class="at">mid =</span> <span class="st">&quot;white&quot;</span>, <span class="at">high =</span> <span class="st">&quot;#B2182B&quot;</span>) <span class="sc">+</span></span>
-<span id="cb9-7"><a href></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> ax<span class="sc">$</span>breaks) <span class="sc">+</span></span>
-<span id="cb9-8"><a href></a>    <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> ax<span class="sc">$</span>breaks) <span class="sc">+</span></span>
-<span id="cb9-9"><a href></a>    <span class="fu">coord_equal</span>() <span class="sc">+</span></span>
-<span id="cb9-10"><a href></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Time s (%s)&quot;</span>, unit), <span class="at">y =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Time t (%s)&quot;</span>, unit), <span class="at">fill =</span> fill_lab)</span>
-<span id="cb9-11"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="a-3-共分散関数を推定する" class="slide level2 to-notebook fit-90">
-<h2>A-3 共分散関数を推定する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a>G_hat  <span class="ot">&lt;-</span> <span class="fu">cov</span>(<span class="fu">t</span>(X_sim))                                              <span class="co"># 推定した共分散関数</span></span>
-<span id="cb10-2"><a href></a>G_true <span class="ot">&lt;-</span> nu_true[<span class="dv">1</span>] <span class="sc">*</span> <span class="fu">outer</span>(xi1, xi1) <span class="sc">+</span> nu_true[<span class="dv">2</span>] <span class="sc">*</span> <span class="fu">outer</span>(xi2, xi2)   <span class="co"># 本当の共分散関数</span></span>
-<span id="cb10-3"><a href></a><span class="fu">plot_cov</span>(G_hat)</span>
-<span id="cb10-4"><a href></a><span class="co"># 3つの時刻（6時、12時、18時ごろ）での値：推定と本当の値</span></span>
-<span id="cb10-5"><a href></a>at <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">24</span>, <span class="dv">36</span>)</span>
-<span id="cb10-6"><a href></a><span class="fu">round</span>(G_hat[at, at], <span class="dv">3</span>)</span>
-<span id="cb10-7"><a href></a><span class="fu">round</span>(G_true[at, at], <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「共分散関数を、タイルの図で見る」の図（左）を作る。</p>
-</section>
-<section id="a-4-関数主成分分析の関数" class="slide level2 to-notebook fit-80">
-<h2>A-4 関数主成分分析の関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a><span class="co"># 関数主成分分析（K 個の主成分）。固有関数の符号は、first の時刻（A節では午前）の重みの合計が正になる向きにそろえる</span></span>
-<span id="cb11-2"><a href></a>fpca <span class="ot">&lt;-</span> <span class="cf">function</span>(fd, K, <span class="at">t =</span> tt, <span class="at">first =</span> t <span class="sc">&lt;</span> <span class="dv">12</span>) {</span>
-<span id="cb11-3"><a href></a>  p <span class="ot">&lt;-</span> fda<span class="sc">::</span><span class="fu">pca.fd</span>(fd, <span class="at">nharm =</span> K)</span>
-<span id="cb11-4"><a href></a>  s <span class="ot">&lt;-</span> <span class="fu">sign</span>(<span class="fu">colSums</span>(<span class="fu">curve_values</span>(p<span class="sc">$</span>harmonics, t)[first, , <span class="at">drop =</span> <span class="cn">FALSE</span>]))</span>
-<span id="cb11-5"><a href></a>  p<span class="sc">$</span>harmonics<span class="sc">$</span>coefs <span class="ot">&lt;-</span> <span class="fu">sweep</span>(p<span class="sc">$</span>harmonics<span class="sc">$</span>coefs, <span class="dv">2</span>, s, <span class="st">&quot;*&quot;</span>)</span>
-<span id="cb11-6"><a href></a>  p<span class="sc">$</span>scores <span class="ot">&lt;-</span> <span class="fu">sweep</span>(p<span class="sc">$</span>scores, <span class="dv">2</span>, s, <span class="st">&quot;*&quot;</span>)</span>
-<span id="cb11-7"><a href></a>  <span class="fu">colnames</span>(p<span class="sc">$</span>scores) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;z&quot;</span>, <span class="dv">1</span><span class="sc">:</span>K)</span>
-<span id="cb11-8"><a href></a>  p</span>
-<span id="cb11-9"><a href></a>}</span>
-<span id="cb11-10"><a href></a><span class="co"># 新しい曲線のスコア（平均関数と固有関数は、p のものを使う）</span></span>
-<span id="cb11-11"><a href></a>fpca_scores <span class="ot">&lt;-</span> <span class="cf">function</span>(fd_new, p) {</span>
-<span id="cb11-12"><a href></a>  centered <span class="ot">&lt;-</span> fd_new</span>
-<span id="cb11-13"><a href></a>  centered<span class="sc">$</span>coefs <span class="ot">&lt;-</span> fd_new<span class="sc">$</span>coefs <span class="sc">-</span> <span class="fu">as.numeric</span>(p<span class="sc">$</span>meanfd<span class="sc">$</span>coefs)</span>
-<span id="cb11-14"><a href></a>  s <span class="ot">&lt;-</span> fda<span class="sc">::</span><span class="fu">inprod</span>(centered, p<span class="sc">$</span>harmonics)</span>
-<span id="cb11-15"><a href></a>  <span class="fu">colnames</span>(s) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(p<span class="sc">$</span>scores)</span>
-<span id="cb11-16"><a href></a>  s</span>
-<span id="cb11-17"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>fda::pca.fd()</code>が計算する。<code>fpca_scores()</code>は、あとで、新しい曲線のスコアを出すのに使う。</p>
-</section>
-<section id="a-4-関数主成分分析を実行する" class="slide level2 to-notebook">
-<h2>A-4 関数主成分分析を実行する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>pca_sim <span class="ot">&lt;-</span> <span class="fu">fpca</span>(fd_sim, <span class="at">K =</span> <span class="dv">4</span>)</span>
-<span id="cb12-2"><a href></a><span class="co"># 固有値（スコアの分散）。本当の値は 6 と 2、3つ目からは 0</span></span>
-<span id="cb12-3"><a href></a><span class="fu">round</span>(pca_sim<span class="sc">$</span>values[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">3</span>)</span>
-<span id="cb12-4"><a href></a><span class="co"># 曲線を作るときに使った z1, z2 の、この200本での分散</span></span>
-<span id="cb12-5"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">var</span>(z1), <span class="fu">var</span>(z2)), <span class="dv">3</span>)</span>
-<span id="cb12-6"><a href></a><span class="co"># 寄与率</span></span>
-<span id="cb12-7"><a href></a><span class="fu">round</span>(pca_sim<span class="sc">$</span>varprop, <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「曲線を、少数の数で組み立て直す」の固有値と、「固有関数は、平均に足して引いて読む」の寄与率を出す。</p>
-</section>
-<section id="a-4-ふつうの主成分分析との関係" class="slide level2 to-notebook">
-<h2>A-4 ふつうの主成分分析との関係</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a><span class="fu">round</span>(<span class="fu">eigen</span>(G_hat)<span class="sc">$</span>values[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>] <span class="sc">*</span> <span class="fl">0.5</span>, <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「ふつうの主成分分析との関係」の数を出す。</p>
-</section>
-<section id="a-4-組み立て直す" class="slide level2 to-notebook">
-<h2>A-4 組み立て直す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="co"># K 個の主成分で組み立て直した曲線と、もとの（なめらかにした）曲線のずれ</span></span>
-<span id="cb14-2"><a href></a>rebuild <span class="ot">&lt;-</span> <span class="cf">function</span>(p, K) {</span>
-<span id="cb14-3"><a href></a>  <span class="fu">as.numeric</span>(<span class="fu">curve_values</span>(p<span class="sc">$</span>meanfd)) <span class="sc">+</span> <span class="fu">curve_values</span>(p<span class="sc">$</span>harmonics)[, <span class="dv">1</span><span class="sc">:</span>K, drop <span class="ot">=</span> <span class="cn">FALSE</span>] <span class="sc">%*%</span> <span class="fu">t</span>(p<span class="sc">$</span>scores[, <span class="dv">1</span><span class="sc">:</span>K, <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
-<span id="cb14-4"><a href></a>}</span>
-<span id="cb14-5"><a href></a><span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="cf">function</span>(K) <span class="fu">rmse</span>(<span class="fu">rebuild</span>(pca_sim, K), X_sim))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「曲線を、少数の数で組み立て直す」の図の曲線と、ずれの数を出す。</p>
-</section>
-<section id="a-5-人工の応答を作る" class="slide level2 to-notebook fit-90">
-<h2>A-5 人工の応答を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
-<span id="cb15-2"><a href></a>beta_true <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> xi1 <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> xi2</span>
-<span id="cb15-3"><a href></a>y_sim <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> z1 <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> z2 <span class="sc">+</span> <span class="fu">rnorm</span>(N, <span class="at">sd =</span> <span class="dv">1</span>)   <span class="co"># 積分を計算すると、この形になる</span></span>
-<span id="cb15-4"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">time =</span> tt, <span class="at">beta =</span> beta_true), <span class="fu">aes</span>(time, beta)) <span class="sc">+</span></span>
-<span id="cb15-5"><a href></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb15-6"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb15-7"><a href></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">24</span>, <span class="dv">6</span>)) <span class="sc">+</span></span>
-<span id="cb15-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time of day (hour)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;True beta(t)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>本当の係数関数は <span class="math inline">\beta(t) = 0.5\,\xi_1(t) - 3\,\xi_2(t)</span>。ノイズの標準偏差は1。必須の部の「関数回帰のモデル」の図の <span class="math inline">\beta(t)</span> である。</p>
-</section>
-<section id="a-5-回帰の関数" class="slide level2 to-notebook fit-70">
-<h2>A-5 回帰の関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a><span class="co"># スコアへの回帰</span></span>
-<span id="cb16-2"><a href></a>fpc_regression <span class="ot">&lt;-</span> <span class="cf">function</span>(y, scores) <span class="fu">lm</span>(y <span class="sc">~</span> ., <span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">y =</span> y, scores))</span>
-<span id="cb16-3"><a href></a><span class="co"># 係数関数 beta(t) の、時刻 t での値</span></span>
-<span id="cb16-4"><a href></a>beta_curve <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, p, <span class="at">t =</span> tt) <span class="fu">as.numeric</span>(<span class="fu">curve_values</span>(p<span class="sc">$</span>harmonics, t) <span class="sc">%*%</span> <span class="fu">coef</span>(fit)[<span class="sc">-</span><span class="dv">1</span>])</span>
-<span id="cb16-5"><a href></a><span class="co"># 訓練用の曲線で当てはめ、テスト用の曲線で誤差を出す</span></span>
-<span id="cb16-6"><a href></a><span class="co">#   mean：訓練用の y の平均、level：曲線の平均の高さだけで回帰、fpc：K 個の主成分のスコアで回帰</span></span>
-<span id="cb16-7"><a href></a>evaluate <span class="ot">&lt;-</span> <span class="cf">function</span>(fd, y, train, test, K, <span class="at">t =</span> tt, <span class="at">first =</span> t <span class="sc">&lt;</span> <span class="dv">12</span>) {</span>
-<span id="cb16-8"><a href></a>  p <span class="ot">&lt;-</span> <span class="fu">fpca</span>(fd[train], K, t, first)</span>
-<span id="cb16-9"><a href></a>  fit <span class="ot">&lt;-</span> <span class="fu">fpc_regression</span>(y[train], p<span class="sc">$</span>scores)</span>
-<span id="cb16-10"><a href></a>  level <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(<span class="fu">curve_values</span>(fd, t))</span>
-<span id="cb16-11"><a href></a>  fit_level <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> level, <span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">y =</span> y[train], <span class="at">level =</span> level[train]))</span>
-<span id="cb16-12"><a href></a>  pred <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">mean  =</span> <span class="fu">rep</span>(<span class="fu">mean</span>(y[train]), <span class="fu">length</span>(test)),</span>
-<span id="cb16-13"><a href></a>               <span class="at">level =</span> <span class="fu">predict</span>(fit_level, <span class="fu">data.frame</span>(<span class="at">level =</span> level[test])),</span>
-<span id="cb16-14"><a href></a>               <span class="at">fpc   =</span> <span class="fu">predict</span>(fit, <span class="fu">data.frame</span>(<span class="fu">fpca_scores</span>(fd[test], p))))</span>
-<span id="cb16-15"><a href></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">names</span>(pred),</span>
-<span id="cb16-16"><a href></a>             <span class="at">RMSE =</span> <span class="fu">sapply</span>(pred, rmse, <span class="at">truth =</span> y[test]),</span>
-<span id="cb16-17"><a href></a>             <span class="at">MAE  =</span> <span class="fu">sapply</span>(pred, mae, <span class="at">truth =</span> y[test]), <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
-<span id="cb16-18"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="a-5-当てはめる" class="slide level2 to-notebook fit-80">
-<h2>A-5 当てはめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>h <span class="ot">&lt;-</span> <span class="dv">50</span></span>
-<span id="cb17-2"><a href></a>train <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span>(N <span class="sc">-</span> h)</span>
-<span id="cb17-3"><a href></a>test  <span class="ot">&lt;-</span> (N <span class="sc">-</span> h <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>N</span>
-<span id="cb17-4"><a href></a>pca_tr <span class="ot">&lt;-</span> <span class="fu">fpca</span>(fd_sim[train], <span class="at">K =</span> <span class="dv">2</span>)                 <span class="co"># 訓練用の曲線だけで、主成分を決める</span></span>
-<span id="cb17-5"><a href></a>fit <span class="ot">&lt;-</span> <span class="fu">fpc_regression</span>(y_sim[train], pca_tr<span class="sc">$</span>scores)</span>
-<span id="cb17-6"><a href></a><span class="fu">round</span>(<span class="fu">coef</span>(fit), <span class="dv">3</span>)</span>
-<span id="cb17-7"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">time =</span> tt, <span class="at">estimated =</span> <span class="fu">beta_curve</span>(fit, pca_tr), <span class="at">truth =</span> beta_true), <span class="fu">aes</span>(time)) <span class="sc">+</span></span>
-<span id="cb17-8"><a href></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb17-9"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> truth), <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb17-10"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> estimated), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb17-11"><a href></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">24</span>, <span class="dv">6</span>)) <span class="sc">+</span></span>
-<span id="cb17-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time of day (hour)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;beta(t) (red: est.)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>最後の50本がテスト用、はじめの150本が訓練用。必須の部の「スコアに回帰して、係数関数を読む」の図を作る。</p>
-</section>
-<section id="a-5-テスト用の50本で比べる" class="slide level2 to-notebook">
-<h2>A-5 テスト用の50本で比べる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a><span class="fu">evaluate</span>(fd_sim, y_sim, train, test, <span class="at">K =</span> <span class="dv">2</span>)</span>
-<span id="cb18-2"><a href></a><span class="co"># 主成分の数 K を変える</span></span>
-<span id="cb18-3"><a href></a><span class="fu">data.frame</span>(<span class="at">K =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">RMSE =</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="cf">function</span>(K) <span class="fu">evaluate</span>(fd_sim, y_sim, train, test, K)<span class="sc">$</span>RMSE[<span class="dv">3</span>]))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「テスト用の50本で比べる」の表を作る。</p>
-</section>
-<section id="a-6-曲線どうしは独立か" class="slide level2 to-notebook fit-80">
-<h2>A-6 曲線どうしは独立か</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
-<span id="cb19-2"><a href></a>phi <span class="ot">&lt;-</span> <span class="fl">0.7</span></span>
-<span id="cb19-3"><a href></a>sd1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(nu_true[<span class="dv">1</span>])                      <span class="co"># スコアの標準偏差</span></span>
-<span id="cb19-4"><a href></a>mean_iid <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">rnorm</span>(N, <span class="at">sd =</span> sd1)))</span>
-<span id="cb19-5"><a href></a>mean_ar  <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> phi), <span class="at">n =</span> N, <span class="at">sd =</span> sd1 <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> phi<span class="sc">^</span><span class="dv">2</span>))))</span>
-<span id="cb19-6"><a href></a><span class="fu">c</span>(<span class="at">sd_iid =</span> <span class="fu">sd</span>(mean_iid), <span class="at">sd_ar1 =</span> <span class="fu">sd</span>(mean_ar), <span class="at">ratio =</span> <span class="fu">sd</span>(mean_ar) <span class="sc">/</span> <span class="fu">sd</span>(mean_iid),</span>
-<span id="cb19-7"><a href></a>  <span class="at">theory =</span> <span class="fu">sqrt</span>((<span class="dv">1</span> <span class="sc">+</span> phi) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> phi)))</span>
-<span id="cb19-8"><a href></a><span class="co"># 推定した平均関数（本当の平均関数 ＋ スコアの平均 × 固有関数）を、30回分ずつ描く</span></span>
-<span id="cb19-9"><a href></a>d <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(<span class="fu">long_curves</span>(mu_true <span class="sc">+</span> <span class="fu">outer</span>(xi1, mean_iid[<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>])), <span class="at">case =</span> <span class="st">&quot;independent curves&quot;</span>),</span>
-<span id="cb19-10"><a href></a>           <span class="fu">data.frame</span>(<span class="fu">long_curves</span>(mu_true <span class="sc">+</span> <span class="fu">outer</span>(xi1, mean_ar[<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>])), <span class="at">case =</span> <span class="st">&quot;dependent curves (AR(1), phi = 0.7)&quot;</span>))</span>
-<span id="cb19-11"><a href></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(time, value, <span class="at">group =</span> curve)) <span class="sc">+</span></span>
-<span id="cb19-12"><a href></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb19-13"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>case) <span class="sc">+</span></span>
-<span id="cb19-14"><a href></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">24</span>, <span class="dv">6</span>)) <span class="sc">+</span></span>
-<span id="cb19-15"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time of day (hour)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Estimated mean function&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>200本のスコアの平均を、2000回求める。独立な場合と、AR(1)で従属している場合を比べる。必須の部の「従属していると、平均関数がばらつく」の図を作る。</p>
+<p>ここからは、ノートブックを開き、実データで同じ道具を使う。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2154,35 +1878,35 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <section id="データを確かめる" class="slide level2 fit-70">
 <h2>データを確かめる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a>cw <span class="ot">&lt;-</span> fda<span class="sc">::</span>CanadianWeather</span>
-<span id="cb20-2"><a href></a><span class="fu">names</span>(cw)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href></a>cw <span class="ot">&lt;-</span> fda<span class="sc">::</span>CanadianWeather</span>
+<span id="cb4-2"><a href></a><span class="fu">names</span>(cw)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] &quot;dailyAv&quot;       &quot;place&quot;         &quot;province&quot;      &quot;coordinates&quot;  
 #&gt; [5] &quot;region&quot;        &quot;monthlyTemp&quot;   &quot;monthlyPrecip&quot; &quot;geogindex&quot;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a><span class="fu">dim</span>(cw<span class="sc">$</span>dailyAv)                       <span class="co"># 日 × 地点 × 変数</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href></a><span class="fu">dim</span>(cw<span class="sc">$</span>dailyAv)                       <span class="co"># 日 × 地点 × 変数</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] 365  35   3</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a><span class="fu">dimnames</span>(cw<span class="sc">$</span>dailyAv)[[<span class="dv">3</span>]]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href></a><span class="fu">dimnames</span>(cw<span class="sc">$</span>dailyAv)[[<span class="dv">3</span>]]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] &quot;Temperature.C&quot;    &quot;Precipitation.mm&quot; &quot;log10precip&quot;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a><span class="fu">head</span>(<span class="fu">dimnames</span>(cw<span class="sc">$</span>dailyAv)[[<span class="dv">1</span>]])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a><span class="fu">head</span>(<span class="fu">dimnames</span>(cw<span class="sc">$</span>dailyAv)[[<span class="dv">1</span>]])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] &quot;jan01&quot; &quot;jan02&quot; &quot;jan03&quot; &quot;jan04&quot; &quot;jan05&quot; &quot;jan06&quot;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href></a><span class="fu">table</span>(cw<span class="sc">$</span>region)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a><span class="fu">table</span>(cw<span class="sc">$</span>region)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; 
 #&gt;      Arctic    Atlantic Continental     Pacific 
 #&gt;           3          15          12           5</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href></a><span class="fu">range</span>(cw<span class="sc">$</span>dailyAv[, , <span class="st">&quot;Temperature.C&quot;</span>])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="fu">range</span>(cw<span class="sc">$</span>dailyAv[, , <span class="st">&quot;Temperature.C&quot;</span>])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] -34.8  22.8</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href></a><span class="fu">sum</span>(<span class="fu">is.na</span>(cw<span class="sc">$</span>dailyAv))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a><span class="fu">sum</span>(<span class="fu">is.na</span>(cw<span class="sc">$</span>dailyAv))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] 0</code></pre>
 </div>
@@ -2192,10 +1916,10 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <section id="設定" class="slide level2 to-notebook">
 <h2>設定</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
-<span id="cb34-2"><a href></a>drop     <span class="ot">&lt;-</span> <span class="st">&quot;none&quot;</span>   <span class="co"># 除く地域：&quot;none&quot;（除かない）、&quot;Arctic&quot;（北極圏の3地点）、&quot;Pacific&quot;（太平洋岸の5地点）</span></span>
-<span id="cb34-3"><a href></a>lambda_x <span class="ot">&lt;-</span> <span class="dv">1</span>        <span class="co"># なめらかにする強さ：GCVで選んだλの何倍にするか（1、1000、1000000）</span></span>
-<span id="cb34-4"><a href></a>K        <span class="ot">&lt;-</span> <span class="dv">3</span>        <span class="co"># 回帰に使う主成分の数：1〜5</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
+<span id="cb18-2"><a href></a>drop     <span class="ot">&lt;-</span> <span class="st">&quot;none&quot;</span>   <span class="co"># 除く地域：&quot;none&quot;（除かない）、&quot;Arctic&quot;（北極圏の3地点）、&quot;Pacific&quot;（太平洋岸の5地点）</span></span>
+<span id="cb18-3"><a href></a>lambda_x <span class="ot">&lt;-</span> <span class="dv">1</span>        <span class="co"># なめらかにする強さ：GCVで選んだλの何倍にするか（1、1000、1000000）</span></span>
+<span id="cb18-4"><a href></a>K        <span class="ot">&lt;-</span> <span class="dv">3</span>        <span class="co"># 回帰に使う主成分の数：1〜5</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>このセルの値を変えると、以降の解析がすべて変わる。まずは、このまま実行する</li>
@@ -2214,7 +1938,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>横軸は1年の中の日、色は地域。気温を365行 × 35列の行列に並べた（1列が1地点）。A節の関数に、時刻と横軸の書き方を渡して使う</li>
+<li>横軸は1年の中の日、色は地域。気温を365行 × 35列の行列に並べた（1列が1地点）。理論の部と同じ関数を使う</li>
 <li>応答は年間の降水量（mm）の常用対数。144mmから2592mmまで18倍の幅があるので、何倍違うかで比べる</li>
 </ul>
 </section>
@@ -2289,7 +2013,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>理論と合わないところ②：人工データのスコアは正規分布の1つのかたまりだった。実データでは地域ごとにまとまり、北極圏の3地点は第1主成分の左の端にある。少数の地点が主成分の向きを引っぱるかもしれない（C節で、北極圏を除いて確かめる）。</p>
+<p>理論と合わないところ②：人工データのスコアは正規分布の1つのかたまりだった。実データでは地域ごとにまとまり、北極圏の3地点は第1主成分の左の端にある。少数の地点が主成分の向きを引っぱるかもしれない（設定を替えて、北極圏を除いて確かめる）。</p>
 </section>
 <section id="曲線どうしは独立か-1" class="slide level2">
 <h2>曲線どうしは独立か</h2>
@@ -2298,7 +2022,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <li>いちばん近い地点までの距離の中央値は、約260km</li>
 <li>相関は、第1主成分で0.89、第2主成分で0.50</li>
 </ul>
-<p>理論と合わないところ③：近い地点は似ており、35本は独立な35本分の情報をもたない。A-6のとおり、平均関数や回帰係数の精度は、本数から期待するほど高くない。</p>
+<p>理論と合わないところ③：近い地点は似ており、35本は独立な35本分の情報をもたない。理論の部で見たとおり、平均関数や回帰係数の精度は、本数から期待するほど高くない。</p>
 <div class="credit">
 <p>曲線どうしの従属と、推定の確かさの関係は、必須の部の「従属していると、平均関数がばらつく」。割り増しの式は標準の部。</p>
 </div>
@@ -2395,7 +2119,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </section>
 <section id="やり方と読むときの観点" class="slide level2 to-notebook fit-80">
 <h2>やり方と、読むときの観点</h2>
-<p>設定セルを書き替えて、B節を上からすべて実行し直す（Colabでは、設定セルを選び、［ランタイム］→［以降のセルを実行］）。</p>
+<p>設定セルを書き替えて、1節を上からすべて実行し直す（Colabでは、設定セルを選び、［ランタイム］→［以降のセルを実行］）。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">

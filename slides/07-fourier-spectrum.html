@@ -1156,21 +1156,16 @@ margin-right: 0; }
 <td>ノートブックの最初のセルを実行する</td>
 </tr>
 <tr class="even">
-<td>5〜50分</td>
+<td>5〜60分</td>
 <td>理論（必須・標準）</td>
 <td>聞く。図と結果で進める</td>
 </tr>
 <tr class="odd">
-<td>50〜60分</td>
-<td>ノートブックで確かめる</td>
-<td>A節のセルを実行し、理論の部と同じ結果が出ることを見る</td>
-</tr>
-<tr class="even">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>B節のセルを実行して結果を読む。設定を変えて回し直す</td>
+<td>ノートブックの1節を実行して結果を読む。設定を替えて回し直す</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>85〜90分</td>
 <td>まとめ</td>
 <td>—</td>
@@ -1228,10 +1223,10 @@ margin-right: 0; }
 <ul>
 <li>ColabのOSの名前を表示し、パッケージを取ってくる場所と日付を固定する（全員が同じ版を使うため）</li>
 <li>今日使う4つのパッケージを入れる。<code>TSA</code>は、楽器の録音のデータのためだけに入れる。待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、理論の部のあとで実行する。コードも、そこでまとめて見る</li>
+<li>ほかのセルは、最後の実データ解析の部で実行する</li>
 </ul>
 <div class="credit">
-<p>今日の計算の中心は、Rに初めから入っている stats パッケージの関数（<code>fft</code>など）である。ほかのパッケージは、表と図、ARモデルの当てはめ（A節）に使う。</p>
+<p>今日の計算の中心は、Rに初めから入っている stats パッケージの関数（<code>fft</code>など）である。ほかのパッケージは、表と図、ARモデルの当てはめに使う。</p>
 </div>
 </section></section>
 <section>
@@ -1346,7 +1341,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>灰色は周波数0.8の速い波。観測できる整数の時点（黒い点）は、赤い遅い波（周波数0.2）の上にも、ぴったり乗る。点だけでは、2つの波は区別できない。速い波が遅い波に化けて見えることを、エイリアシング（aliasing）と呼ぶ。ノートブックでは、ピリオドグラムの山が0.8ではなく0.2に出る。</p>
+<p>灰色は周波数0.8の速い波。観測できる整数の時点（黒い点）は、赤い遅い波（周波数0.2）の上にも、ぴったり乗る。点だけでは、2つの波は区別できない。速い波が遅い波に化けて見えることを、エイリアシング（aliasing）と呼ぶ。計算すると、ピリオドグラムの山が0.8ではなく0.2に出る。</p>
 </section>
 <section id="見分けられるのは周波数0.5まで" class="slide level2 fit-80">
 <h2>見分けられるのは、周波数0.5まで</h2>
@@ -1677,7 +1672,7 @@ e^{2\pi i (\omega + k) t} = e^{2\pi i \omega t}\, \underbrace{e^{2\pi i k t}}_{=
 <li>下：一般に <span class="math inline">\gamma(h) = \int f(\omega)\, e^{2\pi i \omega h} d\omega</span>（<span class="math inline">\int_{-1/2}^{1/2} e^{2\pi i \omega m} d\omega</span> は、0でない整数 <span class="math inline">m</span> で0）。<span class="math inline">h = 0</span> とおくと、分散はスペクトル密度の面積</li>
 </ul>
 <div class="credit">
-<p>等号を1段ずつたどる導出は、読み物の標準の部「分散を周波数ごとに分ける」。ノートブックでは周波数0.5の分を足していないので、わずかに小さく出る。</p>
+<p>等号を1段ずつたどる導出は、読み物の標準の部「分散を周波数ごとに分ける」。ここでの計算では周波数0.5の分を足していないので、わずかに小さく出る。</p>
 </div>
 </section>
 <section id="周期が長さを割り切らないとき漏れ" class="slide level2 fit-90">
@@ -1868,268 +1863,7 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 <li>スペクトル密度は自己共分散のフーリエ変換。ARMAモデルでは係数から計算でき、AR(2)の山の位置も式で決まる</li>
 <li>ピリオドグラムは <span class="math inline">f(\omega) \times \chi^2_2/2</span> に近く、平滑化は分散を <span class="math inline">1/(2m+1)</span> にするかわりに山を低くする。範囲は <span class="math inline">\chi^2</span> 分布で決まる</li>
 </ul>
-<p>ここからは、ノートブックで理論の部（必須と標準）の結果を確かめ、そのあと実データで同じ道具を使う。</p>
-</section></section>
-<section>
-<section id="ノートブックで確かめる" class="title-slide slide level1 center">
-<h1>ノートブックで確かめる</h1>
-
-</section>
-<section id="ここからはノートブックを使う" class="slide level2">
-<h2>ここからは、ノートブックを使う</h2>
-<ul>
-<li>理論の部の図と数は、ノートブックのA節のコードで作った</li>
-<li>A節を上から実行し、同じ図と数が出ることを確かめる</li>
-<li>コードは完成している。各セルが、理論の部のどの図や表を作るかを見る</li>
-</ul>
-<p>乱数の種を固定してあるので、数は理論の部と同じになる。</p>
-</section>
-<section id="節-セットアップ" class="slide level2 to-notebook fit-90">
-<h2>0節 セットアップ</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
-<span id="cb3-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-3"><a href></a></span>
-<span id="cb3-4"><a href></a><span class="fu">options</span>(</span>
-<span id="cb3-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
-<span id="cb3-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
-<span id="cb3-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
-<span id="cb3-8"><a href></a>)</span>
-<span id="cb3-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;fable&quot;</span>, <span class="st">&quot;feasts&quot;</span>, <span class="st">&quot;TSA&quot;</span>))</span>
-<span id="cb3-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>授業の最初に実行したセル。今日使う4つのパッケージを入れる。</p>
-</section>
-<section id="a-1-系列を作る" class="slide level2 to-notebook fit-80">
-<h2>A-1 系列を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href></a>n <span class="ot">&lt;-</span> <span class="dv">200</span></span>
-<span id="cb4-2"><a href></a>t <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span>n</span>
-<span id="cb4-3"><a href></a>wave1 <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t <span class="sc">/</span> <span class="dv">20</span>)          <span class="co"># 周期20、振幅3</span></span>
-<span id="cb4-4"><a href></a>wave2 <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t <span class="sc">/</span> <span class="dv">8</span> <span class="sc">-</span> <span class="dv">1</span>)       <span class="co"># 周期8、振幅2、位相 -1</span></span>
-<span id="cb4-5"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb4-6"><a href></a>noise <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)                          <span class="co"># ノイズ</span></span>
-<span id="cb4-7"><a href></a>x <span class="ot">&lt;-</span> wave1 <span class="sc">+</span> wave2 <span class="sc">+</span> noise                 <span class="co"># 足し合わせた系列</span></span>
-<span id="cb4-8"><a href></a>part_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;wave 1 (period 20)&quot;</span>, <span class="st">&quot;wave 2 (period 8)&quot;</span>, <span class="st">&quot;noise&quot;</span>, <span class="st">&quot;x = wave 1 + wave 2 + noise&quot;</span>)</span>
-<span id="cb4-9"><a href></a>parts <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="fu">rep</span>(t, <span class="dv">4</span>),</span>
-<span id="cb4-10"><a href></a>                    <span class="at">part =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(part_names, <span class="at">each =</span> n), <span class="at">levels =</span> part_names),</span>
-<span id="cb4-11"><a href></a>                    <span class="at">value =</span> <span class="fu">c</span>(wave1, wave2, noise, x))</span>
-<span id="cb4-12"><a href></a><span class="fu">ggplot</span>(parts, <span class="fu">aes</span>(t, value)) <span class="sc">+</span></span>
-<span id="cb4-13"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb4-14"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>part, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb4-15"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「系列を、波に分けて見る」の図を作る。周期20と周期8の波に、ノイズを足した。</p>
-</section>
-<section id="a-2-1つの周波数の波を測る" class="slide level2 to-notebook fit-90">
-<h2>A-2 1つの周波数の波を測る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href></a><span class="co"># 周波数 freq の波が、系列 x にどれだけ入っているか</span></span>
-<span id="cb5-2"><a href></a>wave_size <span class="ot">&lt;-</span> <span class="cf">function</span>(x, freq) {</span>
-<span id="cb5-3"><a href></a>  t <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(x)</span>
-<span id="cb5-4"><a href></a>  a <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">mean</span>(x <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> freq <span class="sc">*</span> t))   <span class="co"># cos の係数</span></span>
-<span id="cb5-5"><a href></a>  b <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">mean</span>(x <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> freq <span class="sc">*</span> t))   <span class="co"># sin の係数</span></span>
-<span id="cb5-6"><a href></a>  <span class="fu">c</span>(<span class="at">freq =</span> freq, <span class="at">period =</span> <span class="dv">1</span> <span class="sc">/</span> freq, <span class="at">a =</span> a, <span class="at">b =</span> b, <span class="at">amplitude =</span> <span class="fu">sqrt</span>(a<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> b<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb5-7"><a href></a>}</span>
-<span id="cb5-8"><a href></a><span class="fu">round</span>(<span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">50</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">20</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">10</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">8</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">4</span>), <span class="cf">function</span>(f) <span class="fu">wave_size</span>(x, f))), <span class="dv">3</span>)</span>
-<span id="cb5-9"><a href></a><span class="co"># 同じ係数は、cos と sin を説明変数にした回帰でも出る（周期20の場合）</span></span>
-<span id="cb5-10"><a href></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(x <span class="sc">~</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t <span class="sc">/</span> <span class="dv">20</span>) <span class="sc">+</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> t <span class="sc">/</span> <span class="dv">20</span>))), <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>wave_size()</code>が、系列に <span class="math inline">\cos</span> と <span class="math inline">\sin</span> を掛けて平均し、波の大きさを返す。必須の部の「cosとsinの両方で測る」の表を作る。</p>
-</section>
-<section id="a-2-ピリオドグラムの関数" class="slide level2 to-notebook">
-<h2>A-2 ピリオドグラムの関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href></a><span class="co"># ピリオドグラム：周波数 j/n（j = 1, 2, ...）ごとの、波の強さ</span></span>
-<span id="cb6-2"><a href></a>pgram <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb6-3"><a href></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(x)</span>
-<span id="cb6-4"><a href></a>  d <span class="ot">&lt;-</span> <span class="fu">fft</span>(x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">sqrt</span>(n)       <span class="co"># 離散フーリエ変換（平均を引いてから）</span></span>
-<span id="cb6-5"><a href></a>  j <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">floor</span>((n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span>)             <span class="co"># 周波数が 0 より大きく、0.5 より小さいところだけを見る</span></span>
-<span id="cb6-6"><a href></a>  <span class="fu">data.frame</span>(<span class="at">freq =</span> j <span class="sc">/</span> n, <span class="at">period =</span> n <span class="sc">/</span> j, <span class="at">spec =</span> <span class="fu">Mod</span>(d[j <span class="sc">+</span> <span class="dv">1</span>])<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb6-7"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>平均を引いてから変換する。平均は、周波数0（くり返さない波）にあたる</li>
-<li>周波数0.5より上は見ない（必須の部の「見分けられるのは、周波数0.5まで」）</li>
-</ul>
-</section>
-<section id="a-2-ピリオドグラムを描く" class="slide level2 to-notebook">
-<h2>A-2 ピリオドグラムを描く</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href></a>pg <span class="ot">&lt;-</span> <span class="fu">pgram</span>(x)</span>
-<span id="cb7-2"><a href></a><span class="fu">ggplot</span>(pg, <span class="fu">aes</span>(freq, spec)) <span class="sc">+</span></span>
-<span id="cb7-3"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb7-4"><a href></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb7-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Frequency (cycles per step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Periodogram&quot;</span>)</span>
-<span id="cb7-6"><a href></a><span class="fu">head</span>(pg[<span class="fu">order</span>(<span class="sc">-</span>pg<span class="sc">$</span>spec), ], <span class="dv">4</span>)       <span class="co"># 高い順に4つ</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「答えを先に見る：ピリオドグラム」の図と、高い順に4つの周波数の表を作る。必須の部の「すべての周波数で測る」の図も、ここで計算したピリオドグラムから描いた。</p>
-</section>
-<section id="a-2-確かめる" class="slide level2 to-notebook fit-90">
-<h2>A-2 確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href></a><span class="co"># 山の高さは、n × 振幅^2 / 4</span></span>
-<span id="cb8-2"><a href></a><span class="fu">rbind</span>(<span class="at">periodogram =</span> pg<span class="sc">$</span>spec[pg<span class="sc">$</span>period <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">8</span>)], <span class="at">formula =</span> n <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">4</span>)</span>
-<span id="cb8-3"><a href></a><span class="co"># ピリオドグラムを足し合わせると、系列の分散になる</span></span>
-<span id="cb8-4"><a href></a><span class="fu">c</span>(<span class="at">variance =</span> <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>), <span class="at">from_periodogram =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(pg<span class="sc">$</span>spec) <span class="sc">/</span> n)</span>
-<span id="cb8-5"><a href></a><span class="co"># Rの関数 spec.pgram() と同じ値</span></span>
-<span id="cb8-6"><a href></a>sp <span class="ot">&lt;-</span> <span class="fu">spec.pgram</span>(x, <span class="at">taper =</span> <span class="dv">0</span>, <span class="at">detrend =</span> <span class="cn">FALSE</span>, <span class="at">demean =</span> <span class="cn">TRUE</span>, <span class="at">fast =</span> <span class="cn">FALSE</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb8-7"><a href></a><span class="fu">all.equal</span>(sp<span class="sc">$</span>spec[<span class="fu">seq_along</span>(pg<span class="sc">$</span>spec)], pg<span class="sc">$</span>spec)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「ピリオドグラムとDFT」の山の高さと、「分散を、周波数ごとに分ける」の数を確かめる。Rに付属の <code>spec.pgram()</code> も、同じ値を返す。</p>
-</section>
-<section id="a-3-波を当てはめて予測する" class="slide level2 to-notebook fit-80">
-<h2>A-3 波を当てはめて予測する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a>sim <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> t, <span class="at">x =</span> x, <span class="at">index =</span> t)</span>
-<span id="cb9-2"><a href></a>h_sim <span class="ot">&lt;-</span> <span class="dv">40</span></span>
-<span id="cb9-3"><a href></a>train_sim <span class="ot">&lt;-</span> sim <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&lt;=</span> n <span class="sc">-</span> h_sim)</span>
-<span id="cb9-4"><a href></a>pg_train <span class="ot">&lt;-</span> <span class="fu">pgram</span>(train_sim<span class="sc">$</span>x)</span>
-<span id="cb9-5"><a href></a><span class="fu">head</span>(pg_train[<span class="fu">order</span>(<span class="sc">-</span>pg_train<span class="sc">$</span>spec), ], <span class="dv">2</span>)      <span class="co"># 訓練データだけで、周期を見つける</span></span>
-<span id="cb9-6"><a href></a>fit_sim <span class="ot">&lt;-</span> train_sim <span class="sc">|&gt;</span></span>
-<span id="cb9-7"><a href></a>  <span class="fu">model</span>(<span class="at">mean  =</span> <span class="fu">MEAN</span>(x),</span>
-<span id="cb9-8"><a href></a>        <span class="at">naive =</span> <span class="fu">NAIVE</span>(x),</span>
-<span id="cb9-9"><a href></a>        <span class="at">wave  =</span> <span class="fu">TSLM</span>(x <span class="sc">~</span> <span class="fu">fourier</span>(<span class="at">period =</span> <span class="dv">20</span>, <span class="at">K =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">fourier</span>(<span class="at">period =</span> <span class="dv">8</span>, <span class="at">K =</span> <span class="dv">1</span>)))</span>
-<span id="cb9-10"><a href></a>fc_sim <span class="ot">&lt;-</span> fit_sim <span class="sc">|&gt;</span> <span class="fu">forecast</span>(<span class="at">h =</span> h_sim)</span>
-<span id="cb9-11"><a href></a><span class="fu">autoplot</span>(fc_sim, sim <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&gt;</span> n <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> h_sim), <span class="at">level =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb9-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Method&quot;</span>)</span>
-<span id="cb9-13"><a href></a><span class="fu">accuracy</span>(fc_sim, sim) <span class="sc">|&gt;</span> <span class="fu">select</span>(.model, RMSE, MAE)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「周期が分かれば、予測できる」の図と誤差を作る。</p>
-</section>
-<section id="a-4-エイリアシング" class="slide level2 to-notebook fit-90">
-<h2>A-4 エイリアシング</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a>fast <span class="ot">&lt;-</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> <span class="fl">0.8</span> <span class="sc">*</span> t)       <span class="co"># 周波数0.8の波を、整数の時点で観測する</span></span>
-<span id="cb10-2"><a href></a>slow <span class="ot">&lt;-</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> <span class="fl">0.2</span> <span class="sc">*</span> t)       <span class="co"># 周波数0.2の波</span></span>
-<span id="cb10-3"><a href></a><span class="fu">max</span>(<span class="fu">abs</span>(fast <span class="sc">-</span> slow))               <span class="co"># 観測した値の差</span></span>
-<span id="cb10-4"><a href></a>pg_fast <span class="ot">&lt;-</span> <span class="fu">pgram</span>(fast)</span>
-<span id="cb10-5"><a href></a>pg_fast[<span class="fu">which.max</span>(pg_fast<span class="sc">$</span>spec), ]  <span class="co"># ピリオドグラムの山の位置</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「速すぎる波は、どう見えるか」の数を作る。観測した値の差は計算の誤差だけで、ピリオドグラムの山は0.2に出る。</p>
-</section>
-<section id="a-5-スペクトル密度の関数" class="slide level2 to-notebook">
-<h2>A-5 スペクトル密度の関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a><span class="co"># ARMAモデルのスペクトル密度（freq：周波数、ar・ma：係数、sigma2：ノイズの分散）</span></span>
-<span id="cb11-2"><a href></a>arma_spec <span class="ot">&lt;-</span> <span class="cf">function</span>(freq, <span class="at">ar =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="at">ma =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="at">sigma2 =</span> <span class="dv">1</span>) {</span>
-<span id="cb11-3"><a href></a>  <span class="co"># 多項式 1 + c_1 z + c_2 z^2 + ... の、z = exp(-2πi f) での値</span></span>
-<span id="cb11-4"><a href></a>  poly <span class="ot">&lt;-</span> <span class="cf">function</span>(coef, f) <span class="dv">1</span> <span class="sc">+</span> <span class="fu">sum</span>(coef <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">2</span>i <span class="sc">*</span> pi <span class="sc">*</span> f <span class="sc">*</span> <span class="fu">seq_along</span>(coef)))</span>
-<span id="cb11-5"><a href></a>  sigma2 <span class="sc">*</span> <span class="fu">sapply</span>(freq, <span class="cf">function</span>(f) <span class="fu">Mod</span>(<span class="fu">poly</span>(ma, f))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">Mod</span>(<span class="fu">poly</span>(<span class="sc">-</span>ar, f))<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb11-6"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>係数を入れると、周波数ごとのスペクトル密度を返す（標準の部の「スペクトル密度の定義と、ARMAモデル」の式）。必須の部の「ACFと、周波数ごとの強さを並べる」の右の列も、これで描いた。</p>
-</section>
-<section id="a-5-自己共分散から計算して重ねる" class="slide level2 to-notebook fit-80">
-<h2>A-5 自己共分散から計算して、重ねる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>ar2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="sc">-</span><span class="fl">0.5</span>)</span>
-<span id="cb12-2"><a href></a>gamma0 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">ARMAtoMA</span>(ar2, <span class="at">lag.max =</span> <span class="dv">500</span>))<span class="sc">^</span><span class="dv">2</span>)       <span class="co"># 分散 γ(0)（ノイズの分散は1）</span></span>
-<span id="cb12-3"><a href></a>gam <span class="ot">&lt;-</span> gamma0 <span class="sc">*</span> <span class="fu">ARMAacf</span>(ar2, <span class="at">lag.max =</span> <span class="dv">50</span>)[<span class="sc">-</span><span class="dv">1</span>]             <span class="co"># 自己共分散 γ(1), ..., γ(50)</span></span>
-<span id="cb12-4"><a href></a>from_acov <span class="ot">&lt;-</span> <span class="fu">sapply</span>(freq, <span class="cf">function</span>(f) gamma0 <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(gam <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> f <span class="sc">*</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>)))</span>
-<span id="cb12-5"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">freq =</span> freq, <span class="at">from_acov =</span> from_acov, <span class="at">from_coef =</span> <span class="fu">arma_spec</span>(freq, ar2)), <span class="fu">aes</span>(freq)) <span class="sc">+</span></span>
-<span id="cb12-6"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> from_coef), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb12-7"><a href></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> from_acov), <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb12-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Frequency (cycles per step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Spectral density (point: ACF, line: coef.)&quot;</span>)</span>
-<span id="cb12-9"><a href></a><span class="fu">max</span>(<span class="fu">abs</span>(from_acov <span class="sc">-</span> <span class="fu">arma_spec</span>(freq, ar2)))                 <span class="co"># 2つの計算の差</span></span>
-<span id="cb12-10"><a href></a>fine <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.5</span>, <span class="fl">0.001</span>)</span>
-<span id="cb12-11"><a href></a>peak <span class="ot">&lt;-</span> fine[<span class="fu">which.max</span>(<span class="fu">arma_spec</span>(fine, ar2))]              <span class="co"># 山の位置</span></span>
-<span id="cb12-12"><a href></a><span class="fu">c</span>(<span class="at">peak_freq =</span> peak, <span class="at">peak_period =</span> <span class="dv">1</span> <span class="sc">/</span> peak)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「AR(2)の山の位置」の図と数を作る。必須の部の「スペクトル密度：自己共分散に波を掛けて足す」の自己共分散も、ここで計算した。</p>
-</section>
-<section id="a-6-標本自己共分散から計算する" class="slide level2 to-notebook fit-90">
-<h2>A-6 標本自己共分散から計算する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a>gam_hat <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">acf</span>(x_ar2, <span class="at">lag.max =</span> n_ar <span class="sc">-</span> <span class="dv">1</span>, <span class="at">type =</span> <span class="st">&quot;covariance&quot;</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>acf)   <span class="co"># γ^(0), ..., γ^(n-1)</span></span>
-<span id="cb13-2"><a href></a>from_acov_hat <span class="ot">&lt;-</span> <span class="fu">sapply</span>(pg_ar2<span class="sc">$</span>freq, <span class="cf">function</span>(f)</span>
-<span id="cb13-3"><a href></a>  gam_hat[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(gam_hat[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> f <span class="sc">*</span> <span class="dv">1</span><span class="sc">:</span>(n_ar <span class="sc">-</span> <span class="dv">1</span>))))</span>
-<span id="cb13-4"><a href></a><span class="fu">max</span>(<span class="fu">abs</span>(from_acov_hat <span class="sc">-</span> pg_ar2<span class="sc">$</span>spec))       <span class="co"># 2つの計算の差</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「ピリオドグラムは、何を推定しているか」の数を作る。</p>
-</section>
-<section id="a-6-長さを変える" class="slide level2 to-notebook fit-80">
-<h2>A-6 長さを変える</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
-<span id="cb14-2"><a href></a>by_n <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">256</span>, <span class="dv">1024</span>, <span class="dv">4096</span>), <span class="cf">function</span>(n_i) {</span>
-<span id="cb14-3"><a href></a>  pg_i <span class="ot">&lt;-</span> <span class="fu">pgram</span>(<span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> ar2), <span class="at">n =</span> n_i)))</span>
-<span id="cb14-4"><a href></a>  <span class="fu">data.frame</span>(<span class="at">length =</span> n_i, <span class="at">panel =</span> <span class="fu">sprintf</span>(<span class="st">&quot;n = %d&quot;</span>, n_i), pg_i, <span class="at">truth =</span> <span class="fu">arma_spec</span>(pg_i<span class="sc">$</span>freq, ar2))</span>
-<span id="cb14-5"><a href></a>}))</span>
-<span id="cb14-6"><a href></a>by_n<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(by_n<span class="sc">$</span>panel, <span class="at">levels =</span> <span class="fu">unique</span>(by_n<span class="sc">$</span>panel))</span>
-<span id="cb14-7"><a href></a><span class="fu">ggplot</span>(by_n, <span class="fu">aes</span>(freq)) <span class="sc">+</span></span>
-<span id="cb14-8"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> spec), <span class="at">colour =</span> <span class="st">&quot;grey50&quot;</span>, <span class="at">linewidth =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb14-9"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> truth), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb14-10"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel) <span class="sc">+</span></span>
-<span id="cb14-11"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Frequency (cycles per step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Periodogram (red: truth)&quot;</span>)</span>
-<span id="cb14-12"><a href></a><span class="co"># ピリオドグラム ÷ 本当のスペクトル密度 の、平均と標準偏差</span></span>
-<span id="cb14-13"><a href></a>by_n <span class="sc">|&gt;</span></span>
-<span id="cb14-14"><a href></a>  <span class="fu">group_by</span>(length) <span class="sc">|&gt;</span></span>
-<span id="cb14-15"><a href></a>  <span class="fu">summarise</span>(<span class="at">frequencies =</span> <span class="fu">n</span>(), <span class="at">mean_ratio =</span> <span class="fu">mean</span>(spec <span class="sc">/</span> truth), <span class="at">sd_ratio =</span> <span class="fu">sd</span>(spec <span class="sc">/</span> truth))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「長くしても、ばらつきは減らない」の図と数を作る。</p>
-</section>
-<section id="a-7-平滑化の関数" class="slide level2 to-notebook">
-<h2>A-7 平滑化の関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a><span class="co"># 平滑化：となり合う 2m+1 個の周波数の平均に置き換える（両端のm個は、相手がそろわないので除く）</span></span>
-<span id="cb15-2"><a href></a>smooth_pgram <span class="ot">&lt;-</span> <span class="cf">function</span>(pg, m) {</span>
-<span id="cb15-3"><a href></a>  <span class="cf">if</span> (m <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(pg)</span>
-<span id="cb15-4"><a href></a>  pg<span class="sc">$</span>spec <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">filter</span>(pg<span class="sc">$</span>spec, <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> m <span class="sc">+</span> <span class="dv">1</span>), <span class="dv">2</span> <span class="sc">*</span> m <span class="sc">+</span> <span class="dv">1</span>)))</span>
-<span id="cb15-5"><a href></a>  pg[<span class="sc">!</span><span class="fu">is.na</span>(pg<span class="sc">$</span>spec), ]</span>
-<span id="cb15-6"><a href></a>}</span>
-<span id="cb15-7"><a href></a><span class="co"># ホワイトノイズの（平滑化した）ピリオドグラム ÷ ノイズの分散 が、95%の確率で入る範囲</span></span>
-<span id="cb15-8"><a href></a>wn_band <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
-<span id="cb15-9"><a href></a>  df <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="dv">2</span> <span class="sc">*</span> m <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb15-10"><a href></a>  <span class="fu">qchisq</span>(<span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>), df) <span class="sc">/</span> df</span>
-<span id="cb15-11"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>2つ目の関数<code>wn_band()</code>は、標準の部の「推定値は、どの範囲に入るか」の範囲を計算する。</p>
-</section>
-<section id="a-7-幅を変えてくり返す" class="slide level2 to-notebook fit-80">
-<h2>A-7 幅を変えて、くり返す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb16-2"><a href></a>ms <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>)</span>
-<span id="cb16-3"><a href></a>err <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">500</span>, {</span>
-<span id="cb16-4"><a href></a>  pg_i <span class="ot">&lt;-</span> <span class="fu">pgram</span>(<span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> ar2), <span class="at">n =</span> n_ar)))</span>
-<span id="cb16-5"><a href></a>  pg_i<span class="sc">$</span>truth <span class="ot">&lt;-</span> <span class="fu">arma_spec</span>(pg_i<span class="sc">$</span>freq, ar2)</span>
-<span id="cb16-6"><a href></a>  <span class="fu">sapply</span>(ms, <span class="cf">function</span>(m_i) {</span>
-<span id="cb16-7"><a href></a>    s <span class="ot">&lt;-</span> <span class="fu">smooth_pgram</span>(pg_i, m_i)</span>
-<span id="cb16-8"><a href></a>    <span class="fu">sqrt</span>(<span class="fu">mean</span>((s<span class="sc">$</span>spec <span class="sc">-</span> s<span class="sc">$</span>truth)<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb16-9"><a href></a>  })</span>
-<span id="cb16-10"><a href></a>})</span>
-<span id="cb16-11"><a href></a>rep_m <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">m =</span> ms, <span class="at">frequencies =</span> <span class="dv">2</span> <span class="sc">*</span> ms <span class="sc">+</span> <span class="dv">1</span>, <span class="at">rmse =</span> <span class="fu">rowMeans</span>(err))</span>
-<span id="cb16-12"><a href></a><span class="fu">ggplot</span>(rep_m, <span class="fu">aes</span>(frequencies, rmse)) <span class="sc">+</span></span>
-<span id="cb16-13"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb16-14"><a href></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb16-15"><a href></a>  <span class="fu">scale_x_log10</span>(<span class="at">breaks =</span> rep_m<span class="sc">$</span>frequencies) <span class="sc">+</span></span>
-<span id="cb16-16"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Number of frequencies averaged (2m + 1, log scale)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;RMSE (mean over 500 series)&quot;</span>)</span>
-<span id="cb16-17"><a href></a><span class="fu">round</span>(rep_m, <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「ばらつきと、つぶれのつり合い」の図を作る。</p>
-</section>
-<section id="a-8-arモデルで推定する" class="slide level2 to-notebook fit-80">
-<h2>A-8 ARモデルで推定する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>fit_ar2 <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>n_ar, <span class="at">x =</span> x_ar2, <span class="at">index =</span> t) <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a href></a>  <span class="fu">model</span>(<span class="at">ar =</span> <span class="fu">ARIMA</span>(x <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>)))</span>
-<span id="cb17-3"><a href></a>ar_est <span class="ot">&lt;-</span> <span class="fu">tidy</span>(fit_ar2)<span class="sc">$</span>estimate               <span class="co"># 推定したARの係数</span></span>
-<span id="cb17-4"><a href></a>s2_est <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">glance</span>(fit_ar2)<span class="sc">$</span>sigma2)   <span class="co"># 推定したノイズの分散</span></span>
-<span id="cb17-5"><a href></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">phi1 =</span> ar_est[<span class="dv">1</span>], <span class="at">phi2 =</span> ar_est[<span class="dv">2</span>], <span class="at">sigma2 =</span> s2_est), <span class="dv">3</span>)</span>
-<span id="cb17-6"><a href></a>two <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb17-7"><a href></a>  <span class="fu">data.frame</span>(<span class="at">method =</span> <span class="st">&quot;smoothed periodogram (m = 8)&quot;</span>, <span class="at">freq =</span> s8<span class="sc">$</span>freq, <span class="at">spec =</span> s8<span class="sc">$</span>spec),</span>
-<span id="cb17-8"><a href></a>  <span class="fu">data.frame</span>(<span class="at">method =</span> <span class="st">&quot;AR(2) model&quot;</span>, <span class="at">freq =</span> pg_ar2<span class="sc">$</span>freq, <span class="at">spec =</span> <span class="fu">arma_spec</span>(pg_ar2<span class="sc">$</span>freq, ar_est, <span class="at">sigma2 =</span> s2_est)))</span>
-<span id="cb17-9"><a href></a><span class="fu">ggplot</span>(two, <span class="fu">aes</span>(freq, spec)) <span class="sc">+</span></span>
-<span id="cb17-10"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> pg_ar2, <span class="fu">aes</span>(<span class="at">y =</span> truth), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb17-11"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">colour =</span> method)) <span class="sc">+</span></span>
-<span id="cb17-12"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Frequency (cycles per step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Spectral density (red: true)&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Estimate&quot;</span>)</span>
-<span id="cb17-13"><a href></a><span class="co"># 推定の誤差（理論のスペクトル密度とのRMSE）</span></span>
-<span id="cb17-14"><a href></a>two <span class="sc">|&gt;</span></span>
-<span id="cb17-15"><a href></a>  <span class="fu">group_by</span>(method) <span class="sc">|&gt;</span></span>
-<span id="cb17-16"><a href></a>  <span class="fu">summarise</span>(<span class="at">rmse =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((spec <span class="sc">-</span> <span class="fu">arma_spec</span>(freq, ar2))<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「もう1つの方法：ARモデルで推定する」の図を作る。</p>
+<p>ここからは、ノートブックを開き、実データで同じ道具を使う。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2150,22 +1884,22 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 <section id="データを確かめる" class="slide level2 fit-70">
 <h2>データを確かめる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a><span class="fu">data</span>(tuba, <span class="at">package =</span> <span class="st">&quot;TSA&quot;</span>)   <span class="co"># テューバ</span></span>
-<span id="cb18-2"><a href></a><span class="fu">data</span>(euph, <span class="at">package =</span> <span class="st">&quot;TSA&quot;</span>)   <span class="co"># ユーフォニアム</span></span>
-<span id="cb18-3"><a href></a><span class="fu">class</span>(tuba)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href></a><span class="fu">data</span>(tuba, <span class="at">package =</span> <span class="st">&quot;TSA&quot;</span>)   <span class="co"># テューバ</span></span>
+<span id="cb3-2"><a href></a><span class="fu">data</span>(euph, <span class="at">package =</span> <span class="st">&quot;TSA&quot;</span>)   <span class="co"># ユーフォニアム</span></span>
+<span id="cb3-3"><a href></a><span class="fu">class</span>(tuba)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] &quot;ts&quot;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a><span class="fu">c</span>(<span class="at">tuba =</span> <span class="fu">length</span>(tuba), <span class="at">euph =</span> <span class="fu">length</span>(euph), <span class="at">frequency =</span> <span class="fu">frequency</span>(tuba))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href></a><span class="fu">c</span>(<span class="at">tuba =</span> <span class="fu">length</span>(tuba), <span class="at">euph =</span> <span class="fu">length</span>(euph), <span class="at">frequency =</span> <span class="fu">frequency</span>(tuba))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;      tuba      euph frequency 
 #&gt;      4402      4417         1</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a>snd_all <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb22-2"><a href></a>  <span class="fu">data.frame</span>(<span class="at">instrument =</span> <span class="st">&quot;tuba&quot;</span>, <span class="at">t =</span> <span class="fu">seq_along</span>(tuba), <span class="at">x =</span> <span class="fu">as.numeric</span>(tuba)),</span>
-<span id="cb22-3"><a href></a>  <span class="fu">data.frame</span>(<span class="at">instrument =</span> <span class="st">&quot;euphonium&quot;</span>, <span class="at">t =</span> <span class="fu">seq_along</span>(euph), <span class="at">x =</span> <span class="fu">as.numeric</span>(euph)))</span>
-<span id="cb22-4"><a href></a>snd_all<span class="sc">$</span>instrument <span class="ot">&lt;-</span> <span class="fu">factor</span>(snd_all<span class="sc">$</span>instrument, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;tuba&quot;</span>, <span class="st">&quot;euphonium&quot;</span>))</span>
-<span id="cb22-5"><a href></a><span class="fu">glimpse</span>(snd_all)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href></a>snd_all <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb7-2"><a href></a>  <span class="fu">data.frame</span>(<span class="at">instrument =</span> <span class="st">&quot;tuba&quot;</span>, <span class="at">t =</span> <span class="fu">seq_along</span>(tuba), <span class="at">x =</span> <span class="fu">as.numeric</span>(tuba)),</span>
+<span id="cb7-3"><a href></a>  <span class="fu">data.frame</span>(<span class="at">instrument =</span> <span class="st">&quot;euphonium&quot;</span>, <span class="at">t =</span> <span class="fu">seq_along</span>(euph), <span class="at">x =</span> <span class="fu">as.numeric</span>(euph)))</span>
+<span id="cb7-4"><a href></a>snd_all<span class="sc">$</span>instrument <span class="ot">&lt;-</span> <span class="fu">factor</span>(snd_all<span class="sc">$</span>instrument, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;tuba&quot;</span>, <span class="st">&quot;euphonium&quot;</span>))</span>
+<span id="cb7-5"><a href></a><span class="fu">glimpse</span>(snd_all)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Rows: 8,819
 #&gt; Columns: 3
@@ -2173,9 +1907,9 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 #&gt; $ t          &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, …
 #&gt; $ x          &lt;dbl&gt; 0.217194, 0.208801, 0.200439, 0.195251, 0.196472, 0.205078,…</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a>snd_all <span class="sc">|&gt;</span></span>
-<span id="cb24-2"><a href></a>  <span class="fu">group_by</span>(instrument) <span class="sc">|&gt;</span></span>
-<span id="cb24-3"><a href></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(x)), <span class="at">min =</span> <span class="fu">min</span>(x), <span class="at">max =</span> <span class="fu">max</span>(x))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a>snd_all <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href></a>  <span class="fu">group_by</span>(instrument) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(x)), <span class="at">min =</span> <span class="fu">min</span>(x), <span class="at">max =</span> <span class="fu">max</span>(x))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; # A tibble: 2 × 5
 #&gt;   instrument     n missing    min   max
@@ -2198,11 +1932,11 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 <section id="設定" class="slide level2 to-notebook">
 <h2>設定</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
-<span id="cb26-2"><a href></a>n_use <span class="ot">&lt;-</span> <span class="dv">2048</span>   <span class="co"># 使う点の数：512、1024、2048、4096</span></span>
-<span id="cb26-3"><a href></a>start <span class="ot">&lt;-</span> <span class="dv">1</span>      <span class="co"># 使い始める点：1 か 301</span></span>
-<span id="cb26-4"><a href></a>m     <span class="ot">&lt;-</span> <span class="dv">1</span>      <span class="co"># 平滑化の幅：0〜3（となり合う 2m+1 個の周波数を平均する）</span></span>
-<span id="cb26-5"><a href></a>p     <span class="ot">&lt;-</span> <span class="dv">10</span>     <span class="co"># ARモデルの次数：2、10、40</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
+<span id="cb11-2"><a href></a>n_use <span class="ot">&lt;-</span> <span class="dv">2048</span>   <span class="co"># 使う点の数：512、1024、2048、4096</span></span>
+<span id="cb11-3"><a href></a>start <span class="ot">&lt;-</span> <span class="dv">1</span>      <span class="co"># 使い始める点：1 か 301</span></span>
+<span id="cb11-4"><a href></a>m     <span class="ot">&lt;-</span> <span class="dv">1</span>      <span class="co"># 平滑化の幅：0〜3（となり合う 2m+1 個の周波数を平均する）</span></span>
+<span id="cb11-5"><a href></a>p     <span class="ot">&lt;-</span> <span class="dv">10</span>     <span class="co"># ARモデルの次数：2、10、40</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>使う点の数と始まり、平滑化の幅、ARの次数を決める。このセルの値を変えると、以降の解析がすべて変わる</li>
@@ -2212,12 +1946,12 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 <section id="前処理" class="slide level2 fit-70">
 <h2>前処理</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href></a>seg <span class="ot">&lt;-</span> snd_all <span class="sc">|&gt;</span></span>
-<span id="cb27-2"><a href></a>  <span class="fu">group_by</span>(instrument) <span class="sc">|&gt;</span></span>
-<span id="cb27-3"><a href></a>  <span class="fu">filter</span>(t <span class="sc">&gt;=</span> start, t <span class="sc">&lt;</span> start <span class="sc">+</span> n_use) <span class="sc">|&gt;</span></span>
-<span id="cb27-4"><a href></a>  <span class="fu">mutate</span>(<span class="at">x =</span> x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">|&gt;</span></span>
-<span id="cb27-5"><a href></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb27-6"><a href></a>seg <span class="sc">|&gt;</span> <span class="fu">count</span>(instrument)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>seg <span class="ot">&lt;-</span> snd_all <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href></a>  <span class="fu">group_by</span>(instrument) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href></a>  <span class="fu">filter</span>(t <span class="sc">&gt;=</span> start, t <span class="sc">&lt;</span> start <span class="sc">+</span> n_use) <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href></a>  <span class="fu">mutate</span>(<span class="at">x =</span> x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb12-6"><a href></a>seg <span class="sc">|&gt;</span> <span class="fu">count</span>(instrument)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; # A tibble: 2 × 2
 #&gt;   instrument     n
@@ -2225,10 +1959,10 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 #&gt; 1 tuba        2048
 #&gt; 2 euphonium   2048</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href></a><span class="fu">ggplot</span>(seg <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&lt;</span> start <span class="sc">+</span> <span class="dv">300</span>), <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
-<span id="cb29-2"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb29-3"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>instrument, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb29-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time (sample point)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Recorded value (mean removed)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="fu">ggplot</span>(seg <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">&lt;</span> start <span class="sc">+</span> <span class="dv">300</span>), <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb14-3"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>instrument, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb14-4"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time (sample point)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Recorded value (mean removed)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2308,16 +2042,16 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 <section id="平滑化する" class="slide level2 fit-70">
 <h2>平滑化する</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href></a>pg_s <span class="ot">&lt;-</span> pg_snd <span class="sc">|&gt;</span></span>
-<span id="cb31-2"><a href></a>  <span class="fu">group_by</span>(instrument) <span class="sc">|&gt;</span></span>
-<span id="cb31-3"><a href></a>  <span class="fu">group_modify</span>(\(d, g) <span class="fu">smooth_pgram</span>(d, m)) <span class="sc">|&gt;</span></span>
-<span id="cb31-4"><a href></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb31-5"><a href></a><span class="fu">ggplot</span>(pg_snd <span class="sc">|&gt;</span> <span class="fu">filter</span>(freq <span class="sc">&lt;=</span> <span class="fl">0.1</span>), <span class="fu">aes</span>(freq, spec)) <span class="sc">+</span></span>
-<span id="cb31-6"><a href></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb31-7"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> pg_s <span class="sc">|&gt;</span> <span class="fu">filter</span>(freq <span class="sc">&lt;=</span> <span class="fl">0.1</span>), <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb31-8"><a href></a>  <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
-<span id="cb31-9"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>instrument, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb31-10"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Frequency (cycles per sample point)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Periodogram (black: smoothed, log scale)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a>pg_s <span class="ot">&lt;-</span> pg_snd <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href></a>  <span class="fu">group_by</span>(instrument) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href></a>  <span class="fu">group_modify</span>(\(d, g) <span class="fu">smooth_pgram</span>(d, m)) <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb16-5"><a href></a><span class="fu">ggplot</span>(pg_snd <span class="sc">|&gt;</span> <span class="fu">filter</span>(freq <span class="sc">&lt;=</span> <span class="fl">0.1</span>), <span class="fu">aes</span>(freq, spec)) <span class="sc">+</span></span>
+<span id="cb16-6"><a href></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
+<span id="cb16-7"><a href></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> pg_s <span class="sc">|&gt;</span> <span class="fu">filter</span>(freq <span class="sc">&lt;=</span> <span class="fl">0.1</span>), <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb16-8"><a href></a>  <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb16-9"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>instrument, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb16-10"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Frequency (cycles per sample point)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Periodogram (black: smoothed, log scale)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2325,11 +2059,11 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href></a>peak_keep <span class="ot">&lt;-</span> pg_s <span class="sc">|&gt;</span></span>
-<span id="cb32-2"><a href></a>  <span class="fu">group_by</span>(instrument) <span class="sc">|&gt;</span></span>
-<span id="cb32-3"><a href></a>  <span class="fu">summarise</span>(<span class="at">top =</span> <span class="fu">max</span>(spec)) <span class="sc">|&gt;</span></span>
-<span id="cb32-4"><a href></a>  <span class="fu">mutate</span>(<span class="at">keep =</span> top <span class="sc">/</span> <span class="fu">as.numeric</span>(<span class="fu">tapply</span>(pg_snd<span class="sc">$</span>spec, pg_snd<span class="sc">$</span>instrument, max)[<span class="fu">as.character</span>(instrument)]))   <span class="co"># 平滑化のあとに残った、いちばん高い山の高さの割合</span></span>
-<span id="cb32-5"><a href></a>peak_keep</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>peak_keep <span class="ot">&lt;-</span> pg_s <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href></a>  <span class="fu">group_by</span>(instrument) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href></a>  <span class="fu">summarise</span>(<span class="at">top =</span> <span class="fu">max</span>(spec)) <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href></a>  <span class="fu">mutate</span>(<span class="at">keep =</span> top <span class="sc">/</span> <span class="fu">as.numeric</span>(<span class="fu">tapply</span>(pg_snd<span class="sc">$</span>spec, pg_snd<span class="sc">$</span>instrument, max)[<span class="fu">as.character</span>(instrument)]))   <span class="co"># 平滑化のあとに残った、いちばん高い山の高さの割合</span></span>
+<span id="cb17-5"><a href></a>peak_keep</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; # A tibble: 2 × 3
 #&gt;   instrument   top  keep
@@ -2401,7 +2135,7 @@ I(\omega_j) \approx \underbrace{f(\omega_j)}_{\text{本当の高さ}} \times \un
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替えて、B節を上からすべて実行し直す。</p>
+<p>設定セルを書き替えて、1節を上からすべて実行し直す。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">

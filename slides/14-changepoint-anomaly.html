@@ -1156,21 +1156,16 @@ margin-right: 0; }
 <td>ノートブックの最初のセルを実行する</td>
 </tr>
 <tr class="even">
-<td>5〜50分</td>
+<td>5〜60分</td>
 <td>理論（必須・標準）</td>
 <td>聞く。図と結果で進める</td>
 </tr>
 <tr class="odd">
-<td>50〜60分</td>
-<td>ノートブックで確かめる</td>
-<td>A節のセルを実行し、理論の部と同じ結果が出ることを見る</td>
-</tr>
-<tr class="even">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>B節のセルを実行して結果を読む。設定を変えて回し直す</td>
+<td>ノートブックの1節を実行して結果を読む。設定を替えて回し直す</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>85〜90分</td>
 <td>まとめ</td>
 <td>—</td>
@@ -1223,7 +1218,7 @@ margin-right: 0; }
 <ul>
 <li>ColabのOSの名前を表示し、パッケージを取ってくる場所と日付を固定する（全員が同じ版を使うため）</li>
 <li>今日使う4つのパッケージを入れる。新しいのは<code>changepoint</code>だけ。待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、理論の部のあとで実行する。コードも、そこでまとめて見る</li>
+<li>ほかのセルは、最後の実データ解析の部で実行する</li>
 </ul>
 <div class="credit">
 <p><code>changepoint</code> 2.3 が、2026-09-01のスナップショットにあることは確かめた。2026-12-05にColabで確かめた：インストールは約28秒で終わる。開講の直前にもう一度確かめる。</p>
@@ -1934,376 +1929,7 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 <li>外れの基準 <span class="math inline">|r_t - c| &gt; ks</span> で、<span class="math inline">k = 2</span> なら異常がなくても約4.6%を拾う。MADとIQRは、定数をかけて標準偏差とそろえる</li>
 <li>予測の誤差では、異常の次の時点に、逆向きの「こだま」が出る</li>
 </ul>
-<p>ここからは、ノートブックで理論の部（必須と標準）の結果を確かめ、そのあと実データで同じ道具を使う。</p>
-</section></section>
-<section>
-<section id="ノートブックで確かめる" class="title-slide slide level1 center">
-<h1>ノートブックで確かめる</h1>
-
-</section>
-<section id="ここからはノートブックを使う" class="slide level2">
-<h2>ここからは、ノートブックを使う</h2>
-<ul>
-<li>理論の部（必須と標準）の図と数は、ノートブックのA節のコードで作った</li>
-<li>A節を上から実行し、同じ図と数が出ることを確かめる</li>
-<li>コードは完成している。各セルが、理論の部のどの図や表を作るかを見る</li>
-</ul>
-<p>乱数の種を固定してあるので、数は理論の部と同じになる。</p>
-</section>
-<section id="節-セットアップ" class="slide level2 to-notebook fit-90">
-<h2>0節 セットアップ</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
-<span id="cb9-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb9-3"><a href></a></span>
-<span id="cb9-4"><a href></a><span class="fu">options</span>(</span>
-<span id="cb9-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
-<span id="cb9-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
-<span id="cb9-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
-<span id="cb9-8"><a href></a>)</span>
-<span id="cb9-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;fable&quot;</span>, <span class="st">&quot;feasts&quot;</span>, <span class="st">&quot;changepoint&quot;</span>))</span>
-<span id="cb9-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>授業の最初に実行したセル。今日使う4つのパッケージを入れる。</p>
-</section>
-<section id="a-1-系列を作る" class="slide level2 to-notebook">
-<h2>A-1 系列を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb10-2"><a href></a>n <span class="ot">&lt;-</span> <span class="dv">200</span></span>
-<span id="cb10-3"><a href></a>noise <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)                                       <span class="co"># ノイズ（標準偏差1）</span></span>
-<span id="cb10-4"><a href></a>x_shift <span class="ot">&lt;-</span> noise <span class="sc">+</span> <span class="fu">ifelse</span>(<span class="dv">1</span><span class="sc">:</span>n <span class="sc">&gt;</span> <span class="dv">120</span>, <span class="dv">2</span>, <span class="dv">0</span>)              <span class="co"># 変化点：121時点目から平均が2上がる</span></span>
-<span id="cb10-5"><a href></a>x_spike <span class="ot">&lt;-</span> <span class="fu">replace</span>(noise, <span class="dv">121</span>, noise[<span class="dv">121</span>] <span class="sc">+</span> <span class="dv">6</span>)          <span class="co"># 異常：121時点目だけ6上がる</span></span>
-<span id="cb10-6"><a href></a>kinds <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>n, <span class="dv">2</span>),</span>
-<span id="cb10-7"><a href></a>                    <span class="at">kind =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;1 change point (the mean stays shifted)&quot;</span>,</span>
-<span id="cb10-8"><a href></a>                                 <span class="st">&quot;2 anomaly (only one point is off)&quot;</span>), <span class="at">each =</span> n),</span>
-<span id="cb10-9"><a href></a>                    <span class="at">x =</span> <span class="fu">c</span>(x_shift, x_spike))</span>
-<span id="cb10-10"><a href></a><span class="fu">ggplot</span>(kinds, <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
-<span id="cb10-11"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb10-12"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>kind, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb10-13"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>x_shift</code>は、121時点目から平均が2だけ上がる。必須の部の「「いつもと違う」には、2種類ある」の図の系列である。</p>
-</section>
-<section id="a-2-1か所で分ける" class="slide level2 to-notebook">
-<h2>A-2 1か所で分ける</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a>sse <span class="ot">&lt;-</span> <span class="fu">sse_split</span>(x_shift)</span>
-<span id="cb11-2"><a href></a>tau_hat <span class="ot">&lt;-</span> <span class="fu">which.min</span>(sse)</span>
-<span id="cb11-3"><a href></a><span class="fu">c</span>(<span class="at">tau_hat =</span> tau_hat,</span>
-<span id="cb11-4"><a href></a>  <span class="at">sse_no_split =</span> <span class="fu">sum</span>((x_shift <span class="sc">-</span> <span class="fu">mean</span>(x_shift))<span class="sc">^</span><span class="dv">2</span>),      <span class="co"># 分けないときの残差の2乗和</span></span>
-<span id="cb11-5"><a href></a>  <span class="at">sse_best =</span> <span class="fu">min</span>(sse))                                  <span class="co"># 最も良い分け方での残差の2乗和</span></span>
-<span id="cb11-6"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">tau =</span> <span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> <span class="dv">1</span>), <span class="at">sse =</span> sse), <span class="fu">aes</span>(tau, sse)) <span class="sc">+</span></span>
-<span id="cb11-7"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb11-8"><a href></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> tau_hat, <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb11-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Split point tau (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;SSE(tau)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>すべての分け方で <span class="math inline">\mathrm{SSE}(\tau)</span> を計算し、最も小さい <span class="math inline">\tau</span> を選ぶ。必須の部の「分ける場所を動かす」の図になる。</p>
-</section>
-<section id="a-2-1000本でくり返す" class="slide level2 to-notebook fit-90">
-<h2>A-2 1000本でくり返す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb12-2"><a href></a>res_one <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>), <span class="cf">function</span>(delta) {</span>
-<span id="cb12-3"><a href></a>  tau <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, <span class="fu">which.min</span>(<span class="fu">sse_split</span>(<span class="fu">rnorm</span>(<span class="dv">200</span>) <span class="sc">+</span> <span class="fu">ifelse</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">200</span> <span class="sc">&gt;</span> <span class="dv">120</span>, delta, <span class="dv">0</span>))))</span>
-<span id="cb12-4"><a href></a>  <span class="fu">data.frame</span>(<span class="at">delta =</span> delta,</span>
-<span id="cb12-5"><a href></a>             <span class="at">exact =</span> <span class="fu">mean</span>(tau <span class="sc">==</span> <span class="dv">120</span>),                  <span class="co"># ちょうど当たった割合</span></span>
-<span id="cb12-6"><a href></a>             <span class="at">within5 =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(tau <span class="sc">-</span> <span class="dv">120</span>) <span class="sc">&lt;=</span> <span class="dv">5</span>),       <span class="co"># 前後5時点以内に入った割合</span></span>
-<span id="cb12-7"><a href></a>             <span class="at">sd_tau =</span> <span class="fu">sd</span>(tau))                          <span class="co"># 推定値のばらつき</span></span>
-<span id="cb12-8"><a href></a>}))</span>
-<span id="cb12-9"><a href></a>res_one</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「変わる幅と、当たる割合」の表を作る。</p>
-</section>
-<section id="a-2-変化点のない系列を分ける" class="slide level2 to-notebook fit-90">
-<h2>A-2 変化点のない系列を分ける</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb13-2"><a href></a>gain <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, {</span>
-<span id="cb13-3"><a href></a>  x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>)</span>
-<span id="cb13-4"><a href></a>  <span class="fu">sum</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">-</span> <span class="fu">min</span>(<span class="fu">sse_split</span>(x))</span>
-<span id="cb13-5"><a href></a>})</span>
-<span id="cb13-6"><a href></a><span class="fu">round</span>(<span class="fu">quantile</span>(gain, <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">0.95</span>, <span class="fl">0.99</span>)), <span class="dv">2</span>)</span>
-<span id="cb13-7"><a href></a><span class="fu">c</span>(<span class="at">over_2 =</span> <span class="fu">mean</span>(gain <span class="sc">&gt;</span> <span class="dv">2</span>), <span class="at">over_2logn =</span> <span class="fu">mean</span>(gain <span class="sc">&gt;</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">200</span>)))</span>
-<span id="cb13-8"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">gain =</span> gain), <span class="fu">aes</span>(gain)) <span class="sc">+</span></span>
-<span id="cb13-9"><a href></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.5</span>, <span class="at">boundary =</span> <span class="dv">0</span>, <span class="at">fill =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
-<span id="cb13-10"><a href></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">200</span>)), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb13-11"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Reduction in SSE by the best split (no change point in truth)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count (out of 2000)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「変化点がなくても、分ければ必ず減る」の図を作る。</p>
-</section>
-<section id="a-3-関数" class="slide level2 to-notebook fit-80">
-<h2>A-3 関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="co"># ノイズの標準偏差を、隣どうしの差から見積もる</span></span>
-<span id="cb14-2"><a href></a>noise_sd <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sd</span>(<span class="fu">diff</span>(x)) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">2</span>)</span>
-<span id="cb14-3"><a href></a><span class="co"># 平均の変化点を探す。mult は罰則の強さ（1 のとき、変化点1つにつき 2 log n）</span></span>
-<span id="cb14-4"><a href></a>find_cp <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">mult =</span> <span class="dv">1</span>) {</span>
-<span id="cb14-5"><a href></a>  z <span class="ot">&lt;-</span> x <span class="sc">/</span> <span class="fu">noise_sd</span>(x)                                  <span class="co"># ノイズの標準偏差が1になるように割る</span></span>
-<span id="cb14-6"><a href></a>  fit <span class="ot">&lt;-</span> changepoint<span class="sc">::</span><span class="fu">cpt.mean</span>(z, <span class="at">method =</span> <span class="st">&quot;PELT&quot;</span>, <span class="at">penalty =</span> <span class="st">&quot;Manual&quot;</span>,</span>
-<span id="cb14-7"><a href></a>                               <span class="at">pen.value =</span> mult <span class="sc">*</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fu">length</span>(x)))</span>
-<span id="cb14-8"><a href></a>  changepoint<span class="sc">::</span><span class="fu">cpts</span>(fit)                                <span class="co"># 各区間の最後の時点</span></span>
-<span id="cb14-9"><a href></a>}</span>
-<span id="cb14-10"><a href></a><span class="co"># 時点ごとに、何番目の区間にいるか</span></span>
-<span id="cb14-11"><a href></a>seg_id <span class="ot">&lt;-</span> <span class="cf">function</span>(n, cp) <span class="fu">findInterval</span>(<span class="dv">1</span><span class="sc">:</span>n, cp <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="dv">1</span></span>
-<span id="cb14-12"><a href></a><span class="co"># 区間ごとの平均</span></span>
-<span id="cb14-13"><a href></a>seg_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x, cp) <span class="fu">ave</span>(x, <span class="fu">seg_id</span>(<span class="fu">length</span>(x), cp))</span>
-<span id="cb14-14"><a href></a><span class="co"># 系列に、変化点（赤い破線）と区間ごとの平均（赤い線）を重ねる</span></span>
-<span id="cb14-15"><a href></a>plot_cp <span class="ot">&lt;-</span> <span class="cf">function</span>(time, x, cp) {</span>
-<span id="cb14-16"><a href></a>  <span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">time =</span> time, <span class="at">x =</span> x, <span class="at">m =</span> <span class="fu">seg_mean</span>(x, cp), <span class="at">seg =</span> <span class="fu">seg_id</span>(<span class="fu">length</span>(x), cp))) <span class="sc">+</span></span>
-<span id="cb14-17"><a href></a>    <span class="fu">geom_line</span>(<span class="fu">aes</span>(time, x), <span class="at">colour =</span> <span class="st">&quot;grey50&quot;</span>) <span class="sc">+</span></span>
-<span id="cb14-18"><a href></a>    <span class="fu">geom_line</span>(<span class="fu">aes</span>(time, m, <span class="at">group =</span> seg), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb14-19"><a href></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> time[cp], <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>)</span>
-<span id="cb14-20"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>find_cp()</code>が変化点を返す。<code>changepoint</code>パッケージは、<code>changepoint::</code>を付けて呼ぶ。</p>
-</section>
-<section id="a-3-探す" class="slide level2 to-notebook">
-<h2>A-3 探す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb15-2"><a href></a>n4 <span class="ot">&lt;-</span> <span class="dv">400</span></span>
-<span id="cb15-3"><a href></a>truth <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">200</span>, <span class="dv">260</span>)                                <span class="co"># 本当の変化点</span></span>
-<span id="cb15-4"><a href></a>mu4 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.5</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="dv">1</span>), <span class="fu">diff</span>(<span class="fu">c</span>(<span class="dv">0</span>, truth, n4)))   <span class="co"># 区間ごとの平均</span></span>
-<span id="cb15-5"><a href></a>x4 <span class="ot">&lt;-</span> mu4 <span class="sc">+</span> <span class="fu">rnorm</span>(n4)</span>
-<span id="cb15-6"><a href></a>cp4 <span class="ot">&lt;-</span> <span class="fu">find_cp</span>(x4, <span class="at">mult =</span> <span class="dv">1</span>)</span>
-<span id="cb15-7"><a href></a>cp4</span>
-<span id="cb15-8"><a href></a><span class="fu">plot_cp</span>(<span class="dv">1</span><span class="sc">:</span>n4, x4, cp4) <span class="sc">+</span></span>
-<span id="cb15-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「変化点を増やすとSSEは減る：罰則でつり合わせる」と「見つかった変化点」の図の系列を作る。</p>
-</section>
-<section id="a-3-罰則の強さを変える" class="slide level2 to-notebook fit-90">
-<h2>A-3 罰則の強さを変える</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a>path <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">2</span><span class="sc">^</span><span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.5</span>), <span class="cf">function</span>(m) {</span>
-<span id="cb16-2"><a href></a>  cp <span class="ot">&lt;-</span> <span class="fu">find_cp</span>(x4, m)</span>
-<span id="cb16-3"><a href></a>  <span class="fu">data.frame</span>(<span class="at">mult =</span> m, <span class="at">n_cp =</span> <span class="fu">length</span>(cp), <span class="at">sse =</span> <span class="fu">sum</span>((x4 <span class="sc">-</span> <span class="fu">seg_mean</span>(x4, cp))<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb16-4"><a href></a>}))</span>
-<span id="cb16-5"><a href></a><span class="fu">round</span>(path[path<span class="sc">$</span>mult <span class="sc">%in%</span> <span class="fu">c</span>(<span class="fl">0.0625</span>, <span class="fl">0.125</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>), ], <span class="dv">2</span>)</span>
-<span id="cb16-6"><a href></a><span class="fu">ggplot</span>(path, <span class="fu">aes</span>(mult, n_cp)) <span class="sc">+</span></span>
-<span id="cb16-7"><a href></a>  <span class="fu">geom_step</span>() <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb16-8"><a href></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">3</span>, <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb16-9"><a href></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb16-10"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Penalty multiplier mult (log scale)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Number of change points found&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「罰則の強さと、変化点の数」の図を作る。</p>
-</section>
-<section id="a-3-200本でくり返す" class="slide level2 to-notebook fit-90">
-<h2>A-3 200本でくり返す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb17-2"><a href></a>sims <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">200</span>, mu4 <span class="sc">+</span> <span class="fu">rnorm</span>(n4), <span class="at">simplify =</span> <span class="cn">FALSE</span>)   <span class="co"># 200本（どの mult でも同じ200本を使う）</span></span>
-<span id="cb17-3"><a href></a>res_cp <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>), <span class="cf">function</span>(m) {</span>
-<span id="cb17-4"><a href></a>  s <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(<span class="fu">sapply</span>(sims, <span class="cf">function</span>(x) <span class="fu">score_cp</span>(<span class="fu">find_cp</span>(x, m), truth)))</span>
-<span id="cb17-5"><a href></a>  <span class="fu">data.frame</span>(<span class="at">mult =</span> m, <span class="at">hit =</span> s[[<span class="st">&quot;hit&quot;</span>]], <span class="at">false =</span> s[[<span class="st">&quot;false&quot;</span>]])</span>
-<span id="cb17-6"><a href></a>}))</span>
-<span id="cb17-7"><a href></a><span class="fu">round</span>(res_cp, <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「答えと比べる：見つけた割合と、誤って拾った数」の表を作る。</p>
-</section>
-<section id="a-4-分散の変化点を探す" class="slide level2 to-notebook fit-90">
-<h2>A-4 分散の変化点を探す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a><span class="co"># 分散の変化点を探す（平均は系列全体で一定とする）</span></span>
-<span id="cb18-2"><a href></a>find_cp_var <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">mult =</span> <span class="dv">1</span>) {</span>
-<span id="cb18-3"><a href></a>  fit <span class="ot">&lt;-</span> changepoint<span class="sc">::</span><span class="fu">cpt.var</span>(x <span class="sc">-</span> <span class="fu">mean</span>(x), <span class="at">method =</span> <span class="st">&quot;PELT&quot;</span>, <span class="at">penalty =</span> <span class="st">&quot;Manual&quot;</span>,</span>
-<span id="cb18-4"><a href></a>                              <span class="at">pen.value =</span> mult <span class="sc">*</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fu">length</span>(x)),</span>
-<span id="cb18-5"><a href></a>                              <span class="at">know.mean =</span> <span class="cn">TRUE</span>, <span class="at">mu =</span> <span class="dv">0</span>)</span>
-<span id="cb18-6"><a href></a>  changepoint<span class="sc">::</span><span class="fu">cpts</span>(fit)</span>
-<span id="cb18-7"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb19-2"><a href></a>x_var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">250</span>, <span class="at">sd =</span> <span class="dv">1</span>), <span class="fu">rnorm</span>(<span class="dv">150</span>, <span class="at">sd =</span> <span class="dv">3</span>))</span>
-<span id="cb19-3"><a href></a>cp_var <span class="ot">&lt;-</span> <span class="fu">find_cp_var</span>(x_var)</span>
-<span id="cb19-4"><a href></a><span class="fu">list</span>(<span class="at">variance =</span> cp_var, <span class="at">mean =</span> <span class="fu">find_cp</span>(x_var))          <span class="co"># 分散の変化点と、平均の変化点</span></span>
-<span id="cb19-5"><a href></a><span class="fu">tapply</span>(x_var, <span class="fu">seg_id</span>(<span class="dv">400</span>, cp_var), sd)                  <span class="co"># 区間ごとの標準偏差</span></span>
-<span id="cb19-6"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">400</span>, <span class="at">x =</span> x_var), <span class="fu">aes</span>(t, x)) <span class="sc">+</span></span>
-<span id="cb19-7"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb19-8"><a href></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> cp_var, <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb19-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「分散の変化点」の図を作る。</p>
-</section>
-<section id="a-5-変化点を無視してacfを出す" class="slide level2 to-notebook">
-<h2>A-5 変化点を無視して、ACFを出す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a>acf_sim <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>n4, <span class="dv">2</span>),</span>
-<span id="cb20-2"><a href></a>                   <span class="at">series =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;1 raw&quot;</span>, <span class="st">&quot;2 segment means removed&quot;</span>), <span class="at">each =</span> n4),</span>
-<span id="cb20-3"><a href></a>                   <span class="at">x =</span> <span class="fu">c</span>(x4, x4 <span class="sc">-</span> <span class="fu">seg_mean</span>(x4, cp4)),</span>
-<span id="cb20-4"><a href></a>                   <span class="at">key =</span> series, <span class="at">index =</span> t)</span>
-<span id="cb20-5"><a href></a>acf_sim <span class="sc">|&gt;</span></span>
-<span id="cb20-6"><a href></a>  <span class="fu">ACF</span>(x, <span class="at">lag_max =</span> <span class="dv">30</span>) <span class="sc">|&gt;</span></span>
-<span id="cb20-7"><a href></a>  <span class="fu">autoplot</span>() <span class="sc">+</span></span>
-<span id="cb20-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Lag h (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Sample ACF&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「第1回とのつながり：変化点のある系列のACF」の図を作る。</p>
-</section>
-<section id="a-6-ar1の系列で探す" class="slide level2 to-notebook fit-90">
-<h2>A-6 AR(1)の系列で探す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb21-2"><a href></a>sim_ar1 <span class="ot">&lt;-</span> <span class="cf">function</span>(n, phi) {           <span class="co"># AR(1)を1本作る（分散が1になるように縮める）</span></span>
-<span id="cb21-3"><a href></a>  x <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">rnorm</span>(n <span class="sc">+</span> <span class="dv">100</span>), phi, <span class="at">method =</span> <span class="st">&quot;recursive&quot;</span>)</span>
-<span id="cb21-4"><a href></a>  <span class="fu">as.numeric</span>(x[<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>)]) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> phi<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb21-5"><a href></a>}</span>
-<span id="cb21-6"><a href></a>x_ar <span class="ot">&lt;-</span> <span class="fu">sim_ar1</span>(<span class="dv">400</span>, <span class="fl">0.7</span>)</span>
-<span id="cb21-7"><a href></a>cp_ar <span class="ot">&lt;-</span> <span class="fu">find_cp</span>(x_ar)</span>
-<span id="cb21-8"><a href></a><span class="fu">length</span>(cp_ar)</span>
-<span id="cb21-9"><a href></a><span class="fu">plot_cp</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">400</span>, x_ar, cp_ar) <span class="sc">+</span></span>
-<span id="cb21-10"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value x_t (AR(1), no change point)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「区間の中に正の自己相関があると、見つけすぎる」の図を作る。</p>
-</section>
-<section id="a-6-200本でくり返す" class="slide level2 to-notebook fit-90">
-<h2>A-6 200本でくり返す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb22-2"><a href></a>res_ar <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>), <span class="cf">function</span>(phi) {</span>
-<span id="cb22-3"><a href></a>  sims_ar <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">200</span>, <span class="fu">sim_ar1</span>(<span class="dv">400</span>, phi), <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb22-4"><a href></a>  n_found <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>), <span class="cf">function</span>(m) <span class="fu">mean</span>(<span class="fu">sapply</span>(sims_ar, <span class="cf">function</span>(x) <span class="fu">length</span>(<span class="fu">find_cp</span>(x, m)))))</span>
-<span id="cb22-5"><a href></a>  <span class="fu">data.frame</span>(<span class="at">phi =</span> phi, <span class="at">mult_1 =</span> n_found[<span class="dv">1</span>], <span class="at">mult_2 =</span> n_found[<span class="dv">2</span>], <span class="at">mult_4 =</span> n_found[<span class="dv">3</span>], <span class="at">mult_8 =</span> n_found[<span class="dv">4</span>])</span>
-<span id="cb22-6"><a href></a>}))</span>
-<span id="cb22-7"><a href></a><span class="fu">round</span>(res_ar, <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「誤って見つけた変化点の数」の表を作る。</p>
-</section>
-<section id="a-6-対処を試す" class="slide level2 to-notebook fit-80">
-<h2>A-6 対処を試す</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb23-2"><a href></a>res_remedy <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.7</span>), <span class="cf">function</span>(phi) {</span>
-<span id="cb23-3"><a href></a>  sims_ar <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">200</span>, mu4 <span class="sc">+</span> <span class="fu">sim_ar1</span>(n4, phi), <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb23-4"><a href></a>  strong <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">+</span> phi) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> phi)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb23-5"><a href></a>  s <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
-<span id="cb23-6"><a href></a>    <span class="at">plain  =</span> <span class="fu">rowMeans</span>(<span class="fu">sapply</span>(sims_ar, <span class="cf">function</span>(x) <span class="fu">score_cp</span>(<span class="fu">find_cp</span>(x, <span class="dv">1</span>), truth))),</span>
-<span id="cb23-7"><a href></a>    <span class="at">strong =</span> <span class="fu">rowMeans</span>(<span class="fu">sapply</span>(sims_ar, <span class="cf">function</span>(x) <span class="fu">score_cp</span>(<span class="fu">find_cp</span>(x, strong), truth))),</span>
-<span id="cb23-8"><a href></a>    <span class="at">resid  =</span> <span class="fu">rowMeans</span>(<span class="fu">sapply</span>(sims_ar, <span class="cf">function</span>(x) {</span>
-<span id="cb23-9"><a href></a>      e <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">residuals</span>(<span class="fu">arima</span>(x, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>))))</span>
-<span id="cb23-10"><a href></a>      <span class="fu">score_cp</span>(<span class="fu">find_cp</span>(e, <span class="dv">1</span>), truth)</span>
-<span id="cb23-11"><a href></a>    })))</span>
-<span id="cb23-12"><a href></a>  <span class="fu">data.frame</span>(<span class="at">phi =</span> phi, <span class="at">method =</span> <span class="fu">colnames</span>(s), <span class="at">hit =</span> s[<span class="st">&quot;hit&quot;</span>, ], <span class="at">false =</span> s[<span class="st">&quot;false&quot;</span>, ], <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
-<span id="cb23-13"><a href></a>}))</span>
-<span id="cb23-14"><a href></a>res_remedy<span class="sc">$</span>hit <span class="ot">&lt;-</span> <span class="fu">round</span>(res_remedy<span class="sc">$</span>hit, <span class="dv">2</span>); res_remedy<span class="sc">$</span>false <span class="ot">&lt;-</span> <span class="fu">round</span>(res_remedy<span class="sc">$</span>false, <span class="dv">2</span>)</span>
-<span id="cb23-15"><a href></a>res_remedy</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>標準の部の「2つの対処と、その代償」の表を作る。</p>
-</section>
-<section id="a-7-系列を作る" class="slide level2 to-notebook fit-90">
-<h2>A-7 系列を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb24-2"><a href></a>n <span class="ot">&lt;-</span> <span class="dv">364</span></span>
-<span id="cb24-3"><a href></a>day <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span>n</span>
-<span id="cb24-4"><a href></a>trend  <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">+</span> <span class="dv">8</span> <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> day <span class="sc">/</span> <span class="dv">364</span>) <span class="sc">+</span> <span class="fl">0.02</span> <span class="sc">*</span> day    <span class="co"># なめらかな傾向</span></span>
-<span id="cb24-5"><a href></a>season <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="sc">-</span><span class="dv">12</span>, <span class="sc">-</span><span class="dv">14</span>), <span class="at">length.out =</span> n)   <span class="co"># 7日でくり返す上下</span></span>
-<span id="cb24-6"><a href></a>make_anom <span class="ot">&lt;-</span> <span class="cf">function</span>(m, size) {        <span class="co"># m 日だけ、size だけ上か下にずらした系列を作る</span></span>
-<span id="cb24-7"><a href></a>  at <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">sample</span>(<span class="dv">10</span><span class="sc">:</span>(n <span class="sc">-</span> <span class="dv">10</span>), m))                        <span class="co"># ずらす日</span></span>
-<span id="cb24-8"><a href></a>  y <span class="ot">&lt;-</span> trend <span class="sc">+</span> season <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">2</span>)</span>
-<span id="cb24-9"><a href></a>  y[at] <span class="ot">&lt;-</span> y[at] <span class="sc">+</span> size <span class="sc">*</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), m, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb24-10"><a href></a>  <span class="fu">list</span>(<span class="at">y =</span> y, <span class="at">at =</span> at)</span>
-<span id="cb24-11"><a href></a>}</span>
-<span id="cb24-12"><a href></a>d <span class="ot">&lt;-</span> <span class="fu">make_anom</span>(<span class="at">m =</span> <span class="dv">8</span>, <span class="at">size =</span> <span class="dv">10</span>)</span>
-<span id="cb24-13"><a href></a>d<span class="sc">$</span>at</span>
-<span id="cb24-14"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">day =</span> day, <span class="at">y =</span> d<span class="sc">$</span>y), <span class="fu">aes</span>(day, y)) <span class="sc">+</span></span>
-<span id="cb24-15"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb24-16"><a href></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">day =</span> d<span class="sc">$</span>at, <span class="at">y =</span> d<span class="sc">$</span>y[d<span class="sc">$</span>at]), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb24-17"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Day&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value (red: embedded anomalies)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「異常：値そのものでは、分からない」の図の系列である。</p>
-</section>
-<section id="a-7-分解して残りを見る" class="slide level2 to-notebook">
-<h2>A-7 分解して、残りを見る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href></a>dcmp_sim <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">day =</span> day, <span class="at">y =</span> d<span class="sc">$</span>y, <span class="at">index =</span> day) <span class="sc">|&gt;</span></span>
-<span id="cb25-2"><a href></a>  <span class="fu">model</span>(<span class="fu">STL</span>(y <span class="sc">~</span> <span class="fu">season</span>(<span class="at">period =</span> <span class="dv">7</span>, <span class="at">window =</span> <span class="st">&quot;periodic&quot;</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb25-3"><a href></a>  <span class="fu">components</span>()</span>
-<span id="cb25-4"><a href></a>r_sim <span class="ot">&lt;-</span> dcmp_sim<span class="sc">$</span>remainder</span>
-<span id="cb25-5"><a href></a><span class="fu">plot_flag</span>(day, r_sim, <span class="at">k =</span> <span class="dv">3</span>, <span class="at">type =</span> <span class="st">&quot;mad&quot;</span>) <span class="sc">+</span></span>
-<span id="cb25-6"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Day&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Remainder (red: flagged, dashed: median +/- 3 width)&quot;</span>)</span>
-<span id="cb25-7"><a href></a><span class="fu">score_an</span>(<span class="fu">which</span>(<span class="fu">flag</span>(r_sim, <span class="dv">3</span>, <span class="st">&quot;mad&quot;</span>)), d<span class="sc">$</span>at)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「ふつうの動きを引くと、異常がとびぬける」と「どこから外を、異常と呼ぶか」の図の残りを作る。</p>
-</section>
-<section id="a-7-関数" class="slide level2 to-notebook fit-70">
-<h2>A-7 関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a><span class="co"># 「ふつうの幅」の測り方（3通り）。中心（centre）と幅（width）を返す</span></span>
-<span id="cb26-2"><a href></a>spread <span class="ot">&lt;-</span> <span class="cf">function</span>(r, <span class="at">type =</span> <span class="st">&quot;mad&quot;</span>) {</span>
-<span id="cb26-3"><a href></a>  <span class="cf">switch</span>(type,</span>
-<span id="cb26-4"><a href></a>    <span class="at">sd  =</span> <span class="fu">c</span>(<span class="at">centre =</span> <span class="fu">mean</span>(r),   <span class="at">width =</span> <span class="fu">sd</span>(r)),</span>
-<span id="cb26-5"><a href></a>    <span class="at">mad =</span> <span class="fu">c</span>(<span class="at">centre =</span> <span class="fu">median</span>(r), <span class="at">width =</span> <span class="fl">1.4826</span> <span class="sc">*</span> <span class="fu">median</span>(<span class="fu">abs</span>(r <span class="sc">-</span> <span class="fu">median</span>(r)))),</span>
-<span id="cb26-6"><a href></a>    <span class="at">iqr =</span> <span class="fu">c</span>(<span class="at">centre =</span> <span class="fu">median</span>(r), <span class="at">width =</span> <span class="fu">IQR</span>(r) <span class="sc">/</span> <span class="fl">1.349</span>))</span>
-<span id="cb26-7"><a href></a>}</span>
-<span id="cb26-8"><a href></a><span class="co"># 中心から、幅の k 倍より離れた時点を拾う（TRUE が異常）</span></span>
-<span id="cb26-9"><a href></a>flag <span class="ot">&lt;-</span> <span class="cf">function</span>(r, <span class="at">k =</span> <span class="dv">3</span>, <span class="at">type =</span> <span class="st">&quot;mad&quot;</span>) {</span>
-<span id="cb26-10"><a href></a>  s <span class="ot">&lt;-</span> <span class="fu">spread</span>(r, type)</span>
-<span id="cb26-11"><a href></a>  <span class="fu">abs</span>(r <span class="sc">-</span> s[[<span class="st">&quot;centre&quot;</span>]]) <span class="sc">&gt;</span> k <span class="sc">*</span> s[[<span class="st">&quot;width&quot;</span>]]</span>
-<span id="cb26-12"><a href></a>}</span>
-<span id="cb26-13"><a href></a><span class="co"># 残りに、基準の線（青い破線）と、拾った時点（赤い点）を重ねる</span></span>
-<span id="cb26-14"><a href></a>plot_flag <span class="ot">&lt;-</span> <span class="cf">function</span>(time, r, <span class="at">k =</span> <span class="dv">3</span>, <span class="at">type =</span> <span class="st">&quot;mad&quot;</span>) {</span>
-<span id="cb26-15"><a href></a>  s <span class="ot">&lt;-</span> <span class="fu">spread</span>(r, type); f <span class="ot">&lt;-</span> <span class="fu">flag</span>(r, k, type)</span>
-<span id="cb26-16"><a href></a>  <span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">time =</span> time, <span class="at">r =</span> r), <span class="fu">aes</span>(time, r)) <span class="sc">+</span></span>
-<span id="cb26-17"><a href></a>    <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">&quot;grey50&quot;</span>) <span class="sc">+</span></span>
-<span id="cb26-18"><a href></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> s[[<span class="st">&quot;centre&quot;</span>]] <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> k <span class="sc">*</span> s[[<span class="st">&quot;width&quot;</span>]], <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
-<span id="cb26-19"><a href></a>    <span class="fu">geom_point</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">time =</span> time[f], <span class="at">r =</span> r[f]), <span class="at">colour =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>)</span>
-<span id="cb26-20"><a href></a>}</span>
-<span id="cb26-21"><a href></a><span class="co"># 拾った時点を、答えと比べる（hit：見つけた割合、false：誤って拾った数）</span></span>
-<span id="cb26-22"><a href></a>score_an <span class="ot">&lt;-</span> <span class="cf">function</span>(found, truth) <span class="fu">c</span>(<span class="at">hit =</span> <span class="fu">mean</span>(truth <span class="sc">%in%</span> found), <span class="at">false =</span> <span class="fu">sum</span>(<span class="sc">!</span>(found <span class="sc">%in%</span> truth)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>spread()</code>が幅を測り（標準の部の「頑健な幅を式で書く」の1.4826 × MAD と IQR / 1.349）、<code>flag()</code>が幅の <span class="math inline">k</span> 倍より外の時点を拾う。</p>
-</section>
-<section id="a-7-測り方とkを変える" class="slide level2 to-notebook fit-90">
-<h2>A-7 測り方とkを変える</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href></a><span class="fu">round</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="st">&quot;sd&quot;</span>, <span class="st">&quot;mad&quot;</span>, <span class="st">&quot;iqr&quot;</span>), <span class="cf">function</span>(ty) <span class="fu">spread</span>(r_sim, ty)), <span class="dv">2</span>)</span>
-<span id="cb27-2"><a href></a>rules <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">k =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>), <span class="at">type =</span> <span class="fu">c</span>(<span class="st">&quot;sd&quot;</span>, <span class="st">&quot;mad&quot;</span>, <span class="st">&quot;iqr&quot;</span>), <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb27-3"><a href></a>res_rule <span class="ot">&lt;-</span> <span class="fu">cbind</span>(rules, <span class="fu">t</span>(<span class="fu">mapply</span>(<span class="cf">function</span>(k, ty) {</span>
-<span id="cb27-4"><a href></a>  found <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">flag</span>(r_sim, k, ty))</span>
-<span id="cb27-5"><a href></a>  <span class="fu">c</span>(<span class="at">n_flag =</span> <span class="fu">length</span>(found), <span class="fu">score_an</span>(found, d<span class="sc">$</span>at))</span>
-<span id="cb27-6"><a href></a>}, rules<span class="sc">$</span>k, rules<span class="sc">$</span>type)))</span>
-<span id="cb27-7"><a href></a>res_rule</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「幅の測り方と、k を変える」の表と、「結果を読む」の数を作る。</p>
-</section>
-<section id="a-7-異常が増えるとどうなるか" class="slide level2 to-notebook fit-80">
-<h2>A-7 異常が増えると、どうなるか</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb28-2"><a href></a>stl_remainder <span class="ot">&lt;-</span> <span class="cf">function</span>(y) <span class="fu">as.numeric</span>(<span class="fu">stl</span>(<span class="fu">ts</span>(y, <span class="at">frequency =</span> <span class="dv">7</span>), <span class="at">s.window =</span> <span class="st">&quot;periodic&quot;</span>)<span class="sc">$</span>time.series[, <span class="st">&quot;remainder&quot;</span>])</span>
-<span id="cb28-3"><a href></a>res_study <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">30</span>), <span class="cf">function</span>(m) {</span>
-<span id="cb28-4"><a href></a>  sims_an <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">200</span>, <span class="fu">make_anom</span>(m, <span class="at">size =</span> <span class="dv">12</span>), <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb28-5"><a href></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;sd&quot;</span>, <span class="st">&quot;mad&quot;</span>, <span class="st">&quot;iqr&quot;</span>), <span class="cf">function</span>(ty) {</span>
-<span id="cb28-6"><a href></a>    s <span class="ot">&lt;-</span> <span class="fu">sapply</span>(sims_an, <span class="cf">function</span>(d) {</span>
-<span id="cb28-7"><a href></a>      r <span class="ot">&lt;-</span> <span class="fu">stl_remainder</span>(d<span class="sc">$</span>y)</span>
-<span id="cb28-8"><a href></a>      <span class="fu">c</span>(<span class="at">width =</span> <span class="fu">spread</span>(r, ty)[[<span class="st">&quot;width&quot;</span>]], <span class="fu">score_an</span>(<span class="fu">which</span>(<span class="fu">flag</span>(r, <span class="dv">3</span>, ty)), d<span class="sc">$</span>at))</span>
-<span id="cb28-9"><a href></a>    })</span>
-<span id="cb28-10"><a href></a>    <span class="fu">data.frame</span>(<span class="at">m =</span> m, <span class="at">type =</span> ty, <span class="at">width =</span> <span class="fu">mean</span>(s[<span class="st">&quot;width&quot;</span>, ]), <span class="at">hit =</span> <span class="fu">mean</span>(s[<span class="st">&quot;hit&quot;</span>, ]), <span class="at">false =</span> <span class="fu">mean</span>(s[<span class="st">&quot;false&quot;</span>, ]))</span>
-<span id="cb28-11"><a href></a>  }))</span>
-<span id="cb28-12"><a href></a>}))</span>
-<span id="cb28-13"><a href></a>res_study[, <span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(res_study[, <span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>], <span class="dv">2</span>)</span>
-<span id="cb28-14"><a href></a>res_study</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「異常が8日のときと、30日のとき」の表を作る。</p>
-</section>
-<section id="a-8-1時点先の予測の誤差" class="slide level2 to-notebook fit-80">
-<h2>A-8 1時点先の予測の誤差</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb29-2"><a href></a>at_ar <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">130</span>, <span class="dv">200</span>, <span class="dv">250</span>)                               <span class="co"># ずらす時点</span></span>
-<span id="cb29-3"><a href></a>y_ar <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> <span class="fl">0.7</span>), <span class="dv">300</span>))</span>
-<span id="cb29-4"><a href></a>y_ar[at_ar] <span class="ot">&lt;-</span> y_ar[at_ar] <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="sc">-</span><span class="dv">8</span>, <span class="dv">8</span>, <span class="sc">-</span><span class="dv">8</span>)</span>
-<span id="cb29-5"><a href></a>fit_ar <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">300</span>, <span class="at">y =</span> y_ar, <span class="at">index =</span> t) <span class="sc">|&gt;</span></span>
-<span id="cb29-6"><a href></a>  <span class="fu">model</span>(<span class="at">ar1 =</span> <span class="fu">ARIMA</span>(y <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fu">pdq</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>)))</span>
-<span id="cb29-7"><a href></a>e_ar <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_ar)<span class="sc">$</span>.innov                              <span class="co"># 1時点先の予測の誤差</span></span>
-<span id="cb29-8"><a href></a><span class="fu">plot_flag</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">300</span>, e_ar, <span class="at">k =</span> <span class="dv">3</span>, <span class="at">type =</span> <span class="st">&quot;mad&quot;</span>) <span class="sc">+</span></span>
-<span id="cb29-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;One-step forecast error (red: flagged)&quot;</span>)</span>
-<span id="cb29-10"><a href></a><span class="fu">which</span>(<span class="fu">flag</span>(e_ar, <span class="dv">3</span>, <span class="st">&quot;mad&quot;</span>))</span>
-<span id="cb29-11"><a href></a><span class="fu">data.frame</span>(<span class="at">t =</span> at_ar, <span class="at">error_at_t =</span> <span class="fu">round</span>(e_ar[at_ar], <span class="dv">2</span>), <span class="at">error_at_next =</span> <span class="fu">round</span>(e_ar[at_ar <span class="sc">+</span> <span class="dv">1</span>], <span class="dv">2</span>))</span>
-<span id="cb29-12"><a href></a><span class="fu">c</span>(<span class="at">phi_hat =</span> <span class="fu">tidy</span>(fit_ar)<span class="sc">$</span>estimate[<span class="dv">1</span>])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>AR(1)過程（<span class="math inline">\phi = 0.7</span>）の4時点だけを、8ずつずらす。必須の部の「ふつうの動き②：1時点先の予測の誤差」の図と、標準の部の「異常の「こだま」」の表を作る。</p>
+<p>ここからは、ノートブックを開き、実データで同じ道具を使う。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2325,27 +1951,27 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 <section id="設定" class="slide level2 to-notebook fit-80">
 <h2>設定</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
-<span id="cb30-2"><a href></a>session    <span class="ot">&lt;-</span> <span class="dv">9</span>        <span class="co"># 使う記録：9（約40分、途中で速さを上げる） 11（約61分、インターバル走）</span></span>
-<span id="cb30-3"><a href></a>agg_sec    <span class="ot">&lt;-</span> <span class="dv">10</span>       <span class="co"># 何秒ごとの平均にまとめるか：5 10 30</span></span>
-<span id="cb30-4"><a href></a>pen_mult   <span class="ot">&lt;-</span> <span class="dv">1</span>        <span class="co"># 罰則の強さ（変化点1つにつき 2 log n の何倍か）：0.5〜4</span></span>
-<span id="cb30-5"><a href></a>trend_min  <span class="ot">&lt;-</span> <span class="dv">5</span>        <span class="co"># 心拍数のふつうの動き（傾向）をならす幅（分）：2 5 10</span></span>
-<span id="cb30-6"><a href></a>width_type <span class="ot">&lt;-</span> <span class="st">&quot;mad&quot;</span>    <span class="co"># ふつうの幅の測り方：&quot;sd&quot; &quot;mad&quot; &quot;iqr&quot;</span></span>
-<span id="cb30-7"><a href></a>k          <span class="ot">&lt;-</span> <span class="dv">3</span>        <span class="co"># 幅の何倍より外を拾うか：2〜5</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
+<span id="cb9-2"><a href></a>session    <span class="ot">&lt;-</span> <span class="dv">9</span>        <span class="co"># 使う記録：9（約40分、途中で速さを上げる） 11（約61分、インターバル走）</span></span>
+<span id="cb9-3"><a href></a>agg_sec    <span class="ot">&lt;-</span> <span class="dv">10</span>       <span class="co"># 何秒ごとの平均にまとめるか：5 10 30</span></span>
+<span id="cb9-4"><a href></a>pen_mult   <span class="ot">&lt;-</span> <span class="dv">1</span>        <span class="co"># 罰則の強さ（変化点1つにつき 2 log n の何倍か）：0.5〜4</span></span>
+<span id="cb9-5"><a href></a>trend_min  <span class="ot">&lt;-</span> <span class="dv">5</span>        <span class="co"># 心拍数のふつうの動き（傾向）をならす幅（分）：2 5 10</span></span>
+<span id="cb9-6"><a href></a>width_type <span class="ot">&lt;-</span> <span class="st">&quot;mad&quot;</span>    <span class="co"># ふつうの幅の測り方：&quot;sd&quot; &quot;mad&quot; &quot;iqr&quot;</span></span>
+<span id="cb9-7"><a href></a>k          <span class="ot">&lt;-</span> <span class="dv">3</span>        <span class="co"># 幅の何倍より外を拾うか：2〜5</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>このセルの値を変えると、以降の解析がすべて変わる。まずは、このまま実行する。</p>
 </section>
 <section id="データを確かめる" class="slide level2 fit-70">
 <h2>データを確かめる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href></a>run_all <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/k0heiun0/timeseries_preview/main/data/running.csv&quot;</span>)</span>
-<span id="cb31-2"><a href></a><span class="fu">glimpse</span>(run_all)</span>
-<span id="cb31-3"><a href></a>run_all <span class="sc">|&gt;</span></span>
-<span id="cb31-4"><a href></a>  <span class="fu">group_by</span>(session) <span class="sc">|&gt;</span></span>
-<span id="cb31-5"><a href></a>  <span class="fu">summarise</span>(<span class="at">rows =</span> <span class="fu">n</span>(), <span class="at">minutes =</span> <span class="fu">max</span>(time) <span class="sc">/</span> <span class="dv">60</span>,</span>
-<span id="cb31-6"><a href></a>            <span class="at">hr_missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(heart_rate)),</span>
-<span id="cb31-7"><a href></a>            <span class="at">pause_rows =</span> <span class="fu">sum</span>(speed <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">is.na</span>(heart_rate)))   <span class="co"># 記録が止まった前後の行</span></span>
-<span id="cb31-8"><a href></a><span class="fu">table</span>(<span class="at">step_sec =</span> <span class="fu">round</span>(<span class="fu">diff</span>(run_all<span class="sc">$</span>time[run_all<span class="sc">$</span>session <span class="sc">==</span> session]), <span class="dv">1</span>))   <span class="co"># 記録の間隔（秒）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a>run_all <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/k0heiun0/timeseries_preview/main/data/running.csv&quot;</span>)</span>
+<span id="cb10-2"><a href></a><span class="fu">glimpse</span>(run_all)</span>
+<span id="cb10-3"><a href></a>run_all <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href></a>  <span class="fu">group_by</span>(session) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href></a>  <span class="fu">summarise</span>(<span class="at">rows =</span> <span class="fu">n</span>(), <span class="at">minutes =</span> <span class="fu">max</span>(time) <span class="sc">/</span> <span class="dv">60</span>,</span>
+<span id="cb10-6"><a href></a>            <span class="at">hr_missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(heart_rate)),</span>
+<span id="cb10-7"><a href></a>            <span class="at">pause_rows =</span> <span class="fu">sum</span>(speed <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">is.na</span>(heart_rate)))   <span class="co"># 記録が止まった前後の行</span></span>
+<span id="cb10-8"><a href></a><span class="fu">table</span>(<span class="at">step_sec =</span> <span class="fu">round</span>(<span class="fu">diff</span>(run_all<span class="sc">$</span>time[run_all<span class="sc">$</span>session <span class="sc">==</span> session]), <span class="dv">1</span>))   <span class="co"># 記録の間隔（秒）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -2383,24 +2009,24 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 <section id="前処理" class="slide level2 fit-80">
 <h2>前処理</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href></a>run <span class="ot">&lt;-</span> run_all <span class="sc">|&gt;</span></span>
-<span id="cb32-2"><a href></a>  <span class="fu">filter</span>(session <span class="sc">==</span> .env<span class="sc">$</span>session, <span class="sc">!</span>(speed <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">is.na</span>(heart_rate))) <span class="sc">|&gt;</span></span>
-<span id="cb32-3"><a href></a>  <span class="fu">mutate</span>(<span class="at">bin =</span> <span class="fu">floor</span>(time <span class="sc">/</span> agg_sec)) <span class="sc">|&gt;</span></span>
-<span id="cb32-4"><a href></a>  <span class="fu">group_by</span>(bin) <span class="sc">|&gt;</span></span>
-<span id="cb32-5"><a href></a>  <span class="fu">summarise</span>(<span class="at">minute =</span> <span class="fu">min</span>(time) <span class="sc">/</span> <span class="dv">60</span>, <span class="at">speed =</span> <span class="fu">mean</span>(speed), <span class="at">hr =</span> <span class="fu">mean</span>(heart_rate), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb32-6"><a href></a>  <span class="fu">mutate</span>(<span class="at">after_pause =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="fu">diff</span>(bin) <span class="sc">&gt;</span> <span class="dv">1</span>),          <span class="co"># 前の区間とのあいだに抜けがある</span></span>
-<span id="cb32-7"><a href></a>         <span class="at">i =</span> <span class="fu">row_number</span>())                               <span class="co"># 詰めて並べた時点の番号</span></span>
-<span id="cb32-8"><a href></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(run)</span>
-<span id="cb32-9"><a href></a><span class="fu">c</span>(<span class="at">points =</span> n, <span class="at">pauses =</span> <span class="fu">sum</span>(run<span class="sc">$</span>after_pause))</span>
-<span id="cb32-10"><a href></a>run <span class="sc">|&gt;</span></span>
-<span id="cb32-11"><a href></a>  <span class="fu">select</span>(minute, speed, hr) <span class="sc">|&gt;</span></span>
-<span id="cb32-12"><a href></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>minute) <span class="sc">|&gt;</span></span>
-<span id="cb32-13"><a href></a>  <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">factor</span>(name, <span class="fu">c</span>(<span class="st">&quot;speed&quot;</span>, <span class="st">&quot;hr&quot;</span>), <span class="fu">c</span>(<span class="st">&quot;Speed (m/s)&quot;</span>, <span class="st">&quot;Heart rate (bpm)&quot;</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb32-14"><a href></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(minute, value)) <span class="sc">+</span></span>
-<span id="cb32-15"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb32-16"><a href></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> run<span class="sc">$</span>minute[run<span class="sc">$</span>after_pause], <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dotted&quot;</span>) <span class="sc">+</span></span>
-<span id="cb32-17"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>name, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>) <span class="sc">+</span></span>
-<span id="cb32-18"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Elapsed time (min, blue dotted: restart after a pause)&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a>run <span class="ot">&lt;-</span> run_all <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href></a>  <span class="fu">filter</span>(session <span class="sc">==</span> .env<span class="sc">$</span>session, <span class="sc">!</span>(speed <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">is.na</span>(heart_rate))) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href></a>  <span class="fu">mutate</span>(<span class="at">bin =</span> <span class="fu">floor</span>(time <span class="sc">/</span> agg_sec)) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href></a>  <span class="fu">group_by</span>(bin) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href></a>  <span class="fu">summarise</span>(<span class="at">minute =</span> <span class="fu">min</span>(time) <span class="sc">/</span> <span class="dv">60</span>, <span class="at">speed =</span> <span class="fu">mean</span>(speed), <span class="at">hr =</span> <span class="fu">mean</span>(heart_rate), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href></a>  <span class="fu">mutate</span>(<span class="at">after_pause =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="fu">diff</span>(bin) <span class="sc">&gt;</span> <span class="dv">1</span>),          <span class="co"># 前の区間とのあいだに抜けがある</span></span>
+<span id="cb11-7"><a href></a>         <span class="at">i =</span> <span class="fu">row_number</span>())                               <span class="co"># 詰めて並べた時点の番号</span></span>
+<span id="cb11-8"><a href></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(run)</span>
+<span id="cb11-9"><a href></a><span class="fu">c</span>(<span class="at">points =</span> n, <span class="at">pauses =</span> <span class="fu">sum</span>(run<span class="sc">$</span>after_pause))</span>
+<span id="cb11-10"><a href></a>run <span class="sc">|&gt;</span></span>
+<span id="cb11-11"><a href></a>  <span class="fu">select</span>(minute, speed, hr) <span class="sc">|&gt;</span></span>
+<span id="cb11-12"><a href></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>minute) <span class="sc">|&gt;</span></span>
+<span id="cb11-13"><a href></a>  <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">factor</span>(name, <span class="fu">c</span>(<span class="st">&quot;speed&quot;</span>, <span class="st">&quot;hr&quot;</span>), <span class="fu">c</span>(<span class="st">&quot;Speed (m/s)&quot;</span>, <span class="st">&quot;Heart rate (bpm)&quot;</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb11-14"><a href></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(minute, value)) <span class="sc">+</span></span>
+<span id="cb11-15"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb11-16"><a href></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> run<span class="sc">$</span>minute[run<span class="sc">$</span>after_pause], <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dotted&quot;</span>) <span class="sc">+</span></span>
+<span id="cb11-17"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>name, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>) <span class="sc">+</span></span>
+<span id="cb11-18"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Elapsed time (min, blue dotted: restart after a pause)&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="速度と心拍数記録9" class="slide level2 fit-90">
@@ -2520,7 +2146,7 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 </div>
 <ul>
 <li>1秒ごとのままだと、罰則1倍で26個、0.5倍で74個</li>
-<li><code>acf1</code>は、区間ごとの平均を引いた残りの、ラグ1の自己相関。どの秒数でも0.25以下で、A-6のように自己相関のせいで見つけすぎているのではない。坂やカーブで速さが細かく変わるのを、一つ一つ変化点と読んでいる</li>
+<li><code>acf1</code>は、区間ごとの平均を引いた残りの、ラグ1の自己相関。どの秒数でも0.25以下で、必須の部で見たように自己相関のせいで見つけすぎているのではない。坂やカーブで速さが細かく変わるのを、一つ一つ変化点と読んでいる</li>
 </ul>
 <p>何を「速さの切り替え」と呼ぶかは、データだけでは決まらない。まとめる秒数と罰則で、こちらが決めている。</p>
 </section>
@@ -2547,14 +2173,14 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 <section id="心拍数のふつうの動き" class="slide level2 fit-90">
 <h2>心拍数のふつうの動き</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href></a>trend_win <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">floor</span>(trend_min <span class="sc">*</span> <span class="dv">60</span> <span class="sc">/</span> agg_sec <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="dv">1</span>   <span class="co"># 傾向をならす幅（点の数。奇数にする）</span></span>
-<span id="cb34-2"><a href></a>trend <span class="ot">&lt;-</span> <span class="fu">fitted</span>(<span class="fu">loess</span>(hr <span class="sc">~</span> i, <span class="at">data =</span> run, <span class="at">span =</span> trend_win <span class="sc">/</span> n, <span class="at">degree =</span> <span class="dv">1</span>,</span>
-<span id="cb34-3"><a href></a>                      <span class="at">control =</span> <span class="fu">loess.control</span>(<span class="at">surface =</span> <span class="st">&quot;direct&quot;</span>)))   <span class="co"># 傾向（近似せずに計算する）</span></span>
-<span id="cb34-4"><a href></a>r <span class="ot">&lt;-</span> run<span class="sc">$</span>hr <span class="sc">-</span> trend                                        <span class="co"># 残り</span></span>
-<span id="cb34-5"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">minute =</span> run<span class="sc">$</span>minute, <span class="at">hr =</span> run<span class="sc">$</span>hr, <span class="at">trend =</span> trend), <span class="fu">aes</span>(minute)) <span class="sc">+</span></span>
-<span id="cb34-6"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> hr), <span class="at">colour =</span> <span class="st">&quot;grey40&quot;</span>) <span class="sc">+</span></span>
-<span id="cb34-7"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> trend), <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb34-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Elapsed time (min)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Heart rate (bpm, blue: trend)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a>trend_win <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">floor</span>(trend_min <span class="sc">*</span> <span class="dv">60</span> <span class="sc">/</span> agg_sec <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="dv">1</span>   <span class="co"># 傾向をならす幅（点の数。奇数にする）</span></span>
+<span id="cb13-2"><a href></a>trend <span class="ot">&lt;-</span> <span class="fu">fitted</span>(<span class="fu">loess</span>(hr <span class="sc">~</span> i, <span class="at">data =</span> run, <span class="at">span =</span> trend_win <span class="sc">/</span> n, <span class="at">degree =</span> <span class="dv">1</span>,</span>
+<span id="cb13-3"><a href></a>                      <span class="at">control =</span> <span class="fu">loess.control</span>(<span class="at">surface =</span> <span class="st">&quot;direct&quot;</span>)))   <span class="co"># 傾向（近似せずに計算する）</span></span>
+<span id="cb13-4"><a href></a>r <span class="ot">&lt;-</span> run<span class="sc">$</span>hr <span class="sc">-</span> trend                                        <span class="co"># 残り</span></span>
+<span id="cb13-5"><a href></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">minute =</span> run<span class="sc">$</span>minute, <span class="at">hr =</span> run<span class="sc">$</span>hr, <span class="at">trend =</span> trend), <span class="fu">aes</span>(minute)) <span class="sc">+</span></span>
+<span id="cb13-6"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> hr), <span class="at">colour =</span> <span class="st">&quot;grey40&quot;</span>) <span class="sc">+</span></span>
+<span id="cb13-7"><a href></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> trend), <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb13-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Elapsed time (min)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Heart rate (bpm, blue: trend)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="傾向を引く" class="slide level2">
@@ -2671,7 +2297,7 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 <li>変化点を1つだけ探すと（赤）、36点目から平均が37.06℃から37.89℃に上がる。活動の印が付く39点目の30分前である</li>
 <li>数を罰則1倍で決めると12個、8倍でも3個。分けた残りのラグ1の自己相関は0.68</li>
 </ul>
-<p>体温はゆっくり動くので、A-6のとおり、変化点を見つけすぎる。答え（活動の印）があると、方法の癖が見える。</p>
+<p>体温はゆっくり動くので、必須の部で見たとおり、変化点を見つけすぎる。答え（活動の印）があると、方法の癖が見える。</p>
 </section></section>
 <section>
 <section id="設定を変えて回し直す" class="title-slide slide level1 center">
@@ -2680,7 +2306,7 @@ e_s \ \text{が} \ \underbrace{+A}_{\text{ずれた分}} \ \text{だけ動き、
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替えて、B節を上からすべて実行し直す。</p>
+<p>設定セルを書き替えて、1節を上からすべて実行し直す。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">

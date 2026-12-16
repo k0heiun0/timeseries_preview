@@ -1156,21 +1156,16 @@ margin-right: 0; }
 <td>ノートブックの最初のセルを実行する</td>
 </tr>
 <tr class="even">
-<td>5〜50分</td>
+<td>5〜60分</td>
 <td>理論（必須・標準）</td>
 <td>聞く。図と結果で進める</td>
 </tr>
 <tr class="odd">
-<td>50〜60分</td>
-<td>ノートブックで確かめる</td>
-<td>A節のセルを実行し、理論の部と同じ結果が出ることを見る</td>
-</tr>
-<tr class="even">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>B節のセルを実行して結果を読む。設定を変えて回し直す</td>
+<td>ノートブックの1節を実行して結果を読む。設定を替えて回し直す</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>85〜90分</td>
 <td>まとめ</td>
 <td>—</td>
@@ -1223,7 +1218,7 @@ margin-right: 0; }
 <ul>
 <li>ColabのOSの名前を表示し、パッケージを取ってくる場所と日付を固定する（全員が同じ版を使うため）</li>
 <li>今日使う4つのパッケージを入れる。待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、理論の部のあとで実行する。コードも、そこでまとめて見る</li>
+<li>ほかのセルは、最後の実データ解析の部で実行する</li>
 </ul>
 <div class="credit">
 <p>2026-12-05にColabの新しいランタイムで確かめた：インストールは約38秒で終わる。開講の直前にもう一度確かめる。</p>
@@ -1891,300 +1886,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <li>k-medoids法も最近傍法も、式に出てくるのは距離だけ。距離を取り替えれば、別の方法になる</li>
 <li>今日の方法は、系列の中の従属性を使い、系列どうしを独立とみている</li>
 </ul>
-<p>ここからは、ノートブックで理論の部（必須と標準）の結果を確かめ、そのあと実データで同じ道具を使う。</p>
-</section></section>
-<section>
-<section id="ノートブックで確かめる" class="title-slide slide level1 center">
-<h1>ノートブックで確かめる</h1>
-
-</section>
-<section id="ここからはノートブックを使う" class="slide level2">
-<h2>ここからは、ノートブックを使う</h2>
-<ul>
-<li>理論の部（必須と標準）の図と数は、ノートブックのA節のコードで作った</li>
-<li>A節を上から実行し、同じ図と数が出ることを確かめる</li>
-<li>コードは完成している。各セルが、理論の部のどの図や表を作るかを見る</li>
-</ul>
-<p>乱数の種を固定してあるので、数は理論の部と同じになる。</p>
-</section>
-<section id="節-セットアップ" class="slide level2 to-notebook fit-90">
-<h2>0節 セットアップ</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a><span class="co"># OSのコードネームを確認（noble = Ubuntu 24.04 など）</span></span>
-<span id="cb9-2"><a href></a><span class="fu">system</span>(<span class="st">&quot;lsb_release -cs&quot;</span>, <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb9-3"><a href></a></span>
-<span id="cb9-4"><a href></a><span class="fu">options</span>(</span>
-<span id="cb9-5"><a href></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">&quot;https://packagemanager.posit.co/cran/__linux__/noble/2026-09-01&quot;</span>),</span>
-<span id="cb9-6"><a href></a>  <span class="at">HTTPUserAgent =</span> <span class="fu">sprintf</span>(<span class="st">&quot;R/%s R (%s)&quot;</span>, <span class="fu">getRversion</span>(),</span>
-<span id="cb9-7"><a href></a>    <span class="fu">paste</span>(<span class="fu">getRversion</span>(), R.version[<span class="st">&quot;platform&quot;</span>], R.version[<span class="st">&quot;arch&quot;</span>], R.version[<span class="st">&quot;os&quot;</span>]))</span>
-<span id="cb9-8"><a href></a>)</span>
-<span id="cb9-9"><a href></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tsibble&quot;</span>, <span class="st">&quot;feasts&quot;</span>, <span class="st">&quot;fda&quot;</span>, <span class="st">&quot;dtw&quot;</span>))</span>
-<span id="cb9-10"><a href></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>授業の最初に実行したセル。今日使う4つのパッケージを入れる。</p>
-</section>
-<section id="a-1-2本の系列を作る" class="slide level2 to-notebook">
-<h2>A-1 2本の系列を作る</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a>m <span class="ot">&lt;-</span> <span class="dv">48</span></span>
-<span id="cb10-2"><a href></a>bump <span class="ot">&lt;-</span> <span class="cf">function</span>(t, centre, width) <span class="fu">exp</span>(<span class="sc">-</span>(t <span class="sc">-</span> centre)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> width<span class="sc">^</span><span class="dv">2</span>))   <span class="co"># 山の形</span></span>
-<span id="cb10-3"><a href></a>x <span class="ot">&lt;-</span> <span class="fu">bump</span>(<span class="dv">1</span><span class="sc">:</span>m, <span class="dv">20</span>, <span class="dv">4</span>)</span>
-<span id="cb10-4"><a href></a>y <span class="ot">&lt;-</span> <span class="fu">bump</span>(<span class="dv">1</span><span class="sc">:</span>m, <span class="dv">28</span>, <span class="dv">4</span>)</span>
-<span id="cb10-5"><a href></a><span class="fu">ggplot</span>(<span class="fu">rbind</span>(<span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>m, <span class="at">series =</span> <span class="st">&quot;x&quot;</span>, <span class="at">value =</span> x),</span>
-<span id="cb10-6"><a href></a>             <span class="fu">data.frame</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span>m, <span class="at">series =</span> <span class="st">&quot;y&quot;</span>, <span class="at">value =</span> y)),</span>
-<span id="cb10-7"><a href></a>       <span class="fu">aes</span>(t, value, <span class="at">colour =</span> series)) <span class="sc">+</span></span>
-<span id="cb10-8"><a href></a>  <span class="fu">geom_line</span>() <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb10-9"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time t (step)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Value&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Series&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「この2本は、似ているか」の図の2本である。</p>
-</section>
-<section id="a-1-dtwを計算する" class="slide level2 to-notebook">
-<h2>A-1 DTWを計算する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a>local_cost <span class="ot">&lt;-</span> <span class="fu">outer</span>(x, y, <span class="cf">function</span>(a, b) (a <span class="sc">-</span> b)<span class="sc">^</span><span class="dv">2</span>)       <span class="co"># (i, j) のマスが (x_i - y_j)^2 の表</span></span>
-<span id="cb11-2"><a href></a>al <span class="ot">&lt;-</span> dtw<span class="sc">::</span><span class="fu">dtw</span>(local_cost, <span class="at">step.pattern =</span> dtw<span class="sc">::</span>symmetric1, <span class="at">keep.internals =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb11-3"><a href></a><span class="fu">plot_match</span>(x, y, al<span class="sc">$</span>index1, al<span class="sc">$</span>index2)</span>
-<span id="cb11-4"><a href></a><span class="fu">c</span>(<span class="at">euclid =</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>((x <span class="sc">-</span> y)<span class="sc">^</span><span class="dv">2</span>)), <span class="at">dtw =</span> <span class="fu">sqrt</span>(al<span class="sc">$</span>distance))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>dtw</code>パッケージの<code>dtw()</code>に、差の2乗の表を渡す。<code>symmetric1</code>が、「右、上、右上」の決まり。必須の部の「DTW：伸び縮みを許して結び直す」の図と、2つの距離を出す。</p>
-</section>
-<section id="a-1-たくさんの組を一度に計算する関数" class="slide level2 to-notebook fit-70">
-<h2>A-1 たくさんの組を一度に計算する関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a><span class="co"># 行列 A と B の同じ行どうしのDTWの距離（1行が1本の系列。window は窓の幅）</span></span>
-<span id="cb12-2"><a href></a>dtw_pairs <span class="ot">&lt;-</span> <span class="cf">function</span>(A, B, <span class="at">window =</span> <span class="fu">ncol</span>(A)) {</span>
-<span id="cb12-3"><a href></a>  m <span class="ot">&lt;-</span> <span class="fu">ncol</span>(A)</span>
-<span id="cb12-4"><a href></a>  prev <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">list</span>(<span class="cn">Inf</span>), m)                      <span class="co"># 表の1つ前の行：D(i-1, 1), ..., D(i-1, m)</span></span>
-<span id="cb12-5"><a href></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>m) {</span>
-<span id="cb12-6"><a href></a>    cur <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">list</span>(<span class="cn">Inf</span>), m)                     <span class="co"># 表の今の行：D(i, 1), ..., D(i, m)</span></span>
-<span id="cb12-7"><a href></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">max</span>(<span class="dv">1</span>, i <span class="sc">-</span> window)<span class="sc">:</span><span class="fu">min</span>(m, i <span class="sc">+</span> window)) {</span>
-<span id="cb12-8"><a href></a>      best <span class="ot">&lt;-</span> <span class="cf">if</span> (i <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;&amp;</span> j <span class="sc">==</span> <span class="dv">1</span>) <span class="dv">0</span> <span class="cf">else</span></span>
-<span id="cb12-9"><a href></a>        <span class="fu">pmin</span>(prev[[j]], <span class="cf">if</span> (j <span class="sc">&gt;</span> <span class="dv">1</span>) cur[[j <span class="sc">-</span> <span class="dv">1</span>]] <span class="cf">else</span> <span class="cn">Inf</span>, <span class="cf">if</span> (j <span class="sc">&gt;</span> <span class="dv">1</span>) prev[[j <span class="sc">-</span> <span class="dv">1</span>]] <span class="cf">else</span> <span class="cn">Inf</span>)</span>
-<span id="cb12-10"><a href></a>      cur[[j]] <span class="ot">&lt;-</span> (A[, i] <span class="sc">-</span> B[, j])<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> best</span>
-<span id="cb12-11"><a href></a>    }</span>
-<span id="cb12-12"><a href></a>    prev <span class="ot">&lt;-</span> cur</span>
-<span id="cb12-13"><a href></a>  }</span>
-<span id="cb12-14"><a href></a>  <span class="fu">sqrt</span>(prev[[m]])</span>
-<span id="cb12-15"><a href></a>}</span>
-<span id="cb12-16"><a href></a><span class="co"># 行列 M の行どうしの、すべての組のDTWの距離（dist() と同じ形で返す）</span></span>
-<span id="cb12-17"><a href></a>dtw_dist <span class="ot">&lt;-</span> <span class="cf">function</span>(M, <span class="at">window =</span> <span class="fu">ncol</span>(M)) {</span>
-<span id="cb12-18"><a href></a>  n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(M)</span>
-<span id="cb12-19"><a href></a>  pair <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">lower.tri</span>(<span class="fu">diag</span>(n)), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb12-20"><a href></a>  d <span class="ot">&lt;-</span> <span class="fu">dtw_pairs</span>(M[pair[, <span class="dv">1</span>], , <span class="at">drop =</span> <span class="cn">FALSE</span>], M[pair[, <span class="dv">2</span>], , <span class="at">drop =</span> <span class="cn">FALSE</span>], window)</span>
-<span id="cb12-21"><a href></a>  <span class="fu">structure</span>(d, <span class="at">Size =</span> n, <span class="at">Diag =</span> <span class="cn">FALSE</span>, <span class="at">Upper =</span> <span class="cn">FALSE</span>, <span class="at">class =</span> <span class="st">&quot;dist&quot;</span>)</span>
-<span id="cb12-22"><a href></a>}</span>
-<span id="cb12-23"><a href></a><span class="co"># 行列 M の各行から、行列 M_ref の各行までのDTWの距離（行が M、列が M_ref の表）</span></span>
-<span id="cb12-24"><a href></a>dtw_cross <span class="ot">&lt;-</span> <span class="cf">function</span>(M, M_ref, <span class="at">window =</span> <span class="fu">ncol</span>(M)) {</span>
-<span id="cb12-25"><a href></a>  pair <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">i =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(M)), <span class="at">j =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(M_ref)))</span>
-<span id="cb12-26"><a href></a>  <span class="fu">matrix</span>(<span class="fu">dtw_pairs</span>(M[pair<span class="sc">$</span>i, , <span class="at">drop =</span> <span class="cn">FALSE</span>], M_ref[pair<span class="sc">$</span>j, , <span class="at">drop =</span> <span class="cn">FALSE</span>], window), <span class="fu">nrow</span>(M))</span>
-<span id="cb12-27"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="a-1-関数がしていること" class="slide level2 to-notebook">
-<h2>A-1 関数がしていること</h2>
-<ul>
-<li><code>dtw_pairs</code>：表を1行ずつ埋める。DTWの式を、そのまま書いたもの</li>
-<li>たくさんの組の同じマスを、まとめて計算する（速くするため）</li>
-<li><code>dtw_dist</code>：すべての組の距離。<code>dist()</code>と同じ形で返す</li>
-<li><code>dtw_cross</code>：2つの集まりのあいだの距離</li>
-</ul>
-<p><code>dtw</code>パッケージで1組ずつ計算すると、数万組では時間がかかりすぎる。</p>
-</section>
-<section id="a-1-窓の幅と距離" class="slide level2 to-notebook">
-<h2>A-1 窓の幅と距離</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a>w <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">48</span>)</span>
-<span id="cb13-2"><a href></a><span class="fu">data.frame</span>(<span class="at">window =</span> w,</span>
-<span id="cb13-3"><a href></a>           <span class="at">distance =</span> <span class="fu">sapply</span>(w, <span class="cf">function</span>(w) <span class="fu">dtw_pairs</span>(<span class="fu">rbind</span>(x), <span class="fu">rbind</span>(y), w)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「窓：ずれてよい幅を決める」の表を作る。</p>
-</section>
-<section id="a-2-2つの距離で分ける" class="slide level2 to-notebook">
-<h2>A-2 2つの距離で分ける</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a>D_euclid <span class="ot">&lt;-</span> <span class="fu">dist</span>(shifted<span class="sc">$</span>M)             <span class="co"># ユークリッド距離</span></span>
-<span id="cb14-2"><a href></a>D_dtw    <span class="ot">&lt;-</span> <span class="fu">dtw_dist</span>(shifted<span class="sc">$</span>M)         <span class="co"># DTW</span></span>
-<span id="cb14-3"><a href></a>cl_euclid <span class="ot">&lt;-</span> cluster<span class="sc">::</span><span class="fu">pam</span>(D_euclid, <span class="at">k =</span> <span class="dv">3</span>)<span class="sc">$</span>clustering</span>
-<span id="cb14-4"><a href></a>cl_dtw    <span class="ot">&lt;-</span> cluster<span class="sc">::</span><span class="fu">pam</span>(D_dtw, <span class="at">k =</span> <span class="dv">3</span>)<span class="sc">$</span>clustering</span>
-<span id="cb14-5"><a href></a><span class="fu">table</span>(<span class="at">group =</span> shifted<span class="sc">$</span>group, <span class="at">cluster =</span> cl_euclid)</span>
-<span id="cb14-6"><a href></a><span class="fu">table</span>(<span class="at">group =</span> shifted<span class="sc">$</span>group, <span class="at">cluster =</span> cl_dtw)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>ずれのある90本を、ユークリッド距離とDTWで、3つに分ける。必須の部の「結果：距離を替えると、分け方が変わる」の左のクロス表を作る。</p>
-</section>
-<section id="a-2-ariの関数" class="slide level2 to-notebook">
-<h2>A-2 ARIの関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a><span class="co"># 調整ランド指数（a, b は、分け方を表すラベルの並び）</span></span>
-<span id="cb15-2"><a href></a>ari <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
-<span id="cb15-3"><a href></a>  tab <span class="ot">&lt;-</span> <span class="fu">table</span>(a, b)</span>
-<span id="cb15-4"><a href></a>  same_both <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">choose</span>(tab, <span class="dv">2</span>))                 <span class="co"># 両方で同じクラスターに入る組の数</span></span>
-<span id="cb15-5"><a href></a>  same_a <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">choose</span>(<span class="fu">rowSums</span>(tab), <span class="dv">2</span>))           <span class="co"># a で同じクラスターに入る組の数</span></span>
-<span id="cb15-6"><a href></a>  same_b <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">choose</span>(<span class="fu">colSums</span>(tab), <span class="dv">2</span>))           <span class="co"># b で同じクラスターに入る組の数</span></span>
-<span id="cb15-7"><a href></a>  expected <span class="ot">&lt;-</span> same_a <span class="sc">*</span> same_b <span class="sc">/</span> <span class="fu">choose</span>(<span class="fu">sum</span>(tab), <span class="dv">2</span>)</span>
-<span id="cb15-8"><a href></a>  (same_both <span class="sc">-</span> expected) <span class="sc">/</span> ((same_a <span class="sc">+</span> same_b) <span class="sc">/</span> <span class="dv">2</span> <span class="sc">-</span> expected)</span>
-<span id="cb15-9"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="a-2-2つのデータ3つの距離" class="slide level2 to-notebook">
-<h2>A-2 2つのデータ、3つの距離</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a>ari_shape <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">aligned =</span> aligned, <span class="at">shifted =</span> shifted), <span class="cf">function</span>(d) {</span>
-<span id="cb16-2"><a href></a>  D <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">euclid =</span> <span class="fu">dist</span>(d<span class="sc">$</span>M), <span class="at">dtw =</span> <span class="fu">dtw_dist</span>(d<span class="sc">$</span>M), <span class="at">dtw_window3 =</span> <span class="fu">dtw_dist</span>(d<span class="sc">$</span>M, <span class="at">window =</span> <span class="dv">3</span>))</span>
-<span id="cb16-3"><a href></a>  <span class="fu">sapply</span>(D, <span class="cf">function</span>(D) <span class="fu">ari</span>(cluster<span class="sc">::</span><span class="fu">pam</span>(D, <span class="at">k =</span> <span class="dv">3</span>)<span class="sc">$</span>clustering, d<span class="sc">$</span>group))</span>
-<span id="cb16-4"><a href></a>})</span>
-<span id="cb16-5"><a href></a><span class="fu">round</span>(ari_shape, <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「結果：距離を替えると、分け方が変わる」の右のARIの表を作る。</p>
-</section>
-<section id="a-3-特徴量を計算する関数" class="slide level2 to-notebook fit-90">
-<h2>A-3 特徴量を計算する関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a><span class="co"># 行列 M の各行（1本の系列）の特徴量を計算する（period は季節の周期。季節がなければ1）</span></span>
-<span id="cb17-2"><a href></a>series_features <span class="ot">&lt;-</span> <span class="cf">function</span>(M, <span class="at">period =</span> <span class="dv">1</span>) {</span>
-<span id="cb17-3"><a href></a>  long <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">id =</span> <span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(M)), <span class="at">each =</span> <span class="fu">ncol</span>(M)), <span class="at">t =</span> <span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="fu">ncol</span>(M)), <span class="fu">nrow</span>(M)),</span>
-<span id="cb17-4"><a href></a>                  <span class="at">value =</span> <span class="fu">as.numeric</span>(<span class="fu">t</span>(M)), <span class="at">key =</span> id, <span class="at">index =</span> t)</span>
-<span id="cb17-5"><a href></a>  long <span class="sc">|&gt;</span> <span class="fu">features</span>(value, <span class="fu">list</span>(feat_stl, feat_acf), <span class="at">.period =</span> period)</span>
-<span id="cb17-6"><a href></a>}</span>
-<span id="cb17-7"><a href></a><span class="co"># 行ごとに、平均0・標準偏差1にそろえる（標準化）</span></span>
-<span id="cb17-8"><a href></a>standardise <span class="ot">&lt;-</span> <span class="cf">function</span>(M) <span class="fu">t</span>(<span class="fu">scale</span>(<span class="fu">t</span>(M)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>feasts</code>パッケージの<code>features()</code>が、1本ごとに特徴量を計算する。</p>
-</section>
-<section id="a-3-60本の特徴量" class="slide level2 to-notebook">
-<h2>A-3 60本の特徴量</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href></a>ft <span class="ot">&lt;-</span> <span class="fu">series_features</span>(S, <span class="at">period =</span> <span class="dv">12</span>) <span class="sc">|&gt;</span></span>
-<span id="cb18-2"><a href></a>  <span class="fu">select</span>(trend_strength, seasonal_strength_12, acf1)</span>
-<span id="cb18-3"><a href></a><span class="fu">ggplot</span>(<span class="fu">cbind</span>(ft, <span class="at">group =</span> group_f), <span class="fu">aes</span>(trend_strength, seasonal_strength_12, <span class="at">colour =</span> group)) <span class="sc">+</span></span>
-<span id="cb18-4"><a href></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb18-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Strength of trend&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Strength of seasonality&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Group&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「特徴量：系列を、数の組にする」の図を作る。</p>
-</section>
-<section id="a-3-3つの距離で分ける" class="slide level2 to-notebook">
-<h2>A-3 3つの距離で分ける</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a>Z <span class="ot">&lt;-</span> <span class="fu">standardise</span>(S)</span>
-<span id="cb19-2"><a href></a>D <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">euclid  =</span> <span class="fu">dist</span>(Z),</span>
-<span id="cb19-3"><a href></a>          <span class="at">dtw     =</span> <span class="fu">dtw_dist</span>(Z, <span class="at">window =</span> <span class="dv">12</span>),</span>
-<span id="cb19-4"><a href></a>          <span class="at">feature =</span> <span class="fu">dist</span>(<span class="fu">scale</span>(ft)))</span>
-<span id="cb19-5"><a href></a>ari_feature <span class="ot">&lt;-</span> <span class="fu">sapply</span>(D, <span class="cf">function</span>(D) <span class="fu">ari</span>(cluster<span class="sc">::</span><span class="fu">pam</span>(D, <span class="at">k =</span> <span class="dv">3</span>)<span class="sc">$</span>clustering, group_f))</span>
-<span id="cb19-6"><a href></a><span class="fu">round</span>(ari_feature, <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「特徴量の距離で分ける」の表を作る。</p>
-</section>
-<section id="a-4-fpcaの関数" class="slide level2 to-notebook fit-80">
-<h2>A-4 FPCAの関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href></a><span class="co"># 行列 M の各行を、Bスプライン基底でなめらかな関数にする</span></span>
-<span id="cb20-2"><a href></a>to_fd <span class="ot">&lt;-</span> <span class="cf">function</span>(M, <span class="at">nbasis =</span> <span class="dv">15</span>) {</span>
-<span id="cb20-3"><a href></a>  basis <span class="ot">&lt;-</span> fda<span class="sc">::</span><span class="fu">create.bspline.basis</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">ncol</span>(M)), <span class="at">nbasis =</span> nbasis)</span>
-<span id="cb20-4"><a href></a>  fda<span class="sc">::</span><span class="fu">smooth.basis</span>(<span class="fu">seq_len</span>(<span class="fu">ncol</span>(M)), <span class="fu">t</span>(M), basis)<span class="sc">$</span>fd</span>
-<span id="cb20-5"><a href></a>}</span>
-<span id="cb20-6"><a href></a><span class="co"># FPCA：平均関数、固有関数（K 個）、スコア、寄与率を返す</span></span>
-<span id="cb20-7"><a href></a>fpca_fit <span class="ot">&lt;-</span> <span class="cf">function</span>(M, <span class="at">K =</span> <span class="dv">3</span>) {</span>
-<span id="cb20-8"><a href></a>  fd <span class="ot">&lt;-</span> <span class="fu">to_fd</span>(M)</span>
-<span id="cb20-9"><a href></a>  pc <span class="ot">&lt;-</span> fda<span class="sc">::</span><span class="fu">pca.fd</span>(fd, <span class="at">nharm =</span> K)</span>
-<span id="cb20-10"><a href></a>  <span class="fu">list</span>(<span class="at">mean =</span> fda<span class="sc">::</span><span class="fu">mean.fd</span>(fd), <span class="at">harmonics =</span> pc<span class="sc">$</span>harmonics, <span class="at">scores =</span> pc<span class="sc">$</span>scores, <span class="at">varprop =</span> pc<span class="sc">$</span>varprop)</span>
-<span id="cb20-11"><a href></a>}</span>
-<span id="cb20-12"><a href></a><span class="co"># 新しい曲線のスコア：平均関数を引き、固有関数との内積をとる</span></span>
-<span id="cb20-13"><a href></a>fpca_scores <span class="ot">&lt;-</span> <span class="cf">function</span>(M, fit) {</span>
-<span id="cb20-14"><a href></a>  fd <span class="ot">&lt;-</span> <span class="fu">to_fd</span>(M)</span>
-<span id="cb20-15"><a href></a>  centred <span class="ot">&lt;-</span> fda<span class="sc">::</span><span class="fu">fd</span>(fd<span class="sc">$</span>coefs <span class="sc">-</span> <span class="fu">as.numeric</span>(fit<span class="sc">$</span>mean<span class="sc">$</span>coefs), fd<span class="sc">$</span>basis)</span>
-<span id="cb20-16"><a href></a>  fda<span class="sc">::</span><span class="fu">inprod</span>(centred, fit<span class="sc">$</span>harmonics)</span>
-<span id="cb20-17"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>第12回は基底関数50個と粗さの罰則。ここでは15個で罰則なし（計算を簡単にするため）。符号は、距離と判別に影響しないので、そろえない。</p>
-</section>
-<section id="a-4-スコアを計算する" class="slide level2 to-notebook fit-90">
-<h2>A-4 スコアを計算する</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a>fit_aligned <span class="ot">&lt;-</span> <span class="fu">fpca_fit</span>(aligned<span class="sc">$</span>M)</span>
-<span id="cb21-2"><a href></a>fit_shifted <span class="ot">&lt;-</span> <span class="fu">fpca_fit</span>(shifted<span class="sc">$</span>M)</span>
-<span id="cb21-3"><a href></a>sc <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(<span class="at">data =</span> <span class="st">&quot;aligned&quot;</span>, <span class="at">group =</span> <span class="fu">factor</span>(aligned<span class="sc">$</span>group), fit_aligned<span class="sc">$</span>scores),</span>
-<span id="cb21-4"><a href></a>            <span class="fu">data.frame</span>(<span class="at">data =</span> <span class="st">&quot;shifted&quot;</span>, <span class="at">group =</span> <span class="fu">factor</span>(shifted<span class="sc">$</span>group), fit_shifted<span class="sc">$</span>scores))</span>
-<span id="cb21-5"><a href></a><span class="fu">ggplot</span>(sc, <span class="fu">aes</span>(X1, X2, <span class="at">colour =</span> group)) <span class="sc">+</span></span>
-<span id="cb21-6"><a href></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb21-7"><a href></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>data) <span class="sc">+</span></span>
-<span id="cb21-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Score of PC1&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Score of PC2&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;Group&quot;</span>)</span>
-<span id="cb21-9"><a href></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">aligned =</span> fit_aligned<span class="sc">$</span>varprop, <span class="at">shifted =</span> fit_shifted<span class="sc">$</span>varprop), <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「関数として測る：第12回のFPCA」の図と、「スコアで分ける」の散布図のスコアを作る。</p>
-</section>
-<section id="a-4-スコアの距離を確かめる" class="slide level2 to-notebook">
-<h2>A-4 スコアの距離を確かめる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href></a>fpca_check <span class="ot">&lt;-</span> <span class="cf">function</span>(d, fit) {</span>
-<span id="cb22-2"><a href></a>  D_score <span class="ot">&lt;-</span> <span class="fu">dist</span>(fit<span class="sc">$</span>scores)</span>
-<span id="cb22-3"><a href></a>  <span class="fu">c</span>(<span class="at">cor_with_euclid =</span> <span class="fu">cor</span>(<span class="fu">as.numeric</span>(<span class="fu">dist</span>(d<span class="sc">$</span>M)), <span class="fu">as.numeric</span>(D_score)),</span>
-<span id="cb22-4"><a href></a>    <span class="at">ari =</span> <span class="fu">ari</span>(cluster<span class="sc">::</span><span class="fu">pam</span>(D_score, <span class="at">k =</span> <span class="dv">3</span>)<span class="sc">$</span>clustering, d<span class="sc">$</span>group))</span>
-<span id="cb22-5"><a href></a>}</span>
-<span id="cb22-6"><a href></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">aligned =</span> <span class="fu">fpca_check</span>(aligned, fit_aligned),</span>
-<span id="cb22-7"><a href></a>            <span class="at">shifted =</span> <span class="fu">fpca_check</span>(shifted, fit_shifted)), <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「スコアで分ける」の表を作る。左の列は、標準の部の「スコアの距離は、何を測っているか」で読む。</p>
-</section>
-<section id="a-5-判別の関数" class="slide level2 to-notebook fit-70">
-<h2>A-5 判別の関数</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href></a><span class="co"># 行列 M の各行から、行列 M_ref の各行までのユークリッド距離（行が M、列が M_ref の表）</span></span>
-<span id="cb23-2"><a href></a>euclid_cross <span class="ot">&lt;-</span> <span class="cf">function</span>(M, M_ref) {</span>
-<span id="cb23-3"><a href></a>  <span class="fu">sqrt</span>(<span class="fu">pmax</span>(<span class="fu">outer</span>(<span class="fu">rowSums</span>(M<span class="sc">^</span><span class="dv">2</span>), <span class="fu">rowSums</span>(M_ref<span class="sc">^</span><span class="dv">2</span>), <span class="st">&quot;+&quot;</span>) <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> M <span class="sc">%*%</span> <span class="fu">t</span>(M_ref), <span class="dv">0</span>))</span>
-<span id="cb23-4"><a href></a>}</span>
-<span id="cb23-5"><a href></a><span class="co"># 最近傍法：距離の表（行がテスト、列が訓練）と、訓練データのラベルから、テストデータのラベルを当てる</span></span>
-<span id="cb23-6"><a href></a>nearest_label <span class="ot">&lt;-</span> <span class="cf">function</span>(D_cross, label_train) label_train[<span class="fu">apply</span>(D_cross, <span class="dv">1</span>, which.min)]</span>
-<span id="cb23-7"><a href></a><span class="co"># 関数判別：訓練データでFPCAとLDAを行い、テストデータのラベルを当てる</span></span>
-<span id="cb23-8"><a href></a>fpca_lda <span class="ot">&lt;-</span> <span class="cf">function</span>(M_train, label_train, M_test, <span class="at">K =</span> <span class="dv">3</span>) {</span>
-<span id="cb23-9"><a href></a>  fit <span class="ot">&lt;-</span> <span class="fu">fpca_fit</span>(M_train, K)</span>
-<span id="cb23-10"><a href></a>  lda <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">lda</span>(fit<span class="sc">$</span>scores, <span class="at">grouping =</span> label_train)</span>
-<span id="cb23-11"><a href></a>  <span class="fu">as.character</span>(<span class="fu">predict</span>(lda, <span class="fu">fpca_scores</span>(M_test, fit))<span class="sc">$</span>class)</span>
-<span id="cb23-12"><a href></a>}</span>
-<span id="cb23-13"><a href></a><span class="co"># 3つの方法の正解率</span></span>
-<span id="cb23-14"><a href></a>accuracy_table <span class="ot">&lt;-</span> <span class="cf">function</span>(M_train, label_train, M_test, label_test, <span class="at">window =</span> <span class="fu">ncol</span>(M_train)) {</span>
-<span id="cb23-15"><a href></a>  pred <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb23-16"><a href></a>    <span class="at">nn_euclid =</span> <span class="fu">nearest_label</span>(<span class="fu">euclid_cross</span>(M_test, M_train), label_train),</span>
-<span id="cb23-17"><a href></a>    <span class="at">nn_dtw    =</span> <span class="fu">nearest_label</span>(<span class="fu">dtw_cross</span>(M_test, M_train, window), label_train),</span>
-<span id="cb23-18"><a href></a>    <span class="at">lda_fpca  =</span> <span class="fu">fpca_lda</span>(M_train, label_train, M_test))</span>
-<span id="cb23-19"><a href></a>  <span class="fu">sapply</span>(pred, <span class="cf">function</span>(p) <span class="fu">mean</span>(p <span class="sc">==</span> label_test))</span>
-<span id="cb23-20"><a href></a>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="a-5-3つの方法を比べる" class="slide level2 to-notebook">
-<h2>A-5 3つの方法を比べる</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
-<span id="cb24-2"><a href></a>acc_sim <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">c</span>(<span class="at">aligned =</span> <span class="dv">0</span>, <span class="at">shifted =</span> <span class="dv">8</span>), <span class="cf">function</span>(max_shift) {</span>
-<span id="cb24-3"><a href></a>  train <span class="ot">&lt;-</span> <span class="fu">make_curves</span>(<span class="dv">5</span>, max_shift)</span>
-<span id="cb24-4"><a href></a>  test  <span class="ot">&lt;-</span> <span class="fu">make_curves</span>(<span class="dv">50</span>, max_shift)</span>
-<span id="cb24-5"><a href></a>  <span class="fu">accuracy_table</span>(train<span class="sc">$</span>M, train<span class="sc">$</span>group, test<span class="sc">$</span>M, test<span class="sc">$</span>group)</span>
-<span id="cb24-6"><a href></a>})</span>
-<span id="cb24-7"><a href></a><span class="fu">round</span>(acc_sim, <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「3つの方法の正解率」の表を作る。関数判別も、ここで計算する。</p>
-</section>
-<section id="a-6-実験のセル" class="slide level2 to-notebook fit-70">
-<h2>A-6 実験のセル</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb25-2"><a href></a>u <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">:</span>m <span class="sc">-</span> <span class="fl">24.5</span>) <span class="sc">/</span> <span class="dv">24</span></span>
-<span id="cb25-3"><a href></a>B <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, u, u<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="fu">mean</span>(u<span class="sc">^</span><span class="dv">2</span>))                 <span class="co"># 日ごとの上下の形：高さ、傾き、曲がり</span></span>
-<span id="cb25-4"><a href></a>ar1_days <span class="ot">&lt;-</span> <span class="cf">function</span>(n, phi) {                    <span class="co"># 分散1のAR(1)（最初の100個は捨てる）</span></span>
-<span id="cb25-5"><a href></a>  <span class="fu">as.numeric</span>(stats<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">rnorm</span>(n <span class="sc">+</span> <span class="dv">100</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> phi<span class="sc">^</span><span class="dv">2</span>)), phi, <span class="at">method =</span> <span class="st">&quot;recursive&quot;</span>))[<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>)]</span>
-<span id="cb25-6"><a href></a>}</span>
-<span id="cb25-7"><a href></a>one_split <span class="ot">&lt;-</span> <span class="cf">function</span>(phi, run, <span class="at">n =</span> <span class="dv">200</span>, <span class="at">n_test =</span> <span class="dv">50</span>) {</span>
-<span id="cb25-8"><a href></a>  label <span class="ot">&lt;-</span> <span class="cf">if</span> (run <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="fu">rep</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">length.out =</span> n <span class="sc">/</span> run), <span class="at">each =</span> run) <span class="cf">else</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb25-9"><a href></a>  weather <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="cf">function</span>(k) <span class="fu">ar1_days</span>(n, phi)) <span class="sc">%*%</span> <span class="fu">t</span>(B)</span>
-<span id="cb25-10"><a href></a>  M <span class="ot">&lt;-</span> weather <span class="sc">+</span> <span class="fu">outer</span>(<span class="fu">as.numeric</span>(label <span class="sc">==</span> <span class="dv">2</span>), <span class="fl">0.4</span> <span class="sc">*</span> <span class="fu">bump</span>(<span class="dv">1</span><span class="sc">:</span>m, <span class="dv">30</span>, <span class="dv">4</span>)) <span class="sc">+</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n <span class="sc">*</span> m, <span class="at">sd =</span> <span class="fl">0.1</span>), n)</span>
-<span id="cb25-11"><a href></a>  acc <span class="ot">&lt;-</span> <span class="cf">function</span>(test) {</span>
-<span id="cb25-12"><a href></a>    <span class="fu">mean</span>(<span class="fu">nearest_label</span>(<span class="fu">euclid_cross</span>(M[test, ], M[<span class="sc">-</span>test, ]), label[<span class="sc">-</span>test]) <span class="sc">==</span> label[test])</span>
-<span id="cb25-13"><a href></a>  }</span>
-<span id="cb25-14"><a href></a>  <span class="fu">c</span>(<span class="at">random =</span> <span class="fu">acc</span>(<span class="fu">sort</span>(<span class="fu">sample</span>(n, n_test))), <span class="at">block =</span> <span class="fu">acc</span>((n <span class="sc">-</span> n_test <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n))</span>
-<span id="cb25-15"><a href></a>}</span>
-<span id="cb25-16"><a href></a>res_split <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">iid       =</span> <span class="fu">rowMeans</span>(<span class="fu">replicate</span>(<span class="dv">100</span>, <span class="fu">one_split</span>(<span class="at">phi =</span> <span class="dv">0</span>, <span class="at">run =</span> <span class="dv">1</span>))),</span>
-<span id="cb25-17"><a href></a>                   <span class="at">dependent =</span> <span class="fu">rowMeans</span>(<span class="fu">replicate</span>(<span class="dv">100</span>, <span class="fu">one_split</span>(<span class="at">phi =</span> <span class="fl">0.98</span>, <span class="at">run =</span> <span class="dv">20</span>))))</span>
-<span id="cb25-18"><a href></a><span class="fu">round</span>(res_split, <span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>必須の部の「訓練とテストの分け方」の実験を100回くり返し、「結果：ランダムに分けると、高く出る」の表を作る。</p>
+<p>ここからは、ノートブックを開き、実データで同じ道具を使う。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2206,31 +1908,31 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <section id="データを確かめる" class="slide level2 fit-70">
 <h2>データを確かめる</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href></a>gr <span class="ot">&lt;-</span> fda<span class="sc">::</span>growth</span>
-<span id="cb26-2"><a href></a><span class="fu">names</span>(gr)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a>gr <span class="ot">&lt;-</span> fda<span class="sc">::</span>growth</span>
+<span id="cb9-2"><a href></a><span class="fu">names</span>(gr)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] &quot;hgtm&quot; &quot;hgtf&quot; &quot;age&quot;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href></a><span class="fu">dim</span>(gr<span class="sc">$</span>hgtm)                 <span class="co"># 年齢 × 男子</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a><span class="fu">dim</span>(gr<span class="sc">$</span>hgtm)                 <span class="co"># 年齢 × 男子</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] 31 39</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href></a><span class="fu">dim</span>(gr<span class="sc">$</span>hgtf)                 <span class="co"># 年齢 × 女子</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a><span class="fu">dim</span>(gr<span class="sc">$</span>hgtf)                 <span class="co"># 年齢 × 女子</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; [1] 31 54</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href></a>gr<span class="sc">$</span>age                       <span class="co"># 測った年齢</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a>gr<span class="sc">$</span>age                       <span class="co"># 測った年齢</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;  [1]  1.00  1.25  1.50  1.75  2.00  3.00  4.00  5.00  6.00  7.00  8.00  8.50
 #&gt; [13]  9.00  9.50 10.00 10.50 11.00 11.50 12.00 12.50 13.00 13.50 14.00 14.50
 #&gt; [25] 15.00 15.50 16.00 16.50 17.00 17.50 18.00</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href></a><span class="fu">diff</span>(gr<span class="sc">$</span>age)                 <span class="co"># 測る間隔</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a><span class="fu">diff</span>(gr<span class="sc">$</span>age)                 <span class="co"># 測る間隔</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;  [1] 0.25 0.25 0.25 0.25 1.00 1.00 1.00 1.00 1.00 1.00 0.50 0.50 0.50 0.50 0.50
 #&gt; [16] 0.50 0.50 0.50 0.50 0.50 0.50 0.50 0.50 0.50 0.50 0.50 0.50 0.50 0.50 0.50</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href></a><span class="fu">c</span>(<span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(gr<span class="sc">$</span>hgtm)) <span class="sc">+</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(gr<span class="sc">$</span>hgtf)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a><span class="fu">c</span>(<span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(gr<span class="sc">$</span>hgtm)) <span class="sc">+</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(gr<span class="sc">$</span>hgtf)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; missing 
 #&gt;       0</code></pre>
@@ -2254,12 +1956,12 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <section id="設定" class="slide level2 to-notebook fit-90">
 <h2>設定</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
-<span id="cb38-2"><a href></a>curve       <span class="ot">&lt;-</span> <span class="st">&quot;velocity&quot;</span>   <span class="co"># 曲線：&quot;velocity&quot;（伸びる速さ、cm/年）か &quot;height&quot;（身長、cm）</span></span>
-<span id="cb38-3"><a href></a>age_from    <span class="ot">&lt;-</span> <span class="dv">4</span>            <span class="co"># 曲線の始まりの年齢：4 か 8（終わりは18歳）</span></span>
-<span id="cb38-4"><a href></a>scale_curve <span class="ot">&lt;-</span> <span class="cn">FALSE</span>        <span class="co"># TRUE：曲線ごとに標準化する（形だけを比べる）。FALSE：もとの単位のまま</span></span>
-<span id="cb38-5"><a href></a>k           <span class="ot">&lt;-</span> <span class="dv">2</span>            <span class="co"># クラスターの数：2〜4</span></span>
-<span id="cb38-6"><a href></a>window      <span class="ot">&lt;-</span> <span class="dv">4</span>            <span class="co"># DTWの窓の幅（0.5年を1とする）：0、2、4、8</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a><span class="co"># ここを変えると、以下の解析がすべて変わる</span></span>
+<span id="cb21-2"><a href></a>curve       <span class="ot">&lt;-</span> <span class="st">&quot;velocity&quot;</span>   <span class="co"># 曲線：&quot;velocity&quot;（伸びる速さ、cm/年）か &quot;height&quot;（身長、cm）</span></span>
+<span id="cb21-3"><a href></a>age_from    <span class="ot">&lt;-</span> <span class="dv">4</span>            <span class="co"># 曲線の始まりの年齢：4 か 8（終わりは18歳）</span></span>
+<span id="cb21-4"><a href></a>scale_curve <span class="ot">&lt;-</span> <span class="cn">FALSE</span>        <span class="co"># TRUE：曲線ごとに標準化する（形だけを比べる）。FALSE：もとの単位のまま</span></span>
+<span id="cb21-5"><a href></a>k           <span class="ot">&lt;-</span> <span class="dv">2</span>            <span class="co"># クラスターの数：2〜4</span></span>
+<span id="cb21-6"><a href></a>window      <span class="ot">&lt;-</span> <span class="dv">4</span>            <span class="co"># DTWの窓の幅（0.5年を1とする）：0、2、4、8</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>このセルの値を変えると、以降の解析がすべて変わる</li>
@@ -2333,7 +2035,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 </div>
 </div>
 <ul>
-<li><code>sex</code>の列が、性別との一致（ARI）。ユークリッド距離で0.61、DTWで0.27。A-2のずれのある人工データとは逆に、DTWのほうが低い</li>
+<li><code>sex</code>の列が、性別との一致（ARI）。ユークリッド距離で0.61、DTWで0.27。理論の部の、ずれのある人工データとは逆に、DTWのほうが低い</li>
 <li>男女の違いの大きな部分が、山の「時期」だからである。DTWは時期のずれを許すので、分けたい違いまで消してしまう</li>
 <li>FPCAのスコアとユークリッド距離の分け方のARIは1.00。スコア3つで散らばりの82%を表せる。特徴量（0.25）は、なめらかさを見るだけで、「いつ」山が来るかを見ない</li>
 </ul>
@@ -2367,7 +2069,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 <ul>
 <li>正解率の平均は、ユークリッド距離の最近傍法0.94、DTWの最近傍法0.85、関数判別0.88</li>
 <li>DTWは、ユークリッド距離より低い。差は、標準偏差（0.04）より大きい</li>
-<li>子どもどうしは別の人なので、ランダムに分けてよい。A-6の「となりが見えている」問題は、起きにくい</li>
+<li>子どもどうしは別の人なので、ランダムに分けてよい。必須の部の「訓練とテストの分け方」で見た「となりが見えている」問題は、起きにくい</li>
 </ul>
 <p>ずれを許す方法が、いつも良いとは限らない。何を当てたいかで決まる。</p>
 </section>
@@ -2402,7 +2104,7 @@ F_S &amp;= \max\Bigl\{0,\; 1 - \frac{\mathrm{Var}(R_t)}{\underbrace{\mathrm{Var}
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替えて、B節を上からすべて実行し直す。</p>
+<p>設定セルを書き替えて、1節を上からすべて実行し直す。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
