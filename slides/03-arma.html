@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2026年12月23日</p>
+  <p class="date">最終更新日：2026年12月25日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1201,19 +1201,19 @@ margin-right: 0; }
 <td>筋道を追えればよい</td>
 </tr>
 <tr class="odd">
-<td>オマケ</td>
+<td>発展</td>
 <td>導出が難しい結果を、導出とともに（AR(2)のACFの波と周期）</td>
 <td>読んでみる</td>
 </tr>
 <tr class="even">
-<td>発展</td>
+<td>オマケ</td>
 <td>研究の現場での使われ方</td>
 <td>読んでみる</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>授業で話すのは、必須と標準。オマケと発展は、授業のあとに読む</li>
+<li>授業で話すのは、必須と標準。発展とオマケは、授業のあとに読む</li>
 <li>迷ったら、まず必須の部だけを通して読む</li>
 </ul>
 </section>
@@ -1643,7 +1643,7 @@ x_{t-2} &amp;= \textcolor{0066cc}{w_{t-2}} + \theta\,w_{t-3}
 <li><span class="math inline">\phi_1 = 1</span>、<span class="math inline">\phi_2 = -0.5</span> では、1つ前に引っぱられ、2つ前に押し戻される。これが波になる</li>
 </ul>
 <div class="credit">
-<p>等号を1段ずつたどる導出は、読み物の標準の部「指紋は、なぜできるのか」。波になる条件と周期の計算は、読み物のオマケ「AR(2)のACFの波と周期」。周期をもつ系列は、第7回（スペクトル密度）で、周波数の側から見直す。</p>
+<p>等号を1段ずつたどる導出は、読み物の標準の部「指紋は、なぜできるのか」。波になる条件と周期の計算は、読み物の発展「AR(2)のACFの波と周期」。周期をもつ系列は、第7回（スペクトル密度）で、周波数の側から見直す。</p>
 </div>
 </section>
 <section id="次の問いarのpacfはなぜ切れるか" class="slide level2 fit-80">
@@ -1728,7 +1728,7 @@ x_t = \phi^2 x_{t-2} + \phi\,w_{t-1} + w_t = \dots = \underbrace{\phi^k x_{t-k}}
 </div>
 <p>灰色の三角形（<span class="math inline">\phi_1 + \phi_2 &lt; 1</span>、<span class="math inline">\phi_2 - \phi_1 &lt; 1</span>、<span class="math inline">\phi_2 &gt; -1</span>）の中が、定常になる係数の組（証明は省く。次の枚で根による判定と比べる）。破線は判別式 <span class="math inline">\phi_1^2 + 4\phi_2</span> が0の線で、その下では根が複素数になる。今日のAR(2)（<span class="math inline">\phi_1 = 1</span>、<span class="math inline">\phi_2 = -0.5</span>）は破線より下にあり、ACFは波を打った。</p>
 <div class="credit">
-<p>三角形：Hyndman and Athanasopoulos（2021）の9.3節。根が複素数のときACFが波を打つことの導出は、読み物のオマケ「AR(2)のACFの波と周期」。</p>
+<p>三角形：Hyndman and Athanasopoulos（2021）の9.3節。根が複素数のときACFが波を打つことの導出は、読み物の発展「AR(2)のACFの波と周期」。</p>
 </div>
 </section>
 <section id="組を確かめる" class="slide level2">
@@ -2537,9 +2537,9 @@ x_{T+h} - \mu = \underbrace{\phi^h (x_T - \mu)}_{\text{分かっている分 →
 </ul>
 </section></section>
 <section>
-<section id="オマケ-導出が難しい結果" class="title-slide slide level1 center">
-<h1>オマケ　導出が難しい結果</h1>
-<p>授業では話さない部分。導出に複素数の根を使うため、標準の部では結果を置かなかったものを、考え方とともに示す。等号を1段ずつたどる導出は、読み物のオマケの部にある。</p>
+<section id="発展-導出が難しい結果" class="title-slide slide level1 center">
+<h1>発展　導出が難しい結果</h1>
+<p>授業では話さない部分。導出に複素数の根を使うため、標準の部では結果を置かなかったものを、考え方とともに示す。等号を1段ずつたどる導出は、読み物の発展の部にある。</p>
 </section>
 <section id="ar2のacfの波と周期" class="slide level2 fit-90">
 <h2>AR(2)のACFの波と周期</h2>
@@ -2555,16 +2555,16 @@ x_{T+h} - \mu = \underbrace{\phi^h (x_T - \mu)}_{\text{分かっている分 →
 <li>根と係数の関係から <span class="math inline">r^2 = -\phi_2</span>、<span class="math inline">2r\cos\omega = \phi_1</span>。<span class="math inline">\phi_1 = 1</span>、<span class="math inline">\phi_2 = -0.5</span> では <span class="math inline">r \approx 0.71</span>、<span class="math inline">\omega = \pi/4</span> で、周期は8時点</li>
 </ul>
 <div class="credit">
-<p>等号を1段ずつたどる導出は、読み物のオマケ「AR(2)のACFの波と周期」。</p>
+<p>等号を1段ずつたどる導出は、読み物の発展「AR(2)のACFの波と周期」。</p>
 </div>
 </section></section>
 <section>
-<section id="発展-研究の現場で" class="title-slide slide level1 center">
-<h1>発展　研究の現場で</h1>
+<section id="オマケ-研究の現場で" class="title-slide slide level1 center">
+<h1>オマケ　研究の現場で</h1>
 <p>授業では話さない部分。今日の道具が、研究の現場でどう使われているかを、実際の論文の図で見る。</p>
 </section>
-<section id="発展歩き方をar2の係数で読む" class="slide level2">
-<h2>発展：歩き方を、AR(2)の係数で読む</h2>
+<section id="オマケ歩き方をar2の係数で読む" class="slide level2">
+<h2>オマケ：歩き方を、AR(2)の係数で読む</h2>
 <ul>
 <li>トレッドミルの上を歩く人の、足が床を押す力（床反力）を測る。1歩ごとの力の山の高さを並べると、時系列になる</li>
 <li>左右のベルトの速さを同じにしたり、違えたりして、歩き方の左右差が系列の動き方に出るかを調べた</li>

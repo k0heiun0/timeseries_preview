@@ -1224,19 +1224,19 @@ margin-right: 0; }
 <td>筋道を追えればよい</td>
 </tr>
 <tr class="odd">
-<td>オマケ</td>
+<td>発展</td>
 <td>導出が難しい結果を、導出とともに（2乗のラグ1の自己相関）</td>
 <td>読んでみる</td>
 </tr>
 <tr class="even">
-<td>発展</td>
+<td>オマケ</td>
 <td>研究の現場での使われ方</td>
 <td>読んでみる</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>授業で話すのは、必須と標準。オマケと発展は、授業のあとに読む</li>
+<li>授業で話すのは、必須と標準。発展とオマケは、授業のあとに読む</li>
 <li>迷ったら、まず必須の部だけを通して読む</li>
 </ul>
 </section>
@@ -1847,7 +1847,7 @@ w_t^2 = \omega + (\alpha + \beta)\, w_{t-1}^2 + v_t - \beta\, v_{t-1}
 <li>答え：2乗のACFは、ラグ2から先、1日ごとに <span class="math inline">\alpha + \beta</span> 倍になる。0.95なら、14日でようやく半分である。だから、<span class="math inline">\alpha + \beta</span> を持続性と呼ぶ</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「荒れた状態は、どれだけ続くか」。ラグ1の自己相関の式は、読み物のオマケの部。</p>
+<p>導出は、読み物の標準の部「荒れた状態は、どれだけ続くか」。ラグ1の自己相関の式は、読み物の発展の部。</p>
 </div>
 </section>
 <section id="次の問い先の予測はなぜふだんに戻るのか" class="slide level2 fit-80">
@@ -2732,9 +2732,9 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad T \sim \text{自由度 } \nu \text{
 <p>第7回は、フーリエ解析とスペクトル推定。ここまでは、系列を時間の順に見てきた（時間領域）。次回からは、同じ系列を、周期の重ね合わせとして見る（周波数領域）。ACFで見ていた従属性を、「どの周期の波が強いか」という形で見直す。</p>
 </section></section>
 <section>
-<section id="オマケ-導出が難しい結果" class="title-slide slide level1 center">
-<h1>オマケ　導出が難しい結果</h1>
-<p>授業では話さない部分。標準の部で短く導けない結果を、導出とともに置く。等号を1段ずつたどる導出は、読み物のオマケの部にある。</p>
+<section id="発展-導出が難しい結果" class="title-slide slide level1 center">
+<h1>発展　導出が難しい結果</h1>
+<p>授業では話さない部分。標準の部で短く導けない結果を、導出とともに置く。等号を1段ずつたどる導出は、読み物の発展の部にある。</p>
 </section>
 <section id="乗のラグ1の自己相関" class="slide level2">
 <h2>2乗のラグ1の自己相関</h2>
@@ -2746,16 +2746,16 @@ z_t = \sqrt{\frac{\nu - 2}{\nu}}\; T, \qquad T \sim \text{自由度 } \nu \text{
 <li><span class="math inline">\alpha = 0.15</span>、<span class="math inline">\beta = 0.80</span> では0.300。第3回の理論ACFの関数（ARMAacf）にARの係数0.95、MAの係数 <span class="math inline">-0.80</span> を入れた値と一致する</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物のオマケの部「2乗のラグ1の自己相関」。</p>
+<p>導出は、読み物の発展の部「2乗のラグ1の自己相関」。</p>
 </div>
 </section></section>
 <section>
-<section id="発展-研究の現場で" class="title-slide slide level1 center">
-<h1>発展　研究の現場で</h1>
+<section id="オマケ-研究の現場で" class="title-slide slide level1 center">
+<h1>オマケ　研究の現場で</h1>
 <p>授業では話さない部分。今日のGARCHが、研究の現場でどう使われているかを、実際の論文の図で見る。</p>
 </section>
-<section id="発展ボラティリティの予測を比べる" class="slide level2">
-<h2>発展：ボラティリティの予測を比べる</h2>
+<section id="オマケボラティリティの予測を比べる" class="slide level2">
+<h2>オマケ：ボラティリティの予測を比べる</h2>
 <ul>
 <li>米国の10銘柄の株（2018〜2024年）で、日ごとのボラティリティの予測を比べた研究がある</li>
 <li>比べたのは、GARCH(1,1)、GJR-GARCH（下落の日に、より強く反応するように変えたGARCH）、ランダムフォレスト、LSTM、GRU（機械学習と深層学習は第15回）</li>

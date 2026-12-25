@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2026年12月23日</p>
+  <p class="date">最終更新日：2026年12月25日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1214,19 +1214,19 @@ margin-right: 0; }
 <td>筋道を追えればよい</td>
 </tr>
 <tr class="odd">
-<td>オマケ</td>
+<td>発展</td>
 <td>検定の統計量の式と棄却点（読み物だけにある）</td>
 <td>読んでみる</td>
 </tr>
 <tr class="even">
-<td>発展</td>
+<td>オマケ</td>
 <td>研究の現場での使われ方</td>
 <td>読んでみる</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>授業で話すのは、必須と標準。オマケと発展は、授業のあとに読む</li>
+<li>授業で話すのは、必須と標準。発展とオマケは、授業のあとに読む</li>
 <li>迷ったら、まず必須の部だけを通して読む</li>
 </ul>
 </section>
@@ -1459,7 +1459,7 @@ margin-right: 0; }
 </ul>
 <p>それでも検定は間違える。系列の図とACFも、必ず合わせて見る。</p>
 <div class="credit">
-<p>検定の統計量の式と、2つの検定を3本の系列に使った結果は、読み物のオマケの部「差分をとるべきかを決める検定の補足」。Kwiatkowski, D. et al. (1992) Journal of Econometrics 54(1–3), 159–178.</p>
+<p>検定の統計量の式と、2つの検定を3本の系列に使った結果は、読み物の発展の部「差分をとるべきかを決める検定の補足」。Kwiatkowski, D. et al. (1992) Journal of Econometrics 54(1–3), 159–178.</p>
 </div>
 </section>
 <section id="差分をとったこれで終わりか" class="slide level2 fit-80">
@@ -1525,7 +1525,7 @@ margin-right: 0; }
 <li>残差は、ほかに2つ見る。同じ幅で動いているか、正規分布に近いか。このあとの予測の幅が、これに頼っている</li>
 </ul>
 <div class="credit">
-<p>この検定をリュング・ボックス検定と呼ぶ。統計量の式と、カイ2乗分布に従う理由は、読み物のオマケの部「残差のACFをまとめる検定の統計量」。Ljung, G. M. and Box, G. E. P. (1978) Biometrika 65(2), 297–303.</p>
+<p>この検定をリュング・ボックス検定と呼ぶ。統計量の式と、カイ2乗分布に従う理由は、読み物の発展の部「残差のACFをまとめる検定の統計量」。Ljung, G. M. and Box, G. E. P. (1978) Biometrika 65(2), 297–303.</p>
 </div>
 </section>
 <section id="差分の回数もaiccで選べばよいか" class="slide level2 fit-90">
@@ -2599,12 +2599,12 @@ v_t = w_t + \theta\,w_{t-1} + \Theta\,w_{t-12} + \theta\Theta\,w_{t-13},\qquad
 </ul>
 </section></section>
 <section>
-<section id="発展-研究の現場で" class="title-slide slide level1 center">
-<h1>発展　研究の現場で</h1>
+<section id="オマケ-研究の現場で" class="title-slide slide level1 center">
+<h1>オマケ　研究の現場で</h1>
 <p>授業では話さない部分。今日の道具が、研究で使われる道具の中でどう組み合わされているかを、実際の論文の図で見る。</p>
 </section>
-<section id="発展arimaの次数を自動で選ぶ" class="slide level2">
-<h2>発展：ARIMAの次数を、自動で選ぶ</h2>
+<section id="オマケarimaの次数を自動で選ぶ" class="slide level2">
+<h2>オマケ：ARIMAの次数を、自動で選ぶ</h2>
 <ul>
 <li>たくさんの系列を予測する場面では、1本ずつ図を見て次数を決められない。Hyndman and Khandakar (2008) は、ARIMAの次数を自動で選ぶ方法を提案し、Rの forecast パッケージ（<code>auto.arima()</code>）に入れた</li>
 <li>差分の回数 <span class="math inline">d</span> は、KPSS検定をくり返して決める（有意でなくなるまで差分をとる）。そのあと、<span class="math inline">p</span>、<span class="math inline">q</span>、<span class="math inline">P</span>、<span class="math inline">Q</span> を情報量規準で選ぶ</li>

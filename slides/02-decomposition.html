@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2026年12月23日</p>
+  <p class="date">最終更新日：2026年12月25日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1201,19 +1201,19 @@ margin-right: 0; }
 <td>筋道を追えればよい</td>
 </tr>
 <tr class="odd">
-<td>オマケ</td>
+<td>発展</td>
 <td>導出が難しい結果を、導出とともに（GCVの式）</td>
 <td>読んでみる</td>
 </tr>
 <tr class="even">
-<td>発展</td>
+<td>オマケ</td>
 <td>研究の現場での使われ方</td>
 <td>読んでみる</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>授業で話すのは、必須と標準。オマケと発展は、授業のあとに読む</li>
+<li>授業で話すのは、必須と標準。発展とオマケは、授業のあとに読む</li>
 <li>迷ったら、まず必須の部だけを通して読む</li>
 </ul>
 </section>
@@ -1796,7 +1796,7 @@ x(t) = \sum_{k=1}^{K} c_k \, \phi_k(t)
 </div>
 <p>観測点を1つ隠して残りから当てることを、すべての点でくり返し、誤差をまとめる。この誤差を近似する量を、一般化交差検証（generalized cross-validation, GCV）と呼ぶ。今日の問いと同じ考え方である。<span class="math inline">\log_{10} \lambda =</span> 5 で最も小さいので、この値を使った。</p>
 <div class="credit">
-<p>GCVの式は、導出が長いので、オマケの部（読み物のオマケ「GCVの式」）に置いた。</p>
+<p>GCVの式は、導出が長いので、発展の部（読み物の発展「GCVの式」）に置いた。</p>
 </div>
 </section>
 <section id="次の問い季節はどうやって消えたのか" class="slide level2 fit-70">
@@ -2445,9 +2445,9 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </ul>
 </section></section>
 <section>
-<section id="オマケ-式が成り立つ理由" class="title-slide slide level1 center">
-<h1>オマケ　式が成り立つ理由</h1>
-<p>授業では話さない部分。標準の部で短く導けない結果を、考え方とともに示す。等号を1段ずつたどる導出は、読み物のオマケの部にある。</p>
+<section id="発展-式が成り立つ理由" class="title-slide slide level1 center">
+<h1>発展　式が成り立つ理由</h1>
+<p>授業では話さない部分。標準の部で短く導けない結果を、考え方とともに示す。等号を1段ずつたどる導出は、読み物の発展の部にある。</p>
 </section>
 <section id="gcv1つ抜きの誤差をやり直さずに求める" class="slide level2 fit-90">
 <h2>GCV：1つ抜きの誤差を、やり直さずに求める</h2>
@@ -2462,16 +2462,16 @@ y_i - \hat{y}_i^{(-i)} = \frac{y_i - \hat{y}_i}{1 - S_{ii}}
 <li><span class="math inline">\mathrm{tr}(\boldsymbol{S}_\lambda)</span> は、曲線が実質的に使っているパラメータの数。<span class="math inline">\lambda</span> を小さくすると分子は減るが、分母も小さくなる</li>
 </ul>
 <div class="credit">
-<p>読み物のオマケ「GCVの式」。出典：Craven and Wahba (1979) Numerische Mathematik 31, 377–403（左は Lemma 3.2、右は (1.9) 式）</p>
+<p>読み物の発展「GCVの式」。出典：Craven and Wahba (1979) Numerische Mathematik 31, 377–403（左は Lemma 3.2、右は (1.9) 式）</p>
 </div>
 </section></section>
 <section>
-<section id="発展-研究の現場で" class="title-slide slide level1 center">
-<h1>発展　研究の現場で</h1>
+<section id="オマケ-研究の現場で" class="title-slide slide level1 center">
+<h1>オマケ　研究の現場で</h1>
 <p>授業では話さない部分。今日の補間が、研究で使われる道具の中でどう扱われているかを、実際の論文の図で見る。</p>
 </section>
-<section id="発展欠測を埋める道具を比べて選ぶ" class="slide level2">
-<h2>発展：欠測を埋める道具を、比べて選ぶ</h2>
+<section id="オマケ欠測を埋める道具を比べて選ぶ" class="slide level2">
+<h2>オマケ：欠測を埋める道具を、比べて選ぶ</h2>
 <ul>
 <li>時系列の欠測を埋めるためのRのパッケージに、imputeTS がある</li>
 <li>線形補間・スプライン補間・季節分解してから埋める方法・状態空間モデルで埋める方法などが、1つにまとまっている</li>
