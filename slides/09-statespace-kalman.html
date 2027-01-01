@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2026年12月30日</p>
+  <p class="date">最終更新日：2027年1月1日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1481,7 +1481,7 @@ y_t &amp;= \mu_t + \varepsilon_t, &amp; \varepsilon_t &amp;\sim N(0, \sigma_\var
 <h2>カルマンフィルタ：ぼやけて、直す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">カルマンフィルタ</span>（Kalman filter）</p>
-<p>予測と更新をくり返し、今の水準の分布を求める。</p>
+<p>予測と更新をくり返し、今の状態の分布を求める。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1600,7 +1600,7 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 <h2>平滑化：あとの観測で、さかのぼって直す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">平滑化</span>（smoothing）</p>
-<p>すべての観測を使って、過去の水準を推定すること。</p>
+<p>すべての観測を使って、過去の状態を推定すること。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">

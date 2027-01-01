@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2026年12月30日</p>
+  <p class="date">最終更新日：2027年1月1日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1415,7 +1415,7 @@ margin-right: 0; }
 <h2>見落としと誤り：罰則の強さで変わる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">見つけた割合</span>と、<span class="term">誤って拾った数</span></p>
-<p>本当の変化点を見つけた割合と、誤りの数。</p>
+<p><span class="math inline">\Delta</span> 時点以内に見つけた本当の変化点の割合と、どれからも <span class="math inline">\Delta</span> 時点より離れた誤りの数。</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -1464,7 +1464,7 @@ margin-right: 0; }
 <li>どちらの誤りが困るかは、使い道で決まる</li>
 </ul>
 <div class="credit">
-<p>200本の平均。前後5時点以内なら、見つけたと数える。</p>
+<p>200本の平均。<span class="math inline">\Delta = 5</span> とした。</p>
 </div>
 </section>
 <section id="ar1変化点がないのに23個" class="slide level2">
@@ -1884,14 +1884,14 @@ margin-right: 0; }
 <h2>罰則つきの規準：2 log n は、BICから</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">罰則つきの規準</span></p>
-<p><span class="math inline">\mathrm{SSE} / \sigma_w^2 + \beta\, m, \qquad \beta = 2 \log n</span></p>
+<p><span class="math inline">\mathrm{SSE} / \sigma_w^2 + \beta\, m</span>　（<span class="math inline">\beta</span> は、変化点1つの罰則）</p>
 </div>
 <p><span class="math display">
 \mathrm{BIC} = \underbrace{-2 \log L}_{\text{定数} \,+\, \mathrm{SSE}/\sigma_w^2} + \underbrace{k \log n}_{\text{決める数 } k \text{ への罰}}
 </span></p>
 <ul>
-<li>第3回で、次数に罰を付けたのと同じ</li>
 <li>変化点1つで、決める数が2つ（場所と平均）増える</li>
+<li>だから <span class="math inline">\beta = 2 \log n</span>。第3回の次数の罰と同じ</li>
 <li>AICの罰（1つにつき2）では、弱い</li>
 </ul>
 <div class="credit">

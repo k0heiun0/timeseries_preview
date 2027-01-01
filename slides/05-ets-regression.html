@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2026年12月30日</p>
+  <p class="date">最終更新日：2027年1月1日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1598,15 +1598,15 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 <h2>ARIMA誤差をもつ回帰：2つを1つに</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ARIMA誤差をもつ回帰</span></p>
-<p>誤差が、ARIMAモデルに従うとする回帰。</p>
+<p>誤差 <span class="math inline">\eta_t</span> が、ARIMA(<span class="math inline">p</span>, <span class="math inline">d</span>, <span class="math inline">q</span>) に従うとする回帰。</p>
+<p><span class="math inline">y_t = \beta_0 + \beta_1 x_{1,t} + \dots + \beta_k x_{k,t} + \eta_t</span></p>
 </div>
 <p><span class="math display">
 y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \underbrace{\eta_t}_{\text{誤差}}, \qquad
-\underbrace{\eta_t = \phi\, \eta_{t-1} + w_t}_{\text{誤差がAR(1)の場合}}
+\underbrace{\eta_t = \phi\, \eta_{t-1} + w_t}_{\text{今回は、AR(1)}}
 </span></p>
 <ul>
-<li>係数は、最尤法でまとめて推定する</li>
-<li>誤差の次数は、情報量規準で選ぶ（第4回）</li>
+<li>係数は最尤法で推定し、次数は情報量規準で選ぶ</li>
 <li>iidを仮定する場所が、<span class="math inline">\eta_t</span> から <span class="math inline">w_t</span> へ移った</li>
 </ul>
 </section>
@@ -1716,7 +1716,7 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 <p>モデルの外で決まり、入力として与える変数。</p>
 </div>
 <p><span class="math display">
-\hat{y}_{T+h} = \hat{\beta}_0 + \hat{\beta}_1 \underbrace{x_{T+h}}_{\text{先の } x} + \underbrace{\hat{\phi}^h\,\hat{\eta}_T}_{\text{誤差の予測}}
+\hat{y}_{T+h} = \hat{\beta}_0 + \sum_{j=1}^{k} \hat{\beta}_j \underbrace{x_{j,T+h}}_{\text{先の } x} + \underbrace{\hat{\eta}_{T+h}}_{\text{誤差の予測。AR(1)なら } \hat{\phi}^h \hat{\eta}_T}
 </span></p>
 <ul>
 <li>先の値を知っている：暦や、自分で決める価格</li>

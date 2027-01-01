@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2026年12月30日</p>
+  <p class="date">最終更新日：2027年1月1日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1760,11 +1760,11 @@ x_{t-2} &amp;= \textcolor{0066cc}{w_{t-2}} + \theta\,w_{t-3}
 <h2>ARのACF：1つ前のACFを引き継ぐ</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ユール・ウォーカー方程式</span></p>
-<p>ARのACFが従う式。AR(2)なら</p>
-<p><span class="math inline">\rho(h) = \phi_1\,\rho(h-1) + \phi_2\,\rho(h-2) \quad (h \ge 1)</span></p>
+<p>AR(p)のACFが従う式。<span class="math inline">h \ge 1</span> で</p>
+<p><span class="math inline">\rho(h) = \phi_1\,\rho(h-1) + \dots + \phi_p\,\rho(h-p)</span></p>
 </div>
 <p><span class="math display">
-\gamma(h) = \phi_1\,\gamma(h-1) + \phi_2\,\gamma(h-2) + \underbrace{\mathbb{E}[w_t\,x_{t-h}]}_{0}
+\gamma(h) = {\textstyle\sum_{k=1}^{p}} \phi_k\,\gamma(h-k) + \underbrace{\mathbb{E}[w_t\,x_{t-h}]}_{0}
 </span></p>
 <ul>
 <li>両辺に <span class="math inline">x_{t-h}</span> をかけ、期待値をとる</li>
