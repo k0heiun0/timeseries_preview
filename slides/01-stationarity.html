@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2026年12月30日</p>
+  <p class="date">最終更新日：2027年1月1日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1399,7 +1399,7 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 <h2>定常性：ずらしても変わらない</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">定常性</span>（stationarity）</p>
-<p>ずらしても、平均、分散、となりとの似方が同じ。</p>
+<p>平均・分散・離れた時点との相関が時点によらないこと。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1410,7 +1410,7 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 </div>
 </div>
-<p>3つの時点で切った。左と中は定常、右は定常でない。</p>
+<p>3つの時点で切った。定常でないのは右だけ。</p>
 </section>
 <section id="定常性はiidから独立を外した仮定" class="slide level2">
 <h2>定常性は、iidから「独立」を外した仮定</h2>
@@ -2205,15 +2205,16 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </ul>
 <p>欠測を埋める補間（interpolation）は、第2回で扱う。</p>
 </section>
-<section id="対数収益率ほぼ変化率" class="slide level2">
-<h2>対数収益率：ほぼ、変化率</h2>
+<section id="対数収益率変化率の近似" class="slide level2">
+<h2>対数収益率：変化率の近似</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">対数収益率</span>（log return）</p>
-<p>終値 <span class="math inline">P_t</span> の対数の差分。<span class="math inline">r_t = 100\,\nabla \log P_t</span>（%）</p>
+<p>終値 <span class="math inline">P_t</span> の対数の差分。<span class="math inline">r_t = \nabla \log P_t</span></p>
 </div>
 <ul>
-<li>前の取引日からの変化率（%）に、ほぼ等しい</li>
-<li>終値はランダムウォークに似る。だから、差分をとる</li>
+<li>前の取引日からの変化率にほぼ等しい</li>
+<li>今回は100倍して%で表す</li>
+<li>終値はランダムウォークに似るので差分をとる</li>
 </ul>
 </section>
 <section id="前処理②対数収益率を作る" class="slide level2">
