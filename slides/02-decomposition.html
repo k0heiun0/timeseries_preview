@@ -1107,7 +1107,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第2回 分解と予測評価</h1>
-  <p class="subtitle">欠測の補間と将来の予測では、どのモデルを選べばよいか</p>
+  <p class="subtitle">欠測の補間と将来の予測ではどのモデルを選べばよいか</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2027年1月1日</p>
+  <p class="date">最終更新日：2027年1月2日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1126,12 +1126,12 @@ margin-right: 0; }
 </section>
 <section id="今日の問い" class="slide level2">
 <h2>今日の問い</h2>
-<p>欠測の補間と将来の予測では、どのモデルを選べばよいか。</p>
+<p>欠測の補間と将来の予測ではどのモデルを選べばよいか。</p>
 <ul>
 <li>欠測：測定できなかった過去の値</li>
 <li>予測：まだ観測していない将来の値</li>
-<li>どちらも系列だけでは決まらず、モデルの仮定が必要になる</li>
-<li>iidを仮定すると、推定値は全体の平均になる</li>
+<li>どちらも系列だけでは決まらない。モデルの仮定が必要になる</li>
+<li>iidを仮定すると推定値は全体の平均になる</li>
 </ul>
 </section>
 <section id="この回の組み立て" class="slide level2">
@@ -1202,7 +1202,7 @@ margin-right: 0; }
 <tr class="odd">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>実行して、結果を読む</td>
+<td>実行して結果を読む</td>
 </tr>
 <tr class="even">
 <td>85〜90分</td>
@@ -1215,31 +1215,31 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルだけを実行する。</p>
+<p>ノートブックを開いて0節のセルだけを実行する。</p>
 <ul>
 <li>今日使うパッケージが入る。約45秒かかる</li>
-<li>待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、最後の実データ解析で使う</li>
+<li>待つあいだに理論の話を進める</li>
+<li>ほかのセルは最後の実データ解析で使う</li>
 </ul>
 <div class="credit">
-<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）、R 4.6.2。</p>
+<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）・R 4.6.2。</p>
 </div>
 </section></section>
 <section>
 <section id="必須-補間と予測のモデル" class="title-slide slide level1 center">
 <h1>必須　補間と予測のモデル</h1>
-<p>全員が押さえる部分。用語の意味を、図と言葉でつかむ。</p>
+<p>全員が押さえる部分。用語の意味を図と言葉でつかむ。</p>
 </section>
 <section id="補間とモデル" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 補間とモデル</h2>
 <p><span class="blockmap"><span class="now">① 補間とモデル</span>　② 季節成分の分解　③ 補間モデルの選択　④ ベンチマーク　⑤ 時系列交差検証</span></p>
-<p><span class="blockq">補間は、系列に何を仮定するか</span></p>
+<p><span class="blockq">補間は系列に何を仮定するか</span></p>
 </section>
 <section id="欠測測定されなかった値" class="slide level2">
 <h2>欠測：測定されなかった値</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">欠測</span>（missing value）</p>
-<p>測定されるはずの値が、記録されていないこと。</p>
+<p>測定されるはずの値が記録されていないこと。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1251,15 +1251,15 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>平均やACFの計算は、欠測のない系列が前提</li>
-<li>赤い帯が欠測。第1回の株価の休日は、欠測でない</li>
+<li>平均やACFの計算は欠測のない系列が前提</li>
+<li>赤い帯が欠測。第1回の株価の休日は欠測でない</li>
 </ul>
 </section>
 <section id="補間モデルに基づく推定" class="slide level2">
 <h2>補間：モデルに基づく推定</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">補間</span>（interpolation）</p>
-<p>欠測を、前後の観測から推定した値で補うこと。</p>
+<p>欠測を前後の観測から推定した値で補うこと。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1271,8 +1271,8 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>同じ観測でも、方法によって推定値が違う</li>
-<li>方法の違いは、モデル（系列の仮定）の違いである</li>
+<li>同じ観測でも方法によって推定値が違う</li>
+<li>方法の違いはモデル（系列の仮定）の違いである</li>
 </ul>
 </section>
 <section id="補間の方法とモデル" class="slide level2">
@@ -1312,7 +1312,7 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>仮定が系列に合えば、誤差は小さい</li>
+<li>仮定が系列に合えば誤差は小さい</li>
 <li>どの系列にも合うモデルはない</li>
 </ul>
 </section>
@@ -1320,21 +1320,21 @@ margin-right: 0; }
 <h2>二乗平均平方根誤差（RMSE）</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">二乗平均平方根誤差</span>（RMSE）</p>
-<p>推定値と本当の値の差を2乗して平均し、平方根をとった数。</p>
+<p>推定値と本当の値の差を2乗して平均した値の平方根。</p>
 </div>
 <p><span class="math display">
 \mathrm{RMSE} = \sqrt{\frac{1}{|G|} \sum_{t \in G} \left( \hat{y}_t - y_t \right)^2}
 </span></p>
 <ul>
 <li>欠測の本当の値は分からない</li>
-<li>観測の一部 <span class="math inline">G</span> をテストデータにして、推定値 <span class="math inline">\hat{y}_t</span> を評価する</li>
+<li>観測の一部 <span class="math inline">G</span> をテストデータにして推定値 <span class="math inline">\hat{y}_t</span> を評価する</li>
 </ul>
 </section>
 <section id="線形補間とスプライン補間" class="slide level2">
 <h2>線形補間とスプライン補間</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">線形補間</span>と<span class="term">スプライン補間</span></p>
-<p>線形補間は、欠測の両端を直線で結ぶ。スプライン補間は、すべての観測点をなめらかな曲線で結ぶ。</p>
+<p>線形補間は欠測の両端を直線で結ぶ。スプライン補間はすべての観測点をなめらかな曲線で結ぶ。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1371,8 +1371,8 @@ margin-right: 0; }
 </table>
 <ul>
 <li>ノイズなし：両端の傾きが曲線の情報になる</li>
-<li>ノイズあり：傾きがノイズで決まり、そのまま延長される</li>
-<li>線形補間は、両端の2点だけを使う。曲がりを表せない代わりに、傾きの誤差が入らない</li>
+<li>ノイズあり：ノイズで決まった傾きがそのまま延長される</li>
+<li>線形補間は両端の2点だけを使う。曲がりを表せない代わりに傾きの誤差が入らない</li>
 </ul>
 <p>スプライン補間の仮定は「ノイズがない」である。</p>
 </section>
@@ -1380,7 +1380,7 @@ margin-right: 0; }
 <h2>平滑化：曲線とノイズの分離</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">平滑化</span>（smoothing）</p>
-<p><span class="math inline">y_t = x(t) + \varepsilon_t</span> の、なめらかな関数 <span class="math inline">x(t)</span> の推定。</p>
+<p><span class="math inline">y_t = x(t) + \varepsilon_t</span> のなめらかな関数 <span class="math inline">x(t)</span> の推定。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1392,15 +1392,15 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>RMSEは2.06、スプライン補間は8.00</li>
-<li>周りの多くの点を使い、ノイズを平均する</li>
+<li>RMSEは2.06。スプライン補間は8.00</li>
+<li>周りの多くの点を使ってノイズを平均する</li>
 <li>補間以外の使い方：関数データ解析（第12回）</li>
 </ul>
 </section>
 <section id="季節成分の分解" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 季節成分の分解</h2>
 <p><span class="blockmap">① 補間とモデル　<span class="now">② 季節成分の分解</span>　③ 補間モデルの選択　④ ベンチマーク　⑤ 時系列交差検証</span></p>
-<p><span class="blockq">季節変動のある系列には、<br>どのモデルが合うか</span></p>
+<p><span class="blockq">季節変動のある系列には<br>どのモデルが合うか</span></p>
 </section>
 <section id="季節変動と補間の仮定" class="slide level2">
 <h2>季節変動と補間の仮定</h2>
@@ -1413,10 +1413,10 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>7日周期の季節変動を足した系列。RMSEは線形10.0、スプライン14.3、平滑化8.0。</p>
+<p>7日周期の季節変動を足した系列。RMSEは線形10.0・スプライン14.3・平滑化8.0。</p>
 <ul>
-<li>理由：3つの仮定に、周期の情報がない</li>
-<li>スプラインは、曜日の変動を傾きとして延長する</li>
+<li>理由：3つの仮定に周期の情報がない</li>
+<li>スプラインは曜日の変動を傾きとして延長する</li>
 </ul>
 </section>
 <section id="分解傾向季節成分残り" class="slide level2">
@@ -1434,7 +1434,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>欠測の期間の季節成分は、ほかの週から推定できる。</p>
+<p>欠測の期間の季節成分はほかの週から推定できる。</p>
 </section>
 <section id="stl分解" class="slide level2">
 <h2>STL分解</h2>
@@ -1447,7 +1447,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>傾向は局所的な回帰、季節成分は曜日ごとの平均で推定する。</p>
+<p>傾向は局所的な回帰で推定する。季節成分は曜日ごとの平均で推定する。</p>
 <p>傾向の推定誤差（RMSE）は0.68。</p>
 <div class="credit">
 <p>Cleveland et al. (1990) Journal of Official Statistics 6, 3–73.</p>
@@ -1457,7 +1457,7 @@ margin-right: 0; }
 <h2>季節成分を考慮した補間</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">季節成分を考慮した補間</span></p>
-<p>季節成分を除いて補間し、もとに戻すこと。</p>
+<p>季節成分を除いて補間してからもとに戻すこと。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1504,12 +1504,12 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>理由：この系列は、毎週同じ形の季節成分を足して作った。モデルが、系列の作り方と一致している。</p>
+<p>理由：この系列は毎週同じ形の季節成分を足して作った。モデルが系列の作り方と一致している。</p>
 </section>
 <section id="補間モデルの選択" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 補間モデルの選択</h2>
 <p><span class="blockmap">① 補間とモデル　② 季節成分の分解　<span class="now">③ 補間モデルの選択</span>　④ ベンチマーク　⑤ 時系列交差検証</span></p>
-<p><span class="blockq">季節モデルを、いつも使えばよいか</span></p>
+<p><span class="blockq">季節モデルをいつも使えばよいか</span></p>
 </section>
 <section id="仮定の異なる5つの系列" class="slide level2">
 <h2>仮定の異なる5つの系列</h2>
@@ -1522,15 +1522,15 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>縦軸は共通。それぞれ、補間の方法の仮定に対応する。</p>
+<p>縦軸は共通。それぞれ補間の方法の仮定に対応する。</p>
 </section>
 <section id="予想各系列に合う方法" class="slide level2" data-background-color="#fff6dc">
 <h2>予想：各系列に合う方法</h2>
 <p><span class="todo">Todo：30秒で予想する</span></p>
-<p>5つの系列に14日間の欠測を作り、5つの方法で補間する。</p>
+<p>5つの系列に14日間の欠測を作って5つの方法で補間する。</p>
 <ol type="1">
-<li>各系列で、RMSEが最も小さい方法はどれか</li>
-<li>季節のない系列に季節モデルを使うと、誤差はどうなるか</li>
+<li>各系列でRMSEが最も小さい方法はどれか</li>
+<li>季節のない系列に季節モデルを使うと誤差はどうなるか</li>
 </ol>
 <p>60回の平均で比べる。</p>
 </section>
@@ -1600,7 +1600,7 @@ margin-right: 0; }
 </table>
 <ul>
 <li>赤は各行の最小。系列によって入れ替わる</li>
-<li>最小になるのは、仮定が系列に合う方法である</li>
+<li>最小になるのは仮定が系列に合う方法である</li>
 </ul>
 </section>
 <section id="誤差が小さい理由" class="slide level2">
@@ -1646,32 +1646,32 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>ノイズがなければ、平滑化の曲線は観測点をほぼ通る。誤差はスプライン補間と同じになる。</p>
+<p>ノイズがなければ平滑化の曲線は観測点をほぼ通る。誤差はスプライン補間と同じになる。</p>
 </section>
 <section id="季節モデルが合わない系列" class="slide level2">
 <h2>季節モデルが合わない系列</h2>
-<p>季節のない系列では、季節モデルの誤差は線形補間とほぼ同じになる。</p>
+<p>季節のない系列では季節モデルの誤差は線形補間とほぼ同じになる。</p>
 <ul>
-<li>理由：季節成分の推定値が小さく、線形補間だけが残る</li>
+<li>理由：季節成分の推定値が小さいので線形補間だけが残る</li>
 <li>iid：平均の5.0に対して6.5。両端のノイズが残る</li>
 <li>なめらかな曲線：スプラインの0.01に対して0.59。曲がりを表せない</li>
 </ul>
-<p>季節モデルは、季節変動のある系列のためのモデルである。</p>
+<p>季節モデルは季節変動のある系列のためのモデルである。</p>
 </section>
 <section id="補間モデルの選択-1" class="slide level2">
 <h2>補間モデルの選択</h2>
 <ol type="1">
-<li>系列の性質を図とACFで調べる（ノイズ、なめらかさ、周期）</li>
+<li>系列の性質を図とACFで調べる（ノイズ・なめらかさ・周期）</li>
 <li>仮定の合うモデルを候補にする</li>
 <li>テストデータのRMSEで比べる</li>
 </ol>
-<p>実データでは、本当のモデルは分からない。だから、評価が必要になる。</p>
-<p>小さいRMSEは、仮定が系列に合ったことを示す。方法の優劣ではない。</p>
+<p>実データでは本当のモデルは分からない。だから評価が必要になる。</p>
+<p>小さいRMSEは仮定が系列に合ったことを示す。<br>方法の優劣ではない。</p>
 </section>
 <section id="ベンチマーク" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ ベンチマーク</h2>
 <p><span class="blockmap">① 補間とモデル　② 季節成分の分解　③ 補間モデルの選択　<span class="now">④ ベンチマーク</span>　⑤ 時系列交差検証</span></p>
-<p><span class="blockq">予測のモデルは、何を基準に評価するか</span></p>
+<p><span class="blockq">予測のモデルは何を基準に評価するか</span></p>
 </section>
 <section id="予測訓練データとテストデータ" class="slide level2">
 <h2>予測：訓練データとテストデータ</h2>
@@ -1725,7 +1725,7 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>スプラインは、最後の傾きを延長し続ける</li>
+<li>スプラインは最後の傾きを延長し続ける</li>
 <li>季節モデルの誤差は小さい。評価の基準が要る</li>
 </ul>
 </section>
@@ -1745,8 +1745,8 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>平均法は平均 <span class="math inline">\bar{y}</span>、ナイーブ法は最後の値 <span class="math inline">y_T</span></li>
-<li>季節ナイーブ法は1周期前の値 <span class="math inline">y_{T+h-p}</span>。今回は <span class="math inline">p = 7</span></li>
+<li>平均法：平均 <span class="math inline">\bar{y}</span>　ナイーブ法：最後の値 <span class="math inline">y_T</span></li>
+<li>季節ナイーブ法：1周期前の値 <span class="math inline">y_{T+h-p}</span>。今回は <span class="math inline">p = 7</span></li>
 </ul>
 </section>
 <section id="ベンチマークとモデルの対応" class="slide level2">
@@ -1789,16 +1789,16 @@ margin-right: 0; }
 </table>
 <ul>
 <li>最後の28日の誤差（500回の平均）</li>
-<li>iid：平均では、ノイズが打ち消される</li>
+<li>iid：平均ではノイズが打ち消される</li>
 <li>ランダムウォーク：最後の値が将来の期待値</li>
 <li>季節：曜日の形を使うのは季節ナイーブ法だけ</li>
 </ul>
-<p>第3回からのモデルも、この3つと比べる。</p>
+<p>第3回からのモデルもこの3つと比べる。</p>
 </section>
 <section id="時系列交差検証" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 時系列交差検証</h2>
 <p><span class="blockmap">① 補間とモデル　② 季節成分の分解　③ 補間モデルの選択　④ ベンチマーク　<span class="now">⑤ 時系列交差検証</span></span></p>
-<p><span class="blockq">予測の評価で、<br>どの期間をテストデータにするか</span></p>
+<p><span class="blockq">予測の評価で<br>どの期間をテストデータにするか</span></p>
 </section>
 <section id="テストデータの選び方無作為と時間順" class="slide level2">
 <h2>テストデータの選び方：無作為と時間順</h2>
@@ -1850,17 +1850,17 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>ホワイトノイズ：どの日も対等で、差は小さい</li>
-<li>ランダムウォーク：無作為な分割は、予測誤差を過小評価する</li>
-<li>理由：隣の日が訓練データに入り、予測ではなく補間の評価になる</li>
+<li>ホワイトノイズ：どの日も対等なので差は小さい</li>
+<li>ランダムウォーク：無作為な分割は予測誤差を過小評価する</li>
+<li>理由：隣の日が訓練データに入るので予測ではなく補間の評価になる</li>
 </ul>
-<p>テストデータは、訓練データより後の期間に置く。</p>
+<p>テストデータは訓練データより後の期間に置く。</p>
 </section>
 <section id="時系列交差検証-1" class="slide level2">
 <h2>時系列交差検証</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">時系列交差検証</span>（time series CV）</p>
-<p>訓練データの終わりをずらし、評価をくり返すこと。</p>
+<p>訓練データの終わりをずらして評価をくり返すこと。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1871,7 +1871,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>1回の評価は、期間の選び方に左右される。</p>
+<p>1回の評価は期間の選び方に左右される。</p>
 </section>
 <section id="必須のまとめ用語" class="slide level2">
 <h2>必須のまとめ：用語</h2>
@@ -1889,7 +1889,7 @@ margin-right: 0; }
 <tbody>
 <tr class="odd">
 <td>補間</td>
-<td>モデルに基づく、欠測の推定</td>
+<td>モデルに基づく欠測の推定</td>
 </tr>
 <tr class="even">
 <td>RMSE</td>
@@ -1917,7 +1917,7 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>モデルは、仮定と系列の性質が合うものを選ぶ。</p>
+<p>モデルは仮定と系列の性質が合うものを選ぶ。</p>
 </section></section>
 <section>
 <section id="標準-定義と導出" class="title-slide slide level1 center">
@@ -1927,7 +1927,7 @@ margin-right: 0; }
 <section id="次スプライン" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 3次スプライン</h2>
 <p><span class="blockmap"><span class="now">① 3次スプライン</span>　② 平滑化　③ 移動平均　④ ベンチマークの式</span></p>
-<p><span class="blockq">補間の方法は、<br>どの観測点を使うか</span></p>
+<p><span class="blockq">補間の方法は<br>どの観測点を使うか</span></p>
 </section>
 <section id="線形補間の式" class="slide level2">
 <h2>線形補間の式</h2>
@@ -1962,17 +1962,17 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>欠測の左隣の日を <span class="math inline">a</span>、右隣の日を <span class="math inline">b</span> とする。</p>
+<p>欠測の左隣の日を <span class="math inline">a</span>・右隣の日を <span class="math inline">b</span> とする。</p>
 <p><span class="math display">
 \hat{y}_t = y_a + \frac{t - a}{b - a} \left( y_b - y_a \right)
 </span></p>
-<p>ランダムウォークでは、この式が最良の線形推定になる（導出は読み物）。</p>
+<p>ランダムウォークではこの式が最良の線形推定になる（導出は読み物）。</p>
 </section>
 <section id="次スプラインの定義" class="slide level2">
 <h2>3次スプラインの定義</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">3次スプライン</span>（cubic spline）</p>
-<p>観測点の間を3次式で結び、値・傾き・曲がり方を連続にした曲線。</p>
+<p>観測点の間を3次式で結んで値・傾き・曲がり方を連続にした曲線。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1983,12 +1983,12 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>両端の傾きがノイズで決まり、欠測の期間で誤差が大きくなる。</p>
+<p>両端の傾きがノイズで決まるので欠測の期間で誤差が大きくなる。</p>
 </section>
 <section id="平滑化" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 平滑化</h2>
 <p><span class="blockmap">① 3次スプライン　<span class="now">② 平滑化</span>　③ 移動平均　④ ベンチマークの式</span></p>
-<p><span class="blockq">ノイズを含む観測から、<br>曲線をどう推定するか</span></p>
+<p><span class="blockq">ノイズを含む観測から<br>曲線をどう推定するか</span></p>
 </section>
 <section id="粗さの罰則の定義" class="slide level2">
 <h2>粗さの罰則の定義</h2>
@@ -1998,9 +1998,9 @@ margin-right: 0; }
 </span></p>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">粗さの罰則</span>（roughness penalty）</p>
-<p>曲線の曲がりの大きさに <span class="math inline">\lambda</span> をかけた、第2項。</p>
+<p>曲線の曲がりの大きさに <span class="math inline">\lambda</span> をかけた第2項。</p>
 </div>
-<p><span class="math inline">\lambda</span> が大きいほど、なめらかな曲線になる。</p>
+<p><span class="math inline">\lambda</span> が大きいほどなめらかな曲線になる。</p>
 </section>
 <section id="平滑化パラメータλ" class="slide level2">
 <h2>平滑化パラメータλ</h2>
@@ -2022,7 +2022,7 @@ margin-right: 0; }
 <section id="移動平均" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 移動平均</h2>
 <p><span class="blockmap">① 3次スプライン　② 平滑化　<span class="now">③ 移動平均</span>　④ ベンチマークの式</span></p>
-<p><span class="blockq">傾向と季節成分を、<br>どう推定するか</span></p>
+<p><span class="blockq">傾向と季節成分を<br>どう推定するか</span></p>
 </section>
 <section id="移動平均の定義" class="slide level2">
 <h2>移動平均の定義</h2>
@@ -2040,11 +2040,11 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>窓の幅は、季節の周期に合わせる。 周期は7日なので、前後3日を窓とする（<span class="math inline">K = 3</span>）。</p>
+<p>窓の幅は季節の周期に合わせる。 周期は7日なので前後3日を窓とする（<span class="math inline">K = 3</span>）。</p>
 </section>
 <section id="移動平均による季節成分の除去" class="slide level2">
 <h2>移動平均による季節成分の除去</h2>
-<p><span class="math inline">y_t = T_t + S_t + R_t</span> を入れると、成分ごとに分かれる。</p>
+<p><span class="math inline">y_t = T_t + S_t + R_t</span> を入れると成分ごとに分かれる。</p>
 <p><span class="math display">
 \hat{T}_t
 = \underbrace{\frac{1}{m} \sum_{j=-K}^{K} T_{t+j}}_{\text{傾向：ほぼ } T_t}
@@ -2052,11 +2052,11 @@ margin-right: 0; }
 + \underbrace{\frac{1}{m} \sum_{j=-K}^{K} R_{t+j}}_{\text{残り：小さい}}
 </span></p>
 <ul>
-<li>季節：窓の幅が周期と等しければ、合計は0</li>
-<li>残り：ノイズ <span class="math inline">m</span> 個の平均なので、小さい</li>
+<li>季節：窓の幅が周期と等しければ合計は0</li>
+<li>残り：ノイズ <span class="math inline">m</span> 個の平均なので小さい</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「③ 移動平均」。</p>
+<p>導出は読み物の標準の部「③ 移動平均」。</p>
 </div>
 </section>
 <section id="季節成分の推定" class="slide level2">
@@ -2070,16 +2070,16 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>系列と移動平均の差を、曜日ごとに示した。</p>
+<p>系列と移動平均の差を曜日ごとに示した。</p>
 <ul>
 <li>平均（赤）が <span class="math inline">\hat{S}_t</span>。残りは <span class="math inline">\hat{R}_t = y_t - \hat{T}_t - \hat{S}_t</span></li>
-<li>STL分解は、平均を局所的な回帰に替える</li>
+<li>STL分解は平均を局所的な回帰に替える</li>
 </ul>
 </section>
 <section id="ベンチマークの式" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ ベンチマークの式</h2>
 <p><span class="blockmap">① 3次スプライン　② 平滑化　③ 移動平均　<span class="now">④ ベンチマークの式</span></span></p>
-<p><span class="blockq">ベンチマークの誤差は、<br>系列のモデルでどう決まるか</span></p>
+<p><span class="blockq">ベンチマークの誤差は<br>系列のモデルでどう決まるか</span></p>
 </section>
 <section id="ベンチマークの式h時点先の予測" class="slide level2">
 <h2>ベンチマークの式：h時点先の予測</h2>
@@ -2110,9 +2110,9 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li><span class="math inline">T</span> は訓練データの最後の時点、<span class="math inline">p</span> は季節の周期</li>
-<li><span class="math inline">k</span> は、<span class="math inline">T+h-pk \le T</span> となる最小の自然数。最後の1周期をくり返す。今回は <span class="math inline">p = 7</span></li>
-<li>平均法とナイーブ法は、<span class="math inline">h</span> によらず水平な線</li>
+<li><span class="math inline">T</span>：訓練データの最後の時点　<span class="math inline">p</span>：季節の周期</li>
+<li><span class="math inline">k</span> は <span class="math inline">T+h-pk \le T</span> となる最小の自然数。最後の1周期をくり返す。今回は <span class="math inline">p = 7</span></li>
+<li>平均法とナイーブ法は <span class="math inline">h</span> によらず水平な線</li>
 </ul>
 </section>
 <section id="平均絶対誤差mae" class="slide level2">
@@ -2130,7 +2130,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p><span class="math inline">H</span> はテストデータの時点の数。RMSEは2乗するので、大きな誤差の影響が強い。</p>
+<p><span class="math inline">H</span> はテストデータの時点の数。RMSEは2乗するので大きな誤差の影響が強い。</p>
 </section>
 <section id="ランダムウォークの予測誤差" class="slide level2">
 <h2>ランダムウォークの予測誤差</h2>
@@ -2142,9 +2142,9 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 <p>テストデータの選び方でRMSEが違う理由。</p>
 <ul>
 <li>無作為（1.04）：多くはノイズ1個分</li>
-<li>時間順（3.36）：<span class="math inline">h</span> 日先は、ノイズ <span class="math inline">h</span> 個分</li>
+<li>時間順（3.36）：<span class="math inline">h</span> 日先はノイズ <span class="math inline">h</span> 個分</li>
 </ul>
-<p>第4回の予測区間で、もう一度使う。</p>
+<p>第4回の予測区間でもう一度使う。</p>
 </section>
 <section id="標準のまとめ用語と式" class="slide level2">
 <h2>標準のまとめ：用語と式</h2>
@@ -2182,11 +2182,11 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </tr>
 <tr class="even">
 <td>ベンチマーク</td>
-<td>平均法は、iidで最も良い</td>
+<td>平均法はiidで最も良い</td>
 </tr>
 </tbody>
 </table>
-<p>ここからは、ノートブックを開く。</p>
+<p>ここからはノートブックを開く。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2196,16 +2196,16 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 <section id="前処理" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 前処理</h2>
 <p><span class="blockmap"><span class="now">① 前処理</span>　② STL分解　③ 補間　④ ベンチマーク　⑤ 設定の変更</span></p>
-<p><span class="blockq">30分ごとの値を、どの長さにまとめるか</span></p>
+<p><span class="blockq">30分ごとの値をどの長さにまとめるか</span></p>
 </section>
 <section id="使うデータビクトリア州の電力需要" class="slide level2">
 <h2>使うデータ：ビクトリア州の電力需要</h2>
 <ul>
 <li><code>vic_elec</code>：オーストラリアのビクトリア州</li>
-<li>2012〜2014年、30分ごと。気温と祝日の印つき</li>
+<li>2012〜2014年の30分ごと。気温と祝日の印つき</li>
 <li>流れ：前処理 → 分解 → 補間 → 予測</li>
 </ul>
-<p>実データには、祝日や猛暑による変動がある。モデルの仮定が成り立たない期間を調べる。</p>
+<p>実データには祝日や猛暑による変動がある。モデルの仮定が成り立たない期間を調べる。</p>
 </section>
 <section id="データを確かめる" class="slide level2">
 <h2>データを確かめる</h2>
@@ -2217,8 +2217,8 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </div>
 <ul>
 <li>1行は30分。<code>Demand</code>が電力需要（MWh）</li>
-<li>52608行。欠測も、行の抜けもない</li>
-<li>一部を除いて、補間の評価に使える</li>
+<li>52608行。欠測も行の抜けもない</li>
+<li>一部を除いて補間の評価に使える</li>
 </ul>
 </section>
 <section id="データの中身" class="slide level2">
@@ -2257,7 +2257,7 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 <span id="cb6-6"><a href></a>gap_len   <span class="ot">&lt;-</span> <span class="dv">14</span>         <span class="co"># 隠す日数：1〜28</span></span>
 <span id="cb6-7"><a href></a>h         <span class="ot">&lt;-</span> <span class="dv">28</span>         <span class="co"># 予測する日数：7, 14, 28 のどれか</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>値を変えると、以降の解析がすべて変わる。まずは、このまま実行する。</p>
+<p>値を変えると以降の解析がすべて変わる。まずはこのまま実行する。</p>
 </section>
 <section id="前処理1日ごとにまとめる" class="slide level2">
 <h2>前処理：1日ごとにまとめる</h2>
@@ -2301,7 +2301,7 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 <section id="stl分解-1" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② STL分解</h2>
 <p><span class="blockmap">① 前処理　<span class="now">② STL分解</span>　③ 補間　④ ベンチマーク　⑤ 設定の変更</span></p>
-<p><span class="blockq">分解の残りは、<br>ホワイトノイズか</span></p>
+<p><span class="blockq">分解の残りは<br>ホワイトノイズか</span></p>
 </section>
 <section id="stl分解を実行する" class="slide level2">
 <h2>STL分解を実行する</h2>
@@ -2312,7 +2312,7 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 <span id="cb12-4"><a href></a><span class="fu">autoplot</span>(dcmp) <span class="sc">+</span></span>
 <span id="cb12-5"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Date&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>周期は7日。曜日ごとの上下を、季節成分とする。</p>
+<p>周期は7日。曜日ごとの上下を季節成分とする。</p>
 </section>
 <section id="stl分解傾向季節成分残り" class="slide level2">
 <h2>STL分解：傾向・季節成分・残り</h2>
@@ -2327,8 +2327,8 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </div>
 <ul>
 <li>傾向：夏（1〜2月）と冬（6〜8月）に高い</li>
-<li>季節成分：平日に高く、週末に低い</li>
-<li>残り：1〜2月に、とびぬけて大きく動く</li>
+<li>季節成分：平日に高く週末に低い</li>
+<li>残り：1〜2月にとびぬけて大きく動く</li>
 </ul>
 </section>
 <section id="残りのacf" class="slide level2">
@@ -2346,12 +2346,12 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </div>
 </div>
 </div>
-<p>ラグ1が正、ラグ2〜4が負で、破線の外にある。残りはホワイトノイズではない（第3回で扱う）。</p>
+<p>ラグ1は正でラグ2〜4は負。どれも破線の外にある。残りはホワイトノイズではない（第3回で扱う）。</p>
 </section>
 <section id="補間" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 補間</h2>
 <p><span class="blockmap">① 前処理　② STL分解　<span class="now">③ 補間</span>　④ ベンチマーク　⑤ 設定の変更</span></p>
-<p><span class="blockq">電力需要には、<br>どの補間モデルが合うか</span></p>
+<p><span class="blockq">電力需要には<br>どの補間モデルが合うか</span></p>
 </section>
 <section id="行の欠落" class="slide level2">
 <h2>行の欠落</h2>
@@ -2367,8 +2367,8 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </div>
 </div>
 <ul>
-<li>評価のために、150日目から14日分の行を除いた</li>
-<li>行の欠落は、<code>is.na()</code>では検出できない</li>
+<li>評価のために150日目から14日分の行を除いた</li>
+<li>行の欠落は<code>is.na()</code>では検出できない</li>
 <li><code>has_gaps()</code>で検出する</li>
 </ul>
 </section>
@@ -2382,7 +2382,7 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 #&gt;     365      14</code></pre>
 </div>
 </div>
-<p><code>fill_gaps()</code>が欠落した日の行を追加し、値を<code>NA</code>にする。</p>
+<p><code>fill_gaps()</code>が欠落した日の行を追加して値を<code>NA</code>にする。</p>
 </section>
 <section id="つの方法による補間" class="slide level2">
 <h2>4つの方法による補間</h2>
@@ -2420,7 +2420,7 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 <section id="ベンチマーク-1" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ ベンチマーク</h2>
 <p><span class="blockmap">① 前処理　② STL分解　③ 補間　<span class="now">④ ベンチマーク</span>　⑤ 設定の変更</span></p>
-<p><span class="blockq">電力需要には、<br>どのベンチマークが合うか</span></p>
+<p><span class="blockq">電力需要には<br>どのベンチマークが合うか</span></p>
 </section>
 <section id="つのベンチマークによる予測" class="slide level2">
 <h2>3つのベンチマークによる予測</h2>
@@ -2459,8 +2459,8 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </div>
 </div>
 <ul>
-<li>RMSEは、季節ナイーブ法24.6、平均法26.6</li>
-<li>理由：年末は祝日が続き、需要が下がる。先週と同じという仮定が成り立たない</li>
+<li>RMSE：季節ナイーブ法24.6・平均法26.6</li>
+<li>理由：年末は祝日が続いて需要が下がる。先週と同じという仮定が成り立たない</li>
 </ul>
 </section>
 <section id="時系列交差検証6回" class="slide level2">
@@ -2515,19 +2515,19 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </tbody>
 </table>
 <ul>
-<li>6回の評価では、差が大きい</li>
-<li>理由：年末は、曜日の形が崩れる特別な期間である</li>
+<li>6回の評価では差が大きい</li>
+<li>理由：年末は曜日の形が崩れる特別な期間である</li>
 </ul>
-<p>評価の結果は、テストデータの期間に左右される。</p>
+<p>評価の結果はテストデータの期間に左右される。</p>
 </section>
 <section id="設定の変更" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 設定の変更</h2>
 <p><span class="blockmap">① 前処理　② STL分解　③ 補間　④ ベンチマーク　<span class="now">⑤ 設定の変更</span></span></p>
-<p><span class="blockq">系列や期間が変わると、<br>合うモデルも変わるか</span></p>
+<p><span class="blockq">系列や期間が変わると<br>合うモデルも変わるか</span></p>
 </section>
 <section id="設定の変更方法" class="slide level2 to-notebook">
 <h2>設定の変更方法</h2>
-<p>設定セルを書き替え、1節を上から実行し直す。</p>
+<p>設定セルを書き替えて1節を上から実行し直す。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2558,21 +2558,21 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </tr>
 <tr class="even">
 <td><code>h</code></td>
-<td>7、14、28</td>
+<td>7・14・28</td>
 </tr>
 </tbody>
 </table>
-<p>設定セルを選び、［ランタイム］→［以降のセルを実行］。</p>
+<p>設定セルを選んで［ランタイム］→［以降のセルを実行］。</p>
 </section>
 <section id="読むときの観点" class="slide level2">
 <h2>読むときの観点</h2>
 <ol type="1">
-<li>欠測の日数で、4つの補間の順位は入れ替わるか</li>
-<li>欠測の位置で、季節モデルの誤差は変わるか</li>
-<li>気温でも、季節モデルは有利か</li>
-<li>予測の日数で、ベンチマークの順位は変わるか</li>
+<li>欠測の日数で4つの補間の順位は入れ替わるか</li>
+<li>欠測の位置で季節モデルの誤差は変わるか</li>
+<li>気温でも季節モデルは有利か</li>
+<li>予測の日数でベンチマークの順位は変わるか</li>
 </ol>
-<p>順位が変わったら、各方法の仮定から理由を考える。</p>
+<p>順位が変わったら各方法の仮定から理由を考える。</p>
 </section>
 <section id="例①季節成分のない系列気温" class="slide level2">
 <h2>例①：季節成分のない系列（気温）</h2>
@@ -2609,7 +2609,7 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </tr>
 </tbody>
 </table>
-<p>気温に曜日の周期はない。季節モデルは線形補間とほぼ同じで、季節ナイーブ法も有利でない。</p>
+<p>気温に曜日の周期はない。季節モデルは線形補間とほぼ同じ。季節ナイーブ法も有利でない。</p>
 </section>
 <section id="例②曜日の形が崩れる期間" class="slide level2">
 <h2>例②：曜日の形が崩れる期間</h2>
@@ -2624,7 +2624,7 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </div>
 <ul>
 <li>1月30日から14日間。暑さの影響が大きい</li>
-<li>季節モデル（30.1）は、線形（19.4）より誤差が大きい</li>
+<li>季節モデル（30.1）は線形（19.4）より誤差が大きい</li>
 </ul>
 </section>
 <section id="設定ごとの補間のrmse" class="slide level2">
@@ -2639,7 +2639,7 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </colgroup>
 <thead>
 <tr class="header">
-<th>設定（初日、日数）</th>
+<th>設定（初日・日数）</th>
 <th style="text-align: right;">線形</th>
 <th style="text-align: right;">スプライン</th>
 <th style="text-align: right;">平滑化</th>
@@ -2648,28 +2648,28 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </thead>
 <tbody>
 <tr class="odd">
-<td>電力、150日目、14日</td>
+<td>電力・150日目・14日</td>
 <td style="text-align: right;">20.9</td>
 <td style="text-align: right;">56.3</td>
 <td style="text-align: right;">17.7</td>
 <td style="text-align: right;">8.0</td>
 </tr>
 <tr class="even">
-<td>気温、150日目、14日</td>
+<td>気温・150日目・14日</td>
 <td style="text-align: right;">1.3</td>
 <td style="text-align: right;">2.3</td>
 <td style="text-align: right;">1.2</td>
 <td style="text-align: right;">1.3</td>
 </tr>
 <tr class="odd">
-<td>電力、30日目、14日</td>
+<td>電力・30日目・14日</td>
 <td style="text-align: right;">19.4</td>
 <td style="text-align: right;">153.7</td>
 <td style="text-align: right;">18.8</td>
 <td style="text-align: right;">30.1</td>
 </tr>
 <tr class="even">
-<td>電力、150日目、1日</td>
+<td>電力・150日目・1日</td>
 <td style="text-align: right;">14.0</td>
 <td style="text-align: right;">10.9</td>
 <td style="text-align: right;">10.4</td>
@@ -2678,10 +2678,10 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </tbody>
 </table>
 <ul>
-<li>気温：曜日の周期がなく、季節モデルに利点がない</li>
-<li>1日（例③）：5月30日（金）。線形補間は、木曜と土曜の中間になる</li>
+<li>気温：曜日の周期がないので季節モデルに利点がない</li>
+<li>1日（例③）：5月30日（金）。線形補間は木曜と土曜の中間になる</li>
 </ul>
-<p>合うモデルは、系列・期間・欠測の長さで変わる。</p>
+<p>合うモデルは系列・期間・欠測の長さで変わる。</p>
 </section></section>
 <section>
 <section id="まとめ" class="title-slide slide level1 center">
@@ -2690,14 +2690,14 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </section>
 <section id="今日の問いへの答え" class="slide level2">
 <h2>今日の問いへの答え</h2>
-<p>欠測の補間と将来の予測では、どのモデルを選べばよいか。</p>
+<p>欠測の補間と将来の予測ではどのモデルを選べばよいか。</p>
 <ul>
-<li>系列の性質に、仮定が合うモデルを選ぶ</li>
-<li>季節変動があれば季節モデル、ノイズのない曲線ならスプライン補間</li>
-<li>本当のモデルは分からないので、テストデータで評価する</li>
-<li>予測の評価では、テストデータを後の期間に置く</li>
+<li>系列の性質に仮定が合うモデルを選ぶ</li>
+<li>季節変動があれば季節モデル。ノイズのない曲線ならスプライン補間</li>
+<li>本当のモデルは分からないのでテストデータで評価する</li>
+<li>予測の評価ではテストデータを後の期間に置く</li>
 </ul>
-<p>評価の結果は、その系列とモデルの相性を示す。</p>
+<p>評価の結果はその系列とモデルの相性を示す。</p>
 </section>
 <section id="課題と方法の対応" class="slide level2">
 <h2>課題と方法の対応</h2>
@@ -2731,21 +2731,21 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 </tr>
 <tr class="odd">
 <td>なめらかさの選択</td>
-<td>粗さの罰則、交差検証</td>
+<td>粗さの罰則・交差検証</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>電力需要には曜日の形があり、季節モデルが合う</li>
-<li>祝日と猛暑の期間では、仮定が成り立たない</li>
+<li>電力需要には曜日の形があるので季節モデルが合う</li>
+<li>祝日と猛暑の期間では仮定が成り立たない</li>
 </ul>
 </section>
 <section id="これからの回とのつながり" class="slide level2">
 <h2>これからの回とのつながり</h2>
 <ul>
-<li>第3回以降：毎回、今日のベンチマークと評価方法を使う</li>
+<li>第3回以降：今日のベンチマークと評価方法を毎回使う</li>
 <li>第3回：残りの自己相関をARMAモデルで表す</li>
-<li>第10回：状態空間モデルで、補間の不確かさも推定する</li>
+<li>第10回：状態空間モデルで補間の不確かさも推定する</li>
 <li>第12回：平滑化した曲線をデータとして分析する（関数データ解析）</li>
 </ul>
 </section></section>
@@ -2758,8 +2758,8 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 <h2>imputeTS：補間のパッケージ</h2>
 <ul>
 <li>時系列の補間の方法をまとめたRのパッケージ</li>
-<li>線形補間、スプライン補間、状態空間モデルなどを含む</li>
-<li>na.seadec は、今日の「季節成分を考慮した補間」と同じ考え方である</li>
+<li>線形補間・スプライン補間・状態空間モデルなどを含む</li>
+<li>na.seadec は今日の「季節成分を考慮した補間」と同じ考え方である</li>
 </ul>
 </section>
 <section id="論文の図航空旅客数の補間" class="slide level2">
@@ -2777,16 +2777,16 @@ y_{T+h} - \underbrace{y_T}_{\text{予測}} = \underbrace{w_{T+1} + \dots + w_{T+
 <h2>図を読む</h2>
 <ul>
 <li>月ごとの航空旅客数（1949〜1960年）</li>
-<li>青が観測、赤が補間、緑が本当の値</li>
-<li>補間した値は、本当の値に近い</li>
-<li>補間には、状態空間モデルを使っている（第9・10回）</li>
+<li>青：観測　赤：補間　緑：本当の値</li>
+<li>補間した値は本当の値に近い</li>
+<li>補間には状態空間モデルを使っている（第9・10回）</li>
 </ul>
 </section>
 <section id="論文の結論" class="slide level2">
 <h2>論文の結論</h2>
 <ul>
 <li>どの系列でも最も良い方法はない</li>
-<li>季節の強い系列では、状態空間モデルと、季節分解による補間が良いことが多い</li>
+<li>季節の強い系列では状態空間モデルと季節分解による補間が良いことが多い</li>
 <li>本当の値が分かる系列で評価して選ぶ</li>
 </ul>
 

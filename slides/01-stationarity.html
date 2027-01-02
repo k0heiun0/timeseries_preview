@@ -1107,7 +1107,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第1回 定常性と自己相関</h1>
-  <p class="subtitle">時系列データに、いつもの統計をそのまま使うと何が起きるか</p>
+  <p class="subtitle">時系列データにいつもの統計をそのまま使うと何が起きるか</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2027年1月1日</p>
+  <p class="date">最終更新日：2027年1月2日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1126,11 +1126,11 @@ margin-right: 0; }
 </section>
 <section id="今日の問い" class="slide level2">
 <h2>今日の問い</h2>
-<p>時間の順に並んだデータに、いつもの統計をそのまま使うと、何が起きるか。</p>
+<p>時間の順に並んだデータにいつもの統計をそのまま使うと何が起きるか。</p>
 <ul>
-<li>いつもの統計：回帰分析の検定、標準誤差</li>
-<li>前提：データは互いに独立で、同じ分布に従う</li>
-<li>時系列データは、その前提を満たすのか</li>
+<li>いつもの統計：回帰分析の検定・標準誤差</li>
+<li>前提：データは互いに独立で同じ分布に従う</li>
+<li>時系列データはその前提を満たすのか</li>
 </ul>
 </section>
 <section id="この回の組み立て" class="slide level2">
@@ -1201,7 +1201,7 @@ margin-right: 0; }
 <tr class="odd">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>実行して、結果を読む</td>
+<td>実行して結果を読む</td>
 </tr>
 <tr class="even">
 <td>85〜90分</td>
@@ -1214,31 +1214,31 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルだけを実行する。</p>
+<p>ノートブックを開いて0節のセルだけを実行する。</p>
 <ul>
 <li>今日使うパッケージが入る。約30秒かかる</li>
-<li>待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、最後の実データ解析で使う</li>
+<li>待つあいだに理論の話を進める</li>
+<li>ほかのセルは最後の実データ解析で使う</li>
 </ul>
 <div class="credit">
-<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）、R 4.6.2。</p>
+<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）・R 4.6.2。</p>
 </div>
 </section></section>
 <section>
 <section id="必須-定常性と自己相関" class="title-slide slide level1 center">
 <h1>必須　定常性と自己相関</h1>
-<p>全員が押さえる部分。用語の意味を、図と言葉でつかむ。</p>
+<p>全員が押さえる部分。用語の意味を図と言葉でつかむ。</p>
 </section>
 <section id="見せかけの回帰" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 見せかけの回帰</h2>
 <p><span class="blockmap"><span class="now">① 見せかけの回帰</span>　② 定常性　③ 自己相関　④ 実効サンプルサイズ　⑤ 差分</span></p>
-<p><span class="blockq">無関係な2本を回帰すると、何が起きるか</span></p>
+<p><span class="blockq">無関係な2本を回帰すると何が起きるか</span></p>
 </section>
 <section id="ランダムウォーク乱数の足し合わせ" class="slide level2">
 <h2>ランダムウォーク：乱数の足し合わせ</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ランダムウォーク</span>（random walk）</p>
-<p>1時点前の値に、乱数を足す。<span class="math inline">x_t = x_{t-1} + w_t</span></p>
+<p>1時点前の値に乱数を足した系列。<span class="math inline">x_t = x_{t-1} + w_t</span></p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1254,13 +1254,13 @@ margin-right: 0; }
 <section id="予想何が有意になるか" class="slide level2" data-background-color="#fff6dc">
 <h2>予想：何%が「有意」になるか</h2>
 <p><span class="todo">Todo：30秒で予想する</span></p>
-<p>無関係なら、「有意」は5%のはず。</p>
+<p>無関係なら「有意」は5%のはず。</p>
 <ol type="1">
 <li>長さ200のランダムウォークを2本作る</li>
-<li>回帰して、傾きのp値を見る</li>
-<li>1000回くり返し、0.05を下回った割合を出す</li>
+<li>回帰して傾きのp値を見る</li>
+<li>1000回くり返して0.05を下回った割合を出す</li>
 </ol>
-<p>5%か、それより多いか、少ないか。</p>
+<p>5%より多いか少ないか。</p>
 </section>
 <section id="結果83.3が有意" class="slide level2">
 <h2>結果：83.3%が「有意」</h2>
@@ -1275,14 +1275,14 @@ margin-right: 0; }
 </div>
 <ul>
 <li>右：8割以上を「関係がある」と言ってしまった</li>
-<li>左、足し合わせる前の乱数：4.4%で約束どおり</li>
+<li>左（足し合わせる前の乱数）：4.4%で約束どおり</li>
 </ul>
 </section>
 <section id="見せかけの回帰-1" class="slide level2">
 <h2>見せかけの回帰</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">見せかけの回帰</span>（spurious regression）</p>
-<p>無関係な系列どうしの回帰が、「有意」になる現象。</p>
+<p>無関係な系列どうしの回帰が「有意」になる現象。</p>
 </div>
 <table class="caption-top">
 <thead>
@@ -1302,7 +1302,7 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>データを増やしても直らない。逆に、もっと間違える。</p>
+<p>データを増やすと誤りはさらに増える。</p>
 <div class="credit">
 <p>各500回。Granger and Newbold (1974) J. Econometrics 2(2), 111–120.</p>
 </div>
@@ -1311,19 +1311,19 @@ margin-right: 0; }
 <h2>iid：いつもの統計の前提</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">独立同分布</span>（iid）</p>
-<p>観測が互いに独立で、同じ分布に従うこと。</p>
+<p>観測が互いに独立で同じ分布に従うこと。</p>
 </div>
 <ul>
-<li>独立：ある値が、ほかの値について何も教えない</li>
-<li>同じ分布：平均も分散も形も同じ</li>
-<li>iidなら、標準誤差は <span class="math inline">\sigma/\sqrt{n}</span></li>
+<li>独立：ある値がほかの値について何も教えない</li>
+<li>同じ分布：平均・分散・形が同じ</li>
+<li>iidなら標準誤差は <span class="math inline">\sigma/\sqrt{n}</span></li>
 </ul>
-<p>時系列では、疑うべき仮定である。</p>
+<p>時系列では疑うべき仮定である。</p>
 </section>
 <section id="定常性" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 定常性</h2>
 <p><span class="blockmap">① 見せかけの回帰　<span class="now">② 定常性</span>　③ 自己相関　④ 実効サンプルサイズ　⑤ 差分</span></p>
-<p><span class="blockq">1本の系列から、平均や分散を知れるのは、どんなときか</span></p>
+<p><span class="blockq">1本の系列から平均や分散を知れるのはどんなときか</span></p>
 </section>
 <section id="つの系列この回の主役" class="slide level2">
 <h2>3つの系列：この回の主役</h2>
@@ -1338,7 +1338,7 @@ margin-right: 0; }
 </div>
 <ul>
 <li>ホワイトノイズ（white noise）：無相関な乱数</li>
-<li>AR(1)：1時点前の0.7倍に、乱数を足す</li>
+<li>AR(1)：1時点前の0.7倍に乱数を足す</li>
 <li>ランダムウォーク：高さが定まらない</li>
 </ul>
 </section>
@@ -1357,10 +1357,10 @@ margin-right: 0; }
 <p><span class="tag">定義</span> <span class="term">標本路</span>（sample path）</p>
 <p>同じ作り方から出てくる系列のうちの1本。</p>
 </div>
-<p>手元にあるのは、黒い1本だけ。</p>
+<p>手元にあるのは黒い1本だけ。</p>
 </section>
 <section id="ランダムウォークの分散は時間に比例" class="slide level2">
-<h2>ランダムウォークの分散は、時間に比例</h2>
+<h2>ランダムウォークの分散は時間に比例</h2>
 <p><span class="math display">
 x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </span></p>
@@ -1375,11 +1375,11 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 <p>ノイズ <span class="math inline">t</span> 個ぶんの分散が積み上がる（赤は <span class="math inline">\pm 2\sqrt{t}</span>）。「同じ分布」が崩れている。</p>
 <div class="credit">
-<p>導出は、読み物の標準の部「① 弱定常」</p>
+<p>導出は読み物の標準の部「① 弱定常」</p>
 </div>
 </section>
-<section id="標本平均長くしても当たらない" class="slide level2">
-<h2>標本平均：長くしても、当たらない</h2>
+<section id="標本平均長くしても当たらない系列" class="slide level2">
+<h2>標本平均：長くしても当たらない系列</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1389,10 +1389,10 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 </div>
 </div>
-<p>標本平均の、本当の中心からの外れ（標準偏差）。</p>
+<p>標本平均の本当の中心からの外れ（標準偏差）。</p>
 <ul>
-<li>ホワイトノイズ、AR(1)：長いほど小さい</li>
-<li>ランダムウォーク：4.01から16.62へ、大きくなる</li>
+<li>ホワイトノイズ・AR(1)：長いほど小さい</li>
+<li>ランダムウォーク：4.01から16.62へ大きくなる</li>
 </ul>
 </section>
 <section id="定常性ずらしても変わらない" class="slide level2">
@@ -1413,7 +1413,7 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 <p>3つの時点で切った。定常でないのは右だけ。</p>
 </section>
 <section id="定常性はiidから独立を外した仮定" class="slide level2">
-<h2>定常性は、iidから「独立」を外した仮定</h2>
+<h2>定常性はiidから「独立」を外した仮定</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1445,22 +1445,22 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </tbody>
 </table>
 <ul>
-<li>定常でも、独立とは限らない</li>
-<li>AR(1)は、となりの時点と似ている</li>
+<li>定常でも独立とは限らない</li>
+<li>AR(1)はとなりの時点と似ている</li>
 </ul>
-<p>定常なら、いつもの検定を使ってよいか。</p>
+<p>定常ならいつもの検定を使ってよいか。</p>
 <div class="credit">
-<p>ホワイトノイズは、正規乱数の場合。</p>
+<p>ホワイトノイズは正規乱数の場合。</p>
 </div>
 </section>
 <section id="自己相関" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 自己相関</h2>
 <p><span class="blockmap">① 見せかけの回帰　② 定常性　<span class="now">③ 自己相関</span>　④ 実効サンプルサイズ　⑤ 差分</span></p>
-<p><span class="blockq">となりの時点と、どのくらい似ているか</span></p>
+<p><span class="blockq">となりの時点とどのくらい似ているか</span></p>
 </section>
 <section id="定常でも検定は間違える" class="slide level2">
-<h2>定常でも、検定は間違える</h2>
-<p>無関係なAR(1)どうしの回帰で、「有意」の割合。</p>
+<h2>定常でも検定は間違える</h2>
+<p>無関係なAR(1)どうしの回帰が「有意」になる割合。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1491,13 +1491,13 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">\phi</span> が大きいほど、となりと似る。「独立」からの離れ方を測りたい。</p>
+<p><span class="math inline">\phi</span> が大きいほどとなりと似る。「独立」からの離れ方を測りたい。</p>
 </section>
 <section id="ラグずらす幅" class="slide level2">
 <h2>ラグ：ずらす幅</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ラグ</span>（lag）</p>
-<p>2つの時点の差。<span class="math inline">x_t</span> と <span class="math inline">x_{t+h}</span> は、ラグ <span class="math inline">h</span>。</p>
+<p>2つの時点の差。<span class="math inline">x_t</span> と <span class="math inline">x_{t+h}</span> の差はラグ <span class="math inline">h</span>。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1508,10 +1508,10 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 </div>
 </div>
-<p>ラグ1の散布図。左は丸い雲、右はほぼ直線。</p>
+<p>ラグ1の散布図。左は無相関。右はほぼ直線。</p>
 </section>
-<section id="自己相関ラグだけ離れた値の相関" class="slide level2">
-<h2>自己相関：ラグだけ離れた値の相関</h2>
+<section id="自己相関離れた時点との相関" class="slide level2">
+<h2>自己相関：離れた時点との相関</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">自己相関</span>（autocorrelation）</p>
 <p>ラグ <span class="math inline">h</span> だけ離れた値の相関。<span class="math inline">\rho(h) = \mathbb{C}\mathrm{orr}(x_t, x_{t+h})</span></p>
@@ -1525,13 +1525,13 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 </div>
 </div>
-<p>AR(1)では、離れるほど自己相関（r）が小さくなる。</p>
+<p>AR(1)では離れるほど自己相関（r）が小さくなる。</p>
 </section>
 <section id="自己相関関数ラグごとに並べる" class="slide level2">
 <h2>自己相関関数：ラグごとに並べる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">自己相関関数</span>（ACF）</p>
-<p>自己相関を、ラグの関数とみたもの。</p>
+<p>自己相関をラグの関数とみたもの。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1549,21 +1549,21 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </section>
 <section id="標本acfの読み方青い破線" class="slide level2">
 <h2>標本ACFの読み方：青い破線</h2>
-<p>データから計算したACFを、標本ACFと呼ぶ。</p>
+<p>標本ACF：データから計算したACF。</p>
 <ul>
-<li>青い破線：独立なら、棒の95%が入る範囲</li>
+<li>青い破線：独立なら棒の95%が入る範囲</li>
 <li>棒が破線の外：となりと似ている合図</li>
-<li>独立でも、20本に1本は外に出る</li>
+<li>独立でも20本に1本は外に出る</li>
 </ul>
 <p>破線は <span class="math inline">\pm 1.96/\sqrt{n}</span>。根拠は標準の部。</p>
 </section>
 <section id="実効サンプルサイズ" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 実効サンプルサイズ</h2>
 <p><span class="blockmap">① 見せかけの回帰　② 定常性　③ 自己相関　<span class="now">④ 実効サンプルサイズ</span>　⑤ 差分</span></p>
-<p><span class="blockq">似ているデータは、独立なデータ何個分にあたるか</span></p>
+<p><span class="blockq">似ているデータは独立なデータ何個分か</span></p>
 </section>
 <section id="いつもの標準誤差は小さすぎる" class="slide level2">
-<h2>いつもの標準誤差は、小さすぎる</h2>
+<h2>いつもの標準誤差は小さすぎる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1573,7 +1573,7 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 </div>
 </div>
-<p>AR(1)の標本平均（灰）と、独立だと思ったとき（赤）。</p>
+<p>AR(1)の標本平均（灰）と独立を仮定した分布（赤）。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 40%">
@@ -1598,10 +1598,10 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">\phi = 0.9</span> では、3回に1回しか当たらない。</p>
+<p><span class="math inline">\phi = 0.9</span> では3回に1回しか当たらない。</p>
 </section>
 <section id="理由すべての組の相関が足される" class="slide level2">
-<h2>理由：すべての組の相関が、足される</h2>
+<h2>理由：すべての組の相関が足される</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1611,10 +1611,10 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 </div>
 </div>
-<p>標本平均の分散は、このマス全部の和で決まる。</p>
+<p>標本平均の分散はこのマス全部の和で決まる。</p>
 <ul>
-<li>似ていると、対角線のまわりの分だけ大きい</li>
-<li><span class="math inline">\sigma^2/n</span> は、対角線しか数えていない</li>
+<li>似ていると対角線のまわりの分だけ大きい</li>
+<li><span class="math inline">\sigma^2/n</span> は対角線しか数えていない</li>
 </ul>
 </section>
 <section id="実効サンプルサイズ独立な何個分か" class="slide level2">
@@ -1632,11 +1632,11 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 </div>
 </div>
-<p>200個は、<span class="math inline">\phi = 0.5</span> で約66個分、<span class="math inline">0.9</span> で約11個分。</p>
+<p>200個は <span class="math inline">\phi = 0.5</span> で約66個分、<span class="math inline">0.9</span> で約11個分。</p>
 </section>
 <section id="数え直すと95に戻る" class="slide level2">
-<h2>数え直すと、95%に戻る</h2>
-<p>「95%」の幅に、本当の平均が入った割合。</p>
+<h2>数え直すと95%に戻る</h2>
+<p>「95%」の幅に本当の平均が入った割合。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1663,14 +1663,14 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </table>
 <ul>
 <li>ほぼ95%に戻った</li>
-<li><span class="math inline">\phi</span> を見積もる方法は、標準の部</li>
-<li>ランダムウォークは、数え直しでは直らない</li>
+<li>実際のデータでの推定は標準の部</li>
+<li>ランダムウォークは数え直しでは直らない</li>
 </ul>
 </section>
 <section id="差分" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 差分</h2>
 <p><span class="blockmap">① 見せかけの回帰　② 定常性　③ 自己相関　④ 実効サンプルサイズ　<span class="now">⑤ 差分</span></span></p>
-<p><span class="blockq">定常でない系列は、どう直すか</span></p>
+<p><span class="blockq">定常でない系列をどう直すか</span></p>
 </section>
 <section id="差分1時点前との差" class="slide level2">
 <h2>差分：1時点前との差</h2>
@@ -1678,14 +1678,14 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 <p><span class="tag">定義</span> <span class="term">差分</span>（difference）</p>
 <p>1時点前の値との差。<span class="math inline">\nabla x_t = x_t - x_{t-1}</span></p>
 </div>
-<p>ランダムウォークの差分は、もとの乱数に戻る。</p>
+<p>ランダムウォークの差分はもとの乱数に戻る。</p>
 <p><span class="math display">
 \nabla x_t = (x_{t-1} + w_t) - x_{t-1} = w_t
 </span></p>
-<p>定常でない系列が、定常な系列に直った。</p>
+<p>定常な系列に直った。</p>
 </section>
 <section id="差分をとると5に戻る" class="slide level2">
-<h2>差分をとると、5%に戻る</h2>
+<h2>差分をとると5%に戻る</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1706,8 +1706,8 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </table>
 <ul>
 <li>見せかけの回帰が消えた</li>
-<li>定常な系列では、差分をとらない</li>
-<li>見分け方は、第4回で扱う</li>
+<li>定常な系列では差分をとらない</li>
+<li>見分け方は第4回で扱う</li>
 </ul>
 </section>
 <section id="必須のまとめ覚える用語" class="slide level2">
@@ -1730,14 +1730,14 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </tr>
 <tr class="even">
 <td>iid</td>
-<td>互いに独立で、同じ分布</td>
+<td>互いに独立で同じ分布</td>
 </tr>
 <tr class="odd">
 <td>定常性</td>
-<td>ずらしても、性質が変わらない</td>
+<td>ずらしても性質が変わらない</td>
 </tr>
 <tr class="even">
-<td>自己相関、ACF</td>
+<td>自己相関・ACF</td>
 <td>ラグだけ離れた値の相関</td>
 </tr>
 <tr class="odd">
@@ -1750,17 +1750,17 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </tr>
 </tbody>
 </table>
-<p>系列を見たら、まず図とACFを描く。</p>
+<p>系列を見たらまず図とACFを描く。</p>
 </section></section>
 <section>
-<section id="標準-式で定義し導く" class="title-slide slide level1 center">
-<h1>標準　式で定義し、導く</h1>
-<p>筋道を追えればよい部分。用語を式で書き、標準誤差の倍率を導く。</p>
+<section id="標準-式で定義して導く" class="title-slide slide level1 center">
+<h1>標準　式で定義して導く</h1>
+<p>筋道を追えればよい部分。用語を式で書いて標準誤差の倍率を導く。</p>
 </section>
 <section id="弱定常" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 弱定常</h2>
 <p><span class="blockmap"><span class="now">① 弱定常</span>　② 標本平均の分散　③ PACFとCCF</span></p>
-<p><span class="blockq">「ずらしても変わらない」を、式でどう書くか</span></p>
+<p><span class="blockq">「ずらしても変わらない」を式でどう書くか</span></p>
 </section>
 <section id="確率過程確率変数の並び" class="slide level2">
 <h2>確率過程：確率変数の並び</h2>
@@ -1775,7 +1775,7 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 <ul>
 <li>平均関数：時点 <span class="math inline">t</span> で切ったときの中心</li>
 <li>自己共分散関数：2つの時点の似方</li>
-<li>時点ごとに違ってよいなら、推定できない</li>
+<li>時点ごとに違ってよいなら推定できない</li>
 </ul>
 </section>
 <section id="弱定常3つの条件" class="slide level2">
@@ -1789,55 +1789,55 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 <li>分散が有限：<span class="math inline">\mathbb{V}\mathrm{ar}(x_t) &lt; \infty</span></li>
 <li>共分散は差だけで決まる：<span class="math inline">\mathbb{C}\mathrm{ov}(x_t, x_{t+h}) = \gamma(h)</span></li>
 </ol>
-<p>分布全体が変わらないことまで求めるのが、強定常（strict stationarity）。</p>
+<p>強定常（strict stationarity）：分布全体が時点によらない。</p>
 </section>
 <section id="ホワイトノイズとar1式で定義する" class="slide level2">
 <h2>ホワイトノイズとAR(1)：式で定義する</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ホワイトノイズ</span>（white noise）</p>
-<p>平均0、分散 <span class="math inline">\sigma_w^2</span>、<span class="math inline">\mathbb{C}\mathrm{ov}(w_s, w_t) = 0\ (s \neq t)</span></p>
+<p>平均0・分散 <span class="math inline">\sigma_w^2</span> で <span class="math inline">\mathbb{C}\mathrm{ov}(w_s, w_t) = 0\ (s \neq t)</span></p>
 </div>
 <div class="def">
-<p><span class="tag">定義</span> <span class="term">1次の自己回帰過程、AR(1)</span></p>
+<p><span class="tag">定義</span> <span class="term">1次の自己回帰過程 AR(1)</span></p>
 <p><span class="math inline">x_t = \phi\,x_{t-1} + w_t \quad (|\phi| &lt; 1)</span></p>
 </div>
 <ul>
 <li>どちらも定常</li>
-<li><span class="math inline">\phi = 1</span> はランダムウォークで、定常でない</li>
+<li><span class="math inline">\phi = 1</span> はランダムウォーク（定常でない）</li>
 </ul>
 </section>
 <section id="マルチンゲール明日の予想は今日の値" class="slide level2">
 <h2>マルチンゲール：明日の予想は今日の値</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">マルチンゲール</span>（martingale）</p>
-<p>過去を知ったうえでの次の値の期待値が、今の値。</p>
+<p>過去を知ったうえでの次の値の期待値が今の値。</p>
 </div>
 <p><span class="math display">
 \mathbb{E}[x_{t+1} \mid \text{過去}] = x_t + \underbrace{\mathbb{E}[w_{t+1} \mid \text{過去}]}_{0} = x_t
 </span></p>
 <ul>
-<li>乱数がiidなら、ランダムウォークがあてはまる</li>
-<li>第2回のナイーブ法、第6回の株価で使う</li>
+<li>例：乱数がiidのランダムウォーク</li>
+<li>第2回のナイーブ法と第6回の株価で使う</li>
 </ul>
 </section>
 <section id="標本平均の分散" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 標本平均の分散</h2>
 <p><span class="blockmap">① 弱定常　<span class="now">② 標本平均の分散</span>　③ PACFとCCF</span></p>
-<p><span class="blockq">標準誤差は、何倍にすればよいか</span></p>
+<p><span class="blockq">標準誤差は何倍にすればよいか</span></p>
 </section>
-<section id="自己相関関数の式と標本acf" class="slide level2">
-<h2>自己相関関数の式と、標本ACF</h2>
+<section id="自己相関関数と標本acfの式" class="slide level2">
+<h2>自己相関関数と標本ACFの式</h2>
 <p><span class="math display">
 \rho(h) = \frac{\gamma(h)}{\gamma(0)}, \quad
 \hat{\rho}(h) = \frac{\sum_{t=1}^{n-h} (x_t - \bar{x})(x_{t+h} - \bar{x})}{\sum_{t=1}^{n} (x_t - \bar{x})^2}
 </span></p>
 <ul>
-<li>左が自己相関関数、右が標本ACF（図の棒）</li>
-<li>iidなら、<span class="math inline">\hat{\rho}(h)</span> は近似的に <span class="math inline">N(0, 1/n)</span></li>
-<li>だから、破線を <span class="math inline">\pm 1.96/\sqrt{n}</span> に引く</li>
+<li>左：自己相関関数　右：標本ACF（図の棒）</li>
+<li>iidなら <span class="math inline">\hat{\rho}(h)</span> は近似的に <span class="math inline">N(0, 1/n)</span></li>
+<li>破線の位置は <span class="math inline">\pm 1.96/\sqrt{n}</span></li>
 </ul>
 <div class="credit">
-<p><span class="math inline">n</span> が大きく、<span class="math inline">h \ge 1</span> のとき。Bartlett（1946）による。証明は省く。</p>
+<p><span class="math inline">n</span> が大きく <span class="math inline">h \ge 1</span> のとき。Bartlett（1946）による。証明は省く。</p>
 </div>
 </section>
 <section id="標本平均の分散iidの式-倍率" class="slide level2">
@@ -1846,16 +1846,16 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 \mathbb{V}\mathrm{ar}(\bar{x}) = \underbrace{\frac{\gamma(0)}{n}}_{\text{iidの式}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{n-1} \left(1 - \frac{h}{n}\right) \rho(h) \right\}}_{\text{倍率}}
 </span></p>
 <ul>
-<li>マス全部を、斜めの列ごとに足した式</li>
-<li>1は対角線、<span class="math inline">2\rho(h)</span> は <span class="math inline">h</span> 離れた上下の列</li>
-<li><span class="math inline">n_{\mathrm{eff}}</span> は、<span class="math inline">n</span> を倍率で割った数</li>
+<li>マス全部を斜めの列ごとに足した式</li>
+<li>1：対角線　<span class="math inline">2\rho(h)</span>：<span class="math inline">h</span> 離れた上下の列</li>
+<li><span class="math inline">n_{\mathrm{eff}}</span> は <span class="math inline">n</span> を倍率で割った数</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「② 標本平均の分散」。</p>
+<p>導出は読み物の標準の部「② 標本平均の分散」。</p>
 </div>
 </section>
 <section id="ar1の分散縮む分と足される分" class="slide level2">
-<h2>AR(1)の分散：縮む分と、足される分</h2>
+<h2>AR(1)の分散：縮む分と足される分</h2>
 <p><span class="math display">
 \underbrace{\gamma(0)}_{\text{今の分散}} = \underbrace{\phi^2\,\gamma(0)}_{\text{残る分}} + \underbrace{\sigma_w^2}_{\text{入る分}}
 \ \Rightarrow\
@@ -1863,8 +1863,8 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </span></p>
 <ul>
 <li><span class="math inline">x_t = \phi\,x_{t-1} + w_t</span> の両辺の分散をとる</li>
-<li>定常なら、今も前も分散は同じ <span class="math inline">\gamma(0)</span></li>
-<li><span class="math inline">\phi = 1</span> では縮まず、つり合わない</li>
+<li>定常なら今も前も分散は同じ <span class="math inline">\gamma(0)</span></li>
+<li><span class="math inline">\phi = 1</span> では縮まないのでつり合わない</li>
 </ul>
 </section>
 <section id="ar1のacfφのh乗" class="slide level2">
@@ -1883,9 +1883,9 @@ x_t = w_1 + w_2 + \dots + w_t, \qquad \mathbb{V}\mathrm{ar}(x_t) = t\,\sigma_w^2
 </div>
 </div>
 </div>
-<p>1時点離れるたびに <span class="math inline">\phi</span> 倍。赤い点が <span class="math inline">0.7^h</span>、棒が標本。</p>
+<p>1時点離れるたびに <span class="math inline">\phi</span> 倍。赤い点は <span class="math inline">0.7^h</span>。棒は標本。</p>
 <div class="credit">
-<p>導出は、読み物の標準の部「② 標本平均の分散」。AR過程の定常条件は第3回。</p>
+<p>導出は読み物の標準の部「② 標本平均の分散」。AR過程の定常条件は第3回。</p>
 </div>
 </section>
 <section id="ar1の倍率1に近いほど大きい" class="slide level2">
@@ -1905,8 +1905,8 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li><span class="math inline">\phi = 0.5</span> で3倍、<span class="math inline">\phi = 0.9</span> で19倍（赤い点）</li>
-<li><span class="math inline">n = 200</span> なら、約67個分と約10.5個分</li>
+<li><span class="math inline">\phi = 0.5</span> で3倍・<span class="math inline">\phi = 0.9</span> で19倍（赤い点）</li>
+<li><span class="math inline">n = 200</span> なら約67個分と約10.5個分</li>
 </ul>
 </section>
 <section id="倍率の推定標本acfから見積もる" class="slide level2">
@@ -1915,8 +1915,8 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 \widehat{\mathrm{factor}} = 1 + 2 \sum_{h=1}^{L} \left(1 - \frac{h}{L+1}\right) \hat{\rho}(h)
 </span></p>
 <ul>
-<li>遠いラグは誤差が多いので、<span class="math inline">L</span> で打ち切る</li>
-<li><span class="math inline">\phi = 0.9</span> の当たりは、32.8%から79.3%へ</li>
+<li>遠いラグは誤差が多いので <span class="math inline">L</span> で打ち切る</li>
+<li><span class="math inline">\phi = 0.9</span> の当たりは32.8%から79.3%へ</li>
 <li>95%には届かない。目安として使う</li>
 </ul>
 </section>
@@ -1931,7 +1931,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>回帰の残差に、強い自己相関が残る。</p>
+<p>回帰の残差に強い自己相関が残る。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 40%">
@@ -1949,7 +1949,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </thead>
 <tbody>
 <tr class="odd">
-<td>AR(1)、<span class="math inline">\phi = 0.9</span></td>
+<td>AR(1)（<span class="math inline">\phi = 0.9</span>）</td>
 <td>44.2%</td>
 <td>49.4%</td>
 <td>52.3%</td>
@@ -1962,7 +1962,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>ランダムウォークでは、倍率が長さとともに増す。</p>
+<p>ランダムウォークでは倍率が長さとともに増す。</p>
 <div class="credit">
 <p>Phillips (1986) J. Econometrics 33(3), 311–340.</p>
 </div>
@@ -1970,7 +1970,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <section id="pacfとccf" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ PACFとCCF</h2>
 <p><span class="blockmap">① 弱定常　② 標本平均の分散　<span class="now">③ PACFとCCF</span></span></p>
-<p><span class="blockq">ACFだけでは分からないことは、何か</span></p>
+<p><span class="blockq">ACFだけでは分からないことは何か</span></p>
 </section>
 <section id="間接の相関あいだの時点を経由する" class="slide level2">
 <h2>間接の相関：あいだの時点を経由する</h2>
@@ -1992,7 +1992,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <h2>偏自己相関関数：あいだを取り除く</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">偏自己相関関数</span>（PACF）</p>
-<p>あいだの時点の影響を取り除いた、ラグ <span class="math inline">h</span> の相関。</p>
+<p>あいだの時点の影響を取り除いたラグ <span class="math inline">h</span> の相関。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -2003,7 +2003,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>AR(1)では、ラグ1で <span class="math inline">\phi</span>、ラグ2以降で0になる。</p>
+<p>AR(1)ではラグ1が <span class="math inline">\phi</span>。ラグ2以降は0。</p>
 </section>
 <section id="相互相関関数2本をずらして比べる" class="slide level2">
 <h2>相互相関関数：2本をずらして比べる</h2>
@@ -2026,7 +2026,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </ul>
 </section>
 <section id="つの系列をacfとpacfで見分ける" class="slide level2">
-<h2>3つの系列を、ACFとPACFで見分ける</h2>
+<h2>3つの系列をACFとPACFで見分ける</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 34%">
@@ -2063,7 +2063,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>崩れ方によって、対処が変わる。形からモデルを選ぶ方法は、第3回で扱う。</p>
+<p>形からモデルを選ぶ方法は第3回で扱う。</p>
 </section>
 <section id="標準のまとめ用語と式" class="slide level2">
 <h2>標準のまとめ：用語と式</h2>
@@ -2081,7 +2081,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <tbody>
 <tr class="odd">
 <td>弱定常</td>
-<td>平均は一定、共分散は差で決まる</td>
+<td>平均は一定で共分散は差で決まる</td>
 </tr>
 <tr class="even">
 <td>マルチンゲール</td>
@@ -2105,7 +2105,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>ここからは、ノートブックを開く。</p>
+<p>ここからはノートブックを開く。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2115,16 +2115,16 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <section id="前処理" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 前処理</h2>
 <p><span class="blockmap"><span class="now">① 前処理</span>　② ACFで調べる　③ 標準誤差を直す　④ 設定を替える</span></p>
-<p><span class="blockq">株価を、どう並べれば「ラグ1」が決まるか</span></p>
+<p><span class="blockq">株価をどう並べれば「ラグ1」が決まるか</span></p>
 </section>
 <section id="使うデータ4社の株価" class="slide level2">
 <h2>使うデータ：4社の株価</h2>
 <ul>
-<li><code>gafa_stock</code>：米国の4社（Apple、Amazon、Facebook、Google）の株価</li>
-<li>2014〜2018年、取引日ごと</li>
+<li><code>gafa_stock</code>：米国の4社（Apple・Amazon・Facebook・Google）の株価</li>
+<li>2014〜2018年の取引日ごと</li>
 <li>流れ：前処理 → ACF → 平均の標準誤差</li>
 </ul>
-<p>実データは、理論どおりにいくとは限らない。合わない理由を、今日の道具で考える。</p>
+<p>実データは理論どおりとは限らない。合わない理由を今日の道具で考える。</p>
 </section>
 <section id="データを確かめる" class="slide level2">
 <h2>データを確かめる</h2>
@@ -2136,9 +2136,9 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <span id="cb1-5"><a href></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">from =</span> <span class="fu">min</span>(Date), <span class="at">to =</span> <span class="fu">max</span>(Date))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>1行は、1社の1取引日</li>
+<li>1行は1社の1取引日</li>
 <li><code>Close</code>が終値（米ドル）</li>
-<li>各社1258取引日、合わせて5032行</li>
+<li>各社1258取引日で計5032行</li>
 </ul>
 </section>
 <section id="データの中身" class="slide level2">
@@ -2177,7 +2177,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <span id="cb4-4"><a href></a>year_to   <span class="ot">&lt;-</span> <span class="dv">2018</span>     <span class="co"># 終わりの年：year_from 以上、2018 以下</span></span>
 <span id="cb4-5"><a href></a>lag_max   <span class="ot">&lt;-</span> <span class="dv">30</span>       <span class="co"># ACFを見る最大のラグ：10〜50</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>値を変えると、以降の解析がすべて変わる。まずは、このまま実行する。</p>
+<p>値を変えると以降の解析がすべて変わる。まずはこのまま実行する。</p>
 </section>
 <section id="前処理①絞り込む" class="slide level2">
 <h2>前処理①：絞り込む</h2>
@@ -2199,11 +2199,11 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <section id="時間の軸ラグ1を1取引日にする" class="slide level2">
 <h2>時間の軸：「ラグ1」を1取引日にする</h2>
 <ul>
-<li>市場は土日と祝日に休む。日付で並べると、穴があく</li>
-<li>取引日の通し番号を時間の軸にする。金曜の次は月曜</li>
-<li>休みの日は、もともと値がない。欠測（missing value）ではない</li>
+<li>市場は土日と祝日に休む。日付で並べると穴があく</li>
+<li>取引日の通し番号を使う。金曜の次は月曜</li>
+<li>休みの日はもともと値がない。欠測（missing value）ではない</li>
 </ul>
-<p>欠測を埋める補間（interpolation）は、第2回で扱う。</p>
+<p>欠測を埋める補間（interpolation）は第2回で扱う。</p>
 </section>
 <section id="対数収益率変化率の近似" class="slide level2">
 <h2>対数収益率：変化率の近似</h2>
@@ -2246,7 +2246,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <section id="acfで調べる" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② ACFで調べる</h2>
 <p><span class="blockmap">① 前処理　<span class="now">② ACFで調べる</span>　③ 標準誤差を直す　④ 設定を替える</span></p>
-<p><span class="blockq">終値と収益率は、定常か。独立か</span></p>
+<p><span class="blockq">終値と収益率は定常か。独立か</span></p>
 </section>
 <section id="終値" class="slide level2">
 <h2>終値</h2>
@@ -2294,7 +2294,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>高さは定まっている。ただし、大きく動く時期と静かな時期がある。</p>
+<p>高さは定まっている。ただし大きく動く時期と静かな時期がある。</p>
 </section>
 <section id="収益率のacfほぼ無相関" class="slide level2">
 <h2>収益率のACF：ほぼ無相関</h2>
@@ -2311,11 +2311,11 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>ホワイトノイズに近い。昨日から今日は、ほとんど予測できない。では、独立か。</p>
+<p>ホワイトノイズに近い。昨日から今日はほとんど予測できない。では独立か。</p>
 </section>
 <section id="絶対値のacf従属性が残る" class="slide level2">
 <h2>絶対値のACF：従属性が残る</h2>
-<p><span class="math inline">|r_t|</span> は、その日にどれだけ大きく動いたかを表す。</p>
+<p><span class="math inline">|r_t|</span> はその日の動きの大きさを表す。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>stock <span class="sc">|&gt;</span></span>
 <span id="cb17-2"><a href></a>  <span class="fu">ACF</span>(abs_ret, <span class="at">lag_max =</span> lag_max) <span class="sc">|&gt;</span></span>
@@ -2345,24 +2345,24 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>大きく動いた日のあとは、向きは分からないが、また大きく動きやすい。</p>
+<p>大きく動いた日のあとはまた大きく動きやすい。向きは分からない。</p>
 </section>
 <section id="無相関と独立は違う" class="slide level2">
-<h2>無相関と独立は、違う</h2>
+<h2>無相関と独立は違う</h2>
 <ul>
-<li>収益率は、無相関に近い</li>
-<li>しかし、絶対値に従属性が残る。独立ではない</li>
-<li>ホワイトノイズの定義は、無相関まで</li>
+<li>収益率は無相関に近い</li>
+<li>しかし絶対値に従属性が残る。独立ではない</li>
+<li>ホワイトノイズの定義は無相関まで</li>
 </ul>
-<p>第6回（GARCH）で、正面から扱う。</p>
+<p>第6回（GARCH）で正面から扱う。</p>
 </section>
 <section id="標準誤差を直す" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 標準誤差を直す</h2>
 <p><span class="blockmap">① 前処理　② ACFで調べる　<span class="now">③ 標準誤差を直す</span>　④ 設定を替える</span></p>
-<p><span class="blockq">平均の標準誤差は、何倍にすればよいか</span></p>
+<p><span class="blockq">平均の標準誤差は何倍にすればよいか</span></p>
 </section>
 <section id="倍率を標本acfから見積もる" class="slide level2">
-<h2>倍率を、標本ACFから見積もる</h2>
+<h2>倍率を標本ACFから見積もる</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a>ess_row <span class="ot">&lt;-</span> <span class="cf">function</span>(name) {</span>
 <span id="cb19-2"><a href></a>  x <span class="ot">&lt;-</span> stock[[name]]</span>
@@ -2378,7 +2378,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <span id="cb19-12"><a href></a>ess[, <span class="sc">-</span><span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(ess[, <span class="sc">-</span><span class="dv">1</span>], <span class="dv">3</span>)</span>
 <span id="cb19-13"><a href></a>ess</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>factor</code>が倍率、<code>n_eff</code>が実効サンプルサイズ、<code>se_iid</code>と<code>se_dep</code>がiidと従属の標準誤差。</p>
+<p><code>factor</code>：倍率　<code>n_eff</code>：実効サンプルサイズ。<code>se_iid</code>と<code>se_dep</code>はiidと従属の標準誤差。</p>
 </section>
 <section id="結果絶対値は独立な約377個分" class="slide level2">
 <h2>結果：絶対値は独立な約377個分</h2>
@@ -2391,19 +2391,19 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>収益率：<code>factor</code>は0.697。標準誤差は、あまり変わらない</li>
-<li>絶対値：1257個が、約377個分</li>
-<li>終値：定常でないので、式の前提が成り立たない</li>
+<li>収益率：<code>factor</code>は0.697。標準誤差はあまり変わらない</li>
+<li>絶対値：1257個が約377個分</li>
+<li>終値：定常でないので式の前提が成り立たない</li>
 </ul>
 </section>
 <section id="設定を替える" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 設定を替える</h2>
 <p><span class="blockmap">① 前処理　② ACFで調べる　③ 標準誤差を直す　<span class="now">④ 設定を替える</span></span></p>
-<p><span class="blockq">銘柄や期間を替えても、同じことが言えるか</span></p>
+<p><span class="blockq">銘柄や期間を替えても同じことが言えるか</span></p>
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替え、1節を上から実行し直す。</p>
+<p>設定セルを書き替えて1節を上から実行し直す。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2430,20 +2430,20 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>設定セルを選び、［ランタイム］→［以降のセルを実行］。</p>
+<p>設定セルを選んで［ランタイム］→［以降のセルを実行］。</p>
 </section>
 <section id="読むときの観点" class="slide level2">
 <h2>読むときの観点</h2>
 <ol type="1">
-<li>終値のACFは、いつも小さくならないか</li>
-<li>収益率のACFが破線の外に出るラグは、同じか</li>
-<li>絶対値の<code>n_eff</code>は、どの設定で変わるか</li>
-<li>1年に縮めると、破線の幅はどう変わるか</li>
+<li>終値のACFはいつも小さくならないか</li>
+<li>収益率のACFが破線の外に出るラグは同じか</li>
+<li>絶対値の<code>n_eff</code>はどの設定で変わるか</li>
+<li>1年に縮めると破線の幅はどう変わるか</li>
 </ol>
-<p>最初の設定（GOOG、2014〜2018年）と比べる。</p>
+<p>最初の設定（GOOG・2014〜2018年）と比べる。</p>
 </section>
 <section id="例同じ銘柄でも年によって違う" class="slide level2">
-<h2>例：同じ銘柄でも、年によって違う</h2>
+<h2>例：同じ銘柄でも年によって違う</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2453,7 +2453,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>AMZNの絶対値のACF。2017年はほとんど破線の中、2018年は正の自己相関がはっきり残る。</p>
+<p>AMZNの絶対値のACF。2017年はほとんど破線の中。2018年は正の自己相関がはっきり残る。</p>
 </section>
 <section id="つの設定を比べる絶対値" class="slide level2">
 <h2>3つの設定を比べる（絶対値）</h2>
@@ -2497,9 +2497,9 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </div>
 <ul>
 <li>2017年のAMZN：独立なデータとほぼ同じ</li>
-<li>2018年のAMZN：250個が、約47個分</li>
+<li>2018年のAMZN：250個が約47個分</li>
 </ul>
-<p>従属性の強さは、期間によって変わる。</p>
+<p>従属性の強さは期間によって変わる。</p>
 </section></section>
 <section>
 <section id="まとめ" class="title-slide slide level1 center">
@@ -2508,16 +2508,16 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </section>
 <section id="今日の問いへの答え" class="slide level2">
 <h2>今日の問いへの答え</h2>
-<p>いつもの統計をそのまま使うと、何が起きるか。</p>
+<p>いつもの統計をそのまま使うと何が起きるか。</p>
 <ul>
 <li>定常でない系列：無関係でも83.3%が「有意」</li>
 <li>自己相関：「95%」が32.8%しか当たらない</li>
 </ul>
-<p>独立な情報の量を、多く数えすぎるからである。</p>
-<p>どのモデルも、「iidの代わりに何を仮定するか」の答えである。</p>
+<p>独立な情報の量を多く数えすぎるからである。</p>
+<p>どのモデルも「iidの代わりに何を仮定するか」の答えである。</p>
 </section>
 <section id="今日の道具と実データで分かったこと" class="slide level2">
-<h2>今日の道具と、実データで分かったこと</h2>
+<h2>今日の道具と実データで分かったこと</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 60%">
@@ -2531,8 +2531,8 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </thead>
 <tbody>
 <tr class="odd">
-<td>平均しても、中心が当たらない</td>
-<td>定常性、差分</td>
+<td>平均しても中心が当たらない</td>
+<td>定常性・差分</td>
 </tr>
 <tr class="even">
 <td>独立からの離れ方が分からない</td>
@@ -2552,15 +2552,15 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>収益率は無相関に近いが、動きの大きさには従属性が残る。</p>
+<p>収益率は無相関に近いが動きの大きさには従属性が残る。</p>
 </section>
 <section id="次回" class="slide level2">
 <h2>次回</h2>
 <ul>
-<li>系列を、傾向・季節・残りに分ける</li>
-<li>予測の良し悪しを、どう測るかを決める</li>
+<li>系列を傾向・季節・残りに分ける</li>
+<li>予測の良し悪しをどう測るかを決める</li>
 </ul>
-<p>今日のACFは、「残り」を調べる道具になる。</p>
+<p>今日のACFは「残り」を調べる道具になる。</p>
 </section></section>
 <section>
 <section id="オマケ-研究の現場で" class="title-slide slide level1 center">
@@ -2568,11 +2568,11 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <p>授業では話さない部分。論文の図で見る。</p>
 </section>
 <section id="オマケ脳の2か所はつながっているか" class="slide level2">
-<h2>オマケ：脳の2か所は、つながっているか</h2>
+<h2>オマケ：脳の2か所はつながっているか</h2>
 <ul>
-<li>安静時の脳の血流（fMRI）を、領域ごとに記録する</li>
-<li>2つの領域の相関を「つながり」とみなし、0かを検定する</li>
-<li>ただし、どの信号も強い自己相関をもつ</li>
+<li>安静時の脳の血流（fMRI）を領域ごとに記録する</li>
+<li>2つの領域の相関を「つながり」とみなして0かを検定する</li>
+<li>ただしどの信号も強い自己相関をもつ</li>
 </ul>
 </section>
 <section id="無関係なはずの組で試す" class="slide level2">
@@ -2593,7 +2593,7 @@ n_{\mathrm{eff}} = n \cdot \frac{1 - \phi}{1 + \phi}
 <li>横軸（自己相関を無視）：±1.96の外にいくつも出る</li>
 <li>縦軸（補正したZ値）：ほとんどが中に戻る</li>
 </ul>
-<p>見せかけの回帰と同じ落とし穴が、いまの研究の現場にもある。</p>
+<p>見せかけの回帰と同じ落とし穴は研究の現場にもある。</p>
 
 </section></section>
     </div>

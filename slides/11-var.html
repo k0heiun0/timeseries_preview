@@ -1107,7 +1107,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第11回 多変量時系列</h1>
-  <p class="subtitle">ほかの系列の過去は、自分の予測に役立つか</p>
+  <p class="subtitle">ほかの系列の過去は自分の予測に役立つか</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2027年1月1日</p>
+  <p class="date">最終更新日：2027年1月2日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1126,7 +1126,7 @@ margin-right: 0; }
 </section>
 <section id="今日の問い" class="slide level2">
 <h2>今日の問い</h2>
-<p>ほかの系列の過去は、自分の予測に役立つか。</p>
+<p>ほかの系列の過去は自分の予測に役立つか。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 40%">
@@ -1145,17 +1145,17 @@ margin-right: 0; }
 </tr>
 <tr class="even">
 <td>第5回（回帰）</td>
-<td>ほかの系列の、同じ時点の値も</td>
+<td>ほかの系列の同じ時点の値も</td>
 </tr>
 <tr class="odd">
 <td>今日（VAR）</td>
-<td>ほかの系列の、過去も</td>
+<td>ほかの系列の過去も</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>第5回では、先の <span class="math inline">x</span> が分からないと困った</li>
-<li>今日は、手元にある「相手の過去」を使う</li>
+<li>第5回では先の <span class="math inline">x</span> が分からないと困った</li>
+<li>今日は手元にある「相手の過去」を使う</li>
 </ul>
 </section>
 <section id="この回の組み立て" class="slide level2">
@@ -1226,7 +1226,7 @@ margin-right: 0; }
 <tr class="odd">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>実行して、結果を読む</td>
+<td>実行して結果を読む</td>
 </tr>
 <tr class="even">
 <td>85〜90分</td>
@@ -1239,28 +1239,28 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルだけを実行する。</p>
+<p>ノートブックを開いて0節のセルだけを実行する。</p>
 <ul>
 <li>今日使うパッケージが入る。約30秒かかる</li>
-<li>待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、最後の実データ解析で使う</li>
+<li>待つあいだに理論の話を進める</li>
+<li>ほかのセルは最後の実データ解析で使う</li>
 </ul>
 <div class="credit">
-<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）、R 4.6.2。</p>
+<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）・R 4.6.2。</p>
 </div>
 </section></section>
 <section>
 <section id="必須-varモデルとgranger因果" class="title-slide slide level1 center">
 <h1>必須　VARモデルとGranger因果</h1>
-<p>全員が押さえる部分。用語の意味を、図と言葉でつかむ。</p>
+<p>全員が押さえる部分。用語の意味を図と言葉でつかむ。</p>
 </section>
 <section id="相互相関" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 相互相関</h2>
 <p><span class="blockmap"><span class="now">① 相互相関</span>　② VARモデル　③ Granger因果　④ インパルス応答　⑤ 予測</span></p>
-<p><span class="blockq">2本の系列のうち、どちらが先に動いているか</span></p>
+<p><span class="blockq">2本の系列のうちどちらが先に動いているか</span></p>
 </section>
-<section id="相手の過去手元にあり役に立つ" class="slide level2">
-<h2>相手の過去：手元にあり、役に立つ</h2>
+<section id="相手の過去手元にあって役に立つ" class="slide level2">
+<h2>相手の過去：手元にあって役に立つ</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1291,12 +1291,12 @@ margin-right: 0; }
 <td>1.096</td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">y</span> の過去と、<span class="math inline">x</span> の過去</td>
+<td><span class="math inline">y</span> の過去と <span class="math inline">x</span> の過去</td>
 <td>0.996</td>
 </tr>
 </tbody>
 </table>
-<p>手元にある <span class="math inline">x</span> の過去で、良くなった（1000組）。</p>
+<p>手元にある <span class="math inline">x</span> の過去で良くなった（1000組）。</p>
 </section>
 <section id="相互相関どちらが先かを見る" class="slide level2">
 <h2>相互相関：どちらが先かを見る</h2>
@@ -1314,7 +1314,7 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>左（<span class="math inline">x</span> が先）のほうが、強く相関する</li>
+<li>左（<span class="math inline">x</span> が先）のほうが強く相関する</li>
 <li>右も相関している。<span class="math inline">y</span> も先に動くのか</li>
 </ul>
 </section>
@@ -1334,9 +1334,9 @@ y_t = \underbrace{0.4\,x_{t-1}}_{x \text{ の過去}} + 0.5\,y_{t-1} + w_{y,t}
 </div>
 </div>
 <ul>
-<li>この作り方では、<span class="math inline">y</span> の過去は <span class="math inline">x</span> に入らない</li>
-<li>それでも、<span class="math inline">h &lt; 0</span>（<span class="math inline">y</span> が先）で破線の外に出る</li>
-<li>500組作ると、ラグ <span class="math inline">-1</span> は100.0%で外に出た</li>
+<li>この作り方では <span class="math inline">y</span> の過去は <span class="math inline">x</span> に入らない</li>
+<li>それでも <span class="math inline">h &lt; 0</span>（<span class="math inline">y</span> が先）で破線の外に出る</li>
+<li>500組作るとラグ <span class="math inline">-1</span> は100.0%で外に出た</li>
 </ul>
 </section>
 <section id="相互相関の弱点自己相関が混ざる" class="slide level2">
@@ -1349,22 +1349,22 @@ x_{t-2}
 x_t
 </span></p>
 <ul>
-<li><span class="math inline">x_{t-2}</span> は <span class="math inline">y_{t-1}</span> を動かし、<span class="math inline">x_t</span> とも似ている</li>
-<li>だから、影響がなくても <span class="math inline">y_{t-1}</span> と <span class="math inline">x_t</span> は相関する</li>
+<li><span class="math inline">x_{t-2}</span> は <span class="math inline">y_{t-1}</span> を動かす。<span class="math inline">x_t</span> とも似ている</li>
+<li>だから影響がなくても <span class="math inline">y_{t-1}</span> と <span class="math inline">x_t</span> は相関する</li>
 </ul>
-<p>相互相関だけでは、向きは決まらない。</p>
-<p>自分の過去で説明できる分を、先に引く。そのうえで、相手の過去が役に立つかを見る。</p>
+<p>相互相関だけでは向きは決まらない。</p>
+<p>自分の過去で説明できる分を先に引く。そのうえで相手の過去が役に立つかを見る。</p>
 </section>
 <section id="varモデル" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② VARモデル</h2>
 <p><span class="blockmap">① 相互相関　<span class="now">② VARモデル</span>　③ Granger因果　④ インパルス応答　⑤ 予測</span></p>
-<p><span class="blockq">自分の過去と相手の過去を、どうやって1つのモデルに入れるか</span></p>
+<p><span class="blockq">自分の過去と相手の過去をどうやって1つのモデルに入れるか</span></p>
 </section>
 <section id="varモデル互いの過去で説明する" class="slide level2">
 <h2>VARモデル：互いの過去で説明する</h2>
 <div class="def">
-<p><span class="tag">定義</span> <span class="term">ベクトル自己回帰モデル</span>、VAR(<span class="math inline">p</span>)</p>
-<p>どの系列も、全系列の過去 <span class="math inline">p</span> 時点の値で説明する。</p>
+<p><span class="tag">定義</span> <span class="term">ベクトル自己回帰モデル</span> VAR(<span class="math inline">p</span>)</p>
+<p>どの系列も全系列の過去 <span class="math inline">p</span> 時点の値で説明する。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1375,10 +1375,10 @@ x_t
 </div>
 </div>
 </div>
-<p>斜めの矢印が、相手の過去。2本とも入れておき、どちらが先かは、データに答えさせる。</p>
+<p>斜めの矢印が相手の過去。2本とも入れておく。どちらが先かはデータに答えさせる。</p>
 </section>
 <section id="varの式4本の矢印が4つの係数" class="slide level2">
-<h2>VARの式：4本の矢印が、4つの係数</h2>
+<h2>VARの式：4本の矢印が4つの係数</h2>
 <p><span class="math display">
 \begin{aligned}
 x_t &amp;= c_x + \underbrace{\phi_{xx}\,x_{t-1}}_{\text{自分の過去}} + \underbrace{\phi_{xy}\,y_{t-1}}_{\text{相手の過去}} + \underbrace{w_{x,t}}_{\text{ノイズ}} \\
@@ -1387,8 +1387,8 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </span></p>
 <ul>
 <li>今回は <span class="math inline">p = 1</span>。1時点前まで使うVAR(1)</li>
-<li><span class="math inline">\phi_{yx}</span> は「<span class="math inline">y</span> の式の、<span class="math inline">x</span> の係数」と読む</li>
-<li>人工の2本では <span class="math inline">\phi_{yx} = 0.4</span>、<span class="math inline">\phi_{xy} = 0</span></li>
+<li><span class="math inline">\phi_{yx}</span> は「<span class="math inline">y</span> の式の <span class="math inline">x</span> の係数」と読む</li>
+<li>人工の2本では <span class="math inline">\phi_{yx} = 0.4</span>　<span class="math inline">\phi_{xy} = 0</span></li>
 </ul>
 </section>
 <section id="第5回との違い先の-x-が要らない" class="slide level2">
@@ -1429,7 +1429,7 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </tr>
 </tbody>
 </table>
-<p>第5回の弱いところ（先の <span class="math inline">x</span> が要る）が、なくなった。</p>
+<p>第5回の弱いところ（先の <span class="math inline">x</span> が要る）がなくなった。</p>
 </section>
 <section id="ベクトルのホワイトノイズ" class="slide level2">
 <h2>ベクトルのホワイトノイズ</h2>
@@ -1447,8 +1447,8 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li>VARが、iidの代わりに、残りに置く仮定</li>
-<li>同じ時点の相関（左）が、④で問題になる</li>
+<li>VARがiidの代わりに残りに置く仮定</li>
+<li>同じ時点の相関（左）が④で問題になる</li>
 </ul>
 </section>
 <section id="係数の推定式ごとの重回帰" class="slide level2">
@@ -1467,21 +1467,21 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li>上は式ごとの重回帰、中は<code>vars</code>パッケージ。同じ値</li>
-<li>下は本当の値。<span class="math inline">\phi_{xy}</span> は0だが、推定値は0.06</li>
+<li>上：式ごとの重回帰　中：<code>vars</code>パッケージ。同じ値</li>
+<li>下は本当の値。<span class="math inline">\phi_{xy}</span> は0だが推定値は0.06</li>
 </ul>
-<p>この推定値は、0とみなせるか。</p>
+<p>この推定値は0とみなせるか。</p>
 </section>
 <section id="granger因果" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ Granger因果</h2>
 <p><span class="blockmap">① 相互相関　② VARモデル　<span class="now">③ Granger因果</span>　④ インパルス応答　⑤ 予測</span></p>
-<p><span class="blockq">相手の過去が役に立つことを、どうやって確かめるか</span></p>
+<p><span class="blockq">相手の過去が役に立つことをどう確かめるか</span></p>
 </section>
 <section id="granger因果相手の過去が役に立つ" class="slide level2">
 <h2>Granger因果：相手の過去が役に立つ</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">Granger因果</span>（Granger causality）</p>
-<p>自分の過去に相手の過去を足すと、予測が良くなる。</p>
+<p>自分の過去に相手の過去を足すと予測が良くなる。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1492,7 +1492,7 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 </div>
-<p>残差の2乗和は、左だけはっきり減る。<span class="math inline">x</span> から <span class="math inline">y</span> へのGranger因果だけがある。</p>
+<p>残差の2乗和は左だけはっきり減る。<span class="math inline">x</span> から <span class="math inline">y</span> へのGranger因果だけがある。</p>
 <div class="credit">
 <p>Granger, C. W. J. (1969) Econometrica 37(3), 424–438.</p>
 </div>
@@ -1501,9 +1501,9 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 <h2>Granger因果の検定：2つの回帰</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">Granger因果の検定</span></p>
-<p>「相手の過去の係数は、すべて0」を調べる <span class="math inline">F</span> 検定。</p>
+<p>「相手の過去の係数はすべて0」を調べる <span class="math inline">F</span> 検定。</p>
 </div>
-<p>残差の減り方が、偶然で済む大きさかを調べる。</p>
+<p>残差の減り方が偶然で済む大きさかを調べる。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 40%">
@@ -1534,11 +1534,11 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </tr>
 </tbody>
 </table>
-<p>作ったとおりの向きが出た。向きは、別々に調べる。</p>
+<p>作ったとおりの向きが出た。向きは別々に調べる。</p>
 </section>
 <section id="結果ない向きは約束の5に戻った" class="slide level2">
-<h2>結果：ない向きは、約束の5%に戻った</h2>
-<p>系列を500回作り直して、同じ検定をした。</p>
+<h2>結果：ない向きは約束の5%に戻った</h2>
+<p>系列を500回作り直して同じ検定をした。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 62%">
@@ -1552,22 +1552,22 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </thead>
 <tbody>
 <tr class="odd">
-<td><span class="math inline">x</span> から <span class="math inline">y</span>（本当は、ある）</td>
+<td><span class="math inline">x</span> から <span class="math inline">y</span>（本当はある）</td>
 <td>100.0%</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">y</span> から <span class="math inline">x</span>（本当は、ない）</td>
+<td><span class="math inline">y</span> から <span class="math inline">x</span>（本当はない）</td>
 <td>4.4%</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>相互相関では、ない向きも100.0%だった</li>
-<li>自分の過去で説明できる分を先に引いたので、直った</li>
+<li>ない向きも相互相関では100.0%だった</li>
+<li>自分の過去で説明できる分を先に引いたので直った</li>
 </ul>
 </section>
 <section id="予想granger因果は因果か" class="slide level2" data-background-color="#fff6dc">
-<h2>予想：Granger因果は、因果か</h2>
+<h2>予想：Granger因果は因果か</h2>
 <p><span class="todo">Todo：30秒で予想する</span></p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1578,12 +1578,12 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 </div>
-<p><span class="math inline">x_t = z_{t-1} + w_{x,t}</span>、<span class="math inline">y_t = z_{t-2} + w_{y,t}</span></p>
-<p><span class="math inline">z</span> が両方を動かす。<span class="math inline">x</span> を動かしても、<span class="math inline">y</span> は同じ。</p>
-<p><span class="math inline">x</span> と <span class="math inline">y</span> だけで検定すると、「ある」と出るか。</p>
+<p><span class="math inline">x_t = z_{t-1} + w_{x,t}</span>　<span class="math inline">y_t = z_{t-2} + w_{y,t}</span></p>
+<p><span class="math inline">z</span> が両方を動かす。<span class="math inline">x</span> を動かしても <span class="math inline">y</span> は同じ。</p>
+<p><span class="math inline">x</span> と <span class="math inline">y</span> だけで検定すると「ある」と出るか。</p>
 </section>
 <section id="結果granger因果は原因ではない" class="slide level2">
-<h2>結果：Granger因果は、原因ではない</h2>
+<h2>結果：Granger因果は原因ではない</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 60%">
@@ -1607,16 +1607,16 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </tbody>
 </table>
 <ul>
-<li>言える：相手の過去が、予測に役立つ</li>
-<li>言えない：相手が原因で、動かせば自分が変わる</li>
+<li>言える：相手の過去が予測に役立つ</li>
+<li>言えない：相手を動かせば自分が変わる（相手が原因）</li>
 </ul>
-<p>検定は正しい。<span class="math inline">x_{t-1}</span> が、<span class="math inline">z_{t-2}</span> の手がかりになる。</p>
-<p>入れていない系列のせいで、「ある」とも出る。</p>
+<p>検定は正しい。<span class="math inline">x_{t-1}</span> が <span class="math inline">z_{t-2}</span> の手がかりになる。</p>
+<p>入れていない系列のせいで「ある」とも出る。</p>
 </section>
 <section id="インパルス応答" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ インパルス応答</h2>
 <p><span class="blockmap">① 相互相関　② VARモデル　③ Granger因果　<span class="now">④ インパルス応答</span>　⑤ 予測</span></p>
-<p><span class="blockq">片方の系列へのショックは、いつ、どれだけ伝わるか</span></p>
+<p><span class="blockq">片方の系列へのショックはいつどれだけ伝わるか</span></p>
 </section>
 <section id="インパルス応答関数" class="slide level2">
 <h2>インパルス応答関数</h2>
@@ -1634,7 +1634,7 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li>3枚目：<span class="math inline">x</span> へのショックは、1時点遅れて <span class="math inline">y</span> へ</li>
+<li>3枚目：<span class="math inline">x</span> へのショックは1時点遅れて <span class="math inline">y</span> へ</li>
 <li>2枚目：<span class="math inline">x</span> には伝わらない。Granger因果なしと同じ</li>
 </ul>
 </section>
@@ -1650,18 +1650,18 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li>前の図は、<span class="math inline">x</span> のノイズだけが動く場面（赤い点）</li>
-<li>しかし、同じ時点のノイズは相関する</li>
+<li>前の図は <span class="math inline">x</span> のノイズだけが動く場面（赤い点）</li>
+<li>しかし同じ時点のノイズは相関する</li>
 </ul>
-<p>片方だけが動く場面は、ふつう起きない。</p>
+<p>片方だけが動く場面はふつう起きない。</p>
 </section>
 <section id="直交化無相関なショックに分け直す" class="slide level2">
 <h2>直交化：無相関なショックに分け直す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">直交化</span>（orthogonalization）</p>
-<p>同じ時点で相関するノイズを、無相関なショックに分け直すこと。</p>
+<p>同じ時点で相関するノイズを無相関なショックに分け直すこと。</p>
 </div>
-<p>一緒に動いた分は、先に置いた系列のショックに数える。</p>
+<p>一緒に動いた分は先に置いた系列のショックに数える。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 18%">
@@ -1688,10 +1688,10 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </tr>
 </tbody>
 </table>
-<p>どちらが正しいかは、データからは決められない。</p>
+<p>どちらが正しいかはデータからは決められない。</p>
 </section>
 <section id="並べ順替えると答えが変わる" class="slide level2">
-<h2>並べ順：替えると、答えが変わる</h2>
+<h2>並べ順：替えると答えが変わる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1702,16 +1702,16 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li>2枚目の0時点目：<span class="math inline">x</span> が先なら0、<span class="math inline">y</span> が先なら0.50</li>
-<li>並べ順は、データの外の知識で決める</li>
-<li>並べ順を替えても、変わらない部分を読む</li>
+<li>2枚目の0時点目：<span class="math inline">x</span> が先なら0　<span class="math inline">y</span> が先なら0.50</li>
+<li>並べ順はデータの外の知識で決める</li>
+<li>並べ順を替えても変わらない部分を読む</li>
 </ul>
 </section>
 <section id="応答の推定帯で読む" class="slide level2">
 <h2>応答の推定：帯で読む</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ブートストラップ</span>（bootstrap）</p>
-<p>系列を作り直して推定をくり返し、誤差の幅を測る。</p>
+<p>系列の作り直しと推定をくり返して誤差の幅を測る。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1723,14 +1723,14 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li>黒が推定値、帯が95%の区間、赤が本当の値</li>
-<li>2枚目の帯は、0をまたぐ。伝わるとは言えない</li>
+<li>黒：推定値　帯：95%の区間　赤：本当の値</li>
+<li>2枚目の帯は0をまたぐ。伝わるとは言えない</li>
 </ul>
 </section>
 <section id="予測" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 予測</h2>
 <p><span class="blockmap">① 相互相関　② VARモデル　③ Granger因果　④ インパルス応答　<span class="now">⑤ 予測</span></span></p>
-<p><span class="blockq">系列を増やせば、予測は良くなるか</span></p>
+<p><span class="blockq">系列を増やせば予測は良くなるか</span></p>
 </section>
 <section id="varの予測先の-x-を渡さなくてよい" class="slide level2">
 <h2>VARの予測：先の x を渡さなくてよい</h2>
@@ -1744,9 +1744,9 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li><span class="math inline">x</span> と <span class="math inline">y</span> を同時に予測し、次の時点の予測に使う</li>
-<li>だから、先の <span class="math inline">x</span> を外から与えなくてよい</li>
-<li>先へいくほど、平均に近づく</li>
+<li><span class="math inline">x</span> と <span class="math inline">y</span> を同時に予測して次の時点の予測に使う</li>
+<li>だから先の <span class="math inline">x</span> を外から与えなくてよい</li>
+<li>先へいくほど平均に近づく</li>
 </ul>
 </section>
 <section id="本だけのモデルと比べる" class="slide level2">
@@ -1776,7 +1776,7 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </tr>
 </tbody>
 </table>
-<p>差は小さい。系列を500回作り直して、確かめる。</p>
+<p>差は小さい。系列を500回作り直して確かめる。</p>
 <ul>
 <li><code>ar1</code>：自分の過去だけ</li>
 <li><code>var2</code>：<span class="math inline">x</span> と <span class="math inline">y</span> の2本</li>
@@ -1784,7 +1784,7 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </ul>
 </section>
 <section id="系列を増やすと悪くなることもある" class="slide level2">
-<h2>系列を増やすと、悪くなることもある</h2>
+<h2>系列を増やすと悪くなることもある</h2>
 <p>4時点先までのRMSE（500回の平均）。</p>
 <table class="caption-top">
 <thead>
@@ -1828,7 +1828,7 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </tbody>
 </table>
 <ul>
-<li><code>var2</code>で良くなるのは、<span class="math inline">y</span> だけ</li>
+<li><code>var2</code>で良くなるのは <span class="math inline">y</span> だけ</li>
 <li><code>var5</code>は<code>var2</code>より悪い。係数が4個から25個に増す</li>
 </ul>
 </section>
@@ -1878,18 +1878,18 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </table>
 </section></section>
 <section>
-<section id="標準-式で定義し導く" class="title-slide slide level1 center">
-<h1>標準　式で定義し、導く</h1>
-<p>筋道を追えればよい部分。用語を行列の式で書き、検定と応答の計算の中身を導く。</p>
+<section id="標準-式で定義して導く" class="title-slide slide level1 center">
+<h1>標準　式で定義して導く</h1>
+<p>筋道を追えればよい部分。用語を行列の式で書いて検定と応答の計算の中身を導く。</p>
 </section>
 <section id="相互相関の分散" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 相互相関の分散</h2>
 <p><span class="blockmap"><span class="now">① 相互相関の分散</span>　② VARの式　③ 定常条件　④ 検定・応答・予測の式</span></p>
-<p><span class="blockq">CCFが破線の外なら、関係があると言えるか</span></p>
+<p><span class="blockq">CCFが破線の外なら関係があると言えるか</span></p>
 </section>
 <section id="ccfの破線iidを前提にした線" class="slide level2">
 <h2>CCFの破線：iidを前提にした線</h2>
-<p>無関係な2本の相関が、<span class="math inline">\pm 1.96/\sqrt{n}</span> の外に出た割合。</p>
+<p>無関係な2本の相関が <span class="math inline">\pm 1.96/\sqrt{n}</span> の外に出た割合。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 70%">
@@ -1897,7 +1897,7 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </colgroup>
 <thead>
 <tr class="header">
-<th>系列（長さ200、1000組）</th>
+<th>系列（長さ200・1000組）</th>
 <th>割合</th>
 </tr>
 </thead>
@@ -1917,36 +1917,36 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </tbody>
 </table>
 <ul>
-<li>外に出ても、関係があるとは限らない</li>
-<li>定常でも、自己相関があると外に出やすい</li>
-<li>見せかけの回帰（第1回、83.3%）と同じ理由</li>
+<li>外に出ても関係があるとは限らない</li>
+<li>定常でも自己相関があると外に出やすい</li>
+<li>見せかけの回帰（第1回・83.3%）と同じ理由</li>
 </ul>
 </section>
 <section id="相互相関の分散iidの式-倍率" class="slide level2">
 <h2>相互相関の分散：iidの式 × 倍率</h2>
 <p><span class="math display">
 \mathbb{V}\mathrm{ar}\Big(\tfrac{1}{n}\textstyle\sum_t x_t y_t\Big)
-= \displaystyle\frac{1}{n^2} \sum_{s,t} \underbrace{\mathbb{E}[x_s x_t]\,\mathbb{E}[y_s y_t]}_{\text{独立、平均0}}
+= \displaystyle\frac{1}{n^2} \sum_{s,t} \underbrace{\mathbb{E}[x_s x_t]\,\mathbb{E}[y_s y_t]}_{\text{独立・平均0}}
 </span></p>
 <p><span class="math display">
 \Rightarrow
 \mathbb{V}\mathrm{ar}\left(\hat{\rho}_{xy}(0)\right) \approx \underbrace{\frac{1}{n}}_{\text{iidの式}} \times \underbrace{\left\{ 1 + 2 \sum_{h=1}^{\infty} \rho_x(h)\,\rho_y(h) \right\}}_{\text{倍率}}
 </span></p>
 <ul>
-<li>どちらかがホワイトノイズなら、倍率は1</li>
-<li><span class="math inline">\phi = 0.8</span> のAR(1)どうしなら、約4.6倍</li>
+<li>どちらかがホワイトノイズなら倍率は1</li>
+<li><span class="math inline">\phi = 0.8</span> のAR(1)どうしなら約4.6倍</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「① 相互相関の分散」。</p>
+<p>導出は読み物の標準の部「① 相互相関の分散」。</p>
 </div>
 </section>
 <section id="varの式" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② VARの式</h2>
 <p><span class="blockmap">① 相互相関の分散　<span class="now">② VARの式</span>　③ 定常条件　④ 検定・応答・予測の式</span></p>
-<p><span class="blockq">第3回のARモデルを2本にすると、どう書くか</span></p>
+<p><span class="blockq">第3回のARモデルを2本にするとどう書くか</span></p>
 </section>
 <section id="var1の式数を行列に替える" class="slide level2">
-<h2>VAR(1)の式：数を、行列に替える</h2>
+<h2>VAR(1)の式：数を行列に替える</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">VAR(1)モデルの式</span></p>
 <p><span class="math inline">\boldsymbol{x}_t = \boldsymbol{c} + \boldsymbol{\Phi}\,\boldsymbol{x}_{t-1} + \boldsymbol{w}_t</span></p>
@@ -1960,38 +1960,38 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </span></p>
 <ul>
 <li>第3回のAR(1) <span class="math inline">x_t = c + \phi\,x_{t-1} + w_t</span> の行列版</li>
-<li>行が「どの式か」、列が「どの系列の過去か」</li>
+<li>行が「どの式か」。列が「どの系列の過去か」</li>
 </ul>
 </section>
 <section id="ホワイトノイズの式共分散行列" class="slide level2">
 <h2>ホワイトノイズの式：共分散行列</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ベクトルのホワイトノイズの式</span></p>
-<p>平均は0。<span class="math inline">\mathbb{C}\mathrm{ov}(\boldsymbol{w}_t) = \boldsymbol{\Sigma}_w</span>、<span class="math inline">\mathbb{C}\mathrm{ov}(\boldsymbol{w}_s, \boldsymbol{w}_t) = \boldsymbol{O}</span></p>
+<p>平均は0。<span class="math inline">\mathbb{C}\mathrm{ov}(\boldsymbol{w}_t) = \boldsymbol{\Sigma}_w</span>　<span class="math inline">\mathbb{C}\mathrm{ov}(\boldsymbol{w}_s, \boldsymbol{w}_t) = \boldsymbol{O}</span></p>
 </div>
 <p><span class="math display">
 \boldsymbol{\Sigma}_w = \begin{pmatrix} \sigma_x^2 &amp; \sigma_{xy} \\ \sigma_{xy} &amp; \sigma_y^2 \end{pmatrix}
 </span></p>
 <ul>
-<li><span class="math inline">s \neq t</span>（違う時点）では、どの組も無相関</li>
-<li>対角は分散、非対角 <span class="math inline">\sigma_{xy}</span> は同じ時点の共分散</li>
-<li>人工の2本では <span class="math inline">\sigma_x^2 = \sigma_y^2 = 1</span>、<span class="math inline">\sigma_{xy} = 0.5</span></li>
+<li><span class="math inline">s \neq t</span>（違う時点）ではどの組も無相関</li>
+<li>対角は分散。非対角 <span class="math inline">\sigma_{xy}</span> は同じ時点の共分散</li>
+<li>人工の2本では <span class="math inline">\sigma_x^2 = \sigma_y^2 = 1</span>　<span class="math inline">\sigma_{xy} = 0.5</span></li>
 </ul>
 </section>
 <section id="最小二乗法式ごとに別々でよい" class="slide level2">
-<h2>最小二乗法：式ごとに、別々でよい</h2>
+<h2>最小二乗法：式ごとに別々でよい</h2>
 <p><span class="math display">
 \sum_t \left\| \boldsymbol{x}_t - \boldsymbol{c} - \boldsymbol{\Phi}\,\boldsymbol{x}_{t-1} \right\|^2
 = \underbrace{\sum_t (\cdots)^2}_{x \text{ の式の分}} + \underbrace{\sum_t (\cdots)^2}_{y \text{ の式の分}}
 </span></p>
 <ul>
-<li>第1項には、<span class="math inline">x</span> の式の係数しか入らない</li>
-<li>第2項には、<span class="math inline">y</span> の式の係数しか入らない</li>
-<li>別々に最小にすれば、全体も最小になる</li>
+<li>第1項には <span class="math inline">x</span> の式の係数しか入らない</li>
+<li>第2項には <span class="math inline">y</span> の式の係数しか入らない</li>
+<li>別々に最小にすれば全体も最小になる</li>
 </ul>
-<p>だから、式ごとに重回帰をすればよい。</p>
+<p>だから式ごとに重回帰をすればよい。</p>
 <div class="credit">
-<p>最尤法でも同じ係数になる。導出は、読み物の標準の部「② VARの式」。</p>
+<p>最尤法でも同じ係数になる。導出は読み物の標準の部「② VARの式」。</p>
 </div>
 </section>
 <section id="varpp-時点前まで使う" class="slide level2">
@@ -2010,15 +2010,15 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li><span class="math inline">p</span> は、AICやBIC（<code>SC(n)</code>）が最も小さいものを選ぶ</li>
-<li>係数は、<span class="math inline">K</span> 本なら <span class="math inline">K^2 p</span> 個（定数項を除く）</li>
-<li>5本で <span class="math inline">p = 4</span> なら、100個</li>
+<li><span class="math inline">p</span> はAICやBIC（<code>SC(n)</code>）が最も小さいものを選ぶ</li>
+<li>係数は <span class="math inline">K</span> 本なら <span class="math inline">K^2 p</span> 個（定数項を除く）</li>
+<li>5本で <span class="math inline">p = 4</span> なら100個</li>
 </ul>
 </section>
 <section id="定常条件" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 定常条件</h2>
 <p><span class="blockmap">① 相互相関の分散　② VARの式　<span class="now">③ 定常条件</span>　④ 検定・応答・予測の式</span></p>
-<p><span class="blockq">係数の行列がどんなとき、発散せずに済むか</span></p>
+<p><span class="blockq">係数の行列がどんなとき発散せずに済むか</span></p>
 </section>
 <section id="varの定常条件固有値で決まる" class="slide level2">
 <h2>VARの定常条件：固有値で決まる</h2>
@@ -2036,8 +2036,8 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 </div>
 </div>
 <ul>
-<li>VAR(1)なら、<span class="math inline">\boldsymbol{\Phi}</span> の固有値の絶対値が、すべて1未満</li>
-<li>最大が1を超えると（右）、発散する</li>
+<li>VAR(1)なら <span class="math inline">\boldsymbol{\Phi}</span> の固有値の絶対値がすべて1未満</li>
+<li>最大が1を超えると（右）発散する</li>
 </ul>
 </section>
 <section id="φ-のべき乗遠い過去が消える" class="slide level2">
@@ -2051,48 +2051,48 @@ y_t &amp;= c_y + \underbrace{\phi_{yx}\,x_{t-1}}_{\text{相手の過去}} + \und
 \boldsymbol{\Phi}^k = \boldsymbol{V} \begin{pmatrix} \lambda_1^k &amp; 0 \\ 0 &amp; \lambda_2^k \end{pmatrix} \boldsymbol{V}^{-1}
 </span></p>
 <ul>
-<li>固有値の絶対値が1より小さければ、0に近づく</li>
-<li>残るのは、ショックの和だけ</li>
+<li>固有値の絶対値が1より小さければ0に近づく</li>
+<li>残るのはショックの和だけ</li>
 </ul>
 <div class="credit">
-<p>定数項は省いた。対角化できない場合も、条件は同じ（読み物の標準の部「③ 定常条件」）。</p>
+<p>定数項は省いた。対角化できない場合も条件は同じ（読み物の標準の部「③ 定常条件」）。</p>
 </div>
 </section>
 <section id="検定応答予測の式" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 検定・応答・予測の式</h2>
 <p><span class="blockmap">① 相互相関の分散　② VARの式　③ 定常条件　<span class="now">④ 検定・応答・予測の式</span></span></p>
-<p><span class="blockq">検定、ショックの分け直し、応答、予測は、どう計算するか</span></p>
+<p><span class="blockq">検定・ショックの分け直し・応答・予測はどう計算するか</span></p>
 </section>
 <section id="granger因果の検定統計量f" class="slide level2">
 <h2>Granger因果の検定統計量：F</h2>
 <p>帰無仮説：<span class="math inline">\phi_{yx,1} = \dots = \phi_{yx,p} = 0</span>（<span class="math inline">x</span> の過去の係数）</p>
 <p><span class="math display">
-F = \frac{\overbrace{(\mathrm{RSS}_0 - \mathrm{RSS}_1)}^{\text{減った分}} / p}{\underbrace{\mathrm{RSS}_1 / (m - 2p - 1)}_{\text{大きい式の、残差の分散}}}
+F = \frac{\overbrace{(\mathrm{RSS}_0 - \mathrm{RSS}_1)}^{\text{減った分}} / p}{\underbrace{\mathrm{RSS}_1 / (m - 2p - 1)}_{\text{大きい式の残差の分散}}}
 </span></p>
 <ul>
 <li><span class="math inline">\mathrm{RSS}</span> は残差の2乗和。<span class="math inline">\mathrm{RSS}_1</span> は <span class="math inline">x</span> の過去も使う</li>
-<li>多変量解析で学んだ、回帰の <span class="math inline">F</span> 検定と同じ</li>
+<li>多変量解析で学んだ回帰の <span class="math inline">F</span> 検定と同じ</li>
 </ul>
 <div class="credit">
-<p><span class="math inline">m = n - p</span> は、使える時点の数。<code>vars</code>のp値は、自由度の数え方が違う（読み物の標準④）。</p>
+<p><span class="math inline">m = n - p</span> は使える時点の数。<code>vars</code>のp値は自由度の数え方が違う（読み物の標準④）。</p>
 </div>
 </section>
 <section id="コレスキー分解ショックの分け方" class="slide level2">
 <h2>コレスキー分解：ショックの分け方</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">コレスキー分解</span>（Cholesky）</p>
-<p>下三角行列 <span class="math inline">\boldsymbol{P}</span> で、<span class="math inline">\boldsymbol{\Sigma}_w = \boldsymbol{P}\boldsymbol{P}^\top</span> と書くこと。</p>
+<p>下三角行列 <span class="math inline">\boldsymbol{P}</span> で <span class="math inline">\boldsymbol{\Sigma}_w = \boldsymbol{P}\boldsymbol{P}^\top</span> と書くこと。</p>
 </div>
 <p><span class="math display">
 w_{x,t} = \underbrace{\sigma_x\,u_{1,t}}_{x \text{ のショック}}, \quad
 w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c\,u_{2,t}}_{y \text{ だけの分}}
 </span></p>
 <ul>
-<li><span class="math inline">\boldsymbol{w}_t = \boldsymbol{P}\boldsymbol{u}_t</span>。<span class="math inline">u_{1,t}</span> と <span class="math inline">u_{2,t}</span> は無相関で、分散1</li>
-<li><span class="math inline">y</span> を先に置くと、一緒に動いた分は <span class="math inline">y</span> のショックに入る。だから、並べ順で答えが変わる</li>
+<li><span class="math inline">\boldsymbol{w}_t = \boldsymbol{P}\boldsymbol{u}_t</span>。<span class="math inline">u_{1,t}</span> と <span class="math inline">u_{2,t}</span> は無相関で分散1</li>
+<li><span class="math inline">y</span> を先に置くと一緒に動いた分は <span class="math inline">y</span> のショックに入る。だから並べ順で答えが変わる</li>
 </ul>
 <div class="credit">
-<p><span class="math inline">b</span>、<span class="math inline">c</span> の値と導出は、読み物の標準の部「④ 検定・応答・予測の式」。</p>
+<p><span class="math inline">b</span>・<span class="math inline">c</span> の値と導出は読み物の標準の部「④ 検定・応答・予測の式」。</p>
 </div>
 </section>
 <section id="インパルス応答関数の式φ-の-j-乗" class="slide level2">
@@ -2103,26 +2103,26 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <p>VAR(1)では <span class="math inline">\boldsymbol{\Psi}_j = \boldsymbol{\Phi}^j</span>（定数項は省いた）</p>
 </div>
 <ul>
-<li><span class="math inline">(i, k)</span> 成分：系列 <span class="math inline">k</span> へのショックの、<span class="math inline">i</span> への応答</li>
-<li>第3回のAR(1)の <span class="math inline">\psi_j = \phi^j</span> の、行列版</li>
-<li>人工の2本は、右上が0のまま。<span class="math inline">y</span> から <span class="math inline">x</span> に伝わらない</li>
-<li>直交化した応答は、<span class="math inline">\boldsymbol{\Psi}_j \boldsymbol{P}</span></li>
+<li><span class="math inline">(i, k)</span> 成分：系列 <span class="math inline">k</span> へのショックの <span class="math inline">i</span> への応答</li>
+<li>第3回のAR(1)の <span class="math inline">\psi_j = \phi^j</span> の行列版</li>
+<li>人工の2本は右上が0のまま。<span class="math inline">y</span> から <span class="math inline">x</span> に伝わらない</li>
+<li>直交化した応答は <span class="math inline">\boldsymbol{\Psi}_j \boldsymbol{P}</span></li>
 </ul>
 </section>
 <section id="予測の式φ-の-h-乗で平均に戻る" class="slide level2">
-<h2>予測の式：Φ の h 乗で、平均に戻る</h2>
+<h2>予測の式：Φ の h 乗で平均に戻る</h2>
 <p><span class="math display">
 \hat{\boldsymbol{x}}_{T+1} = \boldsymbol{c} + \boldsymbol{\Phi}\,\boldsymbol{x}_T, \quad
 \hat{\boldsymbol{x}}_{T+h} = \underbrace{\boldsymbol{\mu}}_{\text{平均}} + \boldsymbol{\Phi}^h \underbrace{(\boldsymbol{x}_T - \boldsymbol{\mu})}_{\text{いまのずれ}}
 </span></p>
 <ul>
-<li>平均からのずれが、1時点ごとに <span class="math inline">\boldsymbol{\Phi}</span> 倍になる</li>
-<li>定常なら、予測は平均 <span class="math inline">\boldsymbol{\mu}</span> に戻る</li>
-<li>固有値が0に近いと、数時点で平均法と変わらない</li>
+<li>平均からのずれが1時点ごとに <span class="math inline">\boldsymbol{\Phi}</span> 倍になる</li>
+<li>定常なら予測は平均 <span class="math inline">\boldsymbol{\mu}</span> に戻る</li>
+<li>固有値が0に近いと数時点で平均法と変わらない</li>
 </ul>
-<p>相手の過去が役に立つのは、近い先だけ。</p>
+<p>相手の過去が役に立つのは近い先だけ。</p>
 <div class="credit">
-<p>導出は、読み物の標準の部「④ 検定・応答・予測の式」。</p>
+<p>導出は読み物の標準の部「④ 検定・応答・予測の式」。</p>
 </div>
 </section>
 <section id="標準のまとめ用語と式" class="slide level2">
@@ -2141,7 +2141,7 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <tbody>
 <tr class="odd">
 <td>相互相関の分散</td>
-<td><span class="math inline">1/n</span> の、<span class="math inline">1 + 2\sum \rho_x(h)\rho_y(h)</span> 倍</td>
+<td><span class="math inline">1/n</span> の <span class="math inline">1 + 2\sum \rho_x(h)\rho_y(h)</span> 倍</td>
 </tr>
 <tr class="even">
 <td>VAR(1)モデル</td>
@@ -2153,7 +2153,7 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </tr>
 <tr class="even">
 <td>定常条件</td>
-<td>VAR(1)なら、固有値の絶対値が1未満</td>
+<td>VAR(1)なら固有値の絶対値が1未満</td>
 </tr>
 <tr class="odd">
 <td>Granger因果の検定</td>
@@ -2165,11 +2165,11 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </tr>
 <tr class="odd">
 <td>応答と予測</td>
-<td>応答は <span class="math inline">\boldsymbol{\Phi}^j</span>、予測は <span class="math inline">\boldsymbol{\Phi}^h</span></td>
+<td>応答は <span class="math inline">\boldsymbol{\Phi}^j</span>　予測は <span class="math inline">\boldsymbol{\Phi}^h</span></td>
 </tr>
 </tbody>
 </table>
-<p>ここからは、ノートブックを開く。</p>
+<p>ここからはノートブックを開く。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2179,17 +2179,17 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <section id="前処理" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 前処理</h2>
 <p><span class="blockmap"><span class="now">① 前処理</span>　② VARの当てはめ　③ 因果と応答　④ 予測の評価　⑤ 設定を替える</span></p>
-<p><span class="blockq">消費と所得は、そのままVARに入れてよいか</span></p>
+<p><span class="blockq">消費と所得はそのままVARに入れてよいか</span></p>
 </section>
 <section id="使うデータ米国の経済指標" class="slide level2">
 <h2>使うデータ：米国の経済指標</h2>
 <ul>
 <li><code>us_change</code>：四半期ごとの変化率（FPP3のデータ）</li>
-<li>個人消費、可処分所得、生産、貯蓄、失業率の5本。失業率は、変化の幅</li>
-<li>1970年第1四半期〜2019年第2四半期の、198行</li>
+<li>個人消費・可処分所得・生産・貯蓄・失業率の5本。失業率は変化の幅</li>
+<li>1970年第1四半期〜2019年第2四半期の198行</li>
 </ul>
-<p>第5回と同じデータ。今日は、消費と所得を対等に扱う。</p>
-<p>実データでは、次数も、効く向きも分からない。合わない理由を、今日の道具で考える。</p>
+<p>第5回と同じデータ。今日は消費と所得を対等に扱う。</p>
+<p>実データでは次数も効く向きも分からない。合わない理由を今日の道具で考える。</p>
 </section>
 <section id="設定" class="slide level2 to-notebook">
 <h2>設定</h2>
@@ -2201,7 +2201,7 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <span id="cb3-5"><a href></a>ic        <span class="ot">&lt;-</span> <span class="st">&quot;BIC&quot;</span>           <span class="co"># 次数を選ぶ規準：&quot;AIC&quot; か &quot;BIC&quot;</span></span>
 <span id="cb3-6"><a href></a>h         <span class="ot">&lt;-</span> <span class="dv">8</span>               <span class="co"># 予測する期の数：4, 8, 12 のどれか</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>値を変えると、以降の解析がすべて変わる。まずは、このまま実行する。</p>
+<p>値を変えると以降の解析がすべて変わる。まずはこのまま実行する。</p>
 </section>
 <section id="データを読み込む" class="slide level2">
 <h2>データを読み込む</h2>
@@ -2217,7 +2217,7 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <p>公開リポジトリのCSVファイルを読む。</p>
 </section>
 <section id="データを確かめる欠測も抜けもない" class="slide level2">
-<h2>データを確かめる：欠測も、抜けもない</h2>
+<h2>データを確かめる：欠測も抜けもない</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; Rows: 198
@@ -2253,12 +2253,12 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </div>
 <ul>
-<li><code>y1</code>が消費、<code>y2</code>が所得</li>
-<li>最後の8期（2年分）が、テストデータ</li>
+<li><code>y1</code>が消費・<code>y2</code>が所得</li>
+<li>最後の8期（2年分）がテストデータ</li>
 </ul>
 </section>
 <section id="本の系列0の少し上で上下する" class="slide level2">
-<h2>2本の系列：0の少し上で、上下する</h2>
+<h2>2本の系列：0の少し上で上下する</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href></a>us_long <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Quarter =</span> <span class="fu">rep</span>(us<span class="sc">$</span>Quarter, <span class="dv">2</span>), <span class="at">series =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;y1&quot;</span>, <span class="st">&quot;y2&quot;</span>), <span class="at">each =</span> n),</span>
 <span id="cb8-2"><a href></a>                      <span class="at">value =</span> <span class="fu">c</span>(us<span class="sc">$</span>y1, us<span class="sc">$</span>y2))</span>
@@ -2291,17 +2291,17 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 <ul>
 <li>第4回の検定。帰無仮説は「定常である」</li>
-<li>2本とも、p値は0.1以上。定常とみなして進む</li>
-<li>変化率は、もとの量の差分にあたる。定常に直す処理は、済んでいる</li>
+<li>2本ともp値は0.1以上。定常とみなして進む</li>
+<li>変化率はもとの量の差分にあたる。定常に直す処理は済んでいる</li>
 </ul>
 </section>
 <section id="varの当てはめ" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② VARの当てはめ</h2>
 <p><span class="blockmap">① 前処理　<span class="now">② VARの当てはめ</span>　③ 因果と応答　④ 予測の評価　⑤ 設定を替える</span></p>
-<p><span class="blockq">何時点前まで使えば、2本の動きを拾えるか</span></p>
+<p><span class="blockq">何時点前まで使えば2本の動きを拾えるか</span></p>
 </section>
 <section id="相互相関どちらが先か読み取れない" class="slide level2">
-<h2>相互相関：どちらが先か、読み取れない</h2>
+<h2>相互相関：どちらが先か読み取れない</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a>us <span class="sc">|&gt;</span></span>
 <span id="cb11-2"><a href></a>  <span class="fu">CCF</span>(y1, y2, <span class="at">lag_max =</span> <span class="dv">8</span>) <span class="sc">|&gt;</span></span>
@@ -2318,12 +2318,12 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </div>
 <ul>
-<li>ラグ <span class="math inline">\pm 1</span>：消費が先で0.25、所得が先で0.26</li>
+<li>ラグ <span class="math inline">\pm 1</span>：消費が先で0.25・所得が先で0.26</li>
 <li>どちらも破線（0.14）の外。VARで調べる</li>
 </ul>
 </section>
 <section id="次数の選択aicとbicで答えが違う" class="slide level2">
-<h2>次数の選択：AICとBICで、答えが違う</h2>
+<h2>次数の選択：AICとBICで答えが違う</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>d_train <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(train)[, <span class="fu">c</span>(var1, var2)]</span>
 <span id="cb12-2"><a href></a>sel <span class="ot">&lt;-</span> vars<span class="sc">::</span><span class="fu">VARselect</span>(d_train, <span class="at">lag.max =</span> <span class="dv">4</span>, <span class="at">type =</span> <span class="st">&quot;const&quot;</span>)</span>
@@ -2338,15 +2338,15 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </div>
 <ul>
-<li>BIC（<code>SC(n)</code>）は <span class="math inline">p =</span> 1、AICは <span class="math inline">p =</span> 4 を選ぶ</li>
-<li>設定は<code>&quot;BIC&quot;</code>なので、<span class="math inline">p =</span> 1 で進む</li>
+<li>BIC（<code>SC(n)</code>）は <span class="math inline">p =</span> 1・AICは <span class="math inline">p =</span> 4 を選ぶ</li>
+<li>設定は<code>&quot;BIC&quot;</code>なので <span class="math inline">p =</span> 1 で進む</li>
 </ul>
 <div class="credit">
-<p>VAR(p)と次数の選び方は、標準の部の道具。</p>
+<p>VAR(p)と次数の選び方は標準の部の道具。</p>
 </div>
 </section>
 <section id="当てはめ定常だが残差は相関する" class="slide level2">
-<h2>当てはめ：定常だが、残差は相関する</h2>
+<h2>当てはめ：定常だが残差は相関する</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a>fit <span class="ot">&lt;-</span> vars<span class="sc">::</span><span class="fu">VAR</span>(d_train, <span class="at">p =</span> p, <span class="at">type =</span> <span class="st">&quot;const&quot;</span>)</span>
 <span id="cb14-2"><a href></a><span class="fu">round</span>(vars<span class="sc">::</span><span class="fu">Bcoef</span>(fit), <span class="dv">3</span>)</span>
@@ -2363,7 +2363,7 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 <div style="margin-top: -12px;">
 <ul>
-<li>係数：消費 → 所得0.50、逆は0.11</li>
+<li>係数：消費 → 所得0.50・逆は0.11</li>
 <li>固有値（標準の部）の絶対値の最大は0.36。定常</li>
 <li>残差の同じ期の相関は0.39。並べ順が効くはず</li>
 </ul>
@@ -2380,10 +2380,10 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a>lb <span class="ot">&lt;-</span> res <span class="sc">|&gt;</span> <span class="fu">features</span>(resid, ljung_box, <span class="at">lag =</span> <span class="dv">8</span>)</span>
 <span id="cb17-2"><a href></a>lb</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>検定は、第4回のリュング・ボックス検定。ラグ8までの自己相関を、まとめて調べる。</p>
+<p>検定は第4回のリュング・ボックス検定。ラグ8までの自己相関をまとめて調べる。</p>
 </section>
 <section id="合わないところ①残差に動きが残る" class="slide level2">
-<h2>合わないところ①：残差に、動きが残る</h2>
+<h2>合わないところ①：残差に動きが残る</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2398,12 +2398,12 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <li>消費の式：0.004。自己相関が残る</li>
 <li>所得の式：0.417</li>
 </ul>
-<p>VAR(1)は、消費の動きを取りこぼしている。</p>
+<p>VAR(1)は消費の動きを取りこぼしている。</p>
 </section>
 <section id="因果と応答" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 因果と応答</h2>
 <p><span class="blockmap">① 前処理　② VARの当てはめ　<span class="now">③ 因果と応答</span>　④ 予測の評価　⑤ 設定を替える</span></p>
-<p><span class="blockq">消費と所得は、どちらの過去が役に立つか</span></p>
+<p><span class="blockq">消費と所得はどちらの過去が役に立つか</span></p>
 </section>
 <section id="合わないところ②両方の向きに出る" class="slide level2">
 <h2>合わないところ②：両方の向きに出る</h2>
@@ -2418,10 +2418,10 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </div>
 <ul>
-<li>p値：消費 → 所得0.001未満、所得 → 消費0.037</li>
-<li>言えるのは、「予測に役立つ」まで</li>
-<li>「消費が増えたから、所得が増えた」とは言えない</li>
-<li>景気のような3本目が、両方を動かすのかもしれない</li>
+<li>p値：消費 → 所得0.001未満　所得 → 消費0.037</li>
+<li>言えるのは「予測に役立つ」まで</li>
+<li>「消費が増えたから所得が増えた」とは言えない</li>
+<li>景気のような3本目が両方を動かすのかもしれない</li>
 </ul>
 </section>
 <section id="インパルス応答2つの並べ順" class="slide level2">
@@ -2438,12 +2438,12 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <span id="cb20-9"><a href></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><code>ir1</code>は消費（<code>var1</code>）が先、<code>ir2</code>は所得（<code>var2</code>）が先</li>
-<li>ショックは標準偏差1つ分、帯は95%の区間</li>
+<li><code>ir1</code>は消費（<code>var1</code>）が先。<code>ir2</code>は所得（<code>var2</code>）が先</li>
+<li>ショックは標準偏差1つ分。帯は95%の区間</li>
 </ul>
 </section>
 <section id="結果消費のショックは1期あとの所得へ" class="slide level2">
-<h2>結果：消費のショックは、1期あとの所得へ</h2>
+<h2>結果：消費のショックは1期あとの所得へ</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2455,17 +2455,17 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 <ul>
 <li>左下（消費 → 所得）の1期あと：0.21と0.28</li>
-<li>どちらの並べ順でも、帯は0から離れている</li>
+<li>どちらの並べ順でも帯は0から離れている</li>
 <li>0期目：0.34と0。並べ順で決まる</li>
 </ul>
 </section>
 <section id="予測の評価" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 予測の評価</h2>
 <p><span class="blockmap">① 前処理　② VARの当てはめ　③ 因果と応答　<span class="now">④ 予測の評価</span>　⑤ 設定を替える</span></p>
-<p><span class="blockq">Granger因果があれば、予測は良くなるか</span></p>
+<p><span class="blockq">Granger因果があれば予測は良くなるか</span></p>
 </section>
 <section id="比べるモデル1本2本5本" class="slide level2">
-<h2>比べるモデル：1本、2本、5本</h2>
+<h2>比べるモデル：1本・2本・5本</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href></a>us_one <span class="ot">&lt;-</span> <span class="fu">as_tsibble</span>(us_long, <span class="at">key =</span> series, <span class="at">index =</span> Quarter)       <span class="co"># 1本ずつ扱うための、縦長の形</span></span>
 <span id="cb21-2"><a href></a>fit_one <span class="ot">&lt;-</span> us_one <span class="sc">|&gt;</span> <span class="fu">filter</span>(Quarter <span class="sc">&lt;=</span> <span class="fu">max</span>(Quarter) <span class="sc">-</span> h) <span class="sc">|&gt;</span></span>
@@ -2477,7 +2477,7 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <span id="cb21-8"><a href></a>  <span class="fu">model</span>(<span class="at">var5 =</span> <span class="fu">VAR</span>(<span class="fu">vars</span>(Consumption, Income, Production, Savings, Unemployment) <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fu">AR</span>(p)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><code>mean</code>、<code>naive</code>：第2回のベンチマーク</li>
+<li><code>mean</code>・<code>naive</code>：第2回のベンチマーク</li>
 <li><code>arima</code>：1本だけのARMAモデル</li>
 <li><code>var2</code>：選んだ2本。<code>var5</code>：5本すべて</li>
 </ul>
@@ -2501,9 +2501,9 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 #&gt; 10 Income      var5   0.377 0.233</code></pre>
 </div>
 </div>
-<p>Granger因果は出たのに、平均法とほとんど同じ。</p>
+<p>Granger因果は出たのに平均法とほとんど同じ。</p>
 <ul>
-<li>所得：<code>var2</code> 0.375、<code>mean</code> 0.374</li>
+<li>所得：<code>var2</code> 0.375・<code>mean</code> 0.374</li>
 </ul>
 </section>
 <section id="予測の図をかく消費" class="slide level2">
@@ -2521,7 +2521,7 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </section>
 <section id="結果23期で平均に戻る" class="slide level2">
-<h2>結果：2〜3期で、平均に戻る</h2>
+<h2>結果：2〜3期で平均に戻る</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2531,8 +2531,8 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </div>
 </div>
-<p>固有値が小さいので、すぐ平均に戻る。</p>
-<p>その先は、平均法とほぼ同じ。</p>
+<p>固有値が小さいのですぐ平均に戻る。</p>
+<p>その先は平均法とほぼ同じ。</p>
 </section>
 <section id="時系列交差検証6回くり返す" class="slide level2">
 <h2>時系列交差検証：6回くり返す</h2>
@@ -2555,7 +2555,7 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </section>
 <section id="結果varが勝つのは所得の予測だけ" class="slide level2">
-<h2>結果：VARが勝つのは、所得の予測だけ</h2>
+<h2>結果：VARが勝つのは所得の予測だけ</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt; # A tibble: 10 × 4
@@ -2574,18 +2574,18 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </div>
 <ul>
-<li>所得は<code>var2</code>（1.031）、消費は<code>arima</code>（0.546）が最小</li>
+<li>所得は<code>var2</code>（1.031）・消費は<code>arima</code>（0.546）が最小</li>
 <li>差は小さい。<code>var5</code>は<code>var2</code>より良くならない</li>
 </ul>
 </section>
 <section id="設定を替える" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 設定を替える</h2>
 <p><span class="blockmap">① 前処理　② VARの当てはめ　③ 因果と応答　④ 予測の評価　<span class="now">⑤ 設定を替える</span></span></p>
-<p><span class="blockq">規準や系列を替えても、同じことが言えるか</span></p>
+<p><span class="blockq">規準や系列を替えても同じことが言えるか</span></p>
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替え、1節を上から実行し直す。</p>
+<p>設定セルを書き替えて1節を上から実行し直す。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2595,12 +2595,12 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>var1</code>、<code>var2</code></td>
-<td>5つの系列から、違う2つ</td>
+<td><code>var1</code>・<code>var2</code></td>
+<td>5つの系列から違う2つ</td>
 </tr>
 <tr class="even">
 <td><code>year_from</code></td>
-<td>1970、1980、1990</td>
+<td>1970・1980・1990</td>
 </tr>
 <tr class="odd">
 <td><code>ic</code></td>
@@ -2608,19 +2608,19 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </tr>
 <tr class="even">
 <td><code>h</code></td>
-<td>4、8、12</td>
+<td>4・8・12</td>
 </tr>
 </tbody>
 </table>
-<p>設定セルを選び、［ランタイム］→［以降のセルを実行］。</p>
+<p>設定セルを選んで［ランタイム］→［以降のセルを実行］。</p>
 </section>
 <section id="読むときの観点" class="slide level2">
 <h2>読むときの観点</h2>
 <ol type="1">
-<li><code>var1</code>と<code>var2</code>を入れ替えると、応答はどう変わるか</li>
-<li><code>&quot;AIC&quot;</code>にすると、p値と予測の誤差は、どう動くか</li>
-<li>組を替えると、Granger因果は、どの向きに出るか</li>
-<li><code>var2</code>が<code>arima</code>に勝つのは、どの組か</li>
+<li><code>var1</code>と<code>var2</code>を入れ替えると応答はどう変わるか</li>
+<li><code>&quot;AIC&quot;</code>にするとp値と予測の誤差はどう動くか</li>
+<li>組を替えるとGranger因果はどの向きに出るか</li>
+<li><code>var2</code>が<code>arima</code>に勝つのはどの組か</li>
 </ol>
 <p>正解は1つではない。最初の設定の結果と比べる。</p>
 </section>
@@ -2668,13 +2668,13 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </tbody>
 </table>
 <ul>
-<li>残差の自己相関は消え、所得 → 消費は棄却されない</li>
-<li>1回の評価では、所得の予測が悪くなる</li>
-<li><code>var5</code>は、とくに悪い。係数は100個</li>
+<li>残差の自己相関は消える。所得 → 消費は棄却されない</li>
+<li>1回の評価では所得の予測が悪くなる</li>
+<li><code>var5</code>はとくに悪い。係数は100個</li>
 </ul>
 </section>
 <section id="例②生産と失業率は並べ順しだい" class="slide level2">
-<h2>例②：生産と失業率は、並べ順しだい</h2>
+<h2>例②：生産と失業率は並べ順しだい</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2686,12 +2686,12 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 <ul>
 <li>残差の同じ期の相関が<span class="math inline">-0.71</span>と強い</li>
-<li>右上の0期目：生産が先なら0、失業率が先なら<span class="math inline">-0.85</span></li>
+<li>右上の0期目：生産が先なら0　失業率が先なら<span class="math inline">-0.85</span></li>
 <li>左下の1期あと：<span class="math inline">-0.12</span>と<span class="math inline">-0.03</span></li>
 </ul>
 </section>
 <section id="例③消費と失業率は片方向だけ" class="slide level2">
-<h2>例③：消費と失業率は、片方向だけ</h2>
+<h2>例③：消費と失業率は片方向だけ</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 60%">
@@ -2739,10 +2739,10 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </tbody>
 </table>
 <ul>
-<li>人工データと同じく、片方向にだけ出る</li>
-<li>それでも、<code>var2</code>は<code>arima</code>に勝てない</li>
+<li>人工データと同じく片方向にだけ出る</li>
+<li>それでも<code>var2</code>は<code>arima</code>に勝てない</li>
 </ul>
-<p>「役に立つ」と出ることと、誤差がはっきり減ることは、同じではない。</p>
+<p>「役に立つ」と出ることと誤差がはっきり減ることは同じではない。</p>
 </section></section>
 <section>
 <section id="まとめ" class="title-slide slide level1 center">
@@ -2751,17 +2751,17 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </section>
 <section id="今日の問いへの答え" class="slide level2">
 <h2>今日の問いへの答え</h2>
-<p>ほかの系列の過去は、自分の予測に役立つか。</p>
+<p>ほかの系列の過去は自分の予測に役立つか。</p>
 <ul>
 <li>Granger因果の検定で確かめる。原因とは言わない</li>
-<li>役立つなら、VARで使う。伝わり方は、応答で見る</li>
-<li>「役立つ」と出ても、誤差が大きく減るとは限らない</li>
-<li>無関係な系列を加えると、予測は悪くなる</li>
+<li>役立つならVARで使う。伝わり方は応答で見る</li>
+<li>「役立つ」と出ても誤差が大きく減るとは限らない</li>
+<li>無関係な系列を加えると予測は悪くなる</li>
 </ul>
-<p>VARは、iidの代わりに、定常性と、ベクトルのホワイトノイズを仮定する。</p>
+<p>VARはiidの代わりに定常性とベクトルのホワイトノイズを仮定する。</p>
 </section>
 <section id="今日の道具と実データで分かったこと" class="slide level2">
-<h2>今日の道具と、実データで分かったこと</h2>
+<h2>今日の道具と実データで分かったこと</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -2783,30 +2783,30 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 <td>Granger因果の検定</td>
 </tr>
 <tr class="odd">
-<td>いつ、どれだけ伝わるか</td>
-<td>インパルス応答、直交化</td>
+<td>いつどれだけ伝わるか</td>
+<td>インパルス応答・直交化</td>
 </tr>
 <tr class="even">
 <td>どこまで先を当てられるか</td>
-<td>固有値、予測の式</td>
+<td>固有値・予測の式</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>消費の過去は、所得の予測に役立つ。逆は弱い</li>
-<li>応答の0期目は、並べ順で決まる</li>
-<li>所得の予測は、わずかに良くなっただけ</li>
+<li>消費の過去は所得の予測に役立つ。逆は弱い</li>
+<li>応答の0期目は並べ順で決まる</li>
+<li>所得の予測はわずかに良くなっただけ</li>
 </ul>
 </section>
 <section id="これまでの回とのつながりと次回" class="slide level2">
-<h2>これまでの回とのつながりと、次回</h2>
+<h2>これまでの回とのつながりと次回</h2>
 <ul>
-<li>第1回：定常に直してから、関係を調べる</li>
-<li>第2回：予測は、時系列交差検証で比べる</li>
-<li>第3回：<span class="math inline">\psi_j</span> と定常条件。今日は、その行列版</li>
-<li>第5回：同じデータを、回帰で扱った</li>
+<li>第1回：定常に直してから関係を調べる</li>
+<li>第2回：予測は時系列交差検証で比べる</li>
+<li>第3回：<span class="math inline">\psi_j</span> と定常条件。今日はその行列版</li>
+<li>第5回：同じデータを回帰で扱った</li>
 </ul>
-<p>次回（第12回）から、第V部「多数の系列」。VARの係数は本数の2乗で増えるので、何百本もは扱えない。1本を、1つの観測として扱う。</p>
+<p>次回（第12回）から第V部「多数の系列」。VARの係数は本数の2乗で増えるので何百本もは扱えない。1本を1つの観測として扱う。</p>
 </section></section>
 <section>
 <section id="オマケ-研究の現場で" class="title-slide slide level1 center">
@@ -2825,24 +2825,24 @@ w_{y,t} = \underbrace{b\,u_{1,t}}_{\text{一緒に動いた分}} + \underbrace{c
 </div>
 </section>
 <section id="図を読む相関とgranger因果" class="slide level2">
-<h2>図を読む：相関と、Granger因果</h2>
-<p>VARに外生変数（第5回）を加えた、VARXモデル。</p>
+<h2>図を読む：相関とGranger因果</h2>
+<p>VARに外生変数（第5回）を加えたVARXモデル。</p>
 <ul>
-<li>(A)：米国の四半期ごとの経済指標、1959〜2009年</li>
-<li>(B)：有意（<span class="math inline">p &lt; 0.001</span>）な効果の矢印。青はVARの系列どうし、赤は外生変数から</li>
+<li>(A)：米国の四半期ごとの経済指標（1959〜2009年）</li>
+<li>(B)：有意（<span class="math inline">p &lt; 0.001</span>）な効果の矢印。青はVARの系列どうし。赤は外生変数から</li>
 <li>(C)：2本ずつの相関係数</li>
 </ul>
-<p>外生変数は、政府支出（GCE）とフェデラルファンド金利（FEDFUNDS）。</p>
+<p>外生変数は政府支出（GCE）とフェデラルファンド金利（FEDFUNDS）。</p>
 </section>
 <section id="今日とのつながり" class="slide level2">
 <h2>今日とのつながり</h2>
 <ul>
-<li>(C)ではほとんどの組が相関し、(B)の矢印は一部だけ。相互相関と、Granger因果の違い</li>
-<li>矢印は、系列や次数の選び方に強く左右される。今日の、弱い向きと同じ</li>
-<li>両方向の矢印は、観測していない共通の原因のしるしかもしれない。3本目の系列と同じ注意</li>
+<li>(C)ではほとんどの組が相関する。(B)の矢印は一部だけ。相互相関とGranger因果の違い</li>
+<li>矢印は系列や次数の選び方に強く左右される。今日の弱い向きと同じ</li>
+<li>両方向の矢印は観測していない共通の原因を示すのかもしれない。3本目の系列と同じ注意</li>
 </ul>
 <div class="credit">
-<p>あとの2つは、論文に書かれている注意。</p>
+<p>あとの2つは論文に書かれている注意。</p>
 </div>
 
 </section></section>

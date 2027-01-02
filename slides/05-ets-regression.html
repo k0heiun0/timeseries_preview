@@ -1107,7 +1107,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第5回 指数平滑法と回帰</h1>
-  <p class="subtitle">予測に、自分の過去と、ほかの系列を、どう使えばよいか</p>
+  <p class="subtitle">予測に自分の過去とほかの系列をどう使えばよいか</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2027年1月1日</p>
+  <p class="date">最終更新日：2027年1月2日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1126,13 +1126,13 @@ margin-right: 0; }
 </section>
 <section id="今日の問い" class="slide level2">
 <h2>今日の問い</h2>
-<p>予測に、自分の過去とほかの系列を、どう使うか。</p>
+<p>予測に自分の過去とほかの系列をどう使うか。</p>
 <ul>
 <li>自分の過去：平均法もナイーブ法も外れる系列は？</li>
-<li>ほかの系列：回帰で使いたい。しかし、第1回では、無関係でも「有意」になった</li>
-<li>両方を、1つのモデルで使えるか</li>
+<li>ほかの系列：回帰で使いたい。しかし第1回では無関係でも「有意」になった</li>
+<li>両方を1つのモデルで使えるか</li>
 </ul>
-<p>ARIMA、AIC、残差の診断は、第3・4回のものを使う。</p>
+<p>ARIMA・AIC・残差の診断は第3・4回のものを使う。</p>
 </section>
 <section id="この回の組み立て" class="slide level2">
 <h2>この回の組み立て</h2>
@@ -1162,7 +1162,7 @@ margin-right: 0; }
 </tr>
 <tr class="odd">
 <td>実データ</td>
-<td>ビールの生産量、消費と所得</td>
+<td>ビールの生産量・消費と所得</td>
 <td>同じ道具を使う</td>
 </tr>
 <tr class="even">
@@ -1202,7 +1202,7 @@ margin-right: 0; }
 <tr class="odd">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>実行して、結果を読む</td>
+<td>実行して結果を読む</td>
 </tr>
 <tr class="even">
 <td>85〜90分</td>
@@ -1215,31 +1215,31 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルだけを実行する。</p>
+<p>ノートブックを開いて0節のセルだけを実行する。</p>
 <ul>
 <li>今日使うパッケージが入る。約30秒かかる</li>
-<li>待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、最後の実データ解析で使う</li>
+<li>待つあいだに理論の話を進める</li>
+<li>ほかのセルは最後の実データ解析で使う</li>
 </ul>
 <div class="credit">
-<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）、R 4.6.2。</p>
+<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）・R 4.6.2。</p>
 </div>
 </section></section>
 <section>
 <section id="必須-指数平滑法と回帰" class="title-slide slide level1 center">
 <h1>必須　指数平滑法と回帰</h1>
-<p>全員が押さえる部分。用語の意味を、図と言葉でつかむ。</p>
+<p>全員が押さえる部分。用語の意味を図と言葉でつかむ。</p>
 </section>
 <section id="指数平滑法" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 指数平滑法</h2>
 <p><span class="blockmap"><span class="now">① 指数平滑法</span>　② ETSモデル　③ 誤差の自己相関　④ ARIMA誤差をもつ回帰　⑤ 外生変数</span></p>
-<p><span class="blockq">平均法もナイーブ法も外れる系列を、どう予測するか</span></p>
+<p><span class="blockq">平均法もナイーブ法も外れる系列をどう予測するか</span></p>
 </section>
 <section id="水準観測の下にある高さ" class="slide level2">
 <h2>水準：観測の下にある高さ</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">水準</span>（level）</p>
-<p>系列の、その時点での高さ。</p>
+<p>系列のその時点での高さ。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1251,15 +1251,15 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>観測（灰）は、水準（赤）にノイズが乗ったもの</li>
-<li>予測のRMSE：平均法4.16、ナイーブ法2.78</li>
+<li>観測（灰）は水準（赤）にノイズが乗ったもの</li>
+<li>予測のRMSE：平均法4.16・ナイーブ法2.78</li>
 </ul>
 </section>
 <section id="指数平滑法新しい値ほど重く使う" class="slide level2">
 <h2>指数平滑法：新しい値ほど重く使う</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">指数平滑法</span>（exponential smoothing）</p>
-<p>新しい値ほど重く、古い値ほど軽く使う予測の方法。</p>
+<p>新しい値ほど重く古い値ほど軽く使う予測の方法。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1271,23 +1271,23 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>平均法（左）は全部、ナイーブ法（中）は最後だけ</li>
-<li>両極端のあいだが、指数平滑法（右）</li>
+<li>平均法（左）は全部。ナイーブ法（中）は最後だけ</li>
+<li>両極端のあいだが指数平滑法（右）</li>
 </ul>
 </section>
 <section id="単純指数平滑法外れの何割かを直す" class="slide level2">
 <h2>単純指数平滑法：外れの何割かを直す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">単純指数平滑法</span>（SES）</p>
-<p>水準の推定値を、予測の外れの <span class="math inline">\alpha</span> 倍ずつ直す方法。</p>
+<p>水準の推定値を予測の外れの <span class="math inline">\alpha</span> 倍ずつ直す方法。</p>
 </div>
 <p><span class="math display">
 \ell_t = \underbrace{\ell_{t-1}}_{\text{直す前の水準}} + \alpha \underbrace{\left( y_t - \ell_{t-1} \right)}_{\text{1時点先の予測の外れ}},
 \quad \hat{y}_{T+h} = \ell_T
 </span></p>
 <ul>
-<li>外れの残りの分は、ノイズだったとみなす</li>
-<li>先の値は、最後の水準 <span class="math inline">\ell_T</span> で予測する</li>
+<li>外れの残りの分はノイズだったとみなす</li>
+<li>先の値は最後の水準 <span class="math inline">\ell_T</span> で予測する</li>
 <li><span class="math inline">\alpha = 1</span> ならナイーブ法。<span class="math inline">\alpha = 0</span> なら動かない</li>
 </ul>
 </section>
@@ -1307,7 +1307,7 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>0.02（左）：推定値（青）が、ついていけない</li>
+<li>0.02（左）：推定値（青）がついていけない</li>
 <li>0.90（右）：観測（灰）のノイズまで追いかける</li>
 </ul>
 </section>
@@ -1323,7 +1323,7 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>縦軸：1時点先の予測の外れの、2乗和</li>
+<li>縦軸：1時点先の予測の外れの2乗和</li>
 <li>最も小さい <span class="math inline">\alpha =</span> 0.205（青い線）を選ぶ</li>
 </ul>
 <table class="caption-top">
@@ -1344,15 +1344,15 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>最後の10時点、500本の平均。SESが最も当たる。</p>
+<p>500本で最後の10時点を予測した。SESが最も当たる。</p>
 </section>
 <section id="etsモデル" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② ETSモデル</h2>
 <p><span class="blockmap">① 指数平滑法　<span class="now">② ETSモデル</span>　③ 誤差の自己相関　④ ARIMA誤差をもつ回帰　⑤ 外生変数</span></p>
-<p><span class="blockq">右上がりで、季節がある系列なら、何を直せばよいか</span></p>
+<p><span class="blockq">右上がりで季節がある系列なら何を直せばよいか</span></p>
 </section>
 <section id="単純指数平滑法は水平な線になる" class="slide level2">
-<h2>単純指数平滑法は、水平な線になる</h2>
+<h2>単純指数平滑法は水平な線になる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1364,16 +1364,16 @@ margin-right: 0; }
 </div>
 <p>傾向と季節のある人工の系列。青が予測。</p>
 <ul>
-<li>上下も、右上がりも、延ばせない</li>
+<li>上下も右上がりも延ばせない</li>
 <li>RMSEは9.16。季節ナイーブ法（5.91）に負ける</li>
-<li>直しているのが、水準1つだけだから</li>
+<li>直しているのが水準1つだけだから</li>
 </ul>
 </section>
 <section id="状態水準傾き季節" class="slide level2">
 <h2>状態：水準・傾き・季節</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">状態</span>（state）</p>
-<p>観測のたびに直していく、見えない量。</p>
+<p>観測のたびに直していく見えない量。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1385,12 +1385,12 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li><code>ses</code>は水準だけ、<code>holt</code>は傾きも直す</li>
-<li><code>hw</code>は、季節も直す</li>
+<li><code>ses</code>は水準だけ。<code>holt</code>は傾きも直す</li>
+<li><code>hw</code>は季節も直す</li>
 </ul>
 </section>
 <section id="結果傾きと季節を入れて勝つ" class="slide level2">
-<h2>結果：傾きと季節を入れて、勝つ</h2>
+<h2>結果：傾きと季節を入れて勝つ</h2>
 <p>最後の12期の予測。</p>
 <table class="caption-top">
 <colgroup>
@@ -1434,14 +1434,14 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>両方を直して、はじめて季節ナイーブ法に勝つ。</p>
-<p>AICも、<code>hw</code>が最も小さい。</p>
+<p>両方を直してはじめて季節ナイーブ法に勝つ。</p>
+<p>AICも<code>hw</code>が最も小さい。</p>
 <div class="credit">
-<p><code>holt</code>はホルトの方法、<code>hw</code>はホルト・ウィンターズの方法と呼ぶ。</p>
+<p><code>holt</code>：ホルトの方法　<code>hw</code>：ホルト・ウィンターズの方法</p>
 </div>
 </section>
 <section id="etsモデル状態を外れで直す" class="slide level2">
-<h2>ETSモデル：状態を、外れで直す</h2>
+<h2>ETSモデル：状態を外れで直す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ETSモデル</span>（Error, Trend, Seasonal）</p>
 <p>新しい状態 ＝ 前の値 ＋ 直す割合 × 予測の外れ <span class="math inline">e_t</span></p>
@@ -1456,12 +1456,12 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>直す割合：傾き <span class="math inline">\beta =</span> 0.0001、季節 <span class="math inline">\gamma =</span> 0.0047</li>
-<li>使わないのではなく、ほとんど直さなくてよい</li>
+<li>直す割合：傾き <span class="math inline">\beta =</span> 0.0001・季節 <span class="math inline">\gamma =</span> 0.0047</li>
+<li>使わないのではない。ほとんど直さなくてよい</li>
 </ul>
 </section>
 <section id="予測区間外れをiidと仮定する" class="slide level2">
-<h2>予測区間：外れを、iidと仮定する</h2>
+<h2>予測区間：外れをiidと仮定する</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1475,8 +1475,8 @@ margin-right: 0; }
 y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\text{外れ}}, \qquad e_t \sim \text{iid}\ N(0, \sigma^2)
 </span></p>
 <ul>
-<li>分布を仮定すると、予測区間とAICが使える</li>
-<li>iidを仮定する相手は、<span class="math inline">y_t</span> ではなく、外れ <span class="math inline">e_t</span></li>
+<li>分布を仮定すると予測区間とAICが使える</li>
+<li>iidを仮定する相手は <span class="math inline">y_t</span> ではなく外れ <span class="math inline">e_t</span></li>
 </ul>
 </section>
 <section id="残差の診断取りこぼした季節が出る" class="slide level2">
@@ -1490,7 +1490,7 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 </div>
 </div>
 </div>
-<p>iidかどうかは、残差のリュング・ボックス検定でも見る。</p>
+<p>iidかどうかは残差のリュング・ボックス検定でも見る。</p>
 <ul>
 <li><code>ses</code>（下）：ラグ4に0.89。区間は信じられない</li>
 <li><code>hw</code>（上）：ほぼ破線の中（検定のp値は0.37）</li>
@@ -1499,10 +1499,10 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 <section id="誤差の自己相関" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 誤差の自己相関</h2>
 <p><span class="blockmap">① 指数平滑法　② ETSモデル　<span class="now">③ 誤差の自己相関</span>　④ ARIMA誤差をもつ回帰　⑤ 外生変数</span></p>
-<p><span class="blockq">ほかの系列で、回帰してよいか</span></p>
+<p><span class="blockq">ほかの系列で回帰してよいか</span></p>
 </section>
 <section id="自分の過去だけでは読めない動き" class="slide level2">
-<h2>自分の過去だけでは、読めない動き</h2>
+<h2>自分の過去だけでは読めない動き</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1513,13 +1513,13 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 </div>
 </div>
 <ul>
-<li>上：AR(1)の予測（青）は、すぐ平均へ戻る</li>
+<li>上：AR(1)の予測（青）はすぐ平均へ戻る</li>
 <li>下：同じときに観測した <span class="math inline">x_t</span>。<span class="math inline">y_t</span> の動きに似ている</li>
 </ul>
-<p><span class="math inline">x_t</span> で回帰したい。しかし、見せかけの回帰が心配。</p>
+<p><span class="math inline">x_t</span> で回帰したい。しかし見せかけの回帰が心配。</p>
 </section>
 <section id="予想定常な2本なら5に戻るか" class="slide level2" data-background-color="#fff6dc">
-<h2>予想：定常な2本なら、5%に戻るか</h2>
+<h2>予想：定常な2本なら5%に戻るか</h2>
 <p><span class="todo">Todo：30秒で予想する</span></p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1533,12 +1533,12 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 <ul>
 <li>無関係なAR(1)（<span class="math inline">\phi = 0.8</span>）を2本作る。どちらも定常</li>
 <li><span class="math inline">y_t = \beta_0 + \beta_1 x_t + \eta_t</span> の傾きを検定。1000回</li>
-<li>第1回のランダムウォークは、83.3%が「有意」</li>
+<li>第1回のランダムウォークは83.3%が「有意」</li>
 </ul>
-<p>「有意」は5%に戻るか、それより多いか。</p>
+<p>「有意」は5%に戻るか。それより多いか。</p>
 </section>
 <section id="結果定常でも35.0が有意" class="slide level2">
-<h2>結果：定常でも、35.0%が「有意」</h2>
+<h2>結果：定常でも35.0%が「有意」</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 70%">
@@ -1546,7 +1546,7 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 </colgroup>
 <thead>
 <tr class="header">
-<th>いつもの回帰、1000回</th>
+<th>いつもの回帰（1000回）</th>
 <th></th>
 </tr>
 </thead>
@@ -1556,7 +1556,7 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 <td>35.0%</td>
 </tr>
 <tr class="even">
-<td>傾きの、実際のばらつき</td>
+<td>傾きの実際のばらつき</td>
 <td>0.208</td>
 </tr>
 <tr class="odd">
@@ -1566,17 +1566,17 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 </tbody>
 </table>
 <ul>
-<li>標準誤差が、実際のばらつきの約半分しかない</li>
-<li>標準誤差は、誤差がiidだとして計算される</li>
-<li>この誤差は、となりの時点と似ている</li>
+<li>標準誤差が実際のばらつきの約半分しかない</li>
+<li>標準誤差は誤差がiidだとして計算される</li>
+<li>この誤差はとなりの時点と似ている</li>
 </ul>
-<p>第1回と同じく、独立な情報を多く数えすぎている。</p>
+<p>第1回と同じく独立な情報を多く数えすぎている。</p>
 </section>
 <section id="誤差の自己相関まだ説明できる分" class="slide level2">
 <h2>誤差の自己相関：まだ説明できる分</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">誤差の自己相関</span>（autocorrelated errors）</p>
-<p>回帰の誤差が、離れた時点の誤差と相関をもつこと。</p>
+<p>回帰の誤差が離れた時点の誤差と相関をもつこと。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1587,32 +1587,32 @@ y_t = \underbrace{\ell_{t-1}}_{\text{1時点先の予測}} + \underbrace{e_t}_{\
 </div>
 </div>
 </div>
-<p><span class="math inline">y_t</span>（1）から回帰の分（2）を引くと、誤差 <span class="math inline">\eta_t</span>（3）。過去の誤差で説明できる分も引くと、<span class="math inline">w_t</span>（4）。</p>
+<p><span class="math inline">y_t</span>（1）から回帰の分（2）を引くと誤差 <span class="math inline">\eta_t</span>（3）。過去の誤差で説明できる分も引くと <span class="math inline">w_t</span>（4）。</p>
 </section>
 <section id="arima誤差をもつ回帰" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ ARIMA誤差をもつ回帰</h2>
 <p><span class="blockmap">① 指数平滑法　② ETSモデル　③ 誤差の自己相関　<span class="now">④ ARIMA誤差をもつ回帰</span>　⑤ 外生変数</span></p>
-<p><span class="blockq">誤差がとなりと似ていることを、どうモデルに書くか</span></p>
+<p><span class="blockq">誤差がとなりと似ていることをどうモデルに書くか</span></p>
 </section>
 <section id="arima誤差をもつ回帰2つを1つに" class="slide level2">
 <h2>ARIMA誤差をもつ回帰：2つを1つに</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ARIMA誤差をもつ回帰</span></p>
-<p>誤差 <span class="math inline">\eta_t</span> が、ARIMA(<span class="math inline">p</span>, <span class="math inline">d</span>, <span class="math inline">q</span>) に従うとする回帰。</p>
+<p>誤差 <span class="math inline">\eta_t</span> がARIMA(<span class="math inline">p</span>, <span class="math inline">d</span>, <span class="math inline">q</span>) に従うとする回帰。</p>
 <p><span class="math inline">y_t = \beta_0 + \beta_1 x_{1,t} + \dots + \beta_k x_{k,t} + \eta_t</span></p>
 </div>
 <p><span class="math display">
 y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \underbrace{\eta_t}_{\text{誤差}}, \qquad
-\underbrace{\eta_t = \phi\, \eta_{t-1} + w_t}_{\text{今回は、AR(1)}}
+\underbrace{\eta_t = \phi\, \eta_{t-1} + w_t}_{\text{今回はAR(1)}}
 </span></p>
 <ul>
-<li>係数は最尤法で推定し、次数は情報量規準で選ぶ</li>
-<li>iidを仮定する場所が、<span class="math inline">\eta_t</span> から <span class="math inline">w_t</span> へ移った</li>
+<li>係数は最尤法で推定。次数は情報量規準で選ぶ</li>
+<li>iidを仮定する場所が <span class="math inline">\eta_t</span> から <span class="math inline">w_t</span> へ移った</li>
 </ul>
 </section>
 <section id="結果検定が5の近くに戻る" class="slide level2">
-<h2>結果：検定が、5%の近くに戻る</h2>
-<p>無関係な2本の回帰、1000回。</p>
+<h2>結果：検定が5%の近くに戻る</h2>
+<p>無関係な2本の回帰（1000回）。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 40%">
@@ -1645,10 +1645,10 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 </tbody>
 </table>
 <ul>
-<li>標準誤差が、実際のばらつきと合うようになった</li>
-<li>推定値のばらつきそのものも、約半分になった</li>
+<li>標準誤差が実際のばらつきと合うようになった</li>
+<li>推定値のばらつきそのものも約半分になった</li>
 </ul>
-<p><span class="math inline">x_t</span> を使うのをやめなくても、直せる。</p>
+<p><span class="math inline">x_t</span> を使うのをやめなくても直せる。</p>
 </section>
 <section id="残差の診断自己相関が消えた" class="slide level2">
 <h2>残差の診断：自己相関が消えた</h2>
@@ -1664,11 +1664,11 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 <ul>
 <li>いつもの回帰<code>lm</code>（上）：強い自己相関が残る</li>
 <li>誤差がAR(1)の<code>reg_arima</code>（下）：ほぼ消えた</li>
-<li>傾きは、<code>lm</code>が1.18、<code>reg_arima</code>が1.50（本当は1.5）</li>
+<li>傾き：<code>lm</code>は1.18・<code>reg_arima</code>は1.50（本当は1.5）</li>
 </ul>
 </section>
 <section id="予測両方を使うと最も当たる" class="slide level2">
-<h2>予測：両方を使うと、最も当たる</h2>
+<h2>予測：両方を使うと最も当たる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1702,31 +1702,31 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 </tr>
 </tbody>
 </table>
-<p>ただし、公平ではない。<code>lm</code>と<code>reg_arima</code>には、先の <span class="math inline">x_t</span> の実際の値を渡した。</p>
+<p>ただし公平ではない。<code>lm</code>と<code>reg_arima</code>には先の <span class="math inline">x_t</span> の実際の値を渡した。</p>
 </section>
 <section id="外生変数" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 外生変数</h2>
 <p><span class="blockmap">① 指数平滑法　② ETSモデル　③ 誤差の自己相関　④ ARIMA誤差をもつ回帰　<span class="now">⑤ 外生変数</span></span></p>
-<p><span class="blockq">先の <span class="math inline">x</span> を知らなければ、どうなるか</span></p>
+<p><span class="blockq">先の <span class="math inline">x</span> を知らなければどうなるか</span></p>
 </section>
 <section id="外生変数モデルの外から与える" class="slide level2">
 <h2>外生変数：モデルの外から与える</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">外生変数</span>（exogenous variable）</p>
-<p>モデルの外で決まり、入力として与える変数。</p>
+<p>モデルの外で決まる変数。入力として与える。</p>
 </div>
 <p><span class="math display">
 \hat{y}_{T+h} = \hat{\beta}_0 + \sum_{j=1}^{k} \hat{\beta}_j \underbrace{x_{j,T+h}}_{\text{先の } x} + \underbrace{\hat{\eta}_{T+h}}_{\text{誤差の予測。AR(1)なら } \hat{\phi}^h \hat{\eta}_T}
 </span></p>
 <ul>
-<li>先の値を知っている：暦や、自分で決める価格</li>
+<li>先の値を知っている：暦・自分で決める価格</li>
 <li>先の値を仮に置く：「所得が1%増えたら」</li>
-<li>どちらでもなければ、<span class="math inline">x</span> も予測して渡す</li>
+<li>どちらでもなければ <span class="math inline">x</span> も予測して渡す</li>
 </ul>
 </section>
 <section id="結果先のxを知らないと効かない" class="slide level2">
-<h2>結果：先のxを知らないと、効かない</h2>
-<p>同じ作り方の500組で、先の20時点を予測した。</p>
+<h2>結果：先のxを知らないと効かない</h2>
+<p>同じ作り方の500組で先の20時点を予測した。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 65%">
@@ -1744,16 +1744,16 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 <td>2.89</td>
 </tr>
 <tr class="even">
-<td>両方、先の <span class="math inline">x</span> は実際の値</td>
+<td>両方（先の <span class="math inline">x</span> は実際の値）</td>
 <td>1.57</td>
 </tr>
 <tr class="odd">
-<td>両方、先の <span class="math inline">x</span> も予測</td>
+<td>両方（先の <span class="math inline">x</span> も予測）</td>
 <td>2.88</td>
 </tr>
 </tbody>
 </table>
-<p>この系列で、ほかの系列が予測に効くのは、先の値を知っているときである。</p>
+<p>この系列でほかの系列が予測に効くのは先の値を知っているときである。</p>
 </section>
 <section id="必須のまとめ覚える用語" class="slide level2">
 <h2>必須のまとめ：覚える用語</h2>
@@ -1783,11 +1783,11 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 </tr>
 <tr class="even">
 <td>ETSモデル</td>
-<td>状態を、外れで直すモデル</td>
+<td>状態を外れで直すモデル</td>
 </tr>
 <tr class="odd">
 <td>誤差の自己相関</td>
-<td>誤差が、離れた誤差と相関</td>
+<td>誤差が離れた誤差と相関</td>
 </tr>
 <tr class="even">
 <td>ARIMA誤差をもつ回帰</td>
@@ -1799,21 +1799,21 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 </tr>
 </tbody>
 </table>
-<p>最後に必ず、残差を調べる。</p>
+<p>最後に必ず残差を調べる。</p>
 </section></section>
 <section>
-<section id="標準-式で定義し導く" class="title-slide slide level1 center">
-<h1>標準　式で定義し、導く</h1>
-<p>筋道を追えればよい部分。用語を式で書き、導く。</p>
+<section id="標準-式で定義して導く" class="title-slide slide level1 center">
+<h1>標準　式で定義して導く</h1>
+<p>筋道を追えればよい部分。用語を式で書いて導く。</p>
 </section>
 <section id="最適なα" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 最適なα</h2>
 <p><span class="blockmap"><span class="now">① 最適なα</span>　② ETSの型　③ 分散の倍率</span></p>
-<p><span class="blockq">データから選んだ <span class="math inline">\alpha</span> は、正しい値か</span></p>
+<p><span class="blockq">データから選んだ <span class="math inline">\alpha</span> は正しい値か</span></p>
 </section>
 <section id="指数平滑法の重み指数的に減る" class="slide level2">
 <h2>指数平滑法の重み：指数的に減る</h2>
-<p><span class="math inline">\ell_t = \alpha\, y_t + (1 - \alpha)\, \ell_{t-1}</span> を、過去へくり返し代入する。</p>
+<p><span class="math inline">\ell_t = \alpha\, y_t + (1 - \alpha)\, \ell_{t-1}</span> を過去へくり返し代入する。</p>
 <p><span class="math display">
 \begin{gathered}
 \ell_T = \alpha\, y_T + (1-\alpha) \left\{ \alpha\, y_{T-1} + (1-\alpha)\, \ell_{T-2} \right\} \\
@@ -1821,11 +1821,11 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 \end{gathered}
 </span></p>
 <ul>
-<li>1時点さかのぼるごとに、重みが <span class="math inline">(1-\alpha)</span> 倍</li>
+<li>1時点さかのぼるごとに重みが <span class="math inline">(1-\alpha)</span> 倍</li>
 <li><span class="math inline">\alpha = 0.2</span> なら <span class="math inline">0.2,\ 0.16,\ 0.128,\ \dots</span></li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「① 最適なα」。</p>
+<p>導出は読み物の標準の部「① 最適なα」。</p>
 </div>
 </section>
 <section id="ローカルレベルモデル水準ノイズ" class="slide level2">
@@ -1834,13 +1834,13 @@ y_t = \underbrace{\beta_0 + \beta_1 x_t}_{\text{ほかの系列で説明}} + \un
 <p><span class="tag">定義</span> <span class="term">ローカルレベルモデル</span>（local level model）</p>
 <p><span class="math inline">y_t = \mu_t + \varepsilon_t,\ \mu_t = \mu_{t-1} + \eta_t</span>（ランダムウォーク）</p>
 </div>
-<p>2つのノイズ <span class="math inline">\eta_t</span> と <span class="math inline">\varepsilon_t</span> の、分散の比を使う。</p>
+<p>2つのノイズ <span class="math inline">\eta_t</span> と <span class="math inline">\varepsilon_t</span> の分散の比を使う。</p>
 <p><span class="math display">
 q = \sigma_\eta^2 \,/\, \sigma_\varepsilon^2
 </span></p>
 <ul>
-<li>必須の部の最初の系列は、<span class="math inline">q = 0.5^2/2^2 =</span> 0.0625</li>
-<li>自分で作ったので、<span class="math inline">\alpha</span> の答え合わせができる</li>
+<li>必須の部の最初の系列は <span class="math inline">q = 0.5^2/2^2 =</span> 0.0625</li>
+<li>自分で作ったので <span class="math inline">\alpha</span> の答え合わせができる</li>
 </ul>
 </section>
 <section id="最適なαノイズの分散の比で決まる" class="slide level2">
@@ -1858,13 +1858,13 @@ q = \sigma_\eta^2 \,/\, \sigma_\varepsilon^2
 </div>
 </div>
 <ul>
-<li>あの系列なら、<span class="math inline">\alpha =</span> 0.221（赤い点）</li>
-<li>データからは0.205、500本の平均は0.222</li>
+<li>あの系列なら <span class="math inline">\alpha =</span> 0.221（赤い点）</li>
+<li>データからは0.205。500本の平均は0.222</li>
 </ul>
 </section>
 <section id="導出外れをホワイトノイズに" class="slide level2">
-<h2>導出：外れを、ホワイトノイズに</h2>
-<p>外れ <span class="math inline">e_t</span> に自己相関が残れば、まだ直せる。</p>
+<h2>導出：外れをホワイトノイズに</h2>
+<p>外れ <span class="math inline">e_t</span> に自己相関が残ればまだ直せる。</p>
 <p><span class="math display">
 \text{①}\ y_t - y_{t-1} = e_t - (1-\alpha)\,e_{t-1}
 </span></p>
@@ -1874,16 +1874,16 @@ q = \sigma_\eta^2 \,/\, \sigma_\varepsilon^2
 \text{③}\ \frac{\theta}{1+\theta^2} = \frac{-1}{q+2}
 </span></p>
 <ul>
-<li>①SESの差分は、<span class="math inline">\theta = \alpha - 1</span> のMA(1)（第3回）</li>
-<li>②ローカルレベルモデルの差分は、となりとだけ相関</li>
-<li>③等しいとおき、反転可能な解をとる</li>
+<li>①SESの差分は <span class="math inline">\theta = \alpha - 1</span> のMA(1)（第3回）</li>
+<li>②ローカルレベルモデルの差分はとなりとだけ相関</li>
+<li>③等しいとおいて反転可能な解をとる</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「① 最適なα」。</p>
+<p>導出は読み物の標準の部「① 最適なα」。</p>
 </div>
 </section>
 <section id="つの方法はαの違いだった" class="slide level2">
-<h2>3つの方法は、αの違いだった</h2>
+<h2>3つの方法はαの違いだった</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 22%">
@@ -1921,23 +1921,23 @@ q = \sigma_\eta^2 \,/\, \sigma_\varepsilon^2
 </tbody>
 </table>
 <ul>
-<li>平均法もナイーブ法も、まちがいではない。仮定に合わない系列に使ったから、外れた</li>
-<li>第9回では、<span class="math inline">\alpha</span> を「事前分布と観測のどちらを信じるか」と読む</li>
+<li>平均法もナイーブ法もまちがいではない。仮定に合わない系列に使ったから外れた</li>
+<li>第9回では <span class="math inline">\alpha</span> を「事前分布と観測のどちらを信じるか」と読む</li>
 </ul>
 <div class="credit">
-<p>平均法は、最初の水準を全体の平均にとった場合にあたる。</p>
+<p>平均法は最初の水準を全体の平均にとった場合にあたる。</p>
 </div>
 </section>
 <section id="etsの型" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② ETSの型</h2>
 <p><span class="blockmap">① 最適なα　<span class="now">② ETSの型</span>　③ 分散の倍率</span></p>
-<p><span class="blockq">季節の幅が広がっていく系列は、どう直すか</span></p>
+<p><span class="blockq">季節の幅が広がっていく系列はどう直すか</span></p>
 </section>
 <section id="加法型のetsモデル足して予測する" class="slide level2">
 <h2>加法型のETSモデル：足して予測する</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">加法型</span>（additive）</p>
-<p>水準 <span class="math inline">\ell_t</span>、傾き <span class="math inline">b_t</span>、季節 <span class="math inline">s_t</span> を、足して予測する型。</p>
+<p>水準 <span class="math inline">\ell_t</span>・傾き <span class="math inline">b_t</span>・季節 <span class="math inline">s_t</span> を足して予測する型。</p>
 </div>
 <p><span class="math display">
 \begin{aligned}
@@ -1952,7 +1952,7 @@ s_t = s_{t-m} + \gamma\, e_t
 <li>予測は <span class="math inline">\hat{y}_{T+h} = \ell_T + h\, b_T + s_{T+h-m}</span>（<span class="math inline">h \le m</span>）</li>
 </ul>
 <div class="credit">
-<p>教科書によくある書き方と同じになることは、読み物の標準の部「② ETSの型」。</p>
+<p>教科書によくある書き方と同じになることは読み物の標準の部「② ETSの型」。</p>
 </div>
 </section>
 <section id="加法型の限界季節の幅が広がる系列" class="slide level2">
@@ -1967,13 +1967,13 @@ s_t = s_{t-m} + \gamma\, e_t
 </div>
 </div>
 <ul>
-<li>上：季節の上下も、水準とともに大きくなる</li>
-<li>下：<code>hw</code>の残差。季節を大きく直し続けても、遅れる</li>
+<li>上：季節の上下も水準とともに大きくなる</li>
+<li>下：<code>hw</code>の残差。季節を大きく直し続けても遅れる</li>
 </ul>
-<p>この系列の季節は、水準に対する割合で決まっている。</p>
+<p>この系列の季節は水準に対する割合で決まっている。</p>
 </section>
 <section id="乗法型季節をかける" class="slide level2">
-<h2>乗法型：季節を、かける</h2>
+<h2>乗法型：季節をかける</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">乗法型</span>（multiplicative）</p>
 <p>季節をかける型。<span class="math inline">\hat{y}_t = (\ell_{t-1} + b_{t-1}) \times s_{t-m}</span></p>
@@ -2005,16 +2005,16 @@ s_t = s_{t-m} + \gamma\, e_t
 </tbody>
 </table>
 <ul>
-<li>割合は変わらないので、ほとんど直さなくてよい</li>
-<li>100本のうち78本で、乗法型のほうが当たった</li>
-<li>AICは、100本で乗法型を選んだ</li>
+<li>割合は変わらないのでほとんど直さなくてよい</li>
+<li>100本のうち78本で乗法型のほうが当たった</li>
+<li>AICは100本で乗法型を選んだ</li>
 </ul>
 </section>
 <section id="etsの型の名前3つの記号で書く" class="slide level2">
 <h2>ETSの型の名前：3つの記号で書く</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ETS(誤差, 傾向, 季節)</span></p>
-<p>Nはなし、Aは足す、Mはかける。</p>
+<p>N：なし　A：足す　M：かける</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -2058,11 +2058,11 @@ s_t = s_{t-m} + \gamma\, e_t
 </tr>
 </tbody>
 </table>
-<p>傾きがしだいに小さくなる傾向は、Adと書く。どの型かは、AICで選べる。</p>
+<p>傾きがしだいに小さくなる傾向はAdと書く。どの型かはAICで選べる。</p>
 </section>
 <section id="予測誤差の分散先へ行くほど広がる" class="slide level2">
 <h2>予測誤差の分散：先へ行くほど広がる</h2>
-<p>単純指数平滑法の水準は、毎回 <span class="math inline">\alpha e_t</span> ずつ動く。</p>
+<p>単純指数平滑法の水準は毎回 <span class="math inline">\alpha e_t</span> ずつ動く。</p>
 <p><span class="math display">
 \begin{gathered}
 y_{T+h} - \ell_T = \underbrace{\alpha \left( e_{T+1} + \dots + e_{T+h-1} \right)}_{\text{水準が動く分（}h-1\text{個）}} + \underbrace{e_{T+h}}_{\text{その時点の外れ}}
@@ -2072,47 +2072,47 @@ y_{T+h} - \ell_T = \underbrace{\alpha \left( e_{T+1} + \dots + e_{T+h-1} \right)
 \end{gathered}
 </span></p>
 <ul>
-<li>外れは互いに独立なので、分散を足せばよい</li>
-<li><span class="math inline">\alpha = 0</span> なら、幅は一定</li>
+<li>外れは互いに独立なので分散を足せばよい</li>
+<li><span class="math inline">\alpha = 0</span> なら幅は一定</li>
 <li><span class="math inline">\alpha = 1</span> なら <span class="math inline">h\,\sigma^2</span>。ランダムウォークと同じ（第4回）</li>
 </ul>
 <div class="credit">
-<p>導出と、<code>fable</code>が出す分散との一致は、読み物の標準の部「② ETSの型」。</p>
+<p>導出と<code>fable</code>が出す分散との一致は読み物の標準の部「② ETSの型」。</p>
 </div>
 </section>
 <section id="etsとarima同じ予測の別の見方" class="slide level2">
-<h2>ETSとARIMA：同じ予測の、別の見方</h2>
+<h2>ETSとARIMA：同じ予測の別の見方</h2>
 <ul>
-<li>単純指数平滑法は、ARIMA(0,1,1)と同じ予測を出す</li>
-<li>加法型のETSは、どれも、あるARIMAと同じ</li>
-<li>乗法型には、対応するARIMAがない</li>
-<li>ARIMAは自己相関から、ETSは状態から組み立てる</li>
+<li>単純指数平滑法はARIMA(0,1,1)と同じ予測を出す</li>
+<li>どの加法型のETSにも同じ予測を出すARIMAがある</li>
+<li>乗法型には対応するARIMAがない</li>
+<li>ARIMAは自己相関から組み立てる。ETSは状態から</li>
 </ul>
-<p>状態を、観測のたびに直していくモデルを、状態空間モデル（state space model）と呼ぶ（第9回）。</p>
+<p>状態空間モデル（state space model）：状態を観測のたびに直していくモデル（第9回）。</p>
 <div class="credit">
-<p>対応は、Hyndman and Athanasopoulos (2021) 9.10節による。</p>
+<p>対応はHyndman and Athanasopoulos (2021) 9.10節による。</p>
 </div>
 </section>
 <section id="分散の倍率" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 分散の倍率</h2>
 <p><span class="blockmap">① 最適なα　② ETSの型　<span class="now">③ 分散の倍率</span></span></p>
-<p><span class="blockq">回帰の標準誤差は、なぜ約半分だったのか</span></p>
+<p><span class="blockq">回帰の標準誤差はなぜ約半分だったのか</span></p>
 </section>
 <section id="分散の倍率自己相関の積の和" class="slide level2">
 <h2>分散の倍率：自己相関の積の和</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">分散の倍率</span></p>
-<p>いつもの式の分散に、自己相関のためにかかる数。</p>
+<p>いつもの式の分散に自己相関のためにかかる数。</p>
 </div>
 <p><span class="math display">
 \mathbb{V}\mathrm{ar}(\hat{\beta}_1) \approx \underbrace{\frac{\gamma_\eta(0)}{S_{xx}}}_{\text{いつもの式}} \times \underbrace{\left\{ 1 + 2 \textstyle\sum_{h \ge 1} \rho_x(h)\, \rho_\eta(h) \right\}}_{\text{倍率}}
 </span></p>
 <ul>
-<li>第1回の標本平均と同じく、すべての組の和</li>
-<li><span class="math inline">x_t</span> か誤差の、どちらかに自己相関がなければ1</li>
+<li>第1回の標本平均と同じくすべての組の和</li>
+<li><span class="math inline">x_t</span> か誤差のどちらかに自己相関がなければ1</li>
 </ul>
 <div class="credit">
-<p><span class="math inline">S_{xx} = \sum_t (x_t - \bar{x})^2</span>、<span class="math inline">\gamma_\eta(0)</span> は誤差の分散。導出は、読み物の標準の部「③ 分散の倍率」。</p>
+<p><span class="math inline">S_{xx} = \sum_t (x_t - \bar{x})^2</span>。<span class="math inline">\gamma_\eta(0)</span> は誤差の分散。導出は読み物の標準の部「③ 分散の倍率」。</p>
 </div>
 </section>
 <section id="ar1どうしの倍率実験では約4" class="slide level2">
@@ -2131,12 +2131,12 @@ y_{T+h} - \ell_T = \underbrace{\alpha \left( e_{T+1} + \dots + e_{T+h-1} \right)
 </div>
 <ul>
 <li>どちらも0.8なら4.56倍（赤い点）。実験では4.05倍</li>
-<li>分散が約4倍なので、標準誤差は約半分に出ていた</li>
+<li>分散が約4倍なので標準誤差は約半分に出ていた</li>
 </ul>
 </section>
 <section id="差分どうしの回帰いつも直りはしない" class="slide level2">
 <h2>差分どうしの回帰：いつも直りはしない</h2>
-<p>第1回の対処を、無関係な2本で試す（「有意」の割合）。</p>
+<p>第1回の対処を無関係な2本で試す（「有意」の割合）。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 46%">
@@ -2169,16 +2169,16 @@ y_{T+h} - \ell_T = \underbrace{\alpha \left( e_{T+1} + \dots + e_{T+h-1} \right)
 </tbody>
 </table>
 <ul>
-<li>iidの2本では、差分をとると約2倍に増える</li>
-<li>となりどうしの差に同じノイズが入り、新しい自己相関ができるから</li>
+<li>iidの2本では差分をとると約2倍に増える</li>
+<li>となりどうしの差に同じノイズが入って新しい自己相関ができるから</li>
 </ul>
 <div class="credit">
-<p><span class="math inline">\phi = 0.8</span> の列は、必須の部と乱数が違うので、割合も少し違う。</p>
+<p><span class="math inline">\phi = 0.8</span> の列は必須の部と乱数が違うので割合も少し違う。</p>
 </div>
 </section>
 <section id="差分はφを1と決めつけていた" class="slide level2">
-<h2>差分は、φを1と決めつけていた</h2>
-<p>時点 <span class="math inline">t</span> の式から、時点 <span class="math inline">t-1</span> の式の <span class="math inline">\phi</span> 倍を引く。</p>
+<h2>差分はφを1と決めつけていた</h2>
+<p>時点 <span class="math inline">t</span> の式から時点 <span class="math inline">t-1</span> の式の <span class="math inline">\phi</span> 倍を引く。</p>
 <p><span class="math display">
 \begin{aligned}
 y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\, x_{t-1} \right) \\
@@ -2186,12 +2186,12 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 \end{aligned}
 </span></p>
 <ul>
-<li>誤差が <span class="math inline">w_t</span> の、いつもの回帰になる。<span class="math inline">\beta_1</span> は同じ</li>
-<li><span class="math inline">\phi = 1</span> とおいたのが、差分どうしの回帰</li>
-<li>今日のモデルは、<span class="math inline">\phi</span> をデータから推定する</li>
+<li>誤差が <span class="math inline">w_t</span> のいつもの回帰になる。<span class="math inline">\beta_1</span> は同じ</li>
+<li><span class="math inline">\phi = 1</span> とおいたのが差分どうしの回帰</li>
+<li>今日のモデルは <span class="math inline">\phi</span> をデータから推定する</li>
 </ul>
 <div class="credit">
-<p>導出と、誤差の予測 <span class="math inline">\phi^h \eta_T</span> は、読み物の標準の部「③ 分散の倍率」。</p>
+<p>導出と誤差の予測 <span class="math inline">\phi^h \eta_T</span> は読み物の標準の部「③ 分散の倍率」。</p>
 </div>
 </section>
 <section id="標準のまとめ用語と式" class="slide level2">
@@ -2218,7 +2218,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tr>
 <tr class="odd">
 <td>加法型と乗法型</td>
-<td>季節を足すか、かけるか</td>
+<td>季節を足す型とかける型</td>
 </tr>
 <tr class="even">
 <td>予測誤差の分散</td>
@@ -2226,7 +2226,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tr>
 <tr class="odd">
 <td>ETSとARIMA</td>
-<td>加法型は、ARIMAの別の見方</td>
+<td>加法型はARIMAの別の見方</td>
 </tr>
 <tr class="even">
 <td>分散の倍率</td>
@@ -2238,7 +2238,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tr>
 </tbody>
 </table>
-<p>ここからは、ノートブックを開く。</p>
+<p>ここからはノートブックを開く。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2248,7 +2248,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <section id="生産量のetsモデル" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 生産量のETSモデル</h2>
 <p><span class="blockmap"><span class="now">① 生産量のETSモデル</span>　② 消費と所得の回帰　③ 回帰の予測　④ 設定を替える</span></p>
-<p><span class="blockq">ビールの生産量に、どの型のETSを使うか</span></p>
+<p><span class="blockq">ビールの生産量にどの型のETSを使うか</span></p>
 </section>
 <section id="使うデータ生産量と経済指標" class="slide level2">
 <h2>使うデータ：生産量と経済指標</h2>
@@ -2257,9 +2257,9 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <li><code>us_change</code>：米国の経済指標の変化率。回帰に使う</li>
 <li>どちらも四半期。前処理 → モデル → 診断 → 予測</li>
 </ul>
-<p>実データは、理論どおりにいくとは限らない。合わない理由を、今日の道具で考える。</p>
+<p>実データは理論どおりにいくとは限らない。合わない理由を今日の道具で考える。</p>
 <div class="credit">
-<p><code>aus_production</code>は<code>tsibbledata</code>パッケージ、<code>us_change</code>は参考書FPP3のデータ。</p>
+<p><code>aus_production</code>：<code>tsibbledata</code>パッケージ　<code>us_change</code>：参考書FPP3のデータ</p>
 </div>
 </section>
 <section id="設定" class="slide level2 to-notebook">
@@ -2276,7 +2276,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <span id="cb1-9"><a href></a><span class="co"># --- 共通</span></span>
 <span id="cb1-10"><a href></a>h           <span class="ot">&lt;-</span> <span class="dv">8</span>               <span class="co"># 予測する四半期の数：4, 8, 12 のどれか</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>まずは、このまま実行する。</p>
+<p>まずはこのまま実行する。</p>
 </section>
 <section id="生産量のデータを確かめる" class="slide level2">
 <h2>生産量のデータを確かめる</h2>
@@ -2287,9 +2287,9 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <span id="cb2-4"><a href></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(<span class="fu">as_tibble</span>(aus_production)))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>1行は1四半期。1956年第1四半期から2010年第2四半期まで、218行。行の抜けはない</li>
-<li>ビール（百万リットル）、ガス（ペタジュール）など</li>
-<li><code>Tobacco</code>と<code>Bricks</code>は、欠測があるので使わない</li>
+<li>1行は1四半期。1956年第1四半期から2010年第2四半期までの218行。行の抜けはない</li>
+<li>ビール（百万リットル）・ガス（ペタジュール）など</li>
+<li><code>Tobacco</code>と<code>Bricks</code>は欠測があるので使わない</li>
 </ul>
 </section>
 <section id="生産量のデータの中身" class="slide level2">
@@ -2349,7 +2349,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 </section>
 <section id="etsモデル型をaicで選ぶ" class="slide level2">
-<h2>ETSモデル：型を、AICで選ぶ</h2>
+<h2>ETSモデル：型をAICで選ぶ</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href></a>fit_prod <span class="ot">&lt;-</span> train_prod <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a href></a>  <span class="fu">model</span>(<span class="at">mean   =</span> <span class="fu">MEAN</span>(y),</span>
@@ -2363,7 +2363,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <span id="cb9-10"><a href></a><span class="fu">glance</span>(fit_prod) <span class="sc">|&gt;</span> <span class="fu">filter</span>(.model <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;ses&quot;</span>, <span class="st">&quot;hw&quot;</span>, <span class="st">&quot;auto&quot;</span>)) <span class="sc">|&gt;</span> <span class="fu">select</span>(.model, sigma2, AIC)</span>
 <span id="cb9-11"><a href></a><span class="fu">tidy</span>(fit_prod) <span class="sc">|&gt;</span> <span class="fu">filter</span>(.model <span class="sc">==</span> <span class="st">&quot;hw&quot;</span>, term <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;alpha&quot;</span>, <span class="st">&quot;beta&quot;</span>, <span class="st">&quot;gamma&quot;</span>)) <span class="sc">|&gt;</span> <span class="fu">select</span>(.model, term, estimate)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>auto</code>は、AICが最も小さい型を選ぶ。</p>
+<p><code>auto</code>はAICが最も小さい型を選ぶ。</p>
 </section>
 <section id="結果乗法型が選ばれた" class="slide level2">
 <h2>結果：乗法型が選ばれた</h2>
@@ -2390,11 +2390,11 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 <ul>
 <li>選ばれたのは ETS(M,N,M)。季節は乗法型</li>
-<li>季節を入れると、AICが大きく下がる</li>
+<li>季節を入れるとAICが大きく下がる</li>
 </ul>
 </section>
 <section id="状態季節の形は少しずつ変わる" class="slide level2">
-<h2>状態：季節の形は、少しずつ変わる</h2>
+<h2>状態：季節の形は少しずつ変わる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2405,12 +2405,12 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 </div>
 <ul>
-<li><code>hw</code>の <span class="math inline">\beta</span> は0.0001。傾きは、ほとんど直されない</li>
-<li><span class="math inline">\gamma</span> は0.27。人工データでは、ほぼ0だった</li>
+<li><code>hw</code>の <span class="math inline">\beta</span> は0.0001。傾きはほとんど直されない</li>
+<li><span class="math inline">\gamma</span> は0.27。人工データではほぼ0だった</li>
 </ul>
 </section>
 <section id="残差の診断ラグ1に負の自己相関" class="slide level2">
-<h2>残差の診断：ラグ1に、負の自己相関</h2>
+<h2>残差の診断：ラグ1に負の自己相関</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2421,8 +2421,8 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 </div>
 <ul>
-<li>検定のp値は、<code>hw</code>が0.22、<code>auto</code>が0.10</li>
-<li>ただし、ラグ1は破線の外。上に外れた次の期は、下に外れやすい</li>
+<li>検定のp値：<code>hw</code>は0.22・<code>auto</code>は0.10</li>
+<li>ただしラグ1は破線の外。上に外れた次の期は下に外れやすい</li>
 </ul>
 </section>
 <section id="予測の評価少ししか勝てない" class="slide level2">
@@ -2466,12 +2466,12 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tr>
 </tbody>
 </table>
-<p>合わないところ①：人工データより、差が小さい。傾向がほとんどなく、季節もゆっくりしか変わらない。</p>
+<p>合わないところ①：人工データより差が小さい。傾向がほとんどなく季節もゆっくりしか変わらない。</p>
 </section>
 <section id="消費と所得の回帰" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 消費と所得の回帰</h2>
 <p><span class="blockmap">① 生産量のETSモデル　<span class="now">② 消費と所得の回帰</span>　③ 回帰の予測　④ 設定を替える</span></p>
-<p><span class="blockq">消費を、所得で回帰してよいか</span></p>
+<p><span class="blockq">消費を所得で回帰してよいか</span></p>
 </section>
 <section id="経済指標のデータを確かめる" class="slide level2">
 <h2>経済指標のデータを確かめる</h2>
@@ -2485,12 +2485,12 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <span id="cb13-7"><a href></a><span class="fu">c</span>(<span class="at">rows =</span> <span class="fu">nrow</span>(us_change), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(us_change)), <span class="at">gaps =</span> <span class="fu">has_gaps</span>(us_change)<span class="sc">$</span>.gaps)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>1970年から2019年第2四半期まで、198行。欠測なし</li>
-<li>消費、所得、生産、貯蓄の変化率と、失業率の変化</li>
-<li>変化率は差分にあたる。差分は、もう済んでいる</li>
+<li>1970年から2019年第2四半期までの198行。欠測なし</li>
+<li>消費・所得・生産・貯蓄の変化率と失業率の変化</li>
+<li>変化率は差分にあたる。差分はもう済んでいる</li>
 </ul>
 <div class="credit">
-<p>ヘルプは失業率も変化率（%）とするが、値はどれも0.1の倍数で、差（%ポイント）と読める。</p>
+<p>ヘルプでは失業率も変化率（%）。値はどれも0.1の倍数なので%ポイントの差と読める。</p>
 </div>
 </section>
 <section id="経済指標のデータの中身" class="slide level2">
@@ -2543,7 +2543,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 </section>
 <section id="いつもの回帰傾きは強く有意" class="slide level2">
-<h2>いつもの回帰：傾きは、強く有意</h2>
+<h2>いつもの回帰：傾きは強く有意</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href></a>fit_lm <span class="ot">&lt;-</span> train_us <span class="sc">|&gt;</span> <span class="fu">model</span>(<span class="at">lm =</span> <span class="fu">TSLM</span>(y <span class="sc">~</span> x))</span>
 <span id="cb19-2"><a href></a><span class="fu">tidy</span>(fit_lm) <span class="sc">|&gt;</span> <span class="fu">select</span>(term, estimate, std.error, statistic, p.value)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2556,10 +2556,10 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 </div>
 <ul>
-<li>傾きは0.28、標準誤差は0.0475</li>
-<li>この標準誤差は、誤差がiidだとして計算した値</li>
+<li>傾き：0.28　標準誤差：0.0475</li>
+<li>この標準誤差は誤差がiidだとして計算した値</li>
 </ul>
-<p>では、残差に自己相関はないか。</p>
+<p>では残差に自己相関はないか。</p>
 </section>
 <section id="いつもの回帰残差が自己相関する" class="slide level2">
 <h2>いつもの回帰：残差が自己相関する</h2>
@@ -2573,10 +2573,10 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 </div>
 <ul>
-<li>ラグ2と3で、破線の外に出る</li>
+<li>ラグ2と3で破線の外に出る</li>
 <li>リュング・ボックス検定のp値は0.001より小さい</li>
 </ul>
-<p>誤差はiidでない。標準誤差は、小さすぎるのか。</p>
+<p>誤差はiidでない。標準誤差は小さすぎるのか。</p>
 </section>
 <section id="分散の倍率ほぼ1だった" class="slide level2">
 <h2>分散の倍率：ほぼ1だった</h2>
@@ -2596,8 +2596,8 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 </div>
 <ul>
-<li>合わないところ②：自己相関はあるのに、倍率は1.04</li>
-<li>所得のACF（<code>rho_x</code>）が、どのラグでも小さいから</li>
+<li>合わないところ②：自己相関はあるのに倍率は1.04</li>
+<li>所得のACF（<code>rho_x</code>）がどのラグでも小さいから</li>
 </ul>
 </section>
 <section id="arima誤差をもつ回帰次数を選ぶ" class="slide level2">
@@ -2624,8 +2624,8 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 <p>次数は情報量規準で選ぶ。差分と季節は入れない。</p>
 </section>
-<section id="結果自己相関は消え傾きが変わる" class="slide level2">
-<h2>結果：自己相関は消え、傾きが変わる</h2>
+<section id="結果自己相関は消えて傾きが変わる" class="slide level2">
+<h2>結果：自己相関は消えて傾きが変わる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2644,17 +2644,17 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 <ul>
 <li>リュング・ボックス検定のp値は0.39</li>
-<li>標準誤差は、ほとんど変わらない（倍率のとおり）</li>
+<li>標準誤差はほとんど変わらない（倍率のとおり）</li>
 <li>傾きは0.28から0.20に変わった</li>
 </ul>
 </section>
 <section id="回帰の予測" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 回帰の予測</h2>
 <p><span class="blockmap">① 生産量のETSモデル　② 消費と所得の回帰　<span class="now">③ 回帰の予測</span>　④ 設定を替える</span></p>
-<p><span class="blockq">所得を使うと、消費の予測は良くなるか</span></p>
+<p><span class="blockq">所得を使うと消費の予測は良くなるか</span></p>
 </section>
 <section id="先の所得を知っていても負ける" class="slide level2">
-<h2>先の所得を知っていても、負ける</h2>
+<h2>先の所得を知っていても負ける</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2683,12 +2683,12 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tbody>
 </table>
 <ul>
-<li>合わないところ③：先の所得を渡しても、負けた</li>
-<li>この8期の所得と消費の相関は <span class="math inline">-0.45</span>。訓練データの0.39と、向きが逆</li>
+<li>合わないところ③：先の所得を渡しても負けた</li>
+<li>この8期の所得と消費の相関は <span class="math inline">-0.45</span>。訓練データの0.39と向きが逆</li>
 </ul>
 </section>
 <section id="先の所得を知らなければどうなるか" class="slide level2">
-<h2>先の所得を知らなければ、どうなるか</h2>
+<h2>先の所得を知らなければどうなるか</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href></a>test_guess <span class="ot">&lt;-</span> test_us <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">x =</span> <span class="fu">mean</span>(train_us<span class="sc">$</span>x))      <span class="co"># 先の x を知らないとき</span></span>
 <span id="cb30-2"><a href></a>fc_guess <span class="ot">&lt;-</span> fit_us <span class="sc">|&gt;</span> <span class="fu">select</span>(lm, reg_arima) <span class="sc">|&gt;</span> <span class="fu">forecast</span>(<span class="at">new_data =</span> test_guess)</span>
@@ -2702,7 +2702,7 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 #&gt; 2 reg_arima 0.331 0.302</code></pre>
 </div>
 </div>
-<p>先の所得を、訓練データの平均で置き換えた。</p>
+<p>先の所得を訓練データの平均で置き換えた。</p>
 <ul>
 <li><code>reg_arima</code>は0.331。<code>arima</code>（0.331）とほぼ同じ</li>
 <li>自分の過去だけを使うモデルに戻る</li>
@@ -2741,19 +2741,19 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tbody>
 </table>
 <ul>
-<li>6回をまとめると、<code>reg_arima</code>がいちばん良い</li>
-<li>ただし、毎回、先の所得の実際の値を渡した</li>
+<li>6回をまとめると<code>reg_arima</code>がいちばん良い</li>
+<li>ただし先の所得の実際の値を毎回渡した</li>
 </ul>
-<p>第2回と同じく、1回の評価で優劣を決めない。</p>
+<p>第2回と同じく1回の評価で優劣を決めない。</p>
 </section>
 <section id="設定を替える" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 設定を替える</h2>
 <p><span class="blockmap">① 生産量のETSモデル　② 消費と所得の回帰　③ 回帰の予測　<span class="now">④ 設定を替える</span></span></p>
-<p><span class="blockq">系列を替えても、同じことが言えるか</span></p>
+<p><span class="blockq">系列を替えても同じことが言えるか</span></p>
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替え、1節を上から実行し直す。</p>
+<p>設定セルを書き替えて1節を上から実行し直す。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 28%">
@@ -2775,8 +2775,8 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <td>1956〜1980</td>
 </tr>
 <tr class="odd">
-<td><code>y_var</code>、<code>x_var</code></td>
-<td><code>us_change</code>の、互いに違う系列</td>
+<td><code>y_var</code>・<code>x_var</code></td>
+<td><code>us_change</code>の互いに違う系列</td>
 </tr>
 <tr class="even">
 <td><code>year_from</code></td>
@@ -2784,24 +2784,24 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tr>
 <tr class="odd">
 <td><code>h</code></td>
-<td>4、8、12</td>
+<td>4・8・12</td>
 </tr>
 </tbody>
 </table>
-<p>設定セルを選び、［ランタイム］→［以降のセルを実行］。</p>
+<p>設定セルを選んで［ランタイム］→［以降のセルを実行］。</p>
 </section>
 <section id="読むときの観点" class="slide level2">
 <h2>読むときの観点</h2>
 <ol type="1">
-<li>生産量の系列を替えると、<code>auto</code>が選ぶ型はどうなるか</li>
-<li>始まりの年を早くすると、残差と予測の順位は、どう変わるか</li>
-<li><code>x_var</code>を替えると、倍率と標準誤差は、どう変わるか</li>
-<li><code>reg_arima</code>は、先の <span class="math inline">x</span> を知らなくても<code>arima</code>に勝つか</li>
+<li>生産量の系列を替えると<code>auto</code>が選ぶ型はどうなるか</li>
+<li>始まりの年を早くすると残差と予測の順位はどう変わるか</li>
+<li><code>x_var</code>を替えると倍率と標準誤差はどう変わるか</li>
+<li><code>reg_arima</code>は先の <span class="math inline">x</span> を知らなくても<code>arima</code>に勝つか</li>
 </ol>
 <p>最初の設定の結果と比べる。</p>
 </section>
-<section id="例ガスの生産量1956年から" class="slide level2">
-<h2>例：ガスの生産量、1956年から</h2>
+<section id="例1956年からのガスの生産量" class="slide level2">
+<h2>例：1956年からのガスの生産量</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2843,12 +2843,12 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 </div>
 <ul>
-<li><code>hw</code>も<code>auto</code>も、季節ナイーブ法に勝つ</li>
-<li>ただし<code>auto</code>は<code>hw</code>に負け、残差に自己相関が残る</li>
+<li><code>hw</code>も<code>auto</code>も季節ナイーブ法に勝つ</li>
+<li>ただし<code>auto</code>は<code>hw</code>に負ける。残差に自己相関が残る</li>
 </ul>
 </section>
 <section id="例説明変数を失業率と貯蓄にする" class="slide level2">
-<h2>例：説明変数を、失業率と貯蓄にする</h2>
+<h2>例：説明変数を失業率と貯蓄にする</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -2889,11 +2889,11 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </div>
 <ul>
 <li>失業率の変化：倍率1.50。標準誤差は広がる</li>
-<li>貯蓄：<span class="math inline">x</span> のACFが負で、倍率0.73。逆に狭まる</li>
+<li>貯蓄：<span class="math inline">x</span> のACFは負。倍率0.73で逆に狭まる</li>
 </ul>
-<p>いつもの標準誤差は、大きすぎることもある。</p>
+<p>いつもの標準誤差は大きすぎることもある。</p>
 <div class="credit">
-<p>SEは傾きの標準誤差。説明される系列は、消費の変化率。</p>
+<p>SEは傾きの標準誤差。説明される系列は消費の変化率。</p>
 </div>
 </section></section>
 <section>
@@ -2903,13 +2903,13 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </section>
 <section id="今日の問いへの答え" class="slide level2">
 <h2>今日の問いへの答え</h2>
-<p>自分の過去と、ほかの系列を、どう使えばよいか。</p>
+<p>自分の過去とほかの系列をどう使えばよいか。</p>
 <ul>
-<li>自分の過去：新しい値ほど重く使う。重みの減り方は、データから決める（ETS）</li>
+<li>自分の過去：新しい値ほど重く使う。重みの減り方はデータから決める（ETS）</li>
 <li>ほかの系列：回帰で使う。誤差の自己相関も入れる</li>
-<li>予測に使うには、ほかの系列の先の値が要る</li>
+<li>予測に使うにはほかの系列の先の値が要る</li>
 </ul>
-<p>どれが良いかは、ベンチマークと同じ方法で比べる。</p>
+<p>どれが良いかはベンチマークと同じ方法で比べる。</p>
 </section>
 <section id="iidという仮定とのつきあい方" class="slide level2">
 <h2>iidという仮定とのつきあい方</h2>
@@ -2943,11 +2943,11 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tr>
 </tbody>
 </table>
-<p>iidを仮定する場所を、系列そのものから、モデルで説明したあとの残りへ移した。</p>
-<p>だから、最後に残差を調べる。</p>
+<p>iidを仮定する場所を「系列そのもの」から「モデルで説明したあとの残り」へ移した。</p>
+<p>だから最後に残差を調べる。</p>
 </section>
 <section id="今日の道具と実データで分かったこと" class="slide level2">
-<h2>今日の道具と、実データで分かったこと</h2>
+<h2>今日の道具と実データで分かったこと</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 52%">
@@ -2983,16 +2983,16 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 </tbody>
 </table>
 <ul>
-<li>ビール：季節ナイーブ法に勝つが、差は小さい</li>
-<li>消費と所得：標準誤差は、ほとんどずれなかった</li>
+<li>ビール：季節ナイーブ法に勝つが差は小さい</li>
+<li>消費と所得：標準誤差はほとんどずれなかった</li>
 </ul>
 </section>
 <section id="これからの回とのつながり" class="slide level2">
 <h2>これからの回とのつながり</h2>
 <ul>
-<li>第6回（GARCH）：ノイズの分散が、時間とともに変わる場合を扱う</li>
-<li>第9回（状態空間モデル①）：「状態を更新する」形を、一般の枠組みにする</li>
-<li>第11回（多変量時系列）：同じ<code>us_change</code>で、説明変数も一緒にモデルにする（VAR）</li>
+<li>第6回（GARCH）：ノイズの分散が時間とともに変わる場合を扱う</li>
+<li>第9回（状態空間モデル①）：「状態を更新する」形を一般の枠組みにする</li>
+<li>第11回（多変量時系列）：同じ<code>us_change</code>で説明変数も一緒にモデルにする（VAR）</li>
 </ul>
 </section></section>
 <section>
@@ -3001,15 +3001,15 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <p>授業では話さない部分。論文の図で見る。</p>
 </section>
 <section id="オマケ政策の効果を予測とのずれで測る" class="slide level2">
-<h2>オマケ：政策の効果を、予測とのずれで測る</h2>
+<h2>オマケ：政策の効果を予測とのずれで測る</h2>
 <ul>
-<li>薬の処方のきまりを変えた。効いたかを、月ごとの処方の件数で調べる</li>
+<li>薬の処方のきまりを変えた。効いたかを月ごとの処方の件数で調べる</li>
 <li>中断時系列解析（interrupted time series analysis）</li>
-<li>論文は、ARIMAモデルを使う手順を示した。政策の「段差」と「傾きの変化」を、外生変数として入れる</li>
+<li>論文はARIMAモデルを使う手順を示した。政策の「段差」と「傾きの変化」を外生変数として入れる</li>
 </ul>
 </section>
 <section id="政策がなかったらどうなっていたか" class="slide level2">
-<h2>政策がなかったら、どうなっていたか</h2>
+<h2>政策がなかったらどうなっていたか</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
 <p><img role="img" data-src="data:image/jpeg;base64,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" class="quarto-figure quarto-figure-center" height="480"></p>
@@ -3022,22 +3022,22 @@ y_t - \phi\, y_{t-1} = {} &amp; \beta_0 (1 - \phi) + \beta_1 \left( x_t - \phi\,
 <section id="図を読む予測と観測のずれ" class="slide level2">
 <h2>図を読む：予測と観測のずれ</h2>
 <ul>
-<li>オーストラリアの、クエチアピン25 mgの処方の件数</li>
-<li>灰色の破線：2014年1月。新しい処方に、くり返し受け取る分（refill）を付けられなくなった</li>
-<li>青が観測、赤が、政策がなかったとしたときの予測</li>
-<li>予測は傾向と季節を延ばすが、観測は大きく下がった</li>
+<li>オーストラリアのクエチアピン25 mgの処方の件数</li>
+<li>灰色の破線：2014年1月。新しい処方にくり返し受け取る分（refill）を付けられなくなった</li>
+<li>青：観測　赤：政策がなかったとしたときの予測</li>
+<li>予測は傾向と季節を延ばす。しかし観測は大きく下がった</li>
 </ul>
 </section>
 <section id="政策の変数は外生変数" class="slide level2">
-<h2>政策の変数は、外生変数</h2>
+<h2>政策の変数は外生変数</h2>
 <ul>
-<li>「政策がなかったら」は、先の <span class="math inline">x</span> を仮に置く使い方</li>
-<li>段差は約3285件の減少、傾きは1か月あたり約1397件の減少と推定された</li>
-<li>2015年の総説では、研究の3分の1が、自己相関を調べたことを報告していなかった</li>
+<li>「政策がなかったら」は先の <span class="math inline">x</span> を仮に置く使い方</li>
+<li>推定値：段差は約3285件の減少・傾きは1か月あたり約1397件の減少</li>
+<li>2015年の総説では研究の3分の1が自己相関を調べたことを報告していなかった</li>
 </ul>
-<p>誤差の自己相関は、研究の現場でも見落とされやすい。</p>
+<p>誤差の自己相関は研究の現場でも見落とされやすい。</p>
 <div class="credit">
-<p>総説の結果は、同論文による紹介。</p>
+<p>総説の結果は同論文による紹介。</p>
 </div>
 
 </section></section>

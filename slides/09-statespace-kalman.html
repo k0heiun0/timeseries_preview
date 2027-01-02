@@ -1107,7 +1107,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第9回 状態空間モデル①</h1>
-  <p class="subtitle">観測が1つ入るたびに、<br>見えない水準の推定を、どれだけ直せばよいか</p>
+  <p class="subtitle">観測が1つ入るたびに<br>見えない水準の推定をどれだけ直せばよいか</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2027年1月1日</p>
+  <p class="date">最終更新日：2027年1月2日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1126,27 +1126,27 @@ margin-right: 0; }
 </section>
 <section id="今日の問い" class="slide level2">
 <h2>今日の問い</h2>
-<p>観測が1つ入るたびに、見えない水準の推定を、どれだけ直せばよいか。</p>
+<p>観測が1つ入るたびに見えない水準の推定をどれだけ直せばよいか。</p>
 <ul>
-<li>知りたい水準は、直接には見えない</li>
-<li>見えるのは、ノイズの乗った観測だけ</li>
-<li>観測は、1時点に1つずつ入ってくる</li>
+<li>知りたい水準は直接には見えない</li>
+<li>見えるのはノイズの乗った観測だけ</li>
+<li>観測は1時点に1つずつ入ってくる</li>
 </ul>
-<p>直しすぎるとノイズを追い、直さないと遅れる。</p>
+<p>直しすぎるとノイズを追う。直さないと遅れる。</p>
 </section>
 <section id="第5回で残した問い" class="slide level2">
 <h2>第5回で残した問い</h2>
-<p>単純指数平滑法は、予測の外れの <span class="math inline">\alpha</span> 倍だけ直した。</p>
+<p>単純指数平滑法は予測の外れの <span class="math inline">\alpha</span> 倍だけ直した。</p>
 <p><span class="math display">
 \ell_t = \ell_{t-1} + \alpha \left( y_t - \ell_{t-1} \right)
 </span></p>
-<p>いちばん良い <span class="math inline">\alpha</span> は、2つのノイズの分散の比で決まった。</p>
+<p>いちばん良い <span class="math inline">\alpha</span> は2つのノイズの分散の比で決まった。</p>
 <ul>
-<li>いつも同じ割合で直して、よいのか</li>
-<li>なぜ、分散の比で決まるのか</li>
+<li>いつも同じ割合で直してよいのか</li>
+<li>なぜ分散の比で決まるのか</li>
 </ul>
 <div class="credit">
-<p>使うもの：第2回（時系列交差検証）、第3回（最尤法）、第4回（ARIMA）、第8回（フィルタ）</p>
+<p>使うもの：第2回（時系列交差検証）・第3回（最尤法）・第4回（ARIMA）・第8回（フィルタ）</p>
 </div>
 </section>
 <section id="この回の組み立て" class="slide level2">
@@ -1217,7 +1217,7 @@ margin-right: 0; }
 <tr class="odd">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>実行して、結果を読む</td>
+<td>実行して結果を読む</td>
 </tr>
 <tr class="even">
 <td>85〜90分</td>
@@ -1230,25 +1230,25 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルだけを実行する。</p>
+<p>ノートブックを開いて0節のセルだけを実行する。</p>
 <ul>
 <li>今日使う5つのパッケージが入る。約30秒かかる</li>
-<li>新しいのは、状態空間モデルの<code>KFAS</code></li>
-<li>ほかのセルは、最後の実データ解析で使う</li>
+<li>新しいのは状態空間モデルの<code>KFAS</code></li>
+<li>ほかのセルは最後の実データ解析で使う</li>
 </ul>
 <div class="credit">
-<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）、R 4.6.2。</p>
+<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）・R 4.6.2。</p>
 </div>
 </section></section>
 <section>
 <section id="必須-カルマンフィルタとベイズ更新" class="title-slide slide level1 center">
 <h1>必須　カルマンフィルタとベイズ更新</h1>
-<p>全員が押さえる部分。用語の意味を、図と言葉でつかむ。</p>
+<p>全員が押さえる部分。用語の意味を図と言葉でつかむ。</p>
 </section>
 <section id="ベイズ更新" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① ベイズ更新</h2>
 <p><span class="blockmap"><span class="now">① ベイズ更新</span>　② 状態空間モデル　③ カルマンフィルタ　④ 平滑化　⑤ 分散の推定と予測</span></p>
-<p><span class="blockq">いつも同じ割合で直して、よいか</span></p>
+<p><span class="blockq">いつも同じ割合で直してよいか</span></p>
 </section>
 <section id="単純指数平滑法出だしで遅れる" class="slide level2">
 <h2>単純指数平滑法：出だしで遅れる</h2>
@@ -1261,15 +1261,15 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>水準の推定と、本当の水準との差（人工の系列1000本）。</p>
+<p>水準の推定と本当の水準との差（人工の系列1000本）。</p>
 <ul>
 <li>赤：いつも <span class="math inline">\alpha =</span> 0.22で直す。2時点目は1.71</li>
 <li>青：割合を時点ごとに変える。2時点目は1.48</li>
 </ul>
 </section>
 <section id="遅れる理由先に来た値を信じすぎる" class="slide level2">
-<h2>遅れる理由：先に来た値を、信じすぎる</h2>
-<p>観測はまだ2つ。あてにならなさは、同じくらい。</p>
+<h2>遅れる理由：先に来た値を信じすぎる</h2>
+<p>観測はまだ2つ。あてにならなさは同じくらい。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1292,15 +1292,15 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>見込みがあいまいなら大きく、確かなら少し直す</li>
-<li>では、「見込みの確かさ」を、どう表すか</li>
+<li>見込みがあいまいなら大きく直す。確かなら少し直す</li>
+<li>では「見込みの確かさ」をどう表すか</li>
 </ul>
 </section>
 <section id="事前分布と事後分布確かさは山の幅" class="slide level2">
 <h2>事前分布と事後分布：確かさは山の幅</h2>
 <div class="def">
-<p><span class="tag">定義</span> <span class="term">事前分布、事後分布</span>（prior / posterior）</p>
-<p>観測の前とあとの知識を、確率分布で表す。</p>
+<p><span class="tag">定義</span> <span class="term">事前分布・事後分布</span>（prior / posterior）</p>
+<p>観測の前とあとの知識を確率分布で表す。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1313,14 +1313,14 @@ margin-right: 0; }
 </div>
 <ul>
 <li>赤：事前分布。緑：観測56（破線）の尤度（第3回）</li>
-<li>青：事後分布。赤と観測のあいだで、赤より細い</li>
+<li>青：事後分布。赤と観測のあいだで赤より細い</li>
 </ul>
 </section>
 <section id="ベイズ更新2つの山をかけ合わせる" class="slide level2">
 <h2>ベイズ更新：2つの山をかけ合わせる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ベイズ更新</span>（Bayesian updating）</p>
-<p>観測を使って、事前分布を事後分布に直すこと。</p>
+<p>観測を使って事前分布を事後分布に直すこと。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1334,10 +1334,10 @@ margin-right: 0; }
 <p><span class="math display">
 \underbrace{p(\mu \mid y)}_{\text{事後分布}} \;\propto\; \underbrace{p(y \mid \mu)}_{\text{尤度（緑）}} \times \underbrace{p(\mu)}_{\text{事前分布（赤）}}
 </span></p>
-<p>各点でかけた破線を、面積1に直すと、事後分布になる。</p>
+<p>各点でかけた破線を面積1に直すと事後分布になる。</p>
 </section>
 <section id="事前分布の幅あいまいなほど大きく動く" class="slide level2">
-<h2>事前分布の幅：あいまいなほど、大きく動く</h2>
+<h2>事前分布の幅：あいまいなほど大きく動く</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1348,53 +1348,53 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>左、細い（確か）：事後の平均は50.4。ほぼ動かない</li>
+<li>左（細い・確か）：事後の平均は50.4。ほぼ動かない</li>
 <li>中：まん中まで動く。53.0</li>
-<li>右、広い（あいまい）：ほぼ観測56まで。55.6</li>
+<li>右（広い・あいまい）：ほぼ観測56まで。55.6</li>
 </ul>
 </section>
 <section id="カルマンゲイン観測を信じる重み" class="slide level2">
 <h2>カルマンゲイン：観測を信じる重み</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">カルマンゲイン</span>（Kalman gain）</p>
-<p>見込みと観測の差のうち、直す割合 <span class="math inline">K</span>。</p>
+<p>見込みと観測の差のうち直す割合 <span class="math inline">K</span>。</p>
 </div>
 <p><span class="math display">
 K = \frac{P}{P + \sigma_\varepsilon^2}
 </span></p>
 <ul>
-<li>事前の分散 <span class="math inline">P</span> が大きい（あいまい）なら、1に近い</li>
-<li>ノイズの分散 <span class="math inline">\sigma_\varepsilon^2</span> が大きいなら、0に近い</li>
-<li>前の図では、0.06、0.50、0.94</li>
+<li>事前の分散 <span class="math inline">P</span> が大きい（あいまい）なら1に近い</li>
+<li>ノイズの分散 <span class="math inline">\sigma_\varepsilon^2</span> が大きいなら0に近い</li>
+<li>前の図では0.06・0.50・0.94</li>
 </ul>
 </section>
 <section id="ベイズ更新の式平均と分散を直す" class="slide level2">
 <h2>ベイズ更新の式：平均と分散を直す</h2>
-<p>事前分布が <span class="math inline">N(m, P)</span> で、観測が <span class="math inline">y</span> なら、</p>
+<p>事前分布が <span class="math inline">N(m, P)</span> で観測が <span class="math inline">y</span> の場合：</p>
 <p><span class="math display">
 \mu \mid y \;\sim\; N\!\left( \underbrace{m + K\,(y - m)}_{\text{外れの } K \text{ 倍だけ直す}},\; \underbrace{(1 - K)\,P}_{\text{小さくなる}} \right)
 </span></p>
 <ul>
-<li>推定は、予測の外れの <span class="math inline">K</span> 倍だけ直す</li>
-<li>第5回の <span class="math inline">\alpha</span> の場所に、<span class="math inline">K</span> がある</li>
-<li>事後の分散は、<span class="math inline">P</span> より小さい。山は細くなる</li>
+<li>推定は予測の外れの <span class="math inline">K</span> 倍だけ直す</li>
+<li>第5回の <span class="math inline">\alpha</span> の場所に <span class="math inline">K</span> がある</li>
+<li>事後の分散は <span class="math inline">P</span> より小さい。山は細くなる</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「① ベイズ更新の式」。</p>
+<p>導出は読み物の標準の部「① ベイズ更新の式」。</p>
 </div>
 </section>
 <section id="予想56が出た場合だけを集めると" class="slide level2" data-background-color="#fff6dc">
 <h2>予想：56が出た場合だけを集めると</h2>
 <p><span class="todo">Todo：30秒で予想する</span></p>
 <ol type="1">
-<li><span class="math inline">N(50, 4)</span> から、水準を100万個引く</li>
-<li>分散4のノイズを足して、観測を作る</li>
+<li><span class="math inline">N(50, 4)</span> から水準を100万個引く</li>
+<li>分散4のノイズを足して観測を作る</li>
 <li>観測が56の近くだった場合だけを集める</li>
 </ol>
-<p>集めた水準の平均は、50か、56か、そのあいだか。分散は、4より大きいか、小さいか。</p>
+<p>集めた水準の平均は50か56か。そのあいだか。分散は4より大きいか小さいか。</p>
 </section>
 <section id="結果平均52.95分散2.00" class="slide level2">
-<h2>結果：平均52.95、分散2.00</h2>
+<h2>結果：平均52.95・分散2.00</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 60%">
@@ -1426,19 +1426,19 @@ K = \frac{P}{P + \sigma_\varepsilon^2}
 </tr>
 </tbody>
 </table>
-<p>事後分布は、「その観測が出た場合に限ったときの、水準の散らばり」である。</p>
-<p>ここまで、<span class="math inline">\mu</span> は動かなかった。動くなら、どうするか。</p>
+<p>事後分布は「その観測が出た場合に限ったときの水準の散らばり」である。</p>
+<p>ここまで <span class="math inline">\mu</span> は動かなかった。動くならどうするか。</p>
 </section>
 <section id="状態空間モデル" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 状態空間モデル</h2>
 <p><span class="blockmap">① ベイズ更新　<span class="now">② 状態空間モデル</span>　③ カルマンフィルタ　④ 平滑化　⑤ 分散の推定と予測</span></p>
-<p><span class="blockq">見えない水準が動く系列を、どう書くか</span></p>
+<p><span class="blockq">見えない水準が動く系列をどう書くか</span></p>
 </section>
 <section id="ローカルレベルモデル動く水準ノイズ" class="slide level2">
 <h2>ローカルレベルモデル：動く水準＋ノイズ</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ローカルレベルモデル</span>（local level model）</p>
-<p>ランダムウォークで動く水準に、観測のノイズが乗る。</p>
+<p>ランダムウォークで動く水準に観測のノイズが乗る。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1451,14 +1451,14 @@ K = \frac{P}{P + \sigma_\varepsilon^2}
 </div>
 <ul>
 <li>赤：見えない水準 <span class="math inline">\mu_t</span>。1時点に <span class="math inline">\eta_t</span> だけ動く</li>
-<li>灰色：観測 <span class="math inline">y_t</span>。赤からのずれが、ノイズ <span class="math inline">\varepsilon_t</span></li>
+<li>灰色：観測 <span class="math inline">y_t</span>。赤からのずれがノイズ <span class="math inline">\varepsilon_t</span></li>
 </ul>
 </section>
 <section id="状態空間モデル2本の式で書く" class="slide level2">
 <h2>状態空間モデル：2本の式で書く</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">状態空間モデル</span>（state space model）</p>
-<p>見えない量（状態）の動き方と、観測の出方の式。</p>
+<p>見えない量（状態）の動き方と観測の出方の式。</p>
 </div>
 <p><span class="math display">
 \begin{aligned}
@@ -1467,21 +1467,21 @@ y_t &amp;= \mu_t + \varepsilon_t, &amp; \varepsilon_t &amp;\sim N(0, \sigma_\var
 \end{aligned}
 </span></p>
 <ul>
-<li>ローカルレベルモデルは、状態が1つの、簡単な場合</li>
-<li>分散の比 <span class="math inline">q = \sigma_\eta^2/\sigma_\varepsilon^2</span> が、系列の性格を決める</li>
-<li><span class="math inline">q = 0</span> なら、水準は動かない。前の図では0.0625</li>
+<li>ローカルレベルモデルは状態が1つの簡単な場合</li>
+<li>分散の比 <span class="math inline">q = \sigma_\eta^2/\sigma_\varepsilon^2</span> が系列の性格を決める</li>
+<li><span class="math inline">q = 0</span> なら水準は動かない。前の図では0.0625</li>
 </ul>
 </section>
 <section id="カルマンフィルタ" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ カルマンフィルタ</h2>
 <p><span class="blockmap">① ベイズ更新　② 状態空間モデル　<span class="now">③ カルマンフィルタ</span>　④ 平滑化　⑤ 分散の推定と予測</span></p>
-<p><span class="blockq">動いていく水準を、どう追いかけるか</span></p>
+<p><span class="blockq">動いていく水準をどう追いかけるか</span></p>
 </section>
 <section id="カルマンフィルタぼやけて直す" class="slide level2">
-<h2>カルマンフィルタ：ぼやけて、直す</h2>
+<h2>カルマンフィルタ：ぼやけて直す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">カルマンフィルタ</span>（Kalman filter）</p>
-<p>予測と更新をくり返し、今の状態の分布を求める。</p>
+<p>予測と更新をくり返して今の状態の分布を求める。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1493,12 +1493,12 @@ y_t &amp;= \mu_t + \varepsilon_t, &amp; \varepsilon_t &amp;\sim N(0, \sigma_\var
 </div>
 </div>
 <ol type="1">
-<li>予測：昨日の事後分布（赤）を広げ、事前分布（緑）</li>
-<li>更新：観測（破線）でベイズ更新、事後分布（青）</li>
+<li>予測：昨日の事後分布（赤）を広げて事前分布（緑）に</li>
+<li>更新：観測（破線）でベイズ更新して事後分布（青）に</li>
 </ol>
 </section>
 <section id="予測と更新の式前の図を式で書く" class="slide level2">
-<h2>予測と更新の式：前の図を、式で書く</h2>
+<h2>予測と更新の式：前の図を式で書く</h2>
 <p>時点 <span class="math inline">s</span> までの観測による <span class="math inline">\mu_t</span> の分布：<span class="math inline">N(m_{t|s}, P_{t|s})</span></p>
 <p><span class="math display">
 \text{予測：}\ m_{t|t-1} = m_{t-1|t-1},\ \ P_{t|t-1} = P_{t-1|t-1} + \underbrace{\sigma_\eta^2}_{\text{動く分}}
@@ -1510,13 +1510,13 @@ m_{t|t} &amp;= m_{t|t-1} + K_t\,(y_t - m_{t|t-1}) \\
 P_{t|t} &amp;= (1 - K_t)\,P_{t|t-1}
 \end{aligned}
 </span></p>
-<p>更新は、ベイズ更新の式に、添え字 <span class="math inline">t</span> が付いただけ。</p>
+<p>更新はベイズ更新の式に添え字 <span class="math inline">t</span> が付いただけ。</p>
 <div class="credit">
-<p>Kalman, R. E. (1960) J. Basic Engineering 82(1), 35–45.　導出は、読み物の標準の部①。</p>
+<p>Kalman, R. E. (1960) J. Basic Engineering 82(1), 35–45.　導出は読み物の標準の部①。</p>
 </div>
 </section>
 <section id="フィルタの結果推定値とその幅が分かる" class="slide level2">
-<h2>フィルタの結果：推定値と、その幅が分かる</h2>
+<h2>フィルタの結果：推定値とその幅が分かる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1528,15 +1528,15 @@ P_{t|t} &amp;= (1 - K_t)\,P_{t|t-1}
 </div>
 <ul>
 <li>青い線：推定した水準。帯：95%の範囲</li>
-<li>赤い線（本当の水準）は、ほぼ帯の中にある</li>
-<li>第5回の答えは、推定値だけ。今度は、幅も分かる</li>
+<li>赤い線（本当の水準）はほぼ帯の中にある</li>
+<li>第5回の答えは推定値だけ。今度は幅も分かる</li>
 </ul>
 </section>
 <section id="定常状態直す割合が一定になる" class="slide level2">
-<h2>定常状態：直す割合が、一定になる</h2>
+<h2>定常状態：直す割合が一定になる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">定常状態</span>（steady state）</p>
-<p>カルマンゲイン <span class="math inline">K_t</span> が、一定の値に落ち着いた状態。</p>
+<p>カルマンゲイン <span class="math inline">K_t</span> が一定の値に落ち着いた状態。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1548,13 +1548,13 @@ P_{t|t} &amp;= (1 - K_t)\,P_{t|t-1}
 </div>
 </div>
 <ul>
-<li><span class="math inline">K_1</span> はほぼ1、<span class="math inline">K_2</span> は0.52、10時点ほどで0.221</li>
-<li>落ち着く先（赤）は、分散の比 <span class="math inline">q</span> だけで決まる</li>
+<li><span class="math inline">K_1</span> はほぼ1。<span class="math inline">K_2</span> は0.52。10時点ほどで0.221</li>
+<li>落ち着く先（赤）は分散の比 <span class="math inline">q</span> だけで決まる</li>
 </ul>
 </section>
 <section id="単純指数平滑法は定常状態の姿だった" class="slide level2">
-<h2>単純指数平滑法は、定常状態の姿だった</h2>
-<p><span class="math inline">K_t</span> が一定の <span class="math inline">K</span> なら、第5回の式と同じ形（<span class="math inline">\alpha = K</span>）。</p>
+<h2>単純指数平滑法は定常状態の姿だった</h2>
+<p><span class="math inline">K_t</span> が一定の <span class="math inline">K</span> なら第5回の式と同じ形（<span class="math inline">\alpha = K</span>）。</p>
 <p><span class="math display">
 m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </span></p>
@@ -1575,7 +1575,7 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 <tr class="odd">
 <td>重み</td>
 <td>いつも <span class="math inline">\alpha</span></td>
-<td>はじめは大きく、<span class="math inline">K</span> へ</td>
+<td>大きな値から <span class="math inline">K</span> へ</td>
 </tr>
 <tr class="even">
 <td>決め方</td>
@@ -1585,22 +1585,22 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 <tr class="odd">
 <td>答え</td>
 <td>推定値</td>
-<td>推定値と、その分散</td>
+<td>推定値とその分散</td>
 </tr>
 </tbody>
 </table>
-<p>50時点目より先では、差は0.001より小さい。</p>
+<p>50時点目より先では差は0.001より小さい。</p>
 </section>
 <section id="平滑化" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 平滑化</h2>
 <p><span class="blockmap">① ベイズ更新　② 状態空間モデル　③ カルマンフィルタ　<span class="now">④ 平滑化</span>　⑤ 分散の推定と予測</span></p>
-<p><span class="blockq">変化への遅れは、直せるか</span></p>
+<p><span class="blockq">変化への遅れは直せるか</span></p>
 </section>
 <section id="平滑化あとの観測でさかのぼって直す" class="slide level2">
-<h2>平滑化：あとの観測で、さかのぼって直す</h2>
+<h2>平滑化：あとの観測でさかのぼって直す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">平滑化</span>（smoothing）</p>
-<p>すべての観測を使って、過去の状態を推定すること。</p>
+<p>すべての観測を使って過去の状態を推定すること。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1612,13 +1612,13 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </div>
 </div>
 <ul>
-<li>フィルタ（青）は、変化を少し遅れて追いかける</li>
-<li>平滑化（緑）は、あとの観測を見て、遅れを直す</li>
+<li>フィルタ（青）は変化を少し遅れて追いかける</li>
+<li>平滑化（緑）はあとの観測を見て遅れを直す</li>
 </ul>
 </section>
 <section id="予測フィルタ平滑化使う観測が違う" class="slide level2">
 <h2>予測・フィルタ・平滑化：使う観測が違う</h2>
-<p>時点 <span class="math inline">t</span> の水準を推定するのに、どこまでの観測を使うか。</p>
+<p>時点 <span class="math inline">t</span> の水準を推定するのにどこまでの観測を使うか。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 23%">
@@ -1655,7 +1655,7 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </tr>
 </tbody>
 </table>
-<p>予測の評価に、平滑化した水準を使ってはいけない。隠したはずの、先の観測が入っている（第2回）。</p>
+<p>予測の評価に平滑化した水準を使ってはいけない。隠したはずの先の観測が入っている（第2回）。</p>
 </section>
 <section id="平滑化の幅フィルタより狭い" class="slide level2">
 <h2>平滑化の幅：フィルタより狭い</h2>
@@ -1694,15 +1694,15 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </tr>
 </tbody>
 </table>
-<p>使う観測が増えて、狭くなる（<span class="math inline">P_{t|n} \le P_{t|t}</span>）。右端では、あとの観測がないので、同じになる。</p>
+<p>使う観測が増えて狭くなる（<span class="math inline">P_{t|n} \le P_{t|t}</span>）。右端ではあとの観測がないので同じになる。</p>
 </section>
 <section id="分散の推定と予測" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 分散の推定と予測</h2>
 <p><span class="blockmap">① ベイズ更新　② 状態空間モデル　③ カルマンフィルタ　④ 平滑化　<span class="now">⑤ 分散の推定と予測</span></span></p>
-<p><span class="blockq">分散を知らないまま、先を予測できるか</span></p>
+<p><span class="blockq">分散を知らないまま先を予測できるか</span></p>
 </section>
 <section id="分散の比まちがえると帯が外れる" class="slide level2">
-<h2>分散の比：まちがえると、帯が外れる</h2>
+<h2>分散の比：まちがえると帯が外れる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1742,11 +1742,11 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </tr>
 </tbody>
 </table>
-<p>小さすぎると、変化に遅れるのに、帯は狭い。大きすぎると、ノイズに振り回される。</p>
+<p>小さすぎると変化に遅れるのに帯は狭い。大きすぎるとノイズに振り回される。</p>
 </section>
 <section id="分散の推定最尤法で決める" class="slide level2">
 <h2>分散の推定：最尤法で決める</h2>
-<p>分散は、最尤法（第3回）でデータから推定する。対数尤度は、カルマンフィルタを1回まわすと計算できる。</p>
+<p>分散は最尤法（第3回）でデータから推定する。対数尤度はカルマンフィルタを1回まわすと計算できる。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;      s2_eps s2_eta     q K_steady
@@ -1761,10 +1761,10 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </div>
 <ul>
 <li><code>mine</code>（自分で書いた計算）と<code>KFAS</code>は一致する</li>
-<li><code>true</code>と少し違うのは、200個からの推定だから</li>
+<li><code>true</code>と少し違うのは200個からの推定だから</li>
 </ul>
 <div class="credit">
-<p><code>K_steady</code>は、分散の比から求めた定常状態の <span class="math inline">K</span>。対数尤度の式は、標準の部の③。</p>
+<p><code>K_steady</code>は分散の比から求めた定常状態の <span class="math inline">K</span>。対数尤度の式は標準の部の③。</p>
 </div>
 </section>
 <section id="先の予測更新を飛ばす" class="slide level2">
@@ -1779,9 +1779,9 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </div>
 </div>
 <ul>
-<li>破線より先には、観測がない。予測だけをくり返す</li>
-<li>中心は動かず、水平</li>
-<li>分散は、1時点ごとに <span class="math inline">\sigma_\eta^2</span> 増える</li>
+<li>破線より先には観測がない。予測だけをくり返す</li>
+<li>中心は動かず水平</li>
+<li>分散は1時点ごとに <span class="math inline">\sigma_\eta^2</span> 増える</li>
 </ul>
 </section>
 <section id="必須のまとめ覚える用語" class="slide level2">
@@ -1800,19 +1800,19 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 <tbody>
 <tr class="odd">
 <td>ベイズ更新</td>
-<td>観測で、事前分布を事後分布に直す</td>
+<td>観測で事前分布を事後分布に直す</td>
 </tr>
 <tr class="even">
 <td>カルマンゲイン</td>
-<td>差のうち、直す割合 <span class="math inline">K</span></td>
+<td>差のうち直す割合 <span class="math inline">K</span></td>
 </tr>
 <tr class="odd">
 <td>ローカルレベルモデル</td>
-<td>動く水準に、ノイズが乗る</td>
+<td>動く水準にノイズが乗る</td>
 </tr>
 <tr class="even">
 <td>状態空間モデル</td>
-<td>状態と観測の、2本の式</td>
+<td>状態と観測の2本の式</td>
 </tr>
 <tr class="odd">
 <td>カルマンフィルタ</td>
@@ -1824,58 +1824,58 @@ m_{t|t} = m_{t-1|t-1} + K \left( y_t - m_{t-1|t-1} \right)
 </tr>
 <tr class="odd">
 <td>平滑化</td>
-<td>全部の観測で、過去を推定</td>
+<td>全部の観測で過去を推定</td>
 </tr>
 </tbody>
 </table>
 </section></section>
 <section>
-<section id="標準-式で導きつなぐ" class="title-slide slide level1 center">
-<h1>標準　式で導き、つなぐ</h1>
-<p>筋道を追えればよい部分。式を導き、ほかの回とつなぐ。</p>
+<section id="標準-式で導いてつなぐ" class="title-slide slide level1 center">
+<h1>標準　式で導いてつなぐ</h1>
+<p>筋道を追えればよい部分。式を導いてほかの回とつなぐ。</p>
 </section>
 <section id="ベイズ更新の式" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① ベイズ更新の式</h2>
 <p><span class="blockmap"><span class="now">① ベイズ更新の式</span>　② 定常状態の式　③ 平滑化と尤度　④ ほかのモデルとの関係</span></p>
-<p><span class="blockq">直す割合は、なぜ不確かさの比 K になるのか</span></p>
+<p><span class="blockq">直す割合はなぜ不確かさの比 K になるのか</span></p>
 </section>
 <section id="正規分布のベイズ更新形は変わらない" class="slide level2">
-<h2>正規分布のベイズ更新：形は、変わらない</h2>
-<p>正規分布の山は、<span class="math inline">\exp(-\text{2次式})</span> の形。2つをかける。</p>
+<h2>正規分布のベイズ更新：形は変わらない</h2>
+<p>正規分布の山は <span class="math inline">\exp(-\text{2次式})</span> の形。2つをかける。</p>
 <p><span class="math display">
 p(\mu \mid y) \;\propto\; \underbrace{\exp\!\left\{ -\frac{(y - \mu)^2}{2\sigma_\varepsilon^2} \right\}}_{\text{尤度}} \times \underbrace{\exp\!\left\{ -\frac{(\mu - m)^2}{2P} \right\}}_{\text{事前分布}}
 </span></p>
 <ul>
-<li>指数の中で足されて、また <span class="math inline">\mu</span> の2次式になる</li>
-<li>だから、事後分布も正規分布。2つの数だけで決まる</li>
-<li>平方完成して、平均 <span class="math inline">m^{*}</span> と分散 <span class="math inline">P^{*}</span> を読み取る</li>
+<li>指数の中で足されて再び <span class="math inline">\mu</span> の2次式になる</li>
+<li>だから事後分布も正規分布。2つの数だけで決まる</li>
+<li>平方完成して平均 <span class="math inline">m^{*}</span> と分散 <span class="math inline">P^{*}</span> を読み取る</li>
 </ul>
 </section>
 <section id="精度分散の逆数を足す" class="slide level2">
-<h2>精度：分散の逆数を、足す</h2>
+<h2>精度：分散の逆数を足す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">精度</span>（precision）</p>
-<p>分散の逆数。大きいほど、確かである。</p>
+<p>分散の逆数。大きいほど確かである。</p>
 </div>
 <p><span class="math display">
 \underbrace{\frac{1}{P^{*}}}_{\text{事後}} = \underbrace{\frac{1}{P}}_{\text{事前}} + \underbrace{\frac{1}{\sigma_\varepsilon^2}}_{\text{観測}}, \qquad
 m^{*} = P^{*} \left( \frac{m}{P} + \frac{y}{\sigma_\varepsilon^2} \right)
 </span></p>
 <ul>
-<li><span class="math inline">m^{*}</span> は、見込みと観測の、精度による重みつき平均</li>
-<li><span class="math inline">K</span> で書くと、<span class="math inline">m + K(y - m)</span> と <span class="math inline">(1 - K)P</span></li>
+<li><span class="math inline">m^{*}</span> は精度を重みとした見込みと観測の平均</li>
+<li><span class="math inline">K</span> で書くと <span class="math inline">m + K(y - m)</span> と <span class="math inline">(1 - K)P</span></li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「① ベイズ更新の式」。</p>
+<p>導出は読み物の標準の部「① ベイズ更新の式」。</p>
 </div>
 </section>
 <section id="定常状態の式" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 定常状態の式</h2>
 <p><span class="blockmap">① ベイズ更新の式　<span class="now">② 定常状態の式</span>　③ 平滑化と尤度　④ ほかのモデルとの関係</span></p>
-<p><span class="blockq">直す割合は、どこに落ち着くか</span></p>
+<p><span class="blockq">直す割合はどこに落ち着くか</span></p>
 </section>
 <section id="分散のつり合い増える分と減る分" class="slide level2">
-<h2>分散のつり合い：増える分と、減る分</h2>
+<h2>分散のつり合い：増える分と減る分</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1889,8 +1889,8 @@ m^{*} = P^{*} \left( \frac{m}{P} + \frac{y}{\sigma_\varepsilon^2} \right)
 \underbrace{K\,\bar{P}}_{\text{更新で減る分}} = \underbrace{\sigma_\eta^2}_{\text{予測で増える分}}
 </span></p>
 <ul>
-<li>予測で <span class="math inline">\sigma_\eta^2</span> だけ増え、更新で <span class="math inline">(1 - K_t)</span> 倍に減る</li>
-<li>つり合ったときの、予測の分散が <span class="math inline">\bar{P}</span></li>
+<li>予測で <span class="math inline">\sigma_\eta^2</span> だけ増える。更新で <span class="math inline">(1 - K_t)</span> 倍に減る</li>
+<li>つり合ったときの予測の分散が <span class="math inline">\bar{P}</span></li>
 </ul>
 </section>
 <section id="定常状態のゲイン分散の比だけで決まる" class="slide level2">
@@ -1902,16 +1902,16 @@ p^2 - q\,p - q = 0
 K = \frac{q}{p} = \frac{-q + \sqrt{q^2 + 4q}}{2}
 </span></p>
 <ul>
-<li><span class="math inline">K = \bar{P}/(\bar{P} + \sigma_\varepsilon^2)</span> を入れ、<span class="math inline">p</span> の正の解をとる</li>
+<li><span class="math inline">K = \bar{P}/(\bar{P} + \sigma_\varepsilon^2)</span> を入れて <span class="math inline">p</span> の正の解をとる</li>
 <li><span class="math inline">q = 0.0625</span> で <span class="math inline">K =</span> 0.221</li>
-<li>第5回の、いちばん良い <span class="math inline">\alpha</span> の式と同じ</li>
+<li>第5回のいちばん良い <span class="math inline">\alpha</span> の式と同じ</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「② 定常状態の式」。</p>
+<p>導出は読み物の標準の部「② 定常状態の式」。</p>
 </div>
 </section>
 <section id="最初の事前分布影響はやがて消える" class="slide level2">
-<h2>最初の事前分布：影響は、やがて消える</h2>
+<h2>最初の事前分布：影響はやがて消える</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1922,17 +1922,17 @@ K = \frac{q}{p} = \frac{-q + \sqrt{q^2 + 4q}}{2}
 </div>
 </div>
 <ul>
-<li>黒い破線が、本当の水準。1と2は、数時点で重なる</li>
-<li>3は、まちがった見込み（30）に自信がある。はじめは引っぱられるが、観測が増えると同じ線になる</li>
+<li>黒い破線が本当の水準。1と2は数時点で重なる</li>
+<li>3はまちがった見込み（30）に自信がある。はじめは引っぱられるが観測が増えると同じ線になる</li>
 </ul>
 </section>
 <section id="平滑化と尤度" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 平滑化と尤度</h2>
 <p><span class="blockmap">① ベイズ更新の式　② 定常状態の式　<span class="now">③ 平滑化と尤度</span>　④ ほかのモデルとの関係</span></p>
-<p><span class="blockq">あとの観測と、予測の外れを、どう使うか</span></p>
+<p><span class="blockq">あとの観測と予測の外れをどう使うか</span></p>
 </section>
 <section id="平滑化の式後ろから前へ直していく" class="slide level2">
-<h2>平滑化の式：後ろから前へ、直していく</h2>
+<h2>平滑化の式：後ろから前へ直していく</h2>
 <p><span class="math display">
 m_{t|n} = m_{t|t} + J_t \underbrace{\left( m_{t+1|n} - m_{t+1|t} \right)}_{\text{あとから分かった直し}}
 </span></p>
@@ -1942,16 +1942,16 @@ m_{t|n} = m_{t|t} + J_t \underbrace{\left( m_{t+1|n} - m_{t+1|t} \right)}_{\text
 J_t = \frac{P_{t|t}}{P_{t|t} + \sigma_\eta^2} = \frac{P_{t|t}}{P_{t+1|t}}
 </span></p>
 <ul>
-<li>1時点先の水準を「観測」とみて、ベイズ更新をする</li>
-<li>最後の時点から、1つずつ前へ直していく</li>
+<li>1時点先の水準を「観測」とみてベイズ更新をする</li>
+<li>最後の時点から1つずつ前へ直していく</li>
 </ul>
 <div class="credit">
-<p>導出と、分散 <span class="math inline">P_{t|n}</span> の式は、読み物の標準の部「③ 平滑化と尤度」。</p>
+<p>導出と分散 <span class="math inline">P_{t|n}</span> の式は読み物の標準の部「③ 平滑化と尤度」。</p>
 </div>
 </section>
 <section id="帯の検証95の約束は守られるか" class="slide level2">
-<h2>帯の検証：95%の約束は、守られるか</h2>
-<p>長さ100の系列を、500本作って数えた。</p>
+<h2>帯の検証：95%の約束は守られるか</h2>
+<p>長さ100の系列を500本作って数えた。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 56%">
@@ -1984,12 +1984,12 @@ J_t = \frac{P_{t|t}}{P_{t|t} + \sigma_\eta^2} = \frac{P_{t|t}}{P_{t+1|t}}
 </tbody>
 </table>
 <ul>
-<li>モデルも分散も正しければ、約束どおりに働く</li>
-<li>分散の比をまちがえると、働かない（必須の⑤）</li>
+<li>モデルも分散も正しければ約束どおりに働く</li>
+<li>分散の比をまちがえると働かない（必須の⑤）</li>
 </ul>
 </section>
 <section id="対数尤度予測の外れと幅で決まる" class="slide level2">
-<h2>対数尤度：予測の外れと、幅で決まる</h2>
+<h2>対数尤度：予測の外れと幅で決まる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">1時点先の予測分布</span>（predictive distribution）</p>
 <p><span class="math inline">y_t \mid \text{過去} \sim N(m_{t|t-1},\, F_t),\ \ F_t = P_{t|t-1} + \sigma_\varepsilon^2</span></p>
@@ -1998,26 +1998,26 @@ J_t = \frac{P_{t|t}}{P_{t|t} + \sigma_\eta^2} = \frac{P_{t|t}}{P_{t+1|t}}
 <p><span class="math display">
 \log L = -\frac{1}{2} \sum_{t=1}^{n} \Big\{ \underbrace{\log (2\pi F_t)}_{\text{広く言いすぎた罰}} + \underbrace{v_t^2 / F_t}_{\text{外れた罰}} \Big\}
 </span></p>
-<p>最尤法は、予測の幅が、実際の外れに見合う分散を選ぶ。</p>
+<p>最尤法は予測の幅が実際の外れに見合う分散を選ぶ。</p>
 <div class="credit">
-<p>導出は、読み物の標準の部「③ 平滑化と尤度」。</p>
+<p>導出は読み物の標準の部「③ 平滑化と尤度」。</p>
 </div>
 </section>
 <section id="標準化した予測の外れ残るのはiid" class="slide level2">
 <h2>標準化した予測の外れ：残るのはiid</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">標準化した予測の外れ</span></p>
-<p><span class="math inline">e_t = v_t / \sqrt{F_t}</span>。モデルが正しければ、iidで <span class="math inline">N(0, 1)</span>。</p>
+<p><span class="math inline">e_t = v_t / \sqrt{F_t}</span>。モデルが正しければiidで <span class="math inline">N(0, 1)</span>。</p>
 </div>
-<p>このモデルが、iidの代わりに仮定したこと。</p>
+<p>このモデルがiidの代わりに仮定したこと。</p>
 <ul>
-<li>観測 <span class="math inline">y_t</span> はiidではない。水準を通して、つながる</li>
-<li>2つのノイズは、それぞれiidで、互いに独立</li>
+<li>観測 <span class="math inline">y_t</span> はiidではない。水準を通してつながる</li>
+<li>2つのノイズはそれぞれiidで互いに独立</li>
 </ul>
-<p>実データでは、<span class="math inline">e_t</span> がiidに見えるかを調べる（診断）。</p>
+<p>実データでは <span class="math inline">e_t</span> がiidに見えるかを調べる（診断）。</p>
 </section>
 <section id="先の予測分布分散は直線的に増える" class="slide level2">
-<h2>先の予測分布：分散は、直線的に増える</h2>
+<h2>先の予測分布：分散は直線的に増える</h2>
 <p><span class="math inline">h</span> 時点先の観測 <span class="math inline">y_{n+h}</span> の予測分布。</p>
 <p><span class="math display">
 \text{平均} = m_{n|n}, \quad
@@ -2033,17 +2033,17 @@ J_t = \frac{P_{t|t}}{P_{t|t} + \sigma_\eta^2} = \frac{P_{t|t}}{P_{t+1|t}}
 </div>
 </div>
 <ul>
-<li>標準偏差は、先へ行くほど大きい。KFASとも一致する</li>
-<li>ナイーブ法と同じく水平。延ばすのは、水準の推定値</li>
+<li>標準偏差は先へ行くほど大きい。KFASとも一致する</li>
+<li>ナイーブ法と同じく水平。延ばすのは水準の推定値</li>
 </ul>
 </section>
 <section id="ほかのモデルとの関係" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ ほかのモデルとの関係</h2>
 <p><span class="blockmap">① ベイズ更新の式　② 定常状態の式　③ 平滑化と尤度　<span class="now">④ ほかのモデルとの関係</span></span></p>
-<p><span class="blockq">ARIMAやETSとは、別のモデルか</span></p>
+<p><span class="blockq">ARIMAやETSとは別のモデルか</span></p>
 </section>
 <section id="つのモデル予測の線が重なる" class="slide level2">
-<h2>3つのモデル：予測の線が、重なる</h2>
+<h2>3つのモデル：予測の線が重なる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2089,30 +2089,30 @@ J_t = \frac{P_{t|t}}{P_{t|t} + \sigma_\eta^2} = \frac{P_{t|t}}{P_{t+1|t}}
 </tr>
 </tbody>
 </table>
-<p>小さな違いは、最初の時点の扱いから来る。</p>
+<p>小さな違いは最初の時点の扱いから来る。</p>
 </section>
 <section id="etsも状態空間モデル" class="slide level2">
-<h2>ETSも、状態空間モデル</h2>
-<p>第5回のETS(A,N,N)も、状態と観測の2本の式である。</p>
+<h2>ETSも状態空間モデル</h2>
+<p>第5回のETS(A,N,N)も状態と観測の2本の式である。</p>
 <p><span class="math display">
 y_t = \ell_{t-1} + e_t, \qquad \ell_t = \ell_{t-1} + \alpha\,e_t
 </span></p>
 <ul>
-<li>違いは、ノイズが <span class="math inline">e_t</span>（予測の外れ）の1つだけなこと</li>
-<li>定常状態では、<span class="math inline">\alpha = K</span> として同じ予測を出す</li>
+<li>違いはノイズが <span class="math inline">e_t</span>（予測の外れ）の1つだけなこと</li>
+<li>定常状態では <span class="math inline">\alpha = K</span> として同じ予測を出す</li>
 </ul>
-<p>では、ARIMA(0,1,1)とは、どうつながるのか。</p>
+<p>ではARIMA(0,1,1)とはどうつながるのか。</p>
 </section>
 <section id="差分水準が消えてma1になる" class="slide level2">
-<h2>差分：水準が消えて、MA(1)になる</h2>
-<p>ローカルレベルモデルの観測の、差分をとる。</p>
+<h2>差分：水準が消えてMA(1)になる</h2>
+<p>ローカルレベルモデルの観測の差分をとる。</p>
 <p><span class="math display">
 y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\varepsilon_t - \varepsilon_{t-1}}_{\text{観測のノイズの差}}
 </span></p>
 <ul>
-<li>となりの差分と、<span class="math inline">\varepsilon_{t-1}</span> を共有する</li>
-<li>自己相関は、ラグ1だけ。MA(1)（第3回）の性質</li>
-<li>だから、<span class="math inline">y_t</span> はARIMA(0,1,1)に従う</li>
+<li>となりの差分と <span class="math inline">\varepsilon_{t-1}</span> を共有する</li>
+<li>自己相関はラグ1だけ。MA(1)（第3回）の性質</li>
+<li>だから <span class="math inline">y_t</span> はARIMA(0,1,1)に従う</li>
 </ul>
 </section>
 <section id="ma1の係数θ-k-1" class="slide level2">
@@ -2128,11 +2128,11 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 \theta = K - 1
 </span></p>
 <ul>
-<li>反転可能な解（<span class="math inline">|\theta| &lt; 1</span>、第3回）をとる</li>
-<li>第5回の <span class="math inline">\theta = \alpha - 1</span> と見比べると、<span class="math inline">\alpha = K</span></li>
+<li>反転可能な解（<span class="math inline">|\theta| &lt; 1</span>・第3回）をとる</li>
+<li>第5回の <span class="math inline">\theta = \alpha - 1</span> と見比べると <span class="math inline">\alpha = K</span></li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「④ ほかのモデルとの関係」。</p>
+<p>導出は読み物の標準の部「④ ほかのモデルとの関係」。</p>
 </div>
 </section>
 <section id="状態空間モデルの一般の形行列で書く" class="slide level2">
@@ -2143,12 +2143,12 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 <ul>
 <li><span class="math inline">\alpha_t</span>：状態のベクトル（平滑化パラメータではない）</li>
-<li><span class="math inline">Z</span>、<span class="math inline">T</span>、<span class="math inline">R</span>：行列。ローカルレベルでは、どれも1</li>
-<li>ARIMAもETSも、この形で、同じ手順で推定できる</li>
-<li>欠測の時点では、更新を飛ばすだけでよい（第10回）</li>
+<li><span class="math inline">Z</span>・<span class="math inline">T</span>・<span class="math inline">R</span>：行列。ローカルレベルではどれも1</li>
+<li>ARIMAもETSもこの形に書けば同じ手順で推定できる</li>
+<li>欠測の時点では更新を飛ばすだけでよい（第10回）</li>
 </ul>
 <div class="credit">
-<p>記号はKFASパッケージに合わせた。AR(2)の例は、読み物の標準の部の④。</p>
+<p>記号はKFASパッケージに合わせた。AR(2)の例は読み物の標準の部の④。</p>
 </div>
 </section>
 <section id="標準のまとめ用語と式" class="slide level2">
@@ -2190,12 +2190,12 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 <td><span class="math inline">P_{n \mid n} + h\sigma_\eta^2 + \sigma_\varepsilon^2</span></td>
 </tr>
 <tr class="odd">
-<td>ETS、ARIMA</td>
-<td><span class="math inline">\alpha = K</span>、<span class="math inline">\theta = K - 1</span></td>
+<td>ETS・ARIMA</td>
+<td><span class="math inline">\alpha = K</span> と <span class="math inline">\theta = K - 1</span></td>
 </tr>
 </tbody>
 </table>
-<p>ここからは、ノートブックを開く。</p>
+<p>ここからはノートブックを開く。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2205,18 +2205,18 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 <section id="前処理" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 前処理</h2>
 <p><span class="blockmap"><span class="now">① 前処理</span>　② 水準の推定　③ 診断　④ 予測の比較　⑤ 設定を替える</span></p>
-<p><span class="blockq">川の水準は、少しずつ動いたのか、一度に落ちたのか</span></p>
+<p><span class="blockq">川の水準は少しずつ動いたのか一度に落ちたのか</span></p>
 </section>
 <section id="使うデータナイル川の流量" class="slide level2">
 <h2>使うデータ：ナイル川の流量</h2>
 <ul>
-<li>Rの<code>Nile</code>。エジプトのアスワンで測った、年間の流量</li>
+<li>Rの<code>Nile</code>。エジプトのアスワンで測った年間の流量</li>
 <li>1871〜1970年の100年分。単位は <span class="math inline">10^8\,\mathrm{m}^3</span></li>
-<li>1898年ごろに、水準が変わったように見える</li>
+<li>1898年ごろに水準が変わったように見える</li>
 </ul>
-<p>実データの水準が、毎年少しずつ動くとは限らない。合わない理由を、今日の道具で考える。</p>
+<p>実データの水準が毎年少しずつ動くとは限らない。合わない理由を今日の道具で考える。</p>
 <div class="credit">
-<p>Rのヘルプ（<code>?Nile</code>）による。Durbin and Koopman (2012) Time Series Analysis by State Space Methods, 2nd ed., Oxford Univ. Press（ヘルプは2001年の初版）、Cobb (1978) Biometrika 65, 243–251.</p>
+<p>Rのヘルプ（<code>?Nile</code>）による。Durbin and Koopman (2012) Time Series Analysis by State Space Methods, 2nd ed., Oxford Univ. Press（ヘルプは2001年の初版）。Cobb (1978) Biometrika 65, 243–251.</p>
 </div>
 </section>
 <section id="データを確かめる" class="slide level2">
@@ -2230,7 +2230,7 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 <span id="cb4-6"><a href></a><span class="fu">interval</span>(nile_all)</span>
 <span id="cb4-7"><a href></a><span class="fu">c</span>(<span class="at">rows =</span> <span class="fu">nrow</span>(nile_all), <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(nile_all<span class="sc">$</span>flow)), <span class="at">gaps =</span> <span class="fu">has_gaps</span>(nile_all)<span class="sc">$</span>.gaps)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>古い形式（<code>ts</code>）を<code>tsibble</code>に直した。1行は1年、<code>flow</code>が年間の流量。</p>
+<p>古い形式（<code>ts</code>）を<code>tsibble</code>に直した。1行は1年で<code>flow</code>が年間の流量。</p>
 </section>
 <section id="データの中身" class="slide level2">
 <h2>データの中身</h2>
@@ -2257,7 +2257,7 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 #&gt;     100       0       0</code></pre>
 </div>
 </div>
-<p>欠測も行の抜けもない。年ごとの値なので、季節はない。</p>
+<p>欠測も行の抜けもない。年ごとの値なので季節はない。</p>
 </section>
 <section id="設定" class="slide level2 to-notebook">
 <h2>設定</h2>
@@ -2272,7 +2272,7 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 <ul>
 <li>最初の見込みは <span class="math inline">N(1000, 1000^2)</span>。かなりあいまい</li>
-<li>まずは、このまま実行する</li>
+<li>まずはこのまま実行する</li>
 </ul>
 </section>
 <section id="前処理最後の10年を隠す" class="slide level2">
@@ -2292,10 +2292,10 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 #&gt;   100    90    10</code></pre>
 </div>
 </div>
-<p>最後の10年がテストデータ、前の90年が訓練データ。</p>
+<p>最後の10年がテストデータ。前の90年が訓練データ。</p>
 </section>
 <section id="流量水準は一定ではないように見える" class="slide level2">
-<h2>流量：水準は、一定ではないように見える</h2>
+<h2>流量：水準は一定ではないように見える</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a><span class="fu">ggplot</span>(nile, <span class="fu">aes</span>(year, y)) <span class="sc">+</span></span>
 <span id="cb13-2"><a href></a>  <span class="fu">annotate</span>(<span class="st">&quot;rect&quot;</span>, <span class="at">xmin =</span> year_to <span class="sc">-</span> h <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">xmax =</span> year_to <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>,</span>
@@ -2312,15 +2312,15 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 </div>
-<p>平均は、1898年までが1098、1899年からが846。ローカルレベルモデルは、「少しずつ動いた」と考える。</p>
+<p>平均は1898年までが1098・1899年からが846。ローカルレベルモデルは「少しずつ動いた」と考える。</p>
 </section>
 <section id="水準の推定" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 水準の推定</h2>
 <p><span class="blockmap">① 前処理　<span class="now">② 水準の推定</span>　③ 診断　④ 予測の比較　⑤ 設定を替える</span></p>
-<p><span class="blockq">新しい年の観測を、どれだけ信じるか</span></p>
+<p><span class="blockq">新しい年の観測をどれだけ信じるか</span></p>
 </section>
 <section id="分散の推定直す割合が決まる" class="slide level2">
-<h2>分散の推定：直す割合が、決まる</h2>
+<h2>分散の推定：直す割合が決まる</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_ll</span>(train<span class="sc">$</span>y, m0, P0)</span>
 <span id="cb14-2"><a href></a>q_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>s2_eta <span class="sc">/</span> fit<span class="sc">$</span>s2_eps</span>
@@ -2334,13 +2334,13 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 <ul>
-<li>標準偏差は、観測125、水準36</li>
-<li>見込みから100外れたら、約25だけ直す</li>
-<li>第5回のETSの <span class="math inline">\alpha</span> は0.226で、<span class="math inline">K</span> と近い</li>
+<li>標準偏差は観測が125・水準が36</li>
+<li>見込みから100外れたら約25だけ直す</li>
+<li>第5回のETSの <span class="math inline">\alpha</span> は0.226で <span class="math inline">K</span> と近い</li>
 </ul>
 </section>
 <section id="フィルタ何年もかけて追いつく" class="slide level2">
-<h2>フィルタ：何年もかけて、追いつく</h2>
+<h2>フィルタ：何年もかけて追いつく</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a><span class="fu">plot_level</span>(state<span class="sc">$</span>year, state<span class="sc">$</span>y, state<span class="sc">$</span>m_filt, state<span class="sc">$</span>P_filt) <span class="sc">+</span></span>
 <span id="cb16-2"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow (blue: filtered level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2355,15 +2355,15 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 <ul>
-<li>流量：1898年の1100から、翌年774に落ちた</li>
-<li>水準：1898年1133、1899年1044、1902年897</li>
+<li>流量：1898年の1100から翌年774に落ちた</li>
+<li>水準：1898年1133・1899年1044・1902年897</li>
 </ul>
 <div class="credit">
-<p>自分で書いた関数の結果は、KFASと一致する（ノートブックの1-4）。</p>
+<p>自分で書いた関数の結果はKFASと一致する（ノートブックの1-4）。</p>
 </div>
 </section>
 <section id="平滑化落ちる前から下がっている" class="slide level2">
-<h2>平滑化：落ちる前から、下がっている</h2>
+<h2>平滑化：落ちる前から下がっている</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href></a><span class="fu">plot_level</span>(state<span class="sc">$</span>year, state<span class="sc">$</span>y, state<span class="sc">$</span>m_smooth, state<span class="sc">$</span>P_smooth) <span class="sc">+</span></span>
 <span id="cb17-2"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Annual flow (blue: smoothed level)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2378,14 +2378,14 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 <ul>
-<li>1899年の落差より前、1894年（1106）から下がる</li>
-<li>モデルは、落差を、小さな1歩の積み重ねで説明する</li>
+<li>1899年の落差より前の1894年（1106）から下がる</li>
+<li>モデルは落差を小さな1歩の積み重ねで説明する</li>
 </ul>
 </section>
 <section id="診断" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 診断</h2>
 <p><span class="blockmap">① 前処理　② 水準の推定　<span class="now">③ 診断</span>　④ 予測の比較　⑤ 設定を替える</span></p>
-<p><span class="blockq">予測の外れは、iidになったか</span></p>
+<p><span class="blockq">予測の外れはiidになったか</span></p>
 </section>
 <section id="標準化した予測の外れ4年続けて負" class="slide level2">
 <h2>標準化した予測の外れ：4年続けて負</h2>
@@ -2399,8 +2399,8 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 <ul>
-<li>破線（±1.96）の外は4年。割合は、仮定と合う</li>
-<li>1899〜1902年は、-2.50、-1.42、-0.83、-1.88</li>
+<li>破線（±1.96）の外は4年。割合は仮定と合う</li>
+<li>1899〜1902年は-2.50・-1.42・-0.83・-1.88</li>
 <li>水準が一度に落ちたことの跡である</li>
 </ul>
 </section>
@@ -2423,11 +2423,11 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 </div>
-<p>リュング・ボックス検定のp値は0.16で、棄却しない。</p>
-<p>診断を通っても、モデルが正しいとは限らない。</p>
+<p>リュング・ボックス検定のp値は0.16。棄却しない。</p>
+<p>診断を通ってもモデルが正しいとは限らない。</p>
 </section>
 <section id="分散の比を1にする速いが振り回される" class="slide level2">
-<h2>分散の比を1にする：速いが、振り回される</h2>
+<h2>分散の比を1にする：速いが振り回される</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2439,13 +2439,13 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 <ul>
 <li><code>q_my = 1</code>の <span class="math inline">K</span> は0.618。最尤推定では0.248</li>
-<li>落ち込みに速く追いつくが、ノイズにも振り回される</li>
+<li>落ち込みに速く追いつくがノイズにも振り回される</li>
 </ul>
 </section>
 <section id="予測の比較" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 予測の比較</h2>
 <p><span class="blockmap">① 前処理　② 水準の推定　③ 診断　<span class="now">④ 予測の比較</span>　⑤ 設定を替える</span></p>
-<p><span class="blockq">今日のモデルは、ベンチマークに勝つか</span></p>
+<p><span class="blockq">今日のモデルはベンチマークに勝つか</span></p>
 </section>
 <section id="予測を比べる5つの方法" class="slide level2">
 <h2>予測を比べる：5つの方法</h2>
@@ -2467,7 +2467,7 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </section>
 <section id="予測の図幅は先へ行くほど広がる" class="slide level2">
-<h2>予測の図：幅は、先へ行くほど広がる</h2>
+<h2>予測の図：幅は先へ行くほど広がる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2478,8 +2478,8 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 <ul>
-<li><code>ets</code>は指数平滑法、<code>ll</code>はローカルレベルモデル</li>
-<li><code>ll_my</code>は <span class="math inline">q = 1</span>。帯は、<code>ll</code>の95%の予測区間</li>
+<li><code>ets</code>：指数平滑法　<code>ll</code>：ローカルレベルモデル</li>
+<li><code>ll_my</code>は <span class="math inline">q = 1</span>。帯は<code>ll</code>の95%の予測区間</li>
 </ul>
 </section>
 <section id="回の評価差は小さい" class="slide level2">
@@ -2503,10 +2503,10 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 <pre><code>#&gt; [1] 1</code></pre>
 </div>
 </div>
-<p>差は小さい。<code>ll</code>の95%の帯に、10年中10年が入った。</p>
+<p>差は小さい。<code>ll</code>の95%の帯に10年中10年が入った。</p>
 </section>
 <section id="時系列交差検証4回まとめると差が出る" class="slide level2">
-<h2>時系列交差検証：4回まとめると、差が出る</h2>
+<h2>時系列交差検証：4回まとめると差が出る</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 56%">
@@ -2549,19 +2549,19 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </tbody>
 </table>
 <ul>
-<li>4回では、<code>ll</code>と<code>ets</code>が、ベンチマークより良い</li>
-<li><code>ll_my</code>は、1回では最小だが、4回では<code>ll</code>に負ける</li>
+<li>4回では<code>ll</code>と<code>ets</code>がベンチマークより良い</li>
+<li><code>ll_my</code>は1回では最小だが4回では<code>ll</code>に負ける</li>
 </ul>
-<p>1回の評価で、優劣を決めない（第2回）。</p>
+<p>1回の評価で優劣を決めない（第2回）。</p>
 </section>
 <section id="設定を替える" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 設定を替える</h2>
 <p><span class="blockmap">① 前処理　② 水準の推定　③ 診断　④ 予測の比較　<span class="now">⑤ 設定を替える</span></span></p>
-<p><span class="blockq">期間や事前分布を替えても、同じか</span></p>
+<p><span class="blockq">期間や事前分布を替えても同じか</span></p>
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替え、1節を上から実行し直す。</p>
+<p>設定セルを書き替えて1節を上から実行し直す。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -2584,11 +2584,11 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </tr>
 <tr class="odd">
 <td><code>h</code></td>
-<td>5、10</td>
+<td>5・10</td>
 </tr>
 <tr class="even">
-<td><code>prior_mean</code>、<code>prior_sd</code></td>
-<td>0〜2000、30〜1000</td>
+<td><code>prior_mean</code>・<code>prior_sd</code></td>
+<td>0〜2000・30〜1000</td>
 </tr>
 <tr class="odd">
 <td><code>q_my</code></td>
@@ -2596,20 +2596,20 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </tr>
 </tbody>
 </table>
-<p>設定セルを選び、［ランタイム］→［以降のセルを実行］。</p>
+<p>設定セルを選んで［ランタイム］→［以降のセルを実行］。</p>
 </section>
 <section id="読むときの観点" class="slide level2">
 <h2>読むときの観点</h2>
 <ol type="1">
-<li>1899年から始めると、<span class="math inline">K</span> はどう変わるか</li>
-<li><code>q_my</code>を0.001、0.1、10と変えると、<code>ll_my</code>はどのベンチマークに近づくか</li>
-<li>平均500、標準偏差30の事前分布を信じると、最初の数年はどうなるか。平均1100ではどうか</li>
-<li><code>year_to</code>や<code>h</code>を変えると、方法の順位は変わるか</li>
+<li>1899年から始めると <span class="math inline">K</span> はどう変わるか</li>
+<li><code>q_my</code>を0.001・0.1・10と変えると<code>ll_my</code>はどのベンチマークに近づくか</li>
+<li>平均500・標準偏差30の事前分布を信じると最初の数年はどうなるか。平均1100ではどうか</li>
+<li><code>year_to</code>や<code>h</code>を変えると方法の順位は変わるか</li>
 </ol>
 <p>最初の設定の結果と比べる。</p>
 </section>
 <section id="例①1899年からなら水準は動かない" class="slide level2">
-<h2>例①：1899年からなら、水準は動かない</h2>
+<h2>例①：1899年からなら水準は動かない</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2620,12 +2620,12 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 <ul>
-<li>青が、平滑化の水準。<span class="math inline">K</span> は0.004で、ほぼ動かない</li>
-<li><code>ll</code>の予測は、平均法とほぼ同じになる</li>
+<li>青が平滑化の水準。<span class="math inline">K</span> は0.004でほぼ動かない</li>
+<li><code>ll</code>の予測は平均法とほぼ同じになる</li>
 </ul>
 </section>
 <section id="例②まちがった事前分布もモデルの一部" class="slide level2">
-<h2>例②：まちがった事前分布も、モデルの一部</h2>
+<h2>例②：まちがった事前分布もモデルの一部</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2636,13 +2636,13 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 <ul>
-<li><span class="math inline">N(500, 30^2)</span> を信じると、最初の水準（青）は528</li>
+<li><span class="math inline">N(500, 30^2)</span> を信じると最初の水準（青）は528</li>
 <li><span class="math inline">K</span> は0.452。水準がよく動くモデルが選ばれた</li>
-<li>ほぼ正しい <span class="math inline">N(1100, 30^2)</span> なら、<span class="math inline">K</span> は0.232</li>
+<li>ほぼ正しい <span class="math inline">N(1100, 30^2)</span> なら <span class="math inline">K</span> は0.232</li>
 </ul>
 </section>
 <section id="例③分散の比0.001では何十年も遅れる" class="slide level2">
-<h2>例③：分散の比0.001では、何十年も遅れる</h2>
+<h2>例③：分散の比0.001では何十年も遅れる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2652,7 +2652,7 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </div>
 </div>
-<p><code>ll_my</code>の <span class="math inline">K</span> は0.031。1899年の落ち込みに、何十年もかけて追いつく。</p>
+<p><code>ll_my</code>の <span class="math inline">K</span> は0.031。1899年の落ち込みに何十年もかけて追いつく。</p>
 </section>
 <section id="つの設定を比べる交差検証のrmse" class="slide level2">
 <h2>4つの設定を比べる（交差検証のRMSE）</h2>
@@ -2705,8 +2705,8 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </tbody>
 </table>
 <ul>
-<li><span class="math inline">K</span> は、最尤推定した分散の比から求めた値</li>
-<li>期間と事前分布で、<span class="math inline">K</span> が大きく変わる</li>
+<li><span class="math inline">K</span> は最尤推定した分散の比から求めた値</li>
+<li>期間と事前分布で <span class="math inline">K</span> が大きく変わる</li>
 </ul>
 </section></section>
 <section>
@@ -2716,26 +2716,26 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </section>
 <section id="今日の問いへの答え" class="slide level2">
 <h2>今日の問いへの答え</h2>
-<p>見えない水準の推定を、どれだけ直せばよいか。</p>
+<p>見えない水準の推定をどれだけ直せばよいか。</p>
 <ul>
 <li>予測の外れの <span class="math inline">K</span> 倍だけ直す。<span class="math inline">K = P/(P + \sigma_\varepsilon^2)</span></li>
-<li>見込みがあいまいなら、大きく直す</li>
-<li>観測があてにならないなら、小さく直す</li>
-<li>直したあとは、分散が <span class="math inline">(1 - K)</span> 倍に減る</li>
+<li>見込みがあいまいなら大きく直す</li>
+<li>観測があてにならないなら小さく直す</li>
+<li>直したあとは分散が <span class="math inline">(1 - K)</span> 倍に減る</li>
 </ul>
-<p>これが、ベイズの定理から出てくる答えである。</p>
+<p>これがベイズの定理から出てくる答えである。</p>
 </section>
 <section id="iidという仮定とのつきあい方" class="slide level2">
 <h2>iidという仮定とのつきあい方</h2>
 <ul>
-<li>観測 <span class="math inline">y_t</span> は、iidではない。水準を通して、つながる</li>
-<li>iidを仮定したのは、2つのノイズ <span class="math inline">\varepsilon_t</span> と <span class="math inline">\eta_t</span></li>
-<li>モデルが正しければ、標準化した外れ <span class="math inline">e_t</span> がiidになる</li>
+<li>観測 <span class="math inline">y_t</span> はiidではない。水準を通してつながる</li>
+<li>iidを仮定したのは2つのノイズ <span class="math inline">\varepsilon_t</span> と <span class="math inline">\eta_t</span></li>
+<li>モデルが正しければ標準化した外れ <span class="math inline">e_t</span> がiidになる</li>
 </ul>
-<p>ナイル川では、水準が一度に落ちた。<span class="math inline">\eta_t</span> が毎年同じ正規分布に従う、という仮定が合わなかった。</p>
+<p>ナイル川では水準が一度に落ちた。「<span class="math inline">\eta_t</span> が毎年同じ正規分布に従う」という仮定が合わなかった。</p>
 </section>
 <section id="今日の道具と実データで分かったこと" class="slide level2">
-<h2>今日の道具と、実データで分かったこと</h2>
+<h2>今日の道具と実データで分かったこと</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 57%">
@@ -2753,11 +2753,11 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 <td>カルマンゲイン</td>
 </tr>
 <tr class="even">
-<td>見えない水準が、動いていく</td>
+<td>見えない水準が動いていく</td>
 <td>カルマンフィルタ</td>
 </tr>
 <tr class="odd">
-<td>推定が、変化に遅れる</td>
+<td>推定が変化に遅れる</td>
 <td>平滑化</td>
 </tr>
 <tr class="even">
@@ -2770,18 +2770,18 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </tr>
 </tbody>
 </table>
-<p>ナイル川では、新しい観測を約25%だけ信じる。1899年から始めると、ほぼ0になった。</p>
+<p>ナイル川では新しい観測を約25%だけ信じる。1899年から始めるとほぼ0になった。</p>
 </section>
 <section id="ほかの回とのつながり" class="slide level2">
 <h2>ほかの回とのつながり</h2>
 <ul>
-<li>第2回：平均法は <span class="math inline">K = 0</span>、ナイーブ法は <span class="math inline">K = 1</span></li>
-<li>第4回：ARIMA(0,1,1)と、同じ系列を表す</li>
-<li>第5回：単純指数平滑法は、定常状態の姿</li>
-<li>第8回：線形フィルタの重みは、はじめに決めた。今日の重みは、確率のモデルから決まる</li>
-<li>第14回：水準が一度だけ変わる、という見方（変化点）</li>
+<li>第2回：平均法は <span class="math inline">K = 0</span>・ナイーブ法は <span class="math inline">K = 1</span></li>
+<li>第4回：ARIMA(0,1,1)と同じ系列を表す</li>
+<li>第5回：単純指数平滑法は定常状態の姿</li>
+<li>第8回：線形フィルタの重みは最初に決めた。今日の重みは確率のモデルから決まる</li>
+<li>第14回：水準が一度だけ変わるという見方（変化点）</li>
 </ul>
-<p>次回（第10回）は、傾きと季節を加え、欠測を幅つきで埋める。</p>
+<p>次回（第10回）：傾きと季節を加える。欠測を幅つきで埋める。</p>
 </section></section>
 <section>
 <section id="オマケ-研究の現場で" class="title-slide slide level1 center">
@@ -2789,15 +2789,15 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 <p>授業では話さない部分。論文の図で見る。</p>
 </section>
 <section id="オマケ感染症の広がりを毎日推定する" class="slide level2">
-<h2>オマケ：感染症の広がりを、毎日推定する</h2>
+<h2>オマケ：感染症の広がりを毎日推定する</h2>
 <ul>
-<li>実効再生産数 <span class="math inline">\mathcal{R}_t</span>：1人の感染者が、平均して何人にうつすか。1を下回れば、流行は収まっていく</li>
-<li>観測：COVID-19の感染者数の、毎日の伸び率</li>
-<li>ローカルレベルモデルの水準を、カルマン平滑化で推定</li>
-<li>感染症のモデル（SIRモデル）の式で、<span class="math inline">\mathcal{R}_t</span> に直す</li>
+<li>実効再生産数 <span class="math inline">\mathcal{R}_t</span>：1人の感染者が平均して何人にうつすか。1を下回れば流行は収まっていく</li>
+<li>観測：COVID-19の感染者数の毎日の伸び率</li>
+<li>ローカルレベルモデルの水準をカルマン平滑化で推定</li>
+<li>感染症のモデル（SIRモデル）の式で <span class="math inline">\mathcal{R}_t</span> に直す</li>
 </ul>
 <div class="credit">
-<p>Arroyo-Marioli ら（2021）。分散は、最尤法とベイズ推定の両方で推定できるとしている。</p>
+<p>Arroyo-Marioli ら（2021）。分散は最尤法とベイズ推定の両方で推定できるとしている。</p>
 </div>
 </section>
 <section id="つの国の実効再生産数" class="slide level2">
@@ -2812,20 +2812,20 @@ y_t - y_{t-1} = \underbrace{\eta_t}_{\text{水準の1歩}} + \underbrace{\vareps
 </div>
 </section>
 <section id="図を読む3を超えて始まり下がっていく" class="slide level2">
-<h2>図を読む：3を超えて始まり、下がっていく</h2>
+<h2>図を読む：3を超えて始まり下がっていく</h2>
 <ul>
-<li>中国（赤）、イタリア（青）、アメリカ（緑）。横軸は、2020年の日付</li>
-<li>帯は、65%の信用区間。今日の青い帯と同じ、推定の幅</li>
-<li>3か国とも、初めは3を超えた。中国は、2月の第3週ごろに1を下回った</li>
-<li>2月の第2週の跳ね上がりは、湖北省で症例の定義が一時的に変わったため、と論文は述べる</li>
+<li>中国（赤）・イタリア（青）・アメリカ（緑）。横軸は2020年の日付</li>
+<li>帯は65%の信用区間。今日の青い帯と同じ推定の幅</li>
+<li>3か国とも初めは3を超えた。中国は2月の第3週ごろに1を下回った</li>
+<li>論文によると2月の第2週の跳ね上がりは湖北省で症例の定義が一時的に変わったため</li>
 </ul>
 </section>
 <section id="今日とのつながりフィルタと平滑化" class="slide level2">
 <h2>今日とのつながり：フィルタと平滑化</h2>
 <ul>
-<li>論文の言い方では、「指数加重移動平均による平滑化の、モデルにもとづく版」。第5回との関係である</li>
-<li>フィルタの推定値は動きが大きく、帯も広い。最後の時点では、平滑化と一致する</li>
-<li>利点は、推定値が暴れすぎないこと、ならし方の強さをデータから決められること</li>
+<li>論文の言い方では指数加重移動平均による平滑化の「モデルにもとづく版」。第5回との関係である</li>
+<li>フィルタの推定値は動きが大きくて帯も広い。最後の時点では平滑化と一致する</li>
+<li>利点：推定値が暴れすぎない。ならし方の強さをデータから決められる</li>
 </ul>
 
 </section></section>

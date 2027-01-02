@@ -1107,7 +1107,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第14回 変化点と異常の検知</h1>
-  <p class="subtitle">「いつもと違う」を、データからどう見つけるか</p>
+  <p class="subtitle">「いつもと違う」をデータからどう見つけるか</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2027年1月1日</p>
+  <p class="date">最終更新日：2027年1月2日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1126,13 +1126,13 @@ margin-right: 0; }
 </section>
 <section id="今日の問い" class="slide level2">
 <h2>今日の問い</h2>
-<p>「いつもと違う」を、データからどう見つけるか。</p>
+<p>「いつもと違う」をデータからどう見つけるか。</p>
 <ul>
-<li>例：川の流量が、ある年から減ったままになった</li>
-<li>例：走る人の心拍数が、ある数分だけ跳ね上がった</li>
-<li>見つけるには、「いつも」を先に決める</li>
+<li>例：ある年から川の流量が減ったままになった</li>
+<li>例：走る人の心拍数が数分だけ跳ね上がった</li>
+<li>見つけるには「いつも」を先に決める</li>
 </ul>
-<p>これまでは、先の値を当て、たくさんの系列を分けた。今日は、1本の系列から、いつもと違う時点を見つける。</p>
+<p>これまでは先の値の予測とたくさんの系列の分類を扱った。今日は1本の系列からいつもと違う時点を見つける。</p>
 </section>
 <section id="この回の組み立て" class="slide level2">
 <h2>この回の組み立て</h2>
@@ -1202,7 +1202,7 @@ margin-right: 0; }
 <tr class="odd">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>実行して、結果を読む</td>
+<td>実行して結果を読む</td>
 </tr>
 <tr class="even">
 <td>85〜90分</td>
@@ -1215,29 +1215,29 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルだけを実行する。</p>
+<p>ノートブックを開いて0節のセルだけを実行する。</p>
 <ul>
 <li>今日使うパッケージが入る。約35秒かかる</li>
 <li>新しいのは<code>changepoint</code>だけ</li>
-<li>待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、最後の実データ解析で使う</li>
+<li>待つあいだに理論の話を進める</li>
+<li>ほかのセルは最後の実データ解析で使う</li>
 </ul>
 <div class="credit">
-<p>2026-12-20にColabで確かめた：noble（Ubuntu 24.04）、R 4.6.2、<code>changepoint</code> 2.3。</p>
+<p>2026-12-20にColabで確かめた：noble（Ubuntu 24.04）・R 4.6.2・<code>changepoint</code> 2.3。</p>
 </div>
 </section></section>
 <section>
 <section id="必須-変化点と異常" class="title-slide slide level1 center">
 <h1>必須　変化点と異常</h1>
-<p>全員が押さえる部分。用語の意味を、図と言葉でつかむ。</p>
+<p>全員が押さえる部分。用語の意味を図と言葉でつかむ。</p>
 </section>
 <section id="変化点" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 変化点</h2>
 <p><span class="blockmap"><span class="now">① 変化点</span>　② 罰則　③ 外れの基準　④ 頑健な幅　⑤ 予測の誤差</span></p>
-<p><span class="blockq">系列がいつ変わったのかを、どう見つけるか</span></p>
+<p><span class="blockq">系列がいつ変わったのかをどう見つけるか</span></p>
 </section>
 <section id="平均法全部使うと外れる" class="slide level2">
-<h2>平均法：全部使うと、外れる</h2>
+<h2>平均法：全部使うと外れる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1247,7 +1247,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>続く20時点を予測した、RMSE（1000本の平均）。</p>
+<p>続く20時点の予測のRMSE（1000本の平均）。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 27%">
@@ -1272,17 +1272,17 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>全部の平均（青）より、後だけの平均（赤）が当たる。途中で、平均が変わったからである。</p>
+<p>全部の平均（青）よりも後だけの平均（赤）が当たる。途中で平均が変わったからである。</p>
 </section>
-<section id="変化点と異常戻らないか1回だけか" class="slide level2">
-<h2>変化点と異常：戻らないか、1回だけか</h2>
+<section id="変化点と異常戻らない変化と1回だけの外れ" class="slide level2">
+<h2>変化点と異常：戻らない変化と1回だけの外れ</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">変化点</span>（change point）</p>
-<p>系列の性質が変わり、変わったまま戻らない時点。</p>
+<p>系列の性質が変わったまま戻らなくなる時点。</p>
 </div>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">異常</span>（anomaly）</p>
-<p>その時点だけ、ふつうの動きから大きく外れる時点。</p>
+<p>その時点だけふつうの動きから大きく外れる時点。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1298,7 +1298,7 @@ margin-right: 0; }
 <h2>残差の2乗和：試しに分けて測る</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">残差の2乗和</span>（SSE）</p>
-<p>区間ごとの平均を引き、ずれを2乗して足したもの。</p>
+<p>区間ごとの平均を引いたずれを2乗して足したもの。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1310,8 +1310,8 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>時点 <span class="math inline">\tau</span> で分け、左右の平均 <span class="math inline">\bar{x}_L</span>、<span class="math inline">\bar{x}_R</span> を引く</li>
-<li>本当の変化点で分けた中央で、SSEが最も小さい</li>
+<li>時点 <span class="math inline">\tau</span> で分けて左右の平均 <span class="math inline">\bar{x}_L</span>・<span class="math inline">\bar{x}_R</span> を引く</li>
+<li>本当の変化点で分けた中央でSSEが最も小さい</li>
 </ul>
 </section>
 <section id="変化点の推定sseの谷を選ぶ" class="slide level2">
@@ -1329,18 +1329,18 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>谷の底が、推定値 <span class="math inline">\hat{\tau}</span>。120で、本当と同じ</li>
-<li>iidを仮定するのは、区間の中だけ</li>
+<li>谷の底が推定値 <span class="math inline">\hat{\tau}</span>。120で本当と同じ</li>
+<li>iidを仮定するのは区間の中だけ</li>
 </ul>
 </section>
 <section id="罰則" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 罰則</h2>
 <p><span class="blockmap">① 変化点　<span class="now">② 罰則</span>　③ 外れの基準　④ 頑健な幅　⑤ 予測の誤差</span></p>
-<p><span class="blockq">変わっていない系列でも、変化点が見つかるのは、なぜか</span></p>
+<p><span class="blockq">変わっていない系列でも変化点が見つかるのはなぜか</span></p>
 </section>
 <section id="変わっていなくてもsseは減る" class="slide level2">
-<h2>変わっていなくても、SSEは減る</h2>
-<p>iidの系列2000本を、最も良い場所で分けた。</p>
+<h2>変わっていなくてもSSEは減る</h2>
+<p>iidの系列2000本を最も良い場所で分けた。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1351,16 +1351,16 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>最も減る場所を選ぶので、大きく減る（中央値4.5）</li>
+<li>最も減る場所を選ぶので大きく減る（中央値4.5）</li>
 <li>「2より多く減ったら変化点」：95%で誤る</li>
-<li>「<span class="math inline">2 \log n</span> より多く」（<span class="math inline">n = 200</span>、右の破線）：4.3%</li>
+<li>「<span class="math inline">2 \log n</span> より多く」（<span class="math inline">n = 200</span>・右の破線）：4.3%</li>
 </ul>
 </section>
 <section id="罰則変化点を1つ増やす代償" class="slide level2">
 <h2>罰則：変化点を1つ増やす代償</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">罰則</span>　1つ増やすごとに足す量 <span class="math inline">\beta</span></p>
-<p><span class="math inline">\mathrm{SSE}/\sigma_w^2 + \beta\, m</span> を最小にする、数 <span class="math inline">m</span> と場所を選ぶ。</p>
+<p><span class="math inline">\mathrm{SSE}/\sigma_w^2 + \beta\, m</span> を最小にする数 <span class="math inline">m</span> と場所を選ぶ。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1371,13 +1371,13 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p><span class="math inline">m</span> が多い右は、ノイズまで追う（<span class="math inline">\sigma_w^2</span>：ノイズの分散）。</p>
+<p><span class="math inline">m</span> が多い右はノイズまで追う（<span class="math inline">\sigma_w^2</span>：ノイズの分散）。</p>
 </section>
 <section id="pelt法最も良い置き方を探す" class="slide level2">
 <h2>PELT法：最も良い置き方を探す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">PELT法</span>（Pruned Exact Linear Time）</p>
-<p>和が最小の置き方を、全部は調べずに見つける。</p>
+<p>全部は調べずに和が最小の置き方を見つける。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1390,7 +1390,7 @@ margin-right: 0; }
 </div>
 <ul>
 <li>罰則は <span class="math inline">\beta = 2 \log n</span> が基本（理由は標準の部）</li>
-<li>検出は80、203、260。本当は80、200、260</li>
+<li>検出は80・203・260。本当は80・200・260</li>
 </ul>
 </section>
 <section id="罰則の強さ広く変えても残るか" class="slide level2">
@@ -1404,18 +1404,18 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p><span class="math inline">2 \log n</span> の何倍にするか。赤い破線が、本当の数。</p>
+<p><span class="math inline">2 \log n</span> の何倍にするか。赤い破線が本当の数。</p>
 <ul>
 <li>弱い（0.25倍）：31個。強い（8倍）：0個</li>
 <li>0.5倍から4倍まで：ずっと3個</li>
-<li>罰則を少し変えて消える変化点は、疑う</li>
+<li>罰則を少し変えて消える変化点は疑う</li>
 </ul>
 </section>
 <section id="見落としと誤り罰則の強さで変わる" class="slide level2">
 <h2>見落としと誤り：罰則の強さで変わる</h2>
 <div class="def">
-<p><span class="tag">定義</span> <span class="term">見つけた割合</span>と、<span class="term">誤って拾った数</span></p>
-<p><span class="math inline">\Delta</span> 時点以内に見つけた本当の変化点の割合と、どれからも <span class="math inline">\Delta</span> 時点より離れた誤りの数。</p>
+<p><span class="tag">定義</span> <span class="term">見つけた割合</span>と<span class="term">誤って拾った数</span></p>
+<p><span class="math inline">\Delta</span> 時点以内に見つけた本当の変化点の割合。どれからも <span class="math inline">\Delta</span> 時点より離れた誤りの数。</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -1460,15 +1460,15 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>弱いと誤りが増え、強すぎると見落とす</li>
-<li>どちらの誤りが困るかは、使い道で決まる</li>
+<li>弱いと誤りが増える。強すぎると見落とす</li>
+<li>どちらの誤りが困るかは使い道で決まる</li>
 </ul>
 <div class="credit">
 <p>200本の平均。<span class="math inline">\Delta = 5</span> とした。</p>
 </div>
 </section>
 <section id="ar1変化点がないのに23個" class="slide level2">
-<h2>AR(1)：変化点がないのに、23個</h2>
+<h2>AR(1)：変化点がないのに23個</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1478,15 +1478,15 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>第1回のAR(1)（<span class="math inline">\phi = 0.7</span>）。平均は、ずっと0である。</p>
+<p>第1回のAR(1)（<span class="math inline">\phi = 0.7</span>）。平均はずっと0である。</p>
 <ul>
 <li>しばらく高いところや低いところにとどまる</li>
-<li>方法は「区間の中はiid」と考えるので、それを「平均が変わった」と読む</li>
+<li>方法は「区間の中はiid」と考える。だから「平均が変わった」と読む</li>
 </ul>
 </section>
 <section id="自己相関が強いほど見つけすぎる" class="slide level2">
-<h2>自己相関が強いほど、見つけすぎる</h2>
-<p>変化点のないAR(1)で、誤って見つけた数。</p>
+<h2>自己相関が強いほど見つけすぎる</h2>
+<p>変化点のないAR(1)で誤って見つけた数。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -1526,21 +1526,21 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li><span class="math inline">\phi = 0</span>（iid）なら、ほぼ0</li>
-<li><span class="math inline">\phi = 0.7</span> では、罰則を8倍にしても残る</li>
-<li>自己相関のある系列の変化点は、疑う</li>
+<li><span class="math inline">\phi = 0</span>（iid）ならほぼ0</li>
+<li><span class="math inline">\phi = 0.7</span> では罰則を8倍にしても残る</li>
+<li>自己相関のある系列の変化点は疑う</li>
 </ul>
 <div class="credit">
-<p>長さ400、200本の平均。理由と対処は、標準の部の③で扱う。</p>
+<p>長さ400・200本の平均。理由と対処は標準の部の③で扱う。</p>
 </div>
 </section>
 <section id="外れの基準" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 外れの基準</h2>
 <p><span class="blockmap">① 変化点　② 罰則　<span class="now">③ 外れの基準</span>　④ 頑健な幅　⑤ 予測の誤差</span></p>
-<p><span class="blockq">1日だけ外れた値を、どこから異常と呼ぶか</span></p>
+<p><span class="blockq">1日だけ外れた値をどこから異常と呼ぶか</span></p>
 </section>
 <section id="値の大きさ見つかるのは8日のうち1日" class="slide level2">
-<h2>値の大きさ：見つかるのは、8日のうち1日</h2>
+<h2>値の大きさ：見つかるのは8日のうち1日</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1553,8 +1553,8 @@ margin-right: 0; }
 <p>8日だけ値をずらした（赤い点）。大きく離れた値を拾う。</p>
 <ul>
 <li>ふつうの幅の3倍より外（青い破線）：1日だけ</li>
-<li>2倍より外：31日を拾い、28日は誤り</li>
-<li>拾った日の30日は、もともと値の低い週末だった</li>
+<li>2倍より外：31日を拾う（28日は誤り）</li>
+<li>拾った日の30日はもともと値の低い週末だった</li>
 </ul>
 </section>
 <section id="分解の残りふつうの動きを引く" class="slide level2">
@@ -1569,17 +1569,17 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>第2回の分解 <span class="math inline">y_t = T_t + S_t + R_t</span> の、残り <span class="math inline">R_t</span></li>
-<li>ずらした8日（赤い点）が、離れて見える</li>
-<li>平日に、週末と同じだけ低ければ、異常</li>
-<li>何がふつうかは、モデルが決める</li>
+<li>第2回の分解 <span class="math inline">y_t = T_t + S_t + R_t</span> の残り <span class="math inline">R_t</span></li>
+<li>ずらした8日（赤い点）が離れて見える</li>
+<li>平日に週末と同じだけ低ければ異常</li>
+<li>何がふつうかはモデルが決める</li>
 </ul>
 </section>
 <section id="外れの基準幅のk倍より外" class="slide level2">
 <h2>外れの基準：幅のk倍より外</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">外れの基準</span>　<span class="math inline">\left| r_t - c \right| &gt; k\, s</span></p>
-<p>残り <span class="math inline">r_t</span> が、中心 <span class="math inline">c</span> から幅 <span class="math inline">s</span> の <span class="math inline">k</span> 倍より外。</p>
+<p>残り <span class="math inline">r_t</span> が中心 <span class="math inline">c</span> から幅 <span class="math inline">s</span> の <span class="math inline">k</span> 倍より外。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1590,15 +1590,15 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>異常がなくても、<span class="math inline">k = 2</span> で約17日、<span class="math inline">k = 3</span> で約1日を拾う（正規分布のとき、364日のうち）</p>
+<p>異常がなくても <span class="math inline">k = 2</span> で約17日・<span class="math inline">k = 3</span> で約1日を拾う（正規分布のときの364日のうち）</p>
 </section>
 <section id="頑健な幅" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 頑健な幅</h2>
 <p><span class="blockmap">① 変化点　② 罰則　③ 外れの基準　<span class="now">④ 頑健な幅</span>　⑤ 予測の誤差</span></p>
-<p><span class="blockq">ふつうの幅は、標準偏差で測ってよいか</span></p>
+<p><span class="blockq">ふつうの幅は標準偏差で測ってよいか</span></p>
 </section>
 <section id="標準偏差異常で物差しが伸びる" class="slide level2">
-<h2>標準偏差：異常で、物差しが伸びる</h2>
+<h2>標準偏差：異常で物差しが伸びる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1608,17 +1608,17 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>異常を30日に増やした、残りの分布。両端の山が異常で、青い破線は、平均 ± 3 × 標準偏差。</p>
+<p>異常を30日に増やした残りの分布。両端の山が異常。青い破線は平均 ± 3 × 標準偏差。</p>
 <ul>
 <li>標準偏差は3.5に伸びた（ノイズだけなら約2）</li>
-<li>線が外に広がり、異常が内側に入ってしまう</li>
+<li>線が外に広がって異常が内側に入ってしまう</li>
 </ul>
 </section>
 <section id="中央絶対偏差まん中の値で測る" class="slide level2">
 <h2>中央絶対偏差：まん中の値で測る</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">中央絶対偏差</span>（MAD）</p>
-<p>中央値からのずれの大きさを並べた、まん中の値。</p>
+<p>中央値からのずれの大きさを並べたまん中の値。</p>
 <p><span class="math inline">\mathrm{MAD} = \mathrm{median}_t \left| r_t - \mathrm{median}(r) \right|</span></p>
 </div>
 <div class="cell" data-layout-align="center">
@@ -1631,7 +1631,7 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>定数をかけた幅は2.2。赤い線は、異常の手前</li>
+<li>定数をかけた幅は2.2。赤い線は異常の手前</li>
 <li>四分位範囲（IQR）でもよい。箱ひげ図の箱の長さ</li>
 </ul>
 </section>
@@ -1639,7 +1639,7 @@ margin-right: 0; }
 <h2>頑健：少数の値に引きずられない</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">頑健</span>（robust）</p>
-<p>少数の極端な値に、引きずられにくいこと。</p>
+<p>少数の極端な値に引きずられにくいこと。</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -1683,11 +1683,11 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>異常が8日なら、どれでもほとんど見つかる</li>
-<li>30日になると、標準偏差は伸びて、見落とす</li>
+<li>異常が8日ならどれでもほとんど見つかる</li>
+<li>30日になると標準偏差は伸びて見落とす</li>
 </ul>
 <div class="credit">
-<p>200本の平均、<span class="math inline">k = 3</span>。</p>
+<p>200本の平均。<span class="math inline">k = 3</span>。</p>
 </div>
 </section>
 <section id="幅とkの比較見落としと誤りのつり合い" class="slide level2">
@@ -1730,21 +1730,21 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li><span class="math inline">k</span> を上げると、誤りは減り、見落としが増える</li>
-<li>変化点の罰則と、同じつり合いである</li>
-<li><span class="math inline">k</span> は、誤って拾ってよい数から決める</li>
+<li><span class="math inline">k</span> を上げると誤りは減るが見落としが増える</li>
+<li>変化点の罰則と同じつり合いである</li>
+<li><span class="math inline">k</span> は誤って拾ってよい数から決める</li>
 </ul>
 </section>
 <section id="予測の誤差" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 予測の誤差</h2>
 <p><span class="blockmap">① 変化点　② 罰則　③ 外れの基準　④ 頑健な幅　<span class="now">⑤ 予測の誤差</span></span></p>
-<p><span class="blockq">今日の値が異常かどうかを、今日のうちに判定できるか</span></p>
+<p><span class="blockq">今日の値が異常かどうかを今日のうちに判定できるか</span></p>
 </section>
 <section id="予測の誤差過去の値だけで判定する" class="slide level2">
 <h2>予測の誤差：過去の値だけで判定する</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">予測の誤差</span>　<span class="math inline">e_t = x_t - \hat{x}_{t \mid t-1}</span></p>
-<p>実際の値と、昨日までの値で作った予測との差。</p>
+<p>実際の値と昨日までの値で作った予測との差。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1756,8 +1756,8 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>分解は、あとの値も使う。今日のうちは使えない</li>
-<li>4時点をずらし、7時点を拾った。次の時点も混ざる</li>
+<li>分解はあとの値も使う。今日のうちは使えない</li>
+<li>4時点をずらして7時点を拾った。次の時点も混ざる</li>
 </ul>
 </section>
 <section id="必須のまとめ覚える用語" class="slide level2">
@@ -1787,12 +1787,12 @@ margin-right: 0; }
 <td>区間の平均からのずれの合計</td>
 </tr>
 <tr class="even">
-<td>罰則、PELT法</td>
-<td>変化点を増やす代償と、探し方</td>
+<td>罰則・PELT法</td>
+<td>変化点を増やす代償と探し方</td>
 </tr>
 <tr class="odd">
 <td>外れの基準</td>
-<td>残りが、幅の <span class="math inline">k</span> 倍より外</td>
+<td>残りが幅の <span class="math inline">k</span> 倍より外</td>
 </tr>
 <tr class="even">
 <td>MAD</td>
@@ -1804,23 +1804,23 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>自己相関があると、変化点を見つけすぎる。</p>
+<p>自己相関があると変化点を見つけすぎる。</p>
 </section></section>
 <section>
-<section id="標準-式で定義し導く" class="title-slide slide level1 center">
-<h1>標準　式で定義し、導く</h1>
-<p>筋道を追えればよい部分。用語を式で書き、罰則と <span class="math inline">k</span> の決め方の根拠をたどる。</p>
+<section id="標準-式で定義して導く" class="title-slide slide level1 center">
+<h1>標準　式で定義して導く</h1>
+<p>筋道を追えればよい部分。用語を式で書いて罰則と <span class="math inline">k</span> の決め方の根拠をたどる。</p>
 </section>
 <section id="変化点モデル" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 変化点モデル</h2>
 <p><span class="blockmap"><span class="now">① 変化点モデル</span>　② 罰則つきの規準　③ 見つけすぎの倍率　④ 基準の式</span></p>
-<p><span class="blockq">どこで分けてもSSEが減るのは、なぜか</span></p>
+<p><span class="blockq">どこで分けてもSSEが減るのはなぜか</span></p>
 </section>
 <section id="変化点モデル区間ごとに平均が違う" class="slide level2">
-<h2>変化点モデル：区間ごとに、平均が違う</h2>
+<h2>変化点モデル：区間ごとに平均が違う</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">変化点モデル</span>（change point model）</p>
-<p><span class="math inline">x_t = \mu_j + w_t</span>　（<span class="math inline">j</span> は区間の番号、<span class="math inline">w_t</span> はiidノイズ）</p>
+<p><span class="math inline">x_t = \mu_j + w_t</span>　（<span class="math inline">j</span>：区間の番号　<span class="math inline">w_t</span>：iidノイズ）</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -1853,11 +1853,11 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>1000本ずつ、SSEの谷 <span class="math inline">\hat{\tau}</span> の当たりを調べた</li>
-<li>小さな変化は、場所を決めにくい</li>
+<li>1000本ずつSSEの谷 <span class="math inline">\hat{\tau}</span> の当たりを調べた</li>
+<li>小さな変化は場所を決めにくい</li>
 </ul>
 <div class="credit">
-<p>ノイズの標準偏差 <span class="math inline">\sigma_w</span> は1。<span class="math inline">w_t</span> が正規分布なら、SSEの最小化は最尤推定である。導出は、読み物の標準の部「① 変化点モデル」。</p>
+<p>ノイズの標準偏差 <span class="math inline">\sigma_w</span> は1。<span class="math inline">w_t</span> が正規分布ならSSEの最小化は最尤推定である。導出は読み物の標準の部「① 変化点モデル」。</p>
 </div>
 </section>
 <section id="分けて減る量平均の差の2乗に比例" class="slide level2">
@@ -1866,36 +1866,36 @@ margin-right: 0; }
 \mathrm{SSE}_0 - \mathrm{SSE}(\tau) = \underbrace{\frac{\tau (n - \tau)}{n}}_{\text{場所で決まる重み}} \bigl( \underbrace{\bar{x}_L - \bar{x}_R}_{\text{左右の平均の差}} \bigr)^2
 </span></p>
 <ul>
-<li><span class="math inline">\mathrm{SSE}_0</span> は、分けないときの残差の2乗和</li>
-<li>右辺は負にならない。どこで分けても、増えない</li>
-<li>場所を1つに決めれば、減る量 ÷ <span class="math inline">\sigma_w^2</span> の平均は1</li>
-<li>199か所から最大を選ぶと、中央値は4.5</li>
+<li><span class="math inline">\mathrm{SSE}_0</span> は分けないときの残差の2乗和</li>
+<li>右辺は負にならない。どこで分けても増えない</li>
+<li>場所を1つに決めたときの減る量 ÷ <span class="math inline">\sigma_w^2</span> の平均は1</li>
+<li>199か所から最大を選ぶと中央値は4.5</li>
 </ul>
 <div class="credit">
-<p>下の2つは、変化点がなく、ノイズが正規分布のとき（減る量 ÷ <span class="math inline">\sigma_w^2</span> は自由度1のカイ2乗分布）。導出と累積和（CUSUM）は、読み物の標準の部「① 変化点モデル」。</p>
+<p>下の2つは変化点がなくてノイズが正規分布のとき（減る量 ÷ <span class="math inline">\sigma_w^2</span> は自由度1のカイ2乗分布）。導出と累積和（CUSUM）は読み物の標準の部「① 変化点モデル」。</p>
 </div>
 </section>
 <section id="罰則つきの規準" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 罰則つきの規準</h2>
 <p><span class="blockmap">① 変化点モデル　<span class="now">② 罰則つきの規準</span>　③ 見つけすぎの倍率　④ 基準の式</span></p>
-<p><span class="blockq">罰則は、なぜ 2 log n なのか</span></p>
+<p><span class="blockq">罰則はなぜ 2 log n なのか</span></p>
 </section>
 <section id="罰則つきの規準2-log-n-はbicから" class="slide level2">
-<h2>罰則つきの規準：2 log n は、BICから</h2>
+<h2>罰則つきの規準：2 log n はBICから</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">罰則つきの規準</span></p>
-<p><span class="math inline">\mathrm{SSE} / \sigma_w^2 + \beta\, m</span>　（<span class="math inline">\beta</span> は、変化点1つの罰則）</p>
+<p><span class="math inline">\mathrm{SSE} / \sigma_w^2 + \beta\, m</span>　（<span class="math inline">\beta</span> は変化点1つの罰則）</p>
 </div>
 <p><span class="math display">
 \mathrm{BIC} = \underbrace{-2 \log L}_{\text{定数} \,+\, \mathrm{SSE}/\sigma_w^2} + \underbrace{k \log n}_{\text{決める数 } k \text{ への罰}}
 </span></p>
 <ul>
-<li>変化点1つで、決める数が2つ（場所と平均）増える</li>
+<li>変化点1つで決める数が2つ（場所と平均）増える</li>
 <li>だから <span class="math inline">\beta = 2 \log n</span>。第3回の次数の罰と同じ</li>
-<li>AICの罰（1つにつき2）では、弱い</li>
+<li>AICの罰（1つにつき2）では弱い</li>
 </ul>
 <div class="credit">
-<p>独立な正規分布のとき。導出と Yao（1988）の結果は、読み物の標準の部②。</p>
+<p>独立な正規分布のとき。導出と Yao（1988）の結果は読み物の標準の部②。</p>
 </div>
 </section>
 <section id="ノイズの標準偏差隣どうしの差から" class="slide level2">
@@ -1906,12 +1906,12 @@ margin-right: 0; }
 \hat{\sigma} = \frac{\mathrm{sd}(x_t - x_{t-1})}{\sqrt{2}}
 </span></p>
 <ul>
-<li>規準には、ノイズの標準偏差 <span class="math inline">\sigma_w</span> が要る</li>
-<li>系列全体の標準偏差は、平均が変わる分だけ大きい</li>
-<li>同じ区間の隣どうしなら、差で平均 <span class="math inline">\mu_j</span> が消える</li>
-<li>変化点をまたぐ差は <span class="math inline">m</span> 個だけで、影響は小さい</li>
+<li>規準にはノイズの標準偏差 <span class="math inline">\sigma_w</span> が要る</li>
+<li>系列全体の標準偏差は平均が変わる分だけ大きい</li>
+<li>同じ区間の隣どうしなら差で平均 <span class="math inline">\mu_j</span> が消える</li>
+<li>変化点をまたぐ差は <span class="math inline">m</span> 個だけで影響は小さい</li>
 </ul>
-<p>自己相関があると、この見積もりは狂う（③）。</p>
+<p>自己相関があるとこの見積もりは狂う（③）。</p>
 </section>
 <section id="二分割とpelt法探し方の違い" class="slide level2">
 <h2>二分割とPELT法：探し方の違い</h2>
@@ -1925,12 +1925,12 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>二分割：1つ探し（左）、左右でまた探す（右）</li>
+<li>二分割：1つ探したあと（左）左右でまた探す（右）</li>
 <li>左側の73は採らない（減る量2.0 ＜ 罰則12.0）</li>
-<li>最も良い置き方が必ず見つかるのは、PELT法</li>
+<li>最も良い置き方が必ず見つかるのはPELT法</li>
 </ul>
 <div class="credit">
-<p>Killick et al. (2012) JASA 107(500), 1590–1598. PELT法の導出は、読み物の標準の部②。</p>
+<p>Killick et al. (2012) JASA 107(500), 1590–1598. PELT法の導出は読み物の標準の部②。</p>
 </div>
 </section>
 <section id="fused-lasso跳びの大きさを罰する" class="slide level2">
@@ -1948,9 +1948,9 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>段が縮む。1.5の区間（点線）が、赤い線では1.16。</p>
+<p>段が縮む。1.5の区間（点線）が赤い線では1.16。</p>
 <div class="credit">
-<p>赤は <span class="math inline">\lambda = 40</span>。<span class="math inline">\lambda = 10</span> に弱めると、跳びが21か所に増える。青はPELT法で、1.47。今日は、縮まないPELT法を使う。Tibshirani et al. (2005) JRSS B 67(1), 91–108.</p>
+<p>赤は <span class="math inline">\lambda = 40</span>。<span class="math inline">\lambda = 10</span> に弱めると跳びが21か所に増える。青はPELT法で1.47。今日は縮まないPELT法を使う。Tibshirani et al. (2005) JRSS B 67(1), 91–108.</p>
 </div>
 </section>
 <section id="分散の変化点何が変わるかで規準を選ぶ" class="slide level2">
@@ -1968,18 +1968,18 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>検出は254（本当は250）。平均の規準では、0個。</p>
+<p>検出は254（本当は250）。平均の規準では0個。</p>
 <div class="credit">
-<p><span class="math inline">n_j</span> と <span class="math inline">\hat{\sigma}_j^2</span> は、区間の長さと分散。導出は、読み物の標準の部②。</p>
+<p><span class="math inline">n_j</span> と <span class="math inline">\hat{\sigma}_j^2</span> は区間の長さと分散。導出は読み物の標準の部②。</p>
 </div>
 </section>
 <section id="見つけすぎの倍率" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 見つけすぎの倍率</h2>
 <p><span class="blockmap">① 変化点モデル　② 罰則つきの規準　<span class="now">③ 見つけすぎの倍率</span>　④ 基準の式</span></p>
-<p><span class="blockq">自己相関と、平均の変化は、見分けられるか</span></p>
+<p><span class="blockq">自己相関と平均の変化は見分けられるか</span></p>
 </section>
 <section id="平均の変化は自己相関に見える" class="slide level2">
-<h2>平均の変化は、自己相関に見える</h2>
+<h2>平均の変化は自己相関に見える</h2>
 <p>変化点が3つある系列。ノイズはiidである。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1992,12 +1992,12 @@ margin-right: 0; }
 </div>
 <ul>
 <li>ラグ1の自己相関は0.32（左）</li>
-<li>区間ごとの平均を引くと、-0.05（右）</li>
-<li>同じ区間の2時点は、全体の平均の同じ側にある</li>
+<li>区間ごとの平均を引くと-0.05（右）</li>
+<li>同じ区間の2時点は全体の平均の同じ側にある</li>
 </ul>
 </section>
 <section id="差分段差がノイズにまぎれる" class="slide level2">
-<h2>差分：段差が、ノイズにまぎれる</h2>
+<h2>差分：段差がノイズにまぎれる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2007,7 +2007,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>段差は1時点だけの飛びになり、差分のノイズ（標準偏差 <span class="math inline">\sqrt{2} \approx 1.4</span>）にまぎれる。</p>
+<p>段差は1時点だけの飛びになって差分のノイズ（標準偏差 <span class="math inline">\sqrt{2} \approx 1.4</span>）にまぎれる。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -2022,11 +2022,11 @@ margin-right: 0; }
 <tbody>
 <tr class="odd">
 <td>差分をとる（第4回）</td>
-<td>毎時点、少しずつ動く</td>
+<td>毎時点少しずつ動く</td>
 </tr>
 <tr class="even">
 <td>変化点で分ける（今日）</td>
-<td>たまに、大きく変わる</td>
+<td>たまに大きく変わる</td>
 </tr>
 </tbody>
 </table>
@@ -2034,22 +2034,22 @@ margin-right: 0; }
 <section id="見つけすぎの倍率2つの理由の積" class="slide level2">
 <h2>見つけすぎの倍率：2つの理由の積</h2>
 <div class="def">
-<p><span class="tag">定義</span> <span class="term">見つけすぎの倍率</span>　減る量が、iidの何倍か。</p>
+<p><span class="tag">定義</span> <span class="term">見つけすぎの倍率</span>　減る量がiidの何倍か。</p>
 </div>
 <p><span class="math display">
 \frac{\mathrm{SSE}_0 - \mathrm{SSE}(\tau)}{\hat{\sigma}^2} \approx \underbrace{\frac{1+\phi}{1-\phi}}_{\text{平均の差}} \times \underbrace{\frac{1}{1-\phi}}_{\hat{\sigma}^2} \times \underbrace{Z^2}_{\text{iidのとき}}
 </span></p>
 <ul>
-<li>平均の差が、第1回の倍率だけ散らばる</li>
-<li>隣どうしは似ているので、<span class="math inline">\hat{\sigma}^2</span> が小さく出る</li>
-<li><span class="math inline">\phi = 0.4</span> で約3.9倍、<span class="math inline">\phi = 0.7</span> で約18.9倍</li>
+<li>平均の差が第1回の倍率だけ散らばる</li>
+<li>隣どうしは似ているので <span class="math inline">\hat{\sigma}^2</span> が小さく出る</li>
+<li><span class="math inline">\phi = 0.4</span> で約3.9倍・<span class="math inline">\phi = 0.7</span> で約18.9倍</li>
 </ul>
 <div class="credit">
-<p>変化点のないAR(1)のとき。<span class="math inline">Z</span> は標準正規分布に従う量。導出は、読み物の標準の部③。</p>
+<p>変化点のないAR(1)のとき。<span class="math inline">Z</span> は標準正規分布に従う量。導出は読み物の標準の部③。</p>
 </div>
 </section>
 <section id="対処どちらにも代償がある" class="slide level2">
-<h2>対処：どちらにも、代償がある</h2>
+<h2>対処：どちらにも代償がある</h2>
 <p>変化点が3つの系列。見つけた割合・誤って拾った数。</p>
 <table class="caption-top">
 <colgroup>
@@ -2083,22 +2083,22 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>罰則を強く：<span class="math inline">\phi = 0.7</span> では、見落としも増える</li>
-<li>残差で：<span class="math inline">\hat{\phi}</span> が、平均の変化を吸い取る</li>
+<li>罰則を強く：<span class="math inline">\phi = 0.7</span> では見落としも増える</li>
+<li>残差で：<span class="math inline">\hat{\phi}</span> が平均の変化を吸い取る</li>
 </ul>
-<p>平均の変化と自己相関は、見分けにくい。</p>
+<p>平均の変化と自己相関は見分けにくい。</p>
 </section>
 <section id="基準の式" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 基準の式</h2>
 <p><span class="blockmap">① 変化点モデル　② 罰則つきの規準　③ 見つけすぎの倍率　<span class="now">④ 基準の式</span></span></p>
-<p><span class="blockq">k = 3 は、どのくらい厳しい基準か</span></p>
+<p><span class="blockq">k = 3 はどのくらい厳しい基準か</span></p>
 </section>
 <section id="kの決め方外に出る割合から" class="slide level2">
 <h2>kの決め方：外に出る割合から</h2>
 <p><span class="math display">
 \mathbb{P}\bigl( |r_t - c| &gt; k s \bigr) = 2 \bigl\{ 1 - \Phi(k) \bigr\}
 </span></p>
-<p>残りが正規分布のとき（<span class="math inline">c</span> は平均、<span class="math inline">s</span> は標準偏差）。</p>
+<p>残りが正規分布のとき（<span class="math inline">c</span> は平均・<span class="math inline">s</span> は標準偏差）。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2125,33 +2125,33 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>異常が1つもなくても、<span class="math inline">k = 2</span> なら十数日を拾う。</p>
+<p>異常が1つもなくても <span class="math inline">k = 2</span> なら十数日を拾う。</p>
 <div class="credit">
-<p><span class="math inline">\Phi</span> は、標準正規分布の分布関数。</p>
+<p><span class="math inline">\Phi</span> は標準正規分布の分布関数。</p>
 </div>
 </section>
 <section id="madの式1.4826倍で標準偏差にそろう" class="slide level2">
-<h2>MADの式：1.4826倍で、標準偏差にそろう</h2>
+<h2>MADの式：1.4826倍で標準偏差にそろう</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">MADとIQRによる幅</span></p>
 <p><span class="math inline">s = 1.4826 \times \mathrm{MAD}</span>　または　<span class="math inline">s = \mathrm{IQR}/1.349</span></p>
 </div>
 <ul>
-<li>正規分布なら、中央値 <span class="math inline">\pm\,\mathrm{MAD}</span> に、半分が入る</li>
-<li>そこから、標準偏差にそろえる倍率が決まる</li>
-<li>標準偏差は、<span class="math inline">m</span> 個が <span class="math inline">\pm A</span> ずれると、およそ <span class="math inline">\sqrt{\sigma^2 + (m/n) A^2}</span> に伸びる</li>
-<li>2だった標準偏差が、30日の異常で約4.0になる</li>
+<li>正規分布なら中央値 <span class="math inline">\pm\,\mathrm{MAD}</span> に半分が入る</li>
+<li>そこから標準偏差にそろえる倍率が決まる</li>
+<li>標準偏差は <span class="math inline">m</span> 個が <span class="math inline">\pm A</span> ずれるとおよそ <span class="math inline">\sqrt{\sigma^2 + (m/n) A^2}</span> に伸びる</li>
+<li>2だった標準偏差が30日の異常で約4.0になる</li>
 </ul>
 <div class="credit">
-<p>最後は <span class="math inline">\sigma = 2</span>、<span class="math inline">A = 12</span>、<span class="math inline">n = 364</span>（<span class="math inline">m = 8</span> なら約2.7）。導出は、読み物の標準の部④。</p>
+<p>最後は <span class="math inline">\sigma = 2</span>・<span class="math inline">A = 12</span>・<span class="math inline">n = 364</span>（<span class="math inline">m = 8</span> なら約2.7）。導出は読み物の標準の部④。</p>
 </div>
 </section>
 <section id="予測の誤差異常は次の時点にも出る" class="slide level2">
-<h2>予測の誤差：異常は、次の時点にも出る</h2>
+<h2>予測の誤差：異常は次の時点にも出る</h2>
 <p><span class="math display">
 e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \underbrace{{}- \phi A}_{\text{ずれた値で予測した分}}
 </span></p>
-<p>時点 <span class="math inline">s</span> だけが <span class="math inline">A</span> ずれたAR(1)。次の予測は、直前の値の <span class="math inline">\phi</span> 倍なので、逆向きに外れる。</p>
+<p>時点 <span class="math inline">s</span> だけが <span class="math inline">A</span> ずれたAR(1)。次の予測は直前の値の <span class="math inline">\phi</span> 倍なので逆向きに外れる。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2179,13 +2179,13 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </tr>
 </tbody>
 </table>
-<p>異常が1つでも、大きな誤差が2つ続く。</p>
+<p>異常が1つでも大きな誤差が2つ続く。</p>
 <div class="credit">
-<p>導出と、変化点がどう現れるかは、読み物の標準の部「④ 基準の式」。</p>
+<p>導出と変化点の現れ方は読み物の標準の部「④ 基準の式」。</p>
 </div>
 </section>
 <section id="使い分け分解の残りと予測の誤差" class="slide level2">
-<h2>使い分け：分解の残りと、予測の誤差</h2>
+<h2>使い分け：分解の残りと予測の誤差</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 22%">
@@ -2223,8 +2223,8 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </tbody>
 </table>
 <ul>
-<li>異常は、モデルもゆがめる。本当は0.7の係数が、0.45と推定された</li>
-<li>どちらも、残りのふつうの部分が、同じ幅のノイズだと仮定する</li>
+<li>異常はモデルもゆがめる。本当は0.7の係数が0.45と推定された</li>
+<li>どちらも「残りのふつうの部分は同じ幅のノイズ」と仮定する</li>
 </ul>
 </section>
 <section id="標準のまとめ用語と式" class="slide level2">
@@ -2251,7 +2251,7 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </tr>
 <tr class="odd">
 <td>罰則つきの規準</td>
-<td><span class="math inline">\mathrm{SSE}/\sigma_w^2 + \beta\, m</span>、<span class="math inline">\beta = 2 \log n</span></td>
+<td><span class="math inline">\mathrm{SSE}/\sigma_w^2 + \beta\, m</span>（<span class="math inline">\beta = 2 \log n</span>）</td>
 </tr>
 <tr class="even">
 <td>fused lasso</td>
@@ -2267,11 +2267,11 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </tr>
 <tr class="odd">
 <td>頑健な幅</td>
-<td><span class="math inline">1.4826 \times \mathrm{MAD}</span>、<span class="math inline">\mathrm{IQR}/1.349</span></td>
+<td><span class="math inline">1.4826 \times \mathrm{MAD}</span>・<span class="math inline">\mathrm{IQR}/1.349</span></td>
 </tr>
 </tbody>
 </table>
-<p>ここからは、ノートブックを開く。</p>
+<p>ここからはノートブックを開く。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2281,17 +2281,17 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 <section id="前処理" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 前処理</h2>
 <p><span class="blockmap"><span class="now">① 前処理</span>　② 速度の変化点　③ 心拍数の異常　④ 設定を替える</span></p>
-<p><span class="blockq">1秒ごとの記録を、どうまとめてから調べるか</span></p>
+<p><span class="blockq">1秒ごとの記録をどうまとめてから調べるか</span></p>
 </section>
 <section id="使うデータランニングの記録" class="slide level2">
 <h2>使うデータ：ランニングの記録</h2>
 <ul>
-<li>1人のランナーの、腕時計（GPS）と心拍計の記録</li>
-<li>約1秒ごと。2013年6月の、2回分を使う</li>
-<li>変化点は速度で、異常は心拍数で探す</li>
+<li>1人のランナーの腕時計（GPS）と心拍計の記録</li>
+<li>約1秒ごと。2013年6月の2回分を使う</li>
+<li>変化点は速度・異常は心拍数で探す</li>
 <li>流れ：前処理 → 変化点 → 異常 → 残りの幅</li>
 </ul>
-<p>人工データと違い、答えがない。見つかった時点が何にあたるかを、時刻と、ほかの変数から読む。</p>
+<p>人工データと違って答えがない。見つかった時点が何にあたるかを時刻とほかの変数から読む。</p>
 <div class="credit">
 <p>Frick, H. and Kosmidis, I. (2017) trackeR: Infrastructure for Running and Cycling Data from GPS-Enabled Tracking Devices in R. Journal of Statistical Software 82(7).</p>
 </div>
@@ -2307,7 +2307,7 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 <span id="cb1-6"><a href></a>width_type <span class="ot">&lt;-</span> <span class="st">&quot;mad&quot;</span>    <span class="co"># ふつうの幅の測り方：&quot;sd&quot; &quot;mad&quot; &quot;iqr&quot;</span></span>
 <span id="cb1-7"><a href></a>k          <span class="ot">&lt;-</span> <span class="dv">3</span>        <span class="co"># 幅の何倍より外を拾うか：2〜5</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>値を変えると、以降の解析がすべて変わる。まずは、このまま実行する。</p>
+<p>値を変えると以降の解析がすべて変わる。まずはこのまま実行する。</p>
 </section>
 <section id="データを確かめる" class="slide level2">
 <h2>データを確かめる</h2>
@@ -2324,7 +2324,7 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 <span id="cb2-8"><a href></a><span class="fu">table</span>(<span class="at">step_sec =</span> <span class="fu">round</span>(<span class="fu">diff</span>(run_all<span class="sc">$</span>time[run_all<span class="sc">$</span>session <span class="sc">==</span> session]), <span class="dv">1</span>))   <span class="co"># 記録の間隔（秒）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<p><code>speed</code>は速度（m/s）、<code>heart_rate</code>は心拍数（拍/分）。記録の間隔は、ほとんどが1秒。</p>
+<p><code>speed</code>：速度（m/s）　<code>heart_rate</code>：心拍数（拍/分）。記録の間隔はほとんどが1秒。</p>
 </section>
 <section id="データの中身2回分の記録" class="slide level2">
 <h2>データの中身：2回分の記録</h2>
@@ -2360,14 +2360,14 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>記録9：途中で、速さを上げる</li>
+<li>記録9：途中で速さを上げる</li>
 <li>記録11：速さを切り替え続けるインターバル走</li>
-<li>心拍数の欠測は、止まった行（速度が0）だけ</li>
-<li>止まった行は、記録9では始めと終わりにある。記録11では、途中の停止の前後にもある</li>
+<li>心拍数の欠測は止まった行（速度が0）だけ</li>
+<li>止まった行は記録9では始めと終わりにある。記録11では途中の停止の前後にもある</li>
 </ul>
 </section>
-<section id="前処理止まった行を除きまとめる" class="slide level2">
-<h2>前処理：止まった行を除き、まとめる</h2>
+<section id="前処理止まった行を除いてまとめる" class="slide level2">
+<h2>前処理：止まった行を除いてまとめる</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href></a>run <span class="ot">&lt;-</span> run_all <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href></a>  <span class="fu">filter</span>(session <span class="sc">==</span> .env<span class="sc">$</span>session, <span class="sc">!</span>(speed <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">is.na</span>(heart_rate))) <span class="sc">|&gt;</span></span>
@@ -2380,8 +2380,8 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 <span id="cb3-9"><a href></a><span class="fu">c</span>(<span class="at">points =</span> n, <span class="at">pauses =</span> <span class="fu">sum</span>(run<span class="sc">$</span>after_pause))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>止まった行を除き、<code>agg_sec</code>秒ごとの平均をとる</li>
-<li>1秒ごとの速度は、GPSの誤差で細かく揺れる</li>
+<li>止まった行を除いて<code>agg_sec</code>秒ごとの平均をとる</li>
+<li>1秒ごとの速度はGPSの誤差で細かく揺れる</li>
 </ul>
 </section>
 <section id="速度と心拍数記録9" class="slide level2">
@@ -2395,12 +2395,12 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 </div>
-<p>10秒ごとの平均で、240点。途中で速くなり、心拍数も上がる。走り始めの心拍数は、細かく上下する。</p>
+<p>10秒ごとの平均で240点。途中で速くなって心拍数も上がる。走り始めの心拍数は細かく上下する。</p>
 </section>
 <section id="速度の変化点" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 速度の変化点</h2>
 <p><span class="blockmap">① 前処理　<span class="now">② 速度の変化点</span>　③ 心拍数の異常　④ 設定を替える</span></p>
-<p><span class="blockq">どこで、速さを切り替えたか</span></p>
+<p><span class="blockq">どこで速さを切り替えたか</span></p>
 </section>
 <section id="変化点速くした区間を切り出す" class="slide level2">
 <h2>変化点：速くした区間を切り出す</h2>
@@ -2419,7 +2419,7 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </ul>
 </section>
 <section id="区間の中身1点だけの区間は異常" class="slide level2">
-<h2>区間の中身：1点だけの区間は、異常</h2>
+<h2>区間の中身：1点だけの区間は異常</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -2478,10 +2478,10 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </table>
 </div>
 </div>
-<p>12.8分に、1点だけの区間がある。短い減速で、変化点というより異常である。</p>
+<p>12.8分に1点だけの区間がある。短い減速。変化点というより異常である。</p>
 </section>
 <section id="変化点の数はまとめ方と罰則で決まる" class="slide level2">
-<h2>変化点の数は、まとめ方と罰則で決まる</h2>
+<h2>変化点の数はまとめ方と罰則で決まる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -2538,12 +2538,12 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>1秒ごとのままだと、罰則1倍で26個</li>
+<li>1秒ごとのままだと罰則1倍で26個</li>
 <li>残りの自己相関は弱い。見つけすぎの理由ではない</li>
-<li>坂やカーブでの、細かい変化を拾ったと考えられる</li>
+<li>坂やカーブでの細かい変化を拾ったと考えられる</li>
 </ul>
 <div class="credit">
-<p>残りの自己相関は、区間の平均を引いた残りの、ラグ1の値（罰則1倍）。何を「切り替え」と呼ぶかは、解析する人が決める。</p>
+<p>残りの自己相関：区間の平均を引いた残りのラグ1の値（罰則1倍）。何を「切り替え」と呼ぶかは解析する人が決める。</p>
 </div>
 </section>
 <section id="ナイル川の流量理論どおりの変化点" class="slide level2">
@@ -2559,11 +2559,11 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 <ul>
 <li>変化点は1898年。平均は1098から850へ</li>
-<li>罰則を1倍から8倍まで強めても、1つのまま</li>
-<li>ラグ1の自己相関は、平均を引くと0.50から0.16</li>
+<li>罰則を1倍から8倍まで強めても1つのまま</li>
+<li>ラグ1の自己相関は平均を引くと0.50から0.16</li>
 </ul>
 <div class="credit">
-<p><code>Nile</code>（Rに付属、1871〜1970年）。Cobb (1978) Biometrika 65, 243–251（Rのヘルプ <code>?Nile</code> による。ヘルプも、1898年の近くに変化点があるとする）。</p>
+<p><code>Nile</code>（Rに付属・1871〜1970年）。Cobb (1978) Biometrika 65, 243–251（Rのヘルプ <code>?Nile</code> による。ヘルプも1898年の近くに変化点があるとする）。</p>
 </div>
 </section>
 <section id="ビーバーの体温自己相関で見つけすぎる" class="slide level2">
@@ -2578,21 +2578,21 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>1つだけ探すと、活動の印の30分前に上がる</li>
-<li>数を罰則で決めると、1倍で12個、8倍でも3個</li>
-<li>残りのラグ1の自己相関が、0.68と強い</li>
+<li>1つだけ探すと活動の印の30分前に上がる</li>
+<li>数を罰則で決めると1倍で12個・8倍でも3個</li>
+<li>残りのラグ1の自己相関が0.68と強い</li>
 </ul>
 <div class="credit">
-<p><code>beaver2</code>（Rに付属、10分ごと100点）。青い点線は、巣の外で活動する印が付く時点。残りは、1つの変化点（赤）で分けて、区間の平均を引いたもの。</p>
+<p><code>beaver2</code>（Rに付属・10分ごと100点）。青い点線は巣の外で活動する印が付く時点。残り：1つの変化点（赤）で分けて区間の平均を引いたもの。</p>
 </div>
 </section>
 <section id="心拍数の異常" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 心拍数の異常</h2>
 <p><span class="blockmap">① 前処理　② 速度の変化点　<span class="now">③ 心拍数の異常</span>　④ 設定を替える</span></p>
-<p><span class="blockq">心拍数は、どこでいつもと違ったか</span></p>
+<p><span class="blockq">心拍数はどこでいつもと違ったか</span></p>
 </section>
 <section id="傾向心拍数のふつうの動き" class="slide level2">
-<h2>傾向：心拍数の、ふつうの動き</h2>
+<h2>傾向：心拍数のふつうの動き</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r code-overflow-wrap number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href></a>trend_win <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">floor</span>(trend_min <span class="sc">*</span> <span class="dv">60</span> <span class="sc">/</span> agg_sec <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="dv">1</span>   <span class="co"># 傾向をならす幅（点の数。奇数にする）</span></span>
 <span id="cb4-2"><a href></a>trend <span class="ot">&lt;-</span> <span class="fu">fitted</span>(<span class="fu">loess</span>(hr <span class="sc">~</span> i, <span class="at">data =</span> run, <span class="at">span =</span> trend_win <span class="sc">/</span> n, <span class="at">degree =</span> <span class="dv">1</span>,</span>
@@ -2604,8 +2604,8 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 <span id="cb4-8"><a href></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Elapsed time (min)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Heart rate (bpm, blue: trend)&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>季節はないので、傾向と残りだけに分ける</li>
-<li><code>trend_min</code>分の幅で、直線を当てはめてならす</li>
+<li>季節はないので傾向と残りだけに分ける</li>
+<li><code>trend_min</code>分の幅で直線を当てはめてならす</li>
 </ul>
 </section>
 <section id="傾向を引く" class="slide level2">
@@ -2619,7 +2619,7 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 </div>
-<p>青い線が傾向（幅5分）。灰色の心拍数から、これを引いた残りを見る。</p>
+<p>青い線が傾向（幅5分）。灰色の心拍数からこれを引いた残りを見る。</p>
 </section>
 <section id="異常傾向の残りから34点を拾う" class="slide level2">
 <h2>異常：傾向の残りから34点を拾う</h2>
@@ -2633,12 +2633,12 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>幅はMADで1.91拍/分。青い破線は、その3倍</li>
-<li>拾った点（赤）は、走り始めに集まっている</li>
+<li>幅はMADで1.91拍/分。青い破線はその3倍</li>
+<li>拾った点（赤）は走り始めに集まっている</li>
 </ul>
 </section>
 <section id="拾った点は心拍計の誤計測か" class="slide level2">
-<h2>拾った点は、心拍計の誤計測か</h2>
+<h2>拾った点は心拍計の誤計測か</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -2670,11 +2670,11 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>2〜7分の心拍数は、158〜188拍/分を細かく上下する</li>
-<li>速度は、4.5分から12.7分まで、ほぼ一定</li>
-<li>誤計測らしいが、この記録だけでは分からない</li>
+<li>2〜7分の心拍数は158〜188拍/分を細かく上下する</li>
+<li>速度は4.5分から12.7分までほぼ一定</li>
+<li>誤計測らしいがこの記録だけでは分からない</li>
 </ul>
-<p>何であるかを決めるには、データの外の知識が要る。</p>
+<p>何であるかを決めるにはデータの外の知識が要る。</p>
 </section>
 <section id="予測の誤差同じ時間帯を拾う" class="slide level2">
 <h2>予測の誤差：同じ時間帯を拾う</h2>
@@ -2688,13 +2688,13 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>ARIMA(1, 1, 0)（第4回）で、1時点先を予測した</li>
-<li>拾った36点のうち、34点が走り始めの10分</li>
-<li>傾向の残りで拾った点と重なるのは、20点</li>
+<li>ARIMA(1, 1, 0)（第4回）で1時点先を予測した</li>
+<li>拾った36点のうち34点が走り始めの10分</li>
+<li>傾向の残りで拾った点と重なるのは20点</li>
 </ul>
 </section>
 <section id="分散の変化点ふつうの幅が変わる" class="slide level2">
-<h2>分散の変化点：ふつうの幅が、変わる</h2>
+<h2>分散の変化点：ふつうの幅が変わる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2705,19 +2705,19 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>幅は、最初の8.5分までが9.75、ほかは0.06〜3.88</li>
-<li>「同じ幅のノイズ」という仮定が、合っていない</li>
-<li>誤計測は、幅の広い区間として現れた</li>
+<li>幅：最初の8.5分までが9.75。ほかは0.06〜3.88</li>
+<li>「同じ幅のノイズ」という仮定が合っていない</li>
+<li>誤計測らしい所は幅の広い区間として現れた</li>
 </ul>
 </section>
 <section id="設定を替える" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 設定を替える</h2>
 <p><span class="blockmap">① 前処理　② 速度の変化点　③ 心拍数の異常　<span class="now">④ 設定を替える</span></span></p>
-<p><span class="blockq">別の記録や基準でも、同じことが言えるか</span></p>
+<p><span class="blockq">別の記録や基準でも同じことが言えるか</span></p>
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替え、1節を上から実行し直す。</p>
+<p>設定セルを書き替えて1節を上から実行し直す。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2752,16 +2752,16 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </tr>
 </tbody>
 </table>
-<p>設定セルを選び、［ランタイム］→［以降のセルを実行］。</p>
+<p>設定セルを選び［ランタイム］→［以降のセルを実行］。</p>
 </section>
 <section id="読むときの観点" class="slide level2">
 <h2>読むときの観点</h2>
 <ol type="1">
-<li>記録11の変化点はいくつか。罰則を2、4にすると</li>
-<li>記録11で、拾った点はどこに集まるか</li>
-<li>幅を<code>&quot;sd&quot;</code>にすると、拾う点はどれだけ減るか</li>
-<li>傾向の幅を2分、10分にすると、拾う点は変わるか</li>
-<li>5秒、30秒でまとめると、変化点の数は変わるか</li>
+<li>記録11の変化点はいくつか。罰則を2・4にすると</li>
+<li>記録11で拾った点はどこに集まるか</li>
+<li>幅を<code>&quot;sd&quot;</code>にすると拾う点はどれだけ減るか</li>
+<li>傾向の幅を2分・10分にすると拾う点は変わるか</li>
+<li>5秒・30秒でまとめると変化点の数は変わるか</li>
 </ol>
 <p>正解は1つではない。最初の設定の結果と比べる。</p>
 </section>
@@ -2777,9 +2777,9 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>記録11。青い点線は、記録が止まったあとの再開</li>
-<li>変化点は42個。間隔の中央値は、約1.0分</li>
-<li>罰則を4倍にすると、3個になる</li>
+<li>記録11。青い点線は記録が止まったあとの再開</li>
+<li>変化点は42個。間隔の中央値は約1.0分</li>
+<li>罰則を4倍にすると3個になる</li>
 </ul>
 </section>
 <section id="例記録が止まった直後の異常" class="slide level2">
@@ -2794,8 +2794,8 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </div>
 <ul>
-<li>記録11。拾った13点のうち6点が、止まった直後（青い点線から）の2分にある</li>
-<li>止まっていたあいだに、心拍数が下がった。戻るまでを、傾向が追えない</li>
+<li>記録11。拾った13点のうち6点は止まった直後（青い点線から）の2分にある</li>
+<li>止まっていたあいだに心拍数が下がった。戻るまでを傾向が追えない</li>
 </ul>
 </section>
 <section id="例幅を標準偏差にする" class="slide level2">
@@ -2811,8 +2811,8 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 <ul>
 <li>記録9。拾う点は7点に減る（MADでは34点）</li>
-<li>標準偏差は、MADの約2倍</li>
-<li>走り始めの揺れが、物差しを伸ばした</li>
+<li>標準偏差はMADの約2倍</li>
+<li>走り始めの揺れが物差しを伸ばした</li>
 </ul>
 </section></section>
 <section>
@@ -2822,29 +2822,29 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </section>
 <section id="今日の問いへの答え" class="slide level2">
 <h2>今日の問いへの答え</h2>
-<p>「いつもと違う」を、データからどう見つけるか。</p>
+<p>「いつもと違う」をデータからどう見つけるか。</p>
 <ul>
-<li>先に、「いつも」をモデルで表す</li>
-<li>変わったまま戻らないなら、変化点。当てはまりと、数への罰則のつり合いで決める</li>
-<li>その時点だけ外れるなら、異常。残りが、頑健な幅の <span class="math inline">k</span> 倍より外の時点を拾う</li>
-<li>見つかる数は、罰則と <span class="math inline">k</span> で変わる。何にあたるかは、データの外の知識で確かめる</li>
+<li>先に「いつも」をモデルで表す</li>
+<li>変わったまま戻らないなら変化点。当てはまりと数への罰則のつり合いで決める</li>
+<li>その時点だけ外れるなら異常。残りが頑健な幅の <span class="math inline">k</span> 倍より外の時点を拾う</li>
+<li>見つかる数は罰則と <span class="math inline">k</span> で変わる。何にあたるかはデータの外の知識で確かめる</li>
 </ul>
 </section>
 <section id="iidという仮定とのつきあい方" class="slide level2">
 <h2>iidという仮定とのつきあい方</h2>
 <ul>
 <li>変化点：区間の中がiidだと仮定する</li>
-<li>異常：残りのふつうの部分が、同じ幅だと仮定する</li>
+<li>異常：残りのふつうの部分が同じ幅だと仮定する</li>
 </ul>
-<p>iidを仮定する場所を、系列そのものから、区間の中や残りへ移した。</p>
+<p>iidを仮定する場所を「系列そのもの」から「区間の中や残り」へ移した。</p>
 <ul>
-<li>正の自己相関があると、変化点を見つけすぎる</li>
-<li>幅が区間で変わると、拾う点がその区間に集まる</li>
+<li>正の自己相関があると変化点を見つけすぎる</li>
+<li>幅が区間で変わると拾う点がその区間に集まる</li>
 </ul>
-<p>崩れていないかを、ACFと分散の変化点で確かめる。</p>
+<p>崩れていないかをACFと分散の変化点で確かめる。</p>
 </section>
 <section id="今日の道具と実データで分かったこと" class="slide level2">
-<h2>今日の道具と、実データで分かったこと</h2>
+<h2>今日の道具と実データで分かったこと</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 60%">
@@ -2858,20 +2858,20 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </thead>
 <tbody>
 <tr class="odd">
-<td>途中で変わったのに、気づかない</td>
-<td>変化点、SSE</td>
+<td>途中で変わったのに気づかない</td>
+<td>変化点・SSE</td>
 </tr>
 <tr class="even">
-<td>変わっていなくても、見つかる</td>
-<td>罰則、PELT法</td>
+<td>変わっていなくても見つかる</td>
+<td>罰則・PELT法</td>
 </tr>
 <tr class="odd">
-<td>値の大きさでは、分からない</td>
-<td>残り、予測の誤差</td>
+<td>値の大きさでは分からない</td>
+<td>残り・予測の誤差</td>
 </tr>
 <tr class="even">
-<td>物差しが、異常で伸びる</td>
-<td>MAD、IQR</td>
+<td>物差しが異常で伸びる</td>
+<td>MAD・IQR</td>
 </tr>
 <tr class="odd">
 <td>ばらつきが変わる</td>
@@ -2880,21 +2880,21 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </tbody>
 </table>
 <ul>
-<li>速度：変化点の数は、まとめ方と罰則で決まる</li>
-<li>心拍数：走り始めの、誤計測らしい区間に集まった</li>
-<li>ビーバーの体温：自己相関で、見つけすぎる</li>
+<li>速度：変化点の数はまとめ方と罰則で決まる</li>
+<li>心拍数：走り始めの誤計測らしい区間に集まった</li>
+<li>ビーバーの体温：自己相関で見つけすぎる</li>
 </ul>
 </section>
 <section id="これまでの回とのつながり" class="slide level2">
 <h2>これまでの回とのつながり</h2>
 <ul>
-<li>第1回：<span class="math inline">(1+\phi)/(1-\phi)</span> が、見つけすぎの理由になる</li>
-<li>第2回：分解の残りから、異常を拾った</li>
-<li>第3回：BICで、変化点の数を決めた</li>
-<li>第4回：差分とは別の、定常でない系列の扱い方</li>
-<li>第9回：カルマンフィルタの予測の外れも使える。<code>Nile</code>を、今日は変化点で見た</li>
+<li>第1回：<span class="math inline">(1+\phi)/(1-\phi)</span> が見つけすぎの理由になる</li>
+<li>第2回：分解の残りから異常を拾った</li>
+<li>第3回：BICで変化点の数を決めた</li>
+<li>第4回：定常でない系列の扱い方（差分とは別）</li>
+<li>第9回：カルマンフィルタの予測の外れも使える。今日は<code>Nile</code>を変化点で見た</li>
 </ul>
-<p>次回は最終回。機械学習による予測を、第2回と同じ評価方法で比べる。</p>
+<p>次回は最終回。第2回と同じ評価方法で機械学習による予測を比べる。</p>
 </section></section>
 <section>
 <section id="オマケ-研究の現場で" class="title-slide slide level1 center">
@@ -2902,12 +2902,12 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 <p>授業では話さない部分。論文の図で見る。</p>
 </section>
 <section id="オマケ走り方を変える練習の変化点" class="slide level2">
-<h2>オマケ：走り方を変える練習の、変化点</h2>
+<h2>オマケ：走り方を変える練習の変化点</h2>
 <ul>
-<li>脛（すね）にかかる衝撃が大きいランナー10人が、陸上のトラックを走る</li>
-<li>音のフィードバックを付けた。衝撃が大きいと、音楽に雑音が混ざる</li>
-<li>衝撃がいつ下がったかを、1人ずつ変化点で調べた</li>
-<li>累積和（CUSUM）で1つ探し、左右でまた探す。標準の部の二分割と同じである</li>
+<li>脛（すね）にかかる衝撃が大きいランナー10人が陸上のトラックを走る</li>
+<li>音のフィードバックを付けた。衝撃が大きいと音楽に雑音が混ざる</li>
+<li>衝撃がいつ下がったかを1人ずつ変化点で調べた</li>
+<li>累積和（CUSUM）で1つ探して左右でまた探す。標準の部の二分割と同じである</li>
 </ul>
 </section>
 <section id="人ずつの変化点" class="slide level2">
@@ -2922,23 +2922,23 @@ e_s = w_s \underbrace{{}+ A}_{\text{ずれた分}}, \qquad e_{s+1} = w_{s+1} \un
 </div>
 </section>
 <section id="図を読む帯の段が変化点" class="slide level2">
-<h2>図を読む：帯の段が、変化点</h2>
+<h2>図を読む：帯の段が変化点</h2>
 <ul>
-<li>1枚が1人。横軸は歩数、縦軸は脛の加速度の最大値（g）。33歩ずつの平均</li>
-<li>背景の帯の段が、見つかった変化点</li>
-<li>フィードバックのない最初の90秒には、1つも見つからなかった</li>
-<li>フィードバックを付けると、全員に1つ以上見つかった</li>
+<li>1枚が1人。横軸は歩数。縦軸は脛の加速度の最大値（g）。33歩ずつの平均</li>
+<li>背景の帯の段：見つかった変化点</li>
+<li>フィードバックのない最初の90秒には1つも見つからなかった</li>
+<li>フィードバックを付けると全員に1つ以上見つかった</li>
 </ul>
-<p>いつ、どのくらい下がるかは、人によって違う。</p>
+<p>いつどのくらい下がるかは人によって違う。</p>
 </section>
 <section id="今日とのつながりまとめ方と基準の強さ" class="slide level2">
-<h2>今日とのつながり：まとめ方と、基準の強さ</h2>
+<h2>今日とのつながり：まとめ方と基準の強さ</h2>
 <ul>
-<li>何歩かごとの平均にまとめてから探す。今日の、10秒ごとの平均と同じ</li>
-<li>初期設定の基準では、フィードバックのない区間でも、誤って見つける。だから、厳しくした</li>
-<li>その区間を、「変化点がないはずの区間」として使い、方法を試した</li>
+<li>何歩かごとの平均にまとめてから探す。今日の10秒ごとの平均と同じ</li>
+<li>初期設定の基準ではフィードバックのない区間でも誤って見つける。だから厳しくした</li>
+<li>その区間を「変化点がないはずの区間」として使って方法を試した</li>
 </ul>
-<p>答えを知っている部分で、まず方法を試している。</p>
+<p>答えを知っている部分でまず方法を試している。</p>
 
 </section></section>
     </div>

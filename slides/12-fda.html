@@ -1107,7 +1107,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第12回 関数データ解析</h1>
-  <p class="subtitle">何百本もの曲線の違いは、いくつの数で言い表せるか</p>
+  <p class="subtitle">何百本もの曲線の違いはいくつの数で言い表せるか</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2027年1月1日</p>
+  <p class="date">最終更新日：2027年1月2日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1126,16 +1126,16 @@ margin-right: 0; }
 </section>
 <section id="今日の問い" class="slide level2">
 <h2>今日の問い</h2>
-<p>何百本もの曲線の違いは、いくつの数で言い表せるか。</p>
+<p>何百本もの曲線の違いはいくつの数で言い表せるか。</p>
 <ul>
-<li>カナダの35地点の、1年の気温の曲線</li>
-<li>1本は、365個の値でできている</li>
-<li>1つの数では少なすぎ、全部では多すぎる</li>
+<li>カナダの35地点の1年の気温の曲線</li>
+<li>1本は365個の値でできている</li>
+<li>1つの数では少なすぎる。全部では多すぎる</li>
 </ul>
-<p>今日から第V部「多数の系列」。1本の系列（曲線）を、1つの観測として扱う。</p>
+<p>今日から第V部「多数の系列」。1本の系列（曲線）を1つの観測として扱う。</p>
 </section>
 <section id="本の長い系列を1日ごとに切る" class="slide level2">
-<h2>1本の長い系列を、1日ごとに切る</h2>
+<h2>1本の長い系列を1日ごとに切る</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1145,7 +1145,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>上は1本の系列。下は、同じ値を1日ごとに重ねた14本の曲線。観測の数は14になる。</p>
+<p>上は1本の系列。下は同じ値を1日ごとに重ねた14本の曲線。観測の数は14になる。</p>
 </section>
 <section id="この回の組み立て" class="slide level2">
 <h2>この回の組み立て</h2>
@@ -1220,7 +1220,7 @@ margin-right: 0; }
 <tr class="odd">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>実行して、結果を読む</td>
+<td>実行して結果を読む</td>
 </tr>
 <tr class="even">
 <td>85〜90分</td>
@@ -1233,31 +1233,31 @@ margin-right: 0; }
 </section>
 <section id="最初のセルを実行する" class="slide level2">
 <h2>最初のセルを実行する</h2>
-<p>ノートブックを開き、0節のセルだけを実行する。</p>
+<p>ノートブックを開いて0節のセルだけを実行する。</p>
 <ul>
 <li>今日使うパッケージが入る。約12秒かかる</li>
-<li>待つあいだに、理論の話を進める</li>
-<li>ほかのセルは、最後の実データ解析で使う</li>
+<li>待つあいだに理論の話を進める</li>
+<li>ほかのセルは最後の実データ解析で使う</li>
 </ul>
 <div class="credit">
-<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）、R 4.6.2。</p>
+<p>2026-12-16にColabで確かめた：noble（Ubuntu 24.04）・R 4.6.2。</p>
 </div>
 </section></section>
 <section>
 <section id="必須-曲線を少数の数で表す" class="title-slide slide level1 center">
-<h1>必須　曲線を、少数の数で表す</h1>
-<p>全員が押さえる部分。用語の意味を、図と言葉でつかむ。</p>
+<h1>必須　曲線を少数の数で表す</h1>
+<p>全員が押さえる部分。用語の意味を図と言葉でつかむ。</p>
 </section>
 <section id="関数データ" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 関数データ</h2>
 <p><span class="blockmap"><span class="now">① 関数データ</span>　② 平均関数と共分散関数　③ 関数主成分分析　④ 関数回帰　⑤ 曲線間の従属</span></p>
-<p><span class="blockq">曲線を、数にどうまとめれば、<br>応答を当てられるか</span></p>
+<p><span class="blockq">曲線を数にどうまとめれば<br>応答を当てられるか</span></p>
 </section>
 <section id="関数データ1本の曲線が1つの観測" class="slide level2">
 <h2>関数データ：1本の曲線が1つの観測</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">関数データ</span>（functional data）</p>
-<p>1つの観測が、1本の曲線 <span class="math inline">x_i(t)</span> であるデータ。その分析が<span class="term">関数データ解析</span>（FDA）。</p>
+<p>1つの観測が1本の曲線 <span class="math inline">x_i(t)</span> であるデータ。その分析が<span class="term">関数データ解析</span>（FDA）。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1269,12 +1269,12 @@ margin-right: 0; }
 </div>
 </div>
 <ul>
-<li>人工の曲線200本。1本は1日で、48個の値</li>
-<li>曲線ごとに、数 <span class="math inline">y_i</span> が付く。これを当てたい</li>
+<li>人工の曲線200本。1本は1日で48個の値</li>
+<li>曲線ごとに数 <span class="math inline">y_i</span> が付く。これを当てたい</li>
 </ul>
 </section>
 <section id="日の平均1つの数では当てられない" class="slide level2">
-<h2>1日の平均：1つの数では、当てられない</h2>
+<h2>1日の平均：1つの数では当てられない</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1284,10 +1284,10 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>曲線を1日の平均にまとめて、回帰した。</p>
+<p>曲線を1日の平均にまとめて回帰した。</p>
 <ul>
 <li>誤差（RMSE）は4.33</li>
-<li>曲線を見ずに <span class="math inline">y</span> の平均を答えても、4.48。大差ない</li>
+<li>曲線を見ずに <span class="math inline">y</span> の平均を答えても4.48。大差ない</li>
 </ul>
 </section>
 <section id="個の値ぜんぶ係数が暴れる" class="slide level2">
@@ -1323,12 +1323,12 @@ margin-right: 0; }
 </tbody>
 </table>
 <ul>
-<li>係数（赤）が、本当の値（破線）から離れる</li>
-<li>となりの時刻の値が、ほぼ同じ（多重共線性）</li>
+<li>係数（赤）が本当の値（破線）から離れる</li>
+<li>となりの時刻の値がほぼ同じ（多重共線性）</li>
 </ul>
 </section>
 <section id="平滑化点の列を関数に戻す" class="slide level2">
-<h2>平滑化：点の列を、関数に戻す</h2>
+<h2>平滑化：点の列を関数に戻す</h2>
 <p><span class="math display">
 y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\varepsilon_{ij}}_{\text{ノイズ}}
 </span></p>
@@ -1341,10 +1341,10 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </div>
 </div>
 </div>
-<p>第2回と同じく、なめらかさの強さ <span class="math inline">\lambda</span> を選ぶ。小さいと点を追い、大きいと直線に近づく。</p>
+<p>なめらかさの強さ <span class="math inline">\lambda</span> を第2回と同じように選ぶ。小さいと点を追う。大きいと直線に近づく。</p>
 </section>
 <section id="平滑化すると本当の曲線に近づく" class="slide level2">
-<h2>平滑化すると、本当の曲線に近づく</h2>
+<h2>平滑化すると本当の曲線に近づく</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1354,20 +1354,20 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </div>
 </div>
 </div>
-<p>赤がなめらかにした曲線、破線が本当の曲線。</p>
+<p>赤がなめらかにした曲線。破線が本当の曲線。</p>
 <ul>
-<li>本当の曲線とのずれは、0.203から0.074へ</li>
-<li>以下では、この関数を <span class="math inline">x_i(t)</span> として使う</li>
+<li>本当の曲線とのずれは0.203から0.074へ</li>
+<li>以下ではこの関数を <span class="math inline">x_i(t)</span> として使う</li>
 </ul>
-<p>1個では少なく、48個では多い。では、何個か。</p>
+<p>1個では少ない。48個では多い。では何個か。</p>
 </section>
 <section id="平均関数と共分散関数" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 平均関数と共分散関数</h2>
 <p><span class="blockmap">① 関数データ　<span class="now">② 平均関数と共分散関数</span>　③ 関数主成分分析　④ 関数回帰　⑤ 曲線間の従属</span></p>
-<p><span class="blockq">曲線どうしの違いは、何を中心にどう測るか</span></p>
+<p><span class="blockq">曲線どうしの違いは何を中心にどう測るか</span></p>
 </section>
 <section id="曲線が何本もあれば定常性は要らない" class="slide level2">
-<h2>曲線が何本もあれば、定常性は要らない</h2>
+<h2>曲線が何本もあれば定常性は要らない</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1403,13 +1403,13 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </tr>
 </tbody>
 </table>
-<p>時刻ごとに、縦に切って平均できる。その代わり、曲線どうしはiidと仮定する（⑤で疑う）。</p>
+<p>時刻ごとに縦に切って平均できる。その代わり曲線どうしはiidと仮定する（⑤で疑う）。</p>
 </section>
 <section id="平均関数時刻ごとの曲線の中心" class="slide level2">
-<h2>平均関数：時刻ごとの、曲線の中心</h2>
+<h2>平均関数：時刻ごとの曲線の中心</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">平均関数</span>（mean function）</p>
-<p>時刻ごとの、曲線の中心。<span class="math inline">\mu(t) = \mathbb{E}[x_i(t)]</span></p>
+<p>時刻ごとの曲線の中心。<span class="math inline">\mu(t) = \mathbb{E}[x_i(t)]</span></p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1420,7 +1420,7 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </div>
 </div>
 </div>
-<p>6時と18時で縦に切った（青い点）。赤が推定、破線が本当の平均関数で、ずれは0.037。</p>
+<p>6時と18時で縦に切った（青い点）。赤が推定。破線が本当の平均関数。ずれは0.037。</p>
 </section>
 <section id="共分散関数2つの時刻が一緒に動く度合い" class="slide level2">
 <h2>共分散関数：2つの時刻が一緒に動く度合い</h2>
@@ -1438,12 +1438,12 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </div>
 </div>
 <ul>
-<li>6時に高い曲線は、8時にも高い（右）</li>
-<li>18時とは、つながりが弱い（左）</li>
+<li>6時に高い曲線は8時にも高い（右）</li>
+<li>18時とはつながりが弱い（左）</li>
 </ul>
 </section>
 <section id="個の値に48個分の情報はない" class="slide level2">
-<h2>48個の値に、48個分の情報はない</h2>
+<h2>48個の値に48個分の情報はない</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1453,19 +1453,19 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </div>
 </div>
 </div>
-<p>散布図1枚が、タイル1つ。対角線は、その時刻の分散。</p>
+<p>散布図1枚がタイル1つ。対角線はその時刻の分散。</p>
 <ul>
-<li>6時どうしは0.369、6時と18時は0.054</li>
-<li>となりの時刻は、一緒に動く。少ない数で済むはず</li>
+<li>6時どうしは0.369・6時と18時は0.054</li>
+<li>となりの時刻は一緒に動く。少ない数で済むはず</li>
 </ul>
 </section>
 <section id="関数主成分分析" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 関数主成分分析</h2>
 <p><span class="blockmap">① 関数データ　② 平均関数と共分散関数　<span class="now">③ 関数主成分分析</span>　④ 関数回帰　⑤ 曲線間の従属</span></p>
-<p><span class="blockq">曲線は、いくつの形で違っているか</span></p>
+<p><span class="blockq">曲線はいくつの形で違っているか</span></p>
 </section>
 <section id="曲線の違い方高さと午前午後の差" class="slide level2">
-<h2>曲線の違い方：高さと、午前・午後の差</h2>
+<h2>曲線の違い方：高さと午前・午後の差</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1475,13 +1475,13 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </div>
 </div>
 </div>
-<p>全体が高いか低いか。午前と午後のどちらが高いか。この「違い方」を、少数の形として取り出したい。</p>
+<p>全体が高いか低いか。午前と午後のどちらが高いか。この「違い方」を少数の形として取り出したい。</p>
 </section>
 <section id="関数主成分分析主成分分析の曲線版" class="slide level2">
 <h2>関数主成分分析：主成分分析の曲線版</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">関数主成分分析</span>（FPCA）</p>
-<p>曲線の違い方を、少数の形として取り出す方法。</p>
+<p>曲線の違い方を少数の形として取り出す方法。</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -1519,7 +1519,7 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </tr>
 </tbody>
 </table>
-<p>時刻ごとの値を変数とみて、和を積分に替えた。</p>
+<p>時刻ごとの値を変数とみて和を積分に替えた。</p>
 </section>
 <section id="固有関数違い方の形" class="slide level2">
 <h2>固有関数：違い方の形</h2>
@@ -1537,15 +1537,15 @@ y_{ij} = \underbrace{x_i(t_j)}_{\text{なめらかな関数}} + \underbrace{\var
 </div>
 </div>
 <ul>
-<li>黒は平均。赤と青は、重みを足したものと引いたもの</li>
+<li>黒は平均。赤と青は重みを足したものと引いたもの</li>
 <li>第1：1日全体の高さ。第2：午前と午後の差</li>
 </ul>
 </section>
 <section id="スコア1本の曲線が1つの点になる" class="slide level2">
-<h2>スコア：1本の曲線が、1つの点になる</h2>
+<h2>スコア：1本の曲線が1つの点になる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">スコア</span>（score）</p>
-<p>平均からのずれに重みをかけ、全時刻で足した数。</p>
+<p>平均からのずれに重みをかけて全時刻で足した数。</p>
 </div>
 <p><span class="math display">
 z_{ij} = \int \xi_j(t)\,\{x_i(t) - \mu(t)\}\,dt
@@ -1559,10 +1559,10 @@ z_{ij} = \int \xi_j(t)\,\{x_i(t) - \mu(t)\}\,dt
 </div>
 </div>
 </div>
-<p>右端は1日じゅう高い曲線、上の端は午前に高い曲線。</p>
+<p>右端は1日じゅう高い曲線。上の端は午前に高い曲線。</p>
 </section>
-<section id="つのスコアでもとの曲線に戻る" class="slide level2">
-<h2>2つのスコアで、もとの曲線に戻る</h2>
+<section id="つのスコアで元の曲線に戻る" class="slide level2">
+<h2>2つのスコアで元の曲線に戻る</h2>
 <p><span class="math display">
 x_i(t) \approx \underbrace{\mu(t)}_{\text{共通の形}} + \underbrace{\textstyle\sum_{j=1}^{K} z_{ij}\,\xi_j(t)}_{\text{曲線ごとの違い}}
 </span></p>
@@ -1576,15 +1576,15 @@ x_i(t) \approx \underbrace{\mu(t)}_{\text{共通の形}} + \underbrace{\textstyl
 </div>
 </div>
 <ul>
-<li>固有関数は共通。違うのは、スコアだけ</li>
-<li><span class="math inline">K = 2</span> で、もとの曲線（灰色）にほぼ重なる</li>
+<li>固有関数は共通。違うのはスコアだけ</li>
+<li><span class="math inline">K = 2</span> で元の曲線（灰色）にほぼ重なる</li>
 </ul>
 </section>
 <section id="寄与率主成分が受けもつ割合" class="slide level2">
 <h2>寄与率：主成分が受けもつ割合</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">寄与率</span>（proportion of variance）</p>
-<p>散らばり全体のうち、主成分が受けもつ割合。</p>
+<p>散らばり全体のうち主成分が受けもつ割合。</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -1615,7 +1615,7 @@ x_i(t) \approx \underbrace{\mu(t)}_{\text{共通の形}} + \underbrace{\textstyl
 <td>0.3%</td>
 </tr>
 <tr class="odd">
-<td>もとの曲線とのずれ</td>
+<td>元の曲線とのずれ</td>
 <td>0.291</td>
 <td>0.056</td>
 <td>0.046</td>
@@ -1623,11 +1623,11 @@ x_i(t) \approx \underbrace{\mu(t)}_{\text{共通の形}} + \underbrace{\textstyl
 </tbody>
 </table>
 <ul>
-<li>分散は、3つ目からほぼ0</li>
+<li>分散は3つ目からほぼ0</li>
 <li>種明かし：2つの数だけで違う曲線を作っていた</li>
 </ul>
 <div class="credit">
-<p>ずれは、第1主成分からそこまでを使って組み立てた曲線のRMSE。</p>
+<p>ずれは第1主成分からそこまでを使って組み立てた曲線のRMSE。</p>
 </div>
 </section>
 <section id="関数回帰" class="slide level2 door center" data-background-color="#eef2f7">
@@ -1636,7 +1636,7 @@ x_i(t) \approx \underbrace{\mu(t)}_{\text{共通の形}} + \underbrace{\textstyl
 <p><span class="blockq">少数の数に置き換えれば応答を当てられるか</span></p>
 </section>
 <section id="関数回帰曲線から数を当てる" class="slide level2">
-<h2>関数回帰：曲線から、数を当てる</h2>
+<h2>関数回帰：曲線から数を当てる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">関数回帰</span>（functional regression）</p>
 <p>重回帰の曲線版。係数も曲線 <span class="math inline">\beta(t)</span>（<span class="term">係数関数</span>）。</p>
@@ -1653,7 +1653,7 @@ y_i = \alpha + \int \beta(t)\,\{x_i(t) - \mu(t)\}\,dt + e_i
 </div>
 </div>
 </div>
-<p>赤の時刻に高い曲線ほど、<span class="math inline">y</span> が大きい。青は逆。</p>
+<p>赤の時刻に高い曲線ほど <span class="math inline">y</span> が大きい。青は逆。</p>
 </section>
 <section id="スコアに回帰する48個の代わりに2個" class="slide level2">
 <h2>スコアに回帰する：48個の代わりに2個</h2>
@@ -1670,14 +1670,14 @@ y_i = \alpha + \textstyle\sum_{j=1}^{K} b_j\,z_{ij} + e_i
 </div>
 </div>
 <ul>
-<li>曲線を <span class="math inline">K</span> 個のスコアに置き換え、重回帰をする</li>
+<li>曲線を <span class="math inline">K</span> 個のスコアに置き換えて重回帰をする</li>
 <li><span class="math inline">K = 2</span> の係数は0.53と−3.12（本当は0.5と−3）</li>
-<li>推定した係数関数（赤）は、破線にほぼ重なる</li>
+<li>推定した係数関数（赤）は破線にほぼ重なる</li>
 </ul>
 </section>
 <section id="結果2個のスコアなら崩れない" class="slide level2">
-<h2>結果：2個のスコアなら、崩れない</h2>
-<p>隠した曲線の <span class="math inline">y</span> を当てた誤差（RMSE、500回の平均）。</p>
+<h2>結果：2個のスコアなら崩れない</h2>
+<p>隠した曲線の <span class="math inline">y</span> を当てた誤差（RMSE・500回の平均）。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 40%">
@@ -1710,19 +1710,19 @@ y_i = \alpha + \textstyle\sum_{j=1}^{K} b_j\,z_{ij} + e_i
 </tbody>
 </table>
 <ul>
-<li>ノイズの標準偏差1より、良くはならない</li>
-<li>この200本では、1個で4.50、2個で0.99、3個で0.98</li>
-<li>効いたのは、寄与率26.9%の第2主成分のほう</li>
+<li>ノイズの標準偏差1より良くはならない</li>
+<li>この200本では1個で4.50・2個で0.99・3個で0.98</li>
+<li>効いたのは寄与率26.9%の第2主成分のほう</li>
 </ul>
 </section>
 <section id="曲線間の従属" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ 曲線間の従属</h2>
 <p><span class="blockmap">① 関数データ　② 平均関数と共分散関数　③ 関数主成分分析　④ 関数回帰　<span class="now">⑤ 曲線間の従属</span></span></p>
-<p><span class="blockq">となりの曲線が似ていたら、何が起きるか</span></p>
+<p><span class="blockq">となりの曲線が似ていたら何が起きるか</span></p>
 </section>
 <section id="予想平均の散らばりは変わるか" class="slide level2" data-background-color="#fff6dc">
-<h2>予想：平均の散らばりは、変わるか</h2>
-<p><span class="todo">Todo：予想してから、次の枚を見る</span></p>
+<h2>予想：平均の散らばりは変わるか</h2>
+<p><span class="todo">Todo：予想してから次の枚を見る</span></p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1732,11 +1732,11 @@ y_i = \alpha + \textstyle\sum_{j=1}^{K} b_j\,z_{ij} + e_i
 </div>
 </div>
 </div>
-<p>ここまでは、曲線をiidとみていた。となりの日どうしなら、似ているはず（上）。</p>
-<p>スコアの分散も本数も同じなら、平均の散らばりは？</p>
+<p>ここまでは曲線をiidとみていた。となりの日どうしなら似ているはず（上）。</p>
+<p>スコアの分散も本数も同じなら平均の散らばりは？</p>
 </section>
 <section id="結果平均の散らばりが2.46倍" class="slide level2">
-<h2>結果：平均の散らばりが、2.46倍</h2>
+<h2>結果：平均の散らばりが2.46倍</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1747,10 +1747,10 @@ y_i = \alpha + \textstyle\sum_{j=1}^{K} b_j\,z_{ij} + e_i
 </div>
 </div>
 <ul>
-<li>30回分の推定。従属（左）のほうが、広く散らばる</li>
-<li>スコアの平均の標準偏差は、独立（右）が0.168、従属（左）が0.413</li>
+<li>30回分の推定。従属（左）のほうが広く散らばる</li>
+<li>スコアの平均の標準偏差は独立0.168・従属0.413</li>
 </ul>
-<p>200本でも、独立な約35本分の情報しかない。</p>
+<p>200本でも独立な約35本分の情報しかない。</p>
 </section>
 <section id="必須のまとめ覚える用語" class="slide level2">
 <h2>必須のまとめ：覚える用語</h2>
@@ -1768,15 +1768,15 @@ y_i = \alpha + \textstyle\sum_{j=1}^{K} b_j\,z_{ij} + e_i
 <tbody>
 <tr class="odd">
 <td>関数データ</td>
-<td>1本の曲線が、1つの観測</td>
+<td>1本の曲線が1つの観測</td>
 </tr>
 <tr class="even">
-<td>平均関数、共分散関数</td>
-<td>時刻ごとの中心と、共分散</td>
+<td>平均関数・共分散関数</td>
+<td>時刻ごとの中心と共分散</td>
 </tr>
 <tr class="odd">
 <td>関数主成分分析</td>
-<td>違い方を、少数の形にする</td>
+<td>違い方を少数の形にする</td>
 </tr>
 <tr class="even">
 <td>固有関数</td>
@@ -1784,29 +1784,29 @@ y_i = \alpha + \textstyle\sum_{j=1}^{K} b_j\,z_{ij} + e_i
 </tr>
 <tr class="odd">
 <td>スコア</td>
-<td>形ごとの、1本あたりの数</td>
+<td>形ごとの1本あたりの数</td>
 </tr>
 <tr class="even">
 <td>寄与率</td>
 <td>主成分が受けもつ割合</td>
 </tr>
 <tr class="odd">
-<td>関数回帰、係数関数</td>
-<td>曲線から、数を当てる</td>
+<td>関数回帰・係数関数</td>
+<td>曲線から数を当てる</td>
 </tr>
 </tbody>
 </table>
-<p>曲線どうしはiidと仮定している。似ていれば、疑う。</p>
+<p>曲線どうしはiidと仮定している。似ていれば疑う。</p>
 </section></section>
 <section>
-<section id="標準-式で定義し導く" class="title-slide slide level1 center">
-<h1>標準　式で定義し、導く</h1>
-<p>筋道を追えればよい部分。固有関数の決め方を式で書き、スコアへの回帰が安定する理由を導く。</p>
+<section id="標準-式で定義して導く" class="title-slide slide level1 center">
+<h1>標準　式で定義して導く</h1>
+<p>筋道を追えればよい部分。固有関数の決め方を式で書いてスコアへの回帰が安定する理由を導く。</p>
 </section>
 <section id="曲線と平均の推定" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 曲線と平均の推定</h2>
 <p><span class="blockmap"><span class="now">① 曲線と平均の推定</span>　② 固有値問題　③ スコアへの回帰　④ 曲線どうしの仮定</span></p>
-<p><span class="blockq">点の列から曲線とその中心を、どう求めるか</span></p>
+<p><span class="blockq">点の列から曲線とその中心をどう求めるか</span></p>
 </section>
 <section id="人工の曲線の作り方" class="slide level2">
 <h2>人工の曲線の作り方</h2>
@@ -1815,13 +1815,13 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 </span></p>
 <ul>
 <li><span class="math inline">\xi_1(t)</span>：1日全体を上げ下げする形</li>
-<li><span class="math inline">\xi_2(t)</span>：午前を上げ、午後を下げる形</li>
-<li><span class="math inline">z_{i1}</span>、<span class="math inline">z_{i2}</span>：曲線ごとに違う数。分散は6と2</li>
+<li><span class="math inline">\xi_2(t)</span>：午前を上げて午後を下げる形</li>
+<li><span class="math inline">z_{i1}</span>・<span class="math inline">z_{i2}</span>：曲線ごとに違う数。分散は6と2</li>
 </ul>
-<p>必須の部では、この <span class="math inline">\xi_1</span>、<span class="math inline">\xi_2</span> と <span class="math inline">z_{i1}</span>、<span class="math inline">z_{i2}</span> を、データから推定していた。</p>
+<p>必須の部ではこの <span class="math inline">\xi_1</span>・<span class="math inline">\xi_2</span> と <span class="math inline">z_{i1}</span>・<span class="math inline">z_{i2}</span> をデータから推定していた。</p>
 </section>
 <section id="平滑化粗さの罰則とgcv" class="slide level2">
-<h2>平滑化：粗さの罰則と、GCV</h2>
+<h2>平滑化：粗さの罰則とGCV</h2>
 <p><span class="math display">
 \min \ \underbrace{\textstyle\sum_{j} \{ y_{ij} - x_i(t_j) \}^2}_{\text{観測点からのずれ}} + \lambda \underbrace{\textstyle\int \{ x_i&#39;&#39;(t) \}^2\,dt}_{\text{曲がりの大きさ}}
 </span></p>
@@ -1834,16 +1834,16 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 </div>
 </div>
 </div>
-<p><span class="math inline">x_i(t)</span> は、50個の基底関数（左）の重みつきの和。GCVの平均（右）が最小の <span class="math inline">\lambda</span> を、全曲線に使う。</p>
+<p><span class="math inline">x_i(t)</span> は50個の基底関数（左）の重みつきの和。GCVの平均（右）が最小の <span class="math inline">\lambda</span> を全曲線に使う。</p>
 <div class="credit">
-<p><span class="math inline">\log_{10} \lambda =</span> 1。重みの式は、読み物の標準の部「① 曲線と平均の推定」。</p>
+<p><span class="math inline">\log_{10} \lambda =</span> 1。重みの式は読み物の標準の部「① 曲線と平均の推定」。</p>
 </div>
 </section>
 <section id="平均関数と共分散関数の推定" class="slide level2">
 <h2>平均関数と共分散関数の推定</h2>
 <div class="def">
-<p><span class="tag">定義</span> <span class="term">標本平均関数、標本共分散関数</span></p>
-<p>時刻を固定し、<span class="math inline">N</span> 本の値から計算した平均と共分散。</p>
+<p><span class="tag">定義</span> <span class="term">標本平均関数・標本共分散関数</span></p>
+<p>時刻を固定して <span class="math inline">N</span> 本の値から計算した平均と共分散。</p>
 </div>
 <p><span class="math display">
 \begin{gathered}
@@ -1852,12 +1852,12 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 \end{gathered}
 </span></p>
 <ul>
-<li>必須の部の、赤い線とタイルの色</li>
-<li><span class="math inline">s = t</span> なら、時刻 <span class="math inline">t</span> の標本分散</li>
+<li>必須の部の赤い線とタイルの色</li>
+<li><span class="math inline">s = t</span> なら時刻 <span class="math inline">t</span> の標本分散</li>
 </ul>
 </section>
 <section id="定常性なくても推定できる" class="slide level2">
-<h2>定常性：なくても、推定できる</h2>
+<h2>定常性：なくても推定できる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1868,24 +1868,24 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 </div>
 </div>
 <ul>
-<li>弱定常：差 <span class="math inline">s - t</span> だけで決まり、帯になる（左）</li>
-<li>今日の曲線は帯にならない（右）が、推定できる</li>
+<li>弱定常：差 <span class="math inline">s - t</span> だけで決まって帯になる（左）</li>
+<li>今日の曲線は帯にならない（右）。それでも推定できる</li>
 </ul>
-<p>仮定が、時間の方向から曲線どうしに移った。</p>
+<p>仮定が時間の方向から曲線どうしに移った。</p>
 </section>
 <section id="固有値問題" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 固有値問題</h2>
 <p><span class="blockmap">① 曲線と平均の推定　<span class="now">② 固有値問題</span>　③ スコアへの回帰　④ 曲線どうしの仮定</span></p>
-<p><span class="blockq">違い方の形は、どう決め、どう求めるか</span></p>
+<p><span class="blockq">違い方の形はどう決めてどう求めるか</span></p>
 </section>
 <section id="固有関数の式スコアの分散を最大に" class="slide level2">
 <h2>固有関数の式：スコアの分散を最大に</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">固有関数の式</span></p>
-<p><span class="math inline">\int \xi(t)^2\,dt = 1</span> のもとで、スコアの分散が最も大きい重みが、第1固有関数 <span class="math inline">\xi_1(t)</span>。</p>
+<p><span class="math inline">\int \xi(t)^2\,dt = 1</span> のもとでスコアの分散が最も大きい重みが第1固有関数 <span class="math inline">\xi_1(t)</span>。</p>
 </div>
 <ul>
-<li><span class="math inline">\xi_2(t)</span> は、<span class="math inline">\xi_1(t)</span> と直交する関数の中で選ぶ</li>
+<li><span class="math inline">\xi_2(t)</span> は <span class="math inline">\xi_1(t)</span> と直交する関数の中で選ぶ</li>
 <li>直交：<span class="math inline">\int \xi_1(t)\,\xi_2(t)\,dt = 0</span></li>
 <li>スコアの分散を <span class="math inline">\nu_j</span> と書く</li>
 </ul>
@@ -1894,7 +1894,7 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 </span></p>
 </section>
 <section id="スコアの分散を共分散関数で書く" class="slide level2">
-<h2>スコアの分散を、共分散関数で書く</h2>
+<h2>スコアの分散を共分散関数で書く</h2>
 <p><span class="math display">
 \begin{aligned}
 \mathbb{V}\mathrm{ar}(z_i) &amp;= \int\!\!\int \xi(s)\,\gamma(s, t)\,\xi(t)\,ds\,dt \\
@@ -1905,12 +1905,12 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 <li>間隔 <span class="math inline">\Delta</span> の格子で区切った。<span class="math inline">\boldsymbol{G}</span> は共分散行列</li>
 <li><span class="math inline">\Delta\,\boldsymbol{\xi}^\top\boldsymbol{\xi} = 1</span> のもとで最大にする</li>
 </ul>
-<p>主成分分析と同じ問題なので、答えも同じ形になる。</p>
+<p>主成分分析と同じ問題なので答えも同じ形になる。</p>
 <p><span class="math display">
 \Delta\,\boldsymbol{G}\,\boldsymbol{\xi} = \nu\,\boldsymbol{\xi}
 </span></p>
 <div class="credit">
-<p>導出は、読み物の標準の部「② 固有値問題」。</p>
+<p>導出は読み物の標準の部「② 固有値問題」。</p>
 </div>
 </section>
 <section id="固有値問題格子を細かくした先" class="slide level2">
@@ -1920,17 +1920,17 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 <p><span class="math inline">\int \gamma(s, t)\,\xi_j(t)\,dt = \nu_j\,\xi_j(s)</span> を満たす <span class="math inline">\nu_j</span>。</p>
 </div>
 <ul>
-<li>行列とベクトルの積が、積分に替わった</li>
-<li><span class="math inline">\nu_j</span> は、第 <span class="math inline">j</span> 主成分のスコアの分散に等しい</li>
-<li>違う主成分のスコアどうしは、無相関</li>
-<li>合計は、散らばりの全体：<span class="math inline">\sum_j \nu_j = \int \gamma(t, t)\,dt</span></li>
+<li>行列とベクトルの積が積分に替わった</li>
+<li><span class="math inline">\nu_j</span> は第 <span class="math inline">j</span> 主成分のスコアの分散に等しい</li>
+<li>違う主成分のスコアどうしは無相関</li>
+<li>合計は散らばりの全体：<span class="math inline">\sum_j \nu_j = \int \gamma(t, t)\,dt</span></li>
 </ul>
 <div class="credit">
-<p>打ち切りの誤差は、捨てた固有値の和。導出は、読み物の標準の部「② 固有値問題」。</p>
+<p>打ち切りの誤差は捨てた固有値の和。導出は読み物の標準の部「② 固有値問題」。</p>
 </div>
 </section>
 <section id="推定した形は本当の形に重なる" class="slide level2">
-<h2>推定した形は、本当の形に重なる</h2>
+<h2>推定した形は本当の形に重なる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1941,13 +1941,13 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 </div>
 </div>
 <ul>
-<li>赤が推定、破線が本当の <span class="math inline">\xi_1(t)</span>、<span class="math inline">\xi_2(t)</span></li>
-<li>スコアと <span class="math inline">z_{i1}</span>、<span class="math inline">z_{i2}</span> の相関は、0.998と0.995</li>
-<li><span class="math inline">-\xi_j(t)</span> も同じ主成分。符号は、午前が正の向き</li>
+<li>赤が推定。破線が本当の <span class="math inline">\xi_1(t)</span>・<span class="math inline">\xi_2(t)</span></li>
+<li>スコアと <span class="math inline">z_{i1}</span>・<span class="math inline">z_{i2}</span> の相関は0.998と0.995</li>
+<li><span class="math inline">-\xi_j(t)</span> も同じ主成分。符号は午前が正の向き</li>
 </ul>
 </section>
 <section id="ふつうの主成分分析でもほぼ同じ" class="slide level2">
-<h2>ふつうの主成分分析でも、ほぼ同じ</h2>
+<h2>ふつうの主成分分析でもほぼ同じ</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 60%">
@@ -1980,20 +1980,20 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 </tbody>
 </table>
 <ul>
-<li>等間隔で欠測がなければ、ふつうの主成分分析でよい</li>
-<li>時刻がそろっていなければ、関数に戻してから</li>
+<li>等間隔で欠測がなければふつうの主成分分析でよい</li>
+<li>時刻がそろっていなければ関数に戻してから</li>
 </ul>
 <div class="credit">
-<p>0.5は、時刻の間隔（時間）。かける理由は、読み物の標準の部「② 固有値問題」。</p>
+<p>0.5は時刻の間隔（時間）。かける理由は読み物の標準の部「② 固有値問題」。</p>
 </div>
 </section>
 <section id="スコアへの回帰" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ スコアへの回帰</h2>
 <p><span class="blockmap">① 曲線と平均の推定　② 固有値問題　<span class="now">③ スコアへの回帰</span>　④ 曲線どうしの仮定</span></p>
-<p><span class="blockq">なぜ、スコアなら係数が安定するのか</span></p>
+<p><span class="blockq">なぜスコアなら係数が安定するのか</span></p>
 </section>
 <section id="係数関数も固有関数で展開する" class="slide level2">
-<h2>係数関数も、固有関数で展開する</h2>
+<h2>係数関数も固有関数で展開する</h2>
 <p><span class="math display">
 \begin{aligned}
 &amp;\int \beta(t)\,\{x_i(t) - \mu(t)\}\,dt \\
@@ -2002,18 +2002,18 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 \end{aligned}
 </span></p>
 <ul>
-<li>関数回帰は、スコアへの重回帰と同じモデル</li>
-<li>スコアどうしは無相関で、多重共線性は起きない</li>
+<li>関数回帰はスコアへの重回帰と同じモデル</li>
+<li>スコアどうしは無相関で多重共線性は起きない</li>
 </ul>
 <p><span class="math display">
 \hat{\beta}(t) = \textstyle\sum_{j=1}^{K} \hat{b}_j\,\xi_j(t)
 </span></p>
 <div class="credit">
-<p>導出は、読み物の標準の部「③ スコアへの回帰」。</p>
+<p>導出は読み物の標準の部「③ スコアへの回帰」。</p>
 </div>
 </section>
 <section id="主成分の数はテストの誤差で決める" class="slide level2">
-<h2>主成分の数は、テストの誤差で決める</h2>
+<h2>主成分の数はテストの誤差で決める</h2>
 <p><span class="math display">
 \mathbb{V}\mathrm{ar}(\hat{b}_j) = \frac{\sigma_e^2}{N \nu_j}
 </span></p>
@@ -2021,15 +2021,15 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 <li><span class="math inline">K</span> が小さすぎる：応答に効く形を取りこぼす</li>
 <li>大きすぎる：<span class="math inline">\nu_j</span> の小さい主成分の係数が不安定</li>
 </ul>
-<p>寄与率の大きい主成分が、応答に効くとは限らない。人工データで効いたのは、寄与率26.9%の第2主成分のほう。</p>
+<p>寄与率の大きい主成分が応答に効くとは限らない。人工データで効いたのは寄与率26.9%の第2主成分。</p>
 <div class="credit">
-<p><span class="math inline">\sigma_e^2</span> は誤差 <span class="math inline">e_i</span> の分散。導出は、読み物の標準の部「③ スコアへの回帰」。</p>
+<p><span class="math inline">\sigma_e^2</span> は誤差 <span class="math inline">e_i</span> の分散。導出は読み物の標準の部「③ スコアへの回帰」。</p>
 </div>
 </section>
 <section id="曲線どうしの仮定" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 曲線どうしの仮定</h2>
 <p><span class="blockmap">① 曲線と平均の推定　② 固有値問題　③ スコアへの回帰　<span class="now">④ 曲線どうしの仮定</span></span></p>
-<p><span class="blockq">iidの仮定は、どこに残っているか</span></p>
+<p><span class="blockq">iidの仮定はどこに残っているか</span></p>
 </section>
 <section id="実効サンプルサイズ独立な曲線何本分か" class="slide level2">
 <h2>実効サンプルサイズ：独立な曲線何本分か</h2>
@@ -2038,17 +2038,17 @@ y_{ij} = \underbrace{\mu(t_j)}_{\text{共通の形}} + \underbrace{z_{i1}\,\xi_1
 N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </span></p>
 <ul>
-<li><span class="math inline">\bar{z}</span> は、第1主成分のスコアの平均</li>
-<li>スコアは、曲線の番号の順にAR(1)、<span class="math inline">\phi</span> = 0.7</li>
-<li>標準偏差は2.38倍。くり返しの2.46倍と、ほぼ合う</li>
-<li><span class="math inline">N</span> = 200本は、独立な約35本分</li>
+<li><span class="math inline">\bar{z}</span> は第1主成分のスコアの平均</li>
+<li>スコアは曲線の番号の順にAR(1)（<span class="math inline">\phi</span> = 0.7）</li>
+<li>標準偏差は2.38倍。くり返しの2.46倍とほぼ合う</li>
+<li><span class="math inline">N</span> = 200本は独立な約35本分</li>
 </ul>
 <div class="credit">
-<p>導出は、第1回の読み物の標準の部「② 標本平均の分散」。曲線に当てはめる議論は、今回の読み物の標準の部「④ 曲線どうしの仮定」。</p>
+<p>導出は第1回の読み物の標準の部「② 標本平均の分散」。曲線に当てはめる議論は今回の読み物の標準の部「④ 曲線どうしの仮定」。</p>
 </div>
 </section>
 <section id="iidの代わりに何を仮定しているか" class="slide level2">
-<h2>iidの代わりに、何を仮定しているか</h2>
+<h2>iidの代わりに何を仮定しているか</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 22%">
@@ -2076,17 +2076,17 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </tbody>
 </table>
 <ul>
-<li>確かめ方：スコアを曲線の順に並べ、ACFを見る</li>
-<li>備え方：精度を、本数 <span class="math inline">N</span> から期待しすぎない</li>
-<li>訓練とテストは、時間の順を守って分ける</li>
+<li>確かめ方：スコアを曲線の順に並べてACFを見る</li>
+<li>備え方：精度を本数 <span class="math inline">N</span> から期待しすぎない</li>
+<li>訓練とテストは時間の順を守って分ける</li>
 </ul>
-<p>独立でなくても、推定値は使える。確かさが変わる。</p>
+<p>独立でなくても推定値は使える。確かさが変わる。</p>
 </section>
 <section id="位置合わせ時刻のずれを先に直す" class="slide level2">
-<h2>位置合わせ：時刻のずれを、先に直す</h2>
+<h2>位置合わせ：時刻のずれを先に直す</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">位置合わせ</span>（registration）</p>
-<p>曲線ごとの時間のずれを、直してから比べる。</p>
+<p>曲線ごとの時間のずれを直してから比べる。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -2097,7 +2097,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>時刻だけがずれた5本の平均（赤）は、山が低く、広い。今日は使わない。次回のDTWに近い考え方。</p>
+<p>時刻だけがずれた5本の平均（赤）は山が低くて広い。今日は使わない。次回のDTWに近い考え方。</p>
 </section>
 <section id="標準のまとめ用語と式" class="slide level2">
 <h2>標準のまとめ：用語と式</h2>
@@ -2143,7 +2143,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>ここからは、ノートブックを開く。</p>
+<p>ここからはノートブックを開く。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2153,17 +2153,17 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <section id="前処理" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 前処理</h2>
 <p><span class="blockmap"><span class="now">① 前処理</span>　② 主成分を読む　③ 降水量を当てる　④ 設定を替える</span></p>
-<p><span class="blockq">35地点の気温を、どう曲線にするか</span></p>
+<p><span class="blockq">35地点の気温をどう曲線にするか</span></p>
 </section>
 <section id="使うデータカナダの35地点の気温" class="slide level2">
 <h2>使うデータ：カナダの35地点の気温</h2>
 <ul>
 <li><code>fda</code>パッケージの<code>CanadianWeather</code></li>
 <li>日平均気温と降水量（1960〜1994年の平均）</li>
-<li>1地点の1年分の気温が、1本の曲線</li>
+<li>1地点の1年分の気温が1本の曲線</li>
 <li>流れ：前処理 → 主成分 → 降水量の回帰</li>
 </ul>
-<p>実データでは、何個で足りるかも、曲線どうしが独立かも分からない。合わない理由を、今日の道具で考える。</p>
+<p>実データでは何個で足りるかも曲線どうしが独立かも分からない。合わない理由を今日の道具で考える。</p>
 <div class="credit">
 <p>出典：<code>?CanadianWeather</code>。Ramsay and Silverman (2005) Functional Data Analysis, 2nd ed. Springer.</p>
 </div>
@@ -2181,9 +2181,9 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <span id="cb1-8"><a href></a><span class="fu">sum</span>(<span class="fu">is.na</span>(cw<span class="sc">$</span>dailyAv))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>365日 × 35地点 × 3変数（気温、降水量、その対数）</li>
+<li>365日 × 35地点 × 3変数（気温・降水量・その対数）</li>
 <li>うるう日も欠測もない</li>
-<li>大西洋岸15、内陸12、太平洋岸5、北極圏3地点</li>
+<li>大西洋岸15・内陸12・太平洋岸5・北極圏3地点</li>
 </ul>
 </section>
 <section id="データの中身" class="slide level2">
@@ -2223,7 +2223,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <span id="cb9-3"><a href></a>lambda_x <span class="ot">&lt;-</span> <span class="dv">1</span>        <span class="co"># なめらかにする強さ：GCVで選んだλの何倍にするか（1、1000、1000000）</span></span>
 <span id="cb9-4"><a href></a>K        <span class="ot">&lt;-</span> <span class="dv">3</span>        <span class="co"># 回帰に使う主成分の数：1〜5</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>値を変えると、以降の解析がすべて変わる。まずは、このまま実行する。</p>
+<p>値を変えると以降の解析がすべて変わる。まずはこのまま実行する。</p>
 </section>
 <section id="前処理365日-35地点に並べる" class="slide level2">
 <h2>前処理：365日 × 35地点に並べる</h2>
@@ -2237,12 +2237,12 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>横軸は1年の中の日、1本が1地点</li>
-<li>応答は、年間降水量の常用対数。幅が18倍（144〜2592mm）あり、何倍違うかで比べる</li>
+<li>横軸は1年の中の日。1本が1地点</li>
+<li>応答は年間降水量の常用対数。幅が18倍（144〜2592mm）あるので何倍違うかで比べる</li>
 </ul>
 </section>
 <section id="平滑化はじめからなめらか" class="slide level2">
-<h2>平滑化：はじめから、なめらか</h2>
+<h2>平滑化：はじめからなめらか</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2253,20 +2253,20 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>合わないところ：平均なので、はじめからなめらか</li>
+<li>合わないところ：はじめからなめらか（平均のため）</li>
 <li>観測とのずれは0.53℃。全体の散らばりは12.8℃</li>
 </ul>
 <div class="credit">
-<p>モントリオール、35年分の平均。灰色が観測、赤が平滑化。基底関数は65個、<span class="math inline">\log_{10}\lambda =</span> 1.0。</p>
+<p>モントリオールの35年分の平均。灰色が観測・赤が平滑化。基底関数は65個。<span class="math inline">\log_{10}\lambda =</span> 1.0。</p>
 </div>
 </section>
 <section id="主成分を読む" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 主成分を読む</h2>
 <p><span class="blockmap">① 前処理　<span class="now">② 主成分を読む</span>　③ 降水量を当てる　④ 設定を替える</span></p>
-<p><span class="blockq">地点の違いは、いくつの数で言い表せるか</span></p>
+<p><span class="blockq">地点の違いはいくつの数で言い表せるか</span></p>
 </section>
 <section id="平均関数夏に高く冬に低い" class="slide level2">
-<h2>平均関数：夏に高く、冬に低い</h2>
+<h2>平均関数：夏に高く冬に低い</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2276,10 +2276,10 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 </div>
-<p>赤い線が、35本の平均。</p>
+<p>赤い線が35本の平均。</p>
 </section>
 <section id="共分散関数地点の違いは冬に大きい" class="slide level2">
-<h2>共分散関数：地点の違いは、冬に大きい</h2>
+<h2>共分散関数：地点の違いは冬に大きい</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2290,15 +2290,15 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>標準偏差：1月9.7℃、4月7.3℃、7月3.6℃</li>
-<li>冬に寒い地点は、冬のあいだずっと寒い</li>
+<li>標準偏差：1月9.7℃・4月7.3℃・7月3.6℃</li>
+<li>冬に寒い地点は冬のあいだずっと寒い</li>
 </ul>
 <div class="credit">
-<p>標準偏差は、各月の中ごろの1日の、35地点の散らばり。</p>
+<p>標準偏差：35地点の散らばり（各月の中ごろの1日）。</p>
 </div>
 </section>
 <section id="固有関数冬の寒さと夏冬の差" class="slide level2">
-<h2>固有関数：冬の寒さと、夏冬の差</h2>
+<h2>固有関数：冬の寒さと夏冬の差</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2309,13 +2309,13 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>第1主成分（89%）：1年じゅう、とくに冬に暖かいか</li>
-<li>第2主成分：夏と冬の差が、小さいか、大きいか</li>
+<li>第1主成分（89%）：1年じゅう暖かいか（とくに冬）</li>
+<li>第2主成分：夏と冬の差が小さいか大きいか</li>
 <li>2つの寄与率の合計は97%</li>
 </ul>
 </section>
 <section id="スコア地域ごとにかたまる" class="slide level2">
-<h2>スコア：地域ごとに、かたまる</h2>
+<h2>スコア：地域ごとにかたまる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2326,13 +2326,13 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>夏冬の差が小さい（上）：Resolute、Pr. Rupertなど</li>
-<li>合わないところ：1つのかたまりではない。左端の北極圏が、主成分の向きを引っぱるかもしれない（④）</li>
+<li>夏冬の差が小さい（上）：Resolute・Pr. Rupertなど</li>
+<li>合わないところ：1つのかたまりではない。左端の北極圏が主成分の向きを引っぱるかもしれない（④）</li>
 </ul>
 </section>
 <section id="近い地点どうしはスコアが似ている" class="slide level2">
-<h2>近い地点どうしは、スコアが似ている</h2>
-<p>地点には、順がない。そこで、いちばん近い地点（距離の中央値は約260km）とのスコアの相関を見た。</p>
+<h2>近い地点どうしはスコアが似ている</h2>
+<p>地点には順がない。そこでいちばん近い地点（距離の中央値は約260km）とのスコアの相関を見た。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 40%">
@@ -2355,11 +2355,11 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </tbody>
 </table>
 <ul>
-<li>合わないところ：曲線どうしは、独立ではない</li>
-<li>平均関数や回帰係数の精度は、35本から期待するより低い</li>
+<li>合わないところ：曲線どうしは独立ではない</li>
+<li>平均関数や回帰係数の精度は独立な35本より低い</li>
 </ul>
 <div class="credit">
-<p>従属と推定の確かさの関係は、必須の部の⑤と、標準の部の④。</p>
+<p>従属と推定の確かさの関係は必須の部の⑤と標準の部の④。</p>
 </div>
 </section>
 <section id="歩行の曲線" class="slide level2">
@@ -2374,9 +2374,9 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>39人の男の子の、歩く1周期の膝の角度</li>
-<li>寄与率は、第1主成分42%、第2主成分24%</li>
-<li>気温ほど集まらない。股関節は、第1主成分が72%</li>
+<li>39人の男の子の歩く1周期の膝の角度</li>
+<li>寄与率は第1主成分42%・第2主成分24%</li>
+<li>気温ほど集まらない。股関節は第1主成分が72%</li>
 </ul>
 <div class="credit">
 <p>出典：<code>fda</code>の<code>gait</code>（1周期20点）。Ramsay and Silverman (2005)。</p>
@@ -2400,14 +2400,14 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 <ul>
 <li>主成分3つで推定した <span class="math inline">\hat\beta(t)</span>。決定係数は0.73</li>
-<li>正の日に暖かい地点ほど、降水量が多い</li>
-<li>山は326日目ごろ、谷は72日目ごろ</li>
-<li>細かい山や谷は、うのみにしない</li>
+<li>正の日に暖かい地点ほど降水量が多い</li>
+<li>山は326日目ごろ・谷は72日目ごろ</li>
+<li>細かい山や谷はうのみにしない</li>
 </ul>
 </section>
 <section id="交差検証1地点ずつ隠して当てる" class="slide level2">
 <h2>交差検証：1地点ずつ隠して当てる</h2>
-<p>残りの34地点で主成分と係数を決め、隠した1地点を当てる。全地点でくり返した。</p>
+<p>残りの34地点で主成分と係数を決める。それで隠した1地点を当てる。全地点でくり返した。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   model      RMSE       MAE
@@ -2421,10 +2421,10 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <li><code>level</code>：年平均気温だけの回帰</li>
 <li><code>fpc</code>：3つのスコアへの回帰</li>
 </ul>
-<p>曲線の形を使うと、年平均気温だけより良く当たる。</p>
+<p>曲線の形を使うと年平均気温だけより良く当たる。</p>
 </section>
 <section id="主成分2つでは当たらない" class="slide level2">
-<h2>主成分2つでは、当たらない</h2>
+<h2>主成分2つでは当たらない</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -2455,14 +2455,14 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>合わないところ：散らばりの97%を表す2つでも、年平均気温だけ（0.212）とほとんど変わらない。</p>
+<p>合わないところ：散らばりの97%を表す2つでも年平均気温だけ（0.212）とほとんど変わらない。</p>
 <ul>
-<li>第1主成分のスコアは、年平均気温とほぼ同じ情報（相関0.99）</li>
-<li>効くのは、寄与率の小さい第3主成分（標準の③）</li>
+<li>第1主成分のスコアは年平均気温とほぼ同じ情報（相関0.99）</li>
+<li>効くのは寄与率の小さい第3主成分（標準の③）</li>
 </ul>
 </section>
 <section id="残差大きな外れは太平洋岸の2地点" class="slide level2">
-<h2>残差：大きな外れは、太平洋岸の2地点</h2>
+<h2>残差：大きな外れは太平洋岸の2地点</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2473,19 +2473,19 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>Kamloopsは予想より少なく、Pr. Rupertは多い</li>
-<li>近い地点どうしの残差の相関は0.00。スコアにあった相関（0.89）は、残差にない</li>
-<li>海からの距離や山など、曲線にない情報も効く</li>
+<li>Kamloopsは予想より少ない。Pr. Rupertは多い</li>
+<li>近い地点どうしの残差の相関は0.00。スコアにあった相関（0.89）は残差にない</li>
+<li>海からの距離や山など曲線にない情報も効く</li>
 </ul>
 </section>
 <section id="設定を替える" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 設定を替える</h2>
 <p><span class="blockmap">① 前処理　② 主成分を読む　③ 降水量を当てる　<span class="now">④ 設定を替える</span></span></p>
-<p><span class="blockq">地点やなめらかさを替えても、<br>同じことが言えるか</span></p>
+<p><span class="blockq">地点やなめらかさを替えても<br>同じことが言えるか</span></p>
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替え、1節を上から実行し直す。</p>
+<p>設定セルを書き替えて1節を上から実行し直す。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 21%">
@@ -2508,7 +2508,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <tr class="even">
 <td><code>lambda_x</code></td>
 <td><span class="math inline">\lambda</span> の倍率</td>
-<td>1、1000、1000000</td>
+<td>1・1000・1000000</td>
 </tr>
 <tr class="odd">
 <td><code>K</code></td>
@@ -2517,15 +2517,15 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>設定セルを選び、［ランタイム］→［以降のセルを実行］。</p>
+<p>設定セルを選んで［ランタイム］→［以降のセルを実行］。</p>
 </section>
 <section id="読むときの観点" class="slide level2">
 <h2>読むときの観点</h2>
 <ol type="1">
-<li>北極圏を除くと、主成分の形と寄与率は変わるか</li>
-<li>太平洋岸を除くと、誤差と残差はどう変わるか</li>
-<li>なめらかさを強めると、形と誤差は変わるか</li>
-<li>主成分の数で、誤差はどこまで下がるか</li>
+<li>北極圏を除くと主成分の形と寄与率は変わるか</li>
+<li>太平洋岸を除くと誤差と残差はどう変わるか</li>
+<li>なめらかさを強めると形と誤差は変わるか</li>
+<li>主成分の数で誤差はどこまで下がるか</li>
 </ol>
 <p>正解は1つではない。最初の設定の結果と比べる。</p>
 </section>
@@ -2542,7 +2542,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 <ul>
 <li>寄与率は88%と8%。除かないときは89%と8%</li>
-<li>第1主成分の寄与率は、ほとんど変わらない</li>
+<li>第1主成分の寄与率はほとんど変わらない</li>
 </ul>
 </section>
 <section id="例②なめらかさを1000000倍に" class="slide level2">
@@ -2558,7 +2558,7 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 <ul>
 <li>夏の山が低くなる。最高は21.6℃から16.5℃へ</li>
-<li>交差検証の誤差は0.174。1倍の0.179と、ほとんど変わらない</li>
+<li>交差検証の誤差は0.174。1倍の0.179とほとんど変わらない</li>
 </ul>
 </section>
 <section id="例③太平洋岸を除く設定を比べる" class="slide level2">
@@ -2612,10 +2612,10 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </tbody>
 </table>
 <ul>
-<li>太平洋岸を除くと、<code>level</code>も<code>fpc</code>も誤差が下がる</li>
-<li>外れの大きい2地点が、太平洋岸に入っていたから</li>
+<li>太平洋岸を除くと<code>level</code>も<code>fpc</code>も誤差が下がる</li>
+<li>外れの大きい2地点が太平洋岸に入っていたから</li>
 </ul>
-<p>方法が良くなったのではない。当てにくい地点を、評価から外しただけである。</p>
+<p>方法が良くなったのではない。当てにくい地点を評価から外しただけである。</p>
 </section></section>
 <section>
 <section id="まとめ" class="title-slide slide level1 center">
@@ -2624,25 +2624,25 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </section>
 <section id="今日の問いへの答え" class="slide level2">
 <h2>今日の問いへの答え</h2>
-<p>何百本もの曲線の違いは、いくつの数で言い表せるか。</p>
+<p>何百本もの曲線の違いはいくつの数で言い表せるか。</p>
 <ul>
-<li>曲線は、平均関数 ＋ スコア × 固有関数の和</li>
-<li>気温の35本は、2つのスコアで散らばりの97.0%</li>
-<li>何個で足りるかは、目的による</li>
+<li>曲線は平均関数 ＋ スコア × 固有関数の和</li>
+<li>気温の35本は2つのスコアで散らばりの97.0%</li>
+<li>何個で足りるかは目的による</li>
 </ul>
-<p>降水量の回帰には、寄与率の小さい第3主成分が効いた。数は、値を隠して比べて決める。</p>
+<p>降水量の回帰には寄与率の小さい第3主成分が効いた。何個使うかは値を隠して比べて決める。</p>
 </section>
 <section id="iidという仮定とのつきあい方" class="slide level2">
 <h2>iidという仮定とのつきあい方</h2>
 <ul>
-<li>曲線の中の点どうしは、従属している。だから、曲線を1つの観測とみる</li>
-<li>曲線どうしは、iidと仮定した。だから、定常性なしで平均関数を推定できた</li>
-<li>実データでは、近い地点のスコアが強く相関した。曲線どうしも、独立ではなかった</li>
+<li>曲線の中の点どうしは従属している。だから曲線を1つの観測とみる</li>
+<li>曲線どうしはiidと仮定した。だから定常性なしで平均関数を推定できた</li>
+<li>実データでは近い地点のスコアが強く相関した。曲線どうしも独立ではなかった</li>
 </ul>
-<p>仮定を置く場所を変えても、確かめる手間は残る。</p>
+<p>仮定を置く場所を変えても確かめる手間は残る。</p>
 </section>
 <section id="今日の道具と実データで分かったこと" class="slide level2">
-<h2>今日の道具と、実データで分かったこと</h2>
+<h2>今日の道具と実データで分かったこと</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 57%">
@@ -2656,19 +2656,19 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </thead>
 <tbody>
 <tr class="odd">
-<td>とびとびの点で、ノイズもある</td>
+<td>とびとびの点でノイズもある</td>
 <td>平滑化</td>
 </tr>
 <tr class="even">
-<td>時刻で、中心も散らばりも違う</td>
-<td>平均関数、共分散関数</td>
+<td>時刻で中心も散らばりも違う</td>
+<td>平均関数・共分散関数</td>
 </tr>
 <tr class="odd">
-<td>1つでは少なく、全部では多い</td>
+<td>1つでは少なく全部では多い</td>
 <td>関数主成分分析</td>
 </tr>
 <tr class="even">
-<td>曲線から、数を当てたい</td>
+<td>曲線から数を当てたい</td>
 <td>関数回帰</td>
 </tr>
 <tr class="odd">
@@ -2677,21 +2677,21 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </tr>
 </tbody>
 </table>
-<p>降水量は、年平均気温だけより、曲線の形からのほうがよく当たる。それでも、外れる地点が残る。</p>
+<p>降水量は年平均気温だけより曲線の形からのほうがよく当たる。それでも外れる地点が残る。</p>
 </section>
 <section id="ほかの回とのつながり" class="slide level2">
 <h2>ほかの回とのつながり</h2>
 <ul>
-<li>第1回：標本路が1本なので、定常性を仮定した</li>
-<li>第2回：平滑化も、隠して比べる評価も同じ</li>
-<li>第11回：VARは係数が本数の2乗で増え、何百本もは扱えない</li>
-<li>次回（第13回）：曲線の似かたを測り、群に分ける。DTWや特徴量を、今日のスコアと比べる</li>
+<li>第1回：標本路が1本なので定常性を仮定した</li>
+<li>第2回：平滑化も隠して比べる評価も同じ</li>
+<li>第11回：VARは係数が本数の2乗で増える。何百本もは扱えない</li>
+<li>次回（第13回）：曲線の似かたを測って群に分ける。DTWや特徴量を今日のスコアと比べる</li>
 </ul>
 </section></section>
 <section>
 <section id="発展-まばらな観測" class="title-slide slide level1 center">
 <h1>発展　まばらな観測</h1>
-<p>授業では話さない部分。導出は、読み物にある。</p>
+<p>授業では話さない部分。導出は読み物にある。</p>
 </section>
 <section id="まばらな観測の補間" class="slide level2">
 <h2>まばらな観測の補間</h2>
@@ -2705,13 +2705,13 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </div>
 </div>
 <ul>
-<li>1本に4点。1本だけの平滑化（赤）では、形が決まらない</li>
-<li>200本の点を集め、平均関数と共分散関数を推定する</li>
-<li>4点からスコアを推定し、固有関数で補う（青）</li>
+<li>1本に4点。1本だけの平滑化（赤）では形が決まらない</li>
+<li>200本の点を集めて平均関数と共分散関数を推定する</li>
+<li>4点からスコアを推定して固有関数で補う（青）</li>
 </ul>
 </section>
 <section id="補間の誤差と曲線どうしの仮定" class="slide level2">
-<h2>補間の誤差と、曲線どうしの仮定</h2>
+<h2>補間の誤差と曲線どうしの仮定</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 38%">
@@ -2744,12 +2744,12 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 </tbody>
 </table>
 <ul>
-<li>仮定：どの曲線も、平均関数と共分散関数が共通</li>
-<li>点が多ければ、1本だけでも曲線が決まる</li>
-<li>共通の形をもたない曲線には、仮定が合わない</li>
+<li>仮定：どの曲線も平均関数と共分散関数が共通</li>
+<li>点が多ければ1本だけでも曲線が決まる</li>
+<li>共通の形をもたない曲線には仮定が合わない</li>
 </ul>
 <div class="credit">
-<p>Yao, Müller and Wang (2005) の方法。スコアの式の導出は、読み物の発展「まばらな観測の補間」。</p>
+<p>Yao, Müller and Wang (2005) の方法。スコアの式の導出は読み物の発展「まばらな観測の補間」。</p>
 </div>
 </section></section>
 <section>
@@ -2758,16 +2758,16 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <p>授業では話さない部分。論文の図で見る。</p>
 </section>
 <section id="感染の広がりを曲線で比べる" class="slide level2">
-<h2>感染の広がりを、曲線で比べる</h2>
-<p>Ribeiro ら（2024）の、新規感染の率の分析。</p>
+<h2>感染の広がりを曲線で比べる</h2>
+<p>Ribeiro ら（2024）の新規感染の率の分析。</p>
 <ul>
-<li>ポルトガル本土の278の市町村、570日</li>
-<li>市町村ごとに、1本の曲線とみた</li>
+<li>ポルトガル本土の278の市町村・570日</li>
+<li>市町村ごとに1本の曲線とみた</li>
 <li><code>fda</code>で平滑化。<span class="math inline">\lambda</span> はGCVの平均で選んだ（今日と同じ）</li>
-<li>はじめの3つの主成分で、散らばりの72%</li>
+<li>はじめの3つの主成分で散らばりの72%</li>
 </ul>
 <div class="credit">
-<p>期間は、2020年8月から2022年3月まで。</p>
+<p>期間は2020年8月から2022年3月まで。</p>
 </div>
 </section>
 <section id="つの主成分の固有関数" class="slide level2">
@@ -2784,11 +2784,11 @@ N_{\mathrm{eff}} = N \, \frac{1 - \phi}{1 + \phi}
 <section id="図を読む今日とのつながり" class="slide level2">
 <h2>図を読む：今日とのつながり</h2>
 <ul>
-<li>上から第1〜3主成分。寄与率は47%、16%、9%</li>
-<li>第1主成分は、2021年12月〜2022年2月に大きな山。市町村どうしの違いが、大きく出た時期</li>
+<li>上から第1〜3主成分。寄与率は47%・16%・9%</li>
+<li>第1主成分は2021年12月〜2022年2月に大きな山。市町村どうしの違いが大きく出た時期</li>
 <li>灰色の帯は秋冬（2020–21年と2021–22年）</li>
 </ul>
-<p>近い市町村ほど、曲線が似ていた（約227kmまで）。「近い地点のスコアが似ている」と、同じ問題である。</p>
+<p>近い市町村ほど曲線が似ていた（約227kmまで）。「近い地点のスコアが似ている」と同じ問題である。</p>
 
 </section></section>
     </div>

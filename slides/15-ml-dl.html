@@ -1107,7 +1107,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第15回 機械学習・深層学習による予測</h1>
-  <p class="subtitle">予測の問題を、機械学習が解ける形に直すには、何を特徴量にすればよいか</p>
+  <p class="subtitle">予測の問題を機械学習が解ける形に直すには何を特徴量にすればよいか</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1117,7 +1117,7 @@ margin-right: 0; }
 </div>
 </div>
 
-  <p class="date">最終更新日：2027年1月1日</p>
+  <p class="date">最終更新日：2027年1月2日</p>
 </section>
 <section>
 <section id="導入" class="title-slide slide level1 center">
@@ -1126,13 +1126,13 @@ margin-right: 0; }
 </section>
 <section id="今日の問い" class="slide level2">
 <h2>今日の問い</h2>
-<p>予測の問題を、機械学習が解ける形に直すには、何を特徴量にすればよいか。</p>
+<p>予測の問題を機械学習が解ける形に直すには何を特徴量にすればよいか。</p>
 <ul>
-<li>機械学習は、表を受け取る。1行が1つの例</li>
+<li>機械学習は表を受け取る。1行が1つの例</li>
 <li>時系列は1本の列。そのままでは渡せない</li>
-<li>人が決めてきた式の形も、データから学ばせる</li>
+<li>人が決めてきた式の形もデータから学ばせる</li>
 </ul>
-<p>評価は第2回と同じで、ベンチマークと比べる。</p>
+<p>評価は第2回と同じ。ベンチマークと比べる。</p>
 </section>
 <section id="この回の組み立て" class="slide level2">
 <h2>この回の組み立て</h2>
@@ -1202,7 +1202,7 @@ margin-right: 0; }
 <tr class="odd">
 <td>60〜85分</td>
 <td>実データ解析</td>
-<td>実行して、結果を読む</td>
+<td>実行して結果を読む</td>
 </tr>
 <tr class="even">
 <td>85〜90分</td>
@@ -1214,17 +1214,17 @@ margin-right: 0; }
 <p>コードは完成している。書く必要はない。</p>
 </section>
 <section id="今日だけpythonを使う" class="slide level2">
-<h2>今日だけ、Pythonを使う</h2>
+<h2>今日だけPythonを使う</h2>
 <ul>
-<li>機械学習のライブラリは、Pythonのものが中心</li>
-<li>Colabも、今日だけPythonのランタイムで開く</li>
-<li>考え方は同じ。<code>|&gt;</code>の代わりに、<code>.</code>でつなぐ</li>
+<li>機械学習のライブラリはPythonのものが中心</li>
+<li>Colabも今日だけPythonのランタイムで開く</li>
+<li>考え方は同じ。<code>|&gt;</code>の代わりに<code>.</code>でつなぐ</li>
 </ul>
-<p>データは、Rから書き出した<code>vic_elec</code>（第2回）。</p>
+<p>データはRから書き出した<code>vic_elec</code>（第2回）。</p>
 </section>
 <section id="最初のセルを実行する" class="slide level2">
 <h2>最初のセルを実行する</h2>
-<p>0節のセルだけを実行する。待つあいだに、理論へ進む。</p>
+<p>0節のセルだけを実行する。待つあいだに理論へ進む。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 42%">
@@ -1257,21 +1257,21 @@ margin-right: 0; }
 </tbody>
 </table>
 <div class="credit">
-<p>版は、2026-11-24にPyPIで確かめた最新のもの。2026-12-20に、Colabの新しいランタイム（Python 3.13）で全セルを実行して確かめた。インストールは約16秒、ライブラリの読み込みは約30秒かかる。</p>
+<p>版は2026-11-24にPyPIで確かめた最新のもの。2026-12-20にColabの新しいランタイム（Python 3.13）で全セルを実行して確かめた。インストールは約16秒・ライブラリの読み込みは約30秒かかる。</p>
 </div>
 </section></section>
 <section>
 <section id="必須-式の形をデータが決める" class="title-slide slide level1 center">
-<h1>必須　式の形を、データが決める</h1>
-<p>全員が押さえる部分。用語の意味を、図と言葉でつかむ。</p>
+<h1>必須　式の形をデータが決める</h1>
+<p>全員が押さえる部分。用語の意味を図と言葉でつかむ。</p>
 </section>
 <section id="ラグ特徴量" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① ラグ特徴量</h2>
 <p><span class="blockmap"><span class="now">① ラグ特徴量</span>　② 勾配ブースティング　③ 外挿　④ フーリエ項<br>⑤ グローバルモデル</span></p>
-<p><span class="blockq">時系列を、どうすれば機械学習に渡せるか</span></p>
+<p><span class="blockq">時系列をどうすれば機械学習に渡せるか</span></p>
 </section>
 <section id="arモデル次数を上げても当たらない" class="slide level2">
-<h2>ARモデル：次数を上げても、当たらない</h2>
+<h2>ARモデル：次数を上げても当たらない</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1281,7 +1281,7 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>ある系列の、1時点前の値といまの値。青い線はAR(1)。</p>
+<p>ある系列の1時点前の値といまの値。青い線はAR(1)。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1302,20 +1302,20 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<p>1時点先の予測のRMSE（ノイズの標準偏差は1）。1次式なので、山と谷をならしてしまう。</p>
+<p>1時点先の予測のRMSE（ノイズの標準偏差は1）。1次式なので山と谷をならしてしまう。</p>
 </section>
 <section id="特徴量当てるのに使う列" class="slide level2">
 <h2>特徴量：当てるのに使う列</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">特徴量</span>（feature）</p>
-<p>1行が1つの例である表で、当てるのに使う列。</p>
+<p>当てるのに使う列。表の1行が1つの例にあたる。</p>
 </div>
 <ul>
-<li>当てたい列は、目的変数（target）と呼ぶ</li>
-<li>時系列では、1つの時点を1行にする</li>
-<li>目的変数は、その時点の値 <span class="math inline">y_t</span></li>
+<li>当てたい列は目的変数（target）と呼ぶ</li>
+<li>時系列では1つの時点を1行にする</li>
+<li>目的変数はその時点の値 <span class="math inline">y_t</span></li>
 </ul>
-<p>では、当てるのに使う列は、どこから作るか。</p>
+<p>では当てるのに使う列はどこから作るか。</p>
 </section>
 <section id="ラグ特徴量系列をずらした列" class="slide level2">
 <h2>ラグ特徴量：系列をずらした列</h2>
@@ -1332,19 +1332,19 @@ margin-right: 0; }
 </div>
 </div>
 </div>
-<p>同じ色が同じ値。過去の2つから、今を当てる。</p>
+<p>同じ色が同じ値。過去の2つから今を当てる。</p>
 </section>
 <section id="予測は表の上の回帰になる" class="slide level2">
-<h2>予測は、表の上の回帰になる</h2>
+<h2>予測は表の上の回帰になる</h2>
 <p><span class="math display">
 y_t = \underbrace{f(y_{t-1},\, \dots,\, y_{t-p})}_{\text{過去の値から決まる}} + \underbrace{\varepsilon_t}_{\text{当てられない}}
 </span></p>
 <ul>
-<li><span class="math inline">y_t</span> は<code>y</code>の列、<span class="math inline">y_{t-1}</span> は<code>lag1</code>の列</li>
-<li><span class="math inline">f</span> は、データから学ぶ関数</li>
-<li><span class="math inline">f</span> を1次式に限ると、第3回のARモデル</li>
+<li><span class="math inline">y_t</span> は<code>y</code>の列・<span class="math inline">y_{t-1}</span> は<code>lag1</code>の列</li>
+<li><span class="math inline">f</span> はデータから学ぶ関数</li>
+<li><span class="math inline">f</span> を1次式に限ると第3回のARモデル</li>
 </ul>
-<p>曜日や祝日など、ラグ以外の列も足せる。何を足すかが、今日の問いである。</p>
+<p>曜日や祝日などラグ以外の列も足せる。何を足すかが今日の問いである。</p>
 </section>
 <section id="線形回帰arモデルの係数が戻る" class="slide level2">
 <h2>線形回帰：ARモデルの係数が戻る</h2>
@@ -1357,7 +1357,7 @@ y_t = \underbrace{f(y_{t-1},\, \dots,\, y_{t-p})}_{\text{過去の値から決�
 </div>
 </div>
 </div>
-<p><span class="math inline">y_t = 0.5\,y_{t-1} + 0.3\,y_{t-2} + w_t</span> の表で、線形回帰。</p>
+<p><span class="math inline">y_t = 0.5\,y_{t-1} + 0.3\,y_{t-2} + w_t</span> の表での線形回帰。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1379,18 +1379,18 @@ y_t = \underbrace{f(y_{t-1},\, \dots,\, y_{t-p})}_{\text{過去の値から決�
 </tr>
 </tbody>
 </table>
-<p>関係が直線なら、これで足りる。波の形なら？</p>
+<p>関係が直線ならこれで足りる。波の形なら？</p>
 </section>
 <section id="勾配ブースティング" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 勾配ブースティング</h2>
 <p><span class="blockmap">① ラグ特徴量　<span class="now">② 勾配ブースティング</span>　③ 外挿　④ フーリエ項<br>⑤ グローバルモデル</span></p>
-<p><span class="blockq">関数の形を、データにどう決めさせるか</span></p>
+<p><span class="blockq">関数の形をデータにどう決めさせるか</span></p>
 </section>
 <section id="決定木区切って平均で答える" class="slide level2">
-<h2>決定木：区切って、平均で答える</h2>
+<h2>決定木：区切って平均で答える</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">決定木</span>（decision tree）</p>
-<p>特徴量の範囲を区切り、区切りごとの平均で答える。</p>
+<p>特徴量の範囲を区切る。答えは区切りごとの平均。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1401,13 +1401,13 @@ y_t = \underbrace{f(y_{t-1},\, \dots,\, y_{t-p})}_{\text{過去の値から決�
 </div>
 </div>
 </div>
-<p>はじめの系列の正体は、<span class="math inline">y_t = 2.5 \sin(y_{t-1}) + w_t</span>。（b）の段が低いのは、答えを0.05倍したため（次の枚）。</p>
+<p>はじめの系列の正体は <span class="math inline">y_t = 2.5 \sin(y_{t-1}) + w_t</span>。（b）の段が低いのは答えを0.05倍したため（次の枚）。</p>
 </section>
 <section id="勾配ブースティング残差を木で当てる" class="slide level2">
 <h2>勾配ブースティング：残差を木で当てる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">勾配ブースティング</span>（gradient boosting）</p>
-<p>残差を次の決定木で当て、小さくして足していく。</p>
+<p>次の決定木で残差を当てる。答えを小さくして足す。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1418,7 +1418,7 @@ y_t = \underbrace{f(y_{t-1},\, \dots,\, y_{t-p})}_{\text{過去の値から決�
 </div>
 </div>
 </div>
-<p>木を足すほど、破線（本当の関数）に近づく。</p>
+<p>木を足すほど破線（本当の関数）に近づく。</p>
 </section>
 <section id="学習率と木の数" class="slide level2">
 <h2>学習率と木の数</h2>
@@ -1428,22 +1428,22 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 <ul>
 <li><span class="math inline">T_m</span>：それまでの残差を当てる木</li>
 <li><span class="math inline">\nu</span>：学習率（learning rate）。答えを小さくする倍率</li>
-<li><span class="math inline">M</span>：木の数。前の図の1、10、200</li>
+<li><span class="math inline">M</span>：木の数。前の図の1・10・200</li>
 </ul>
-<p><span class="math inline">M</span> を増やしすぎると、ノイズまで当てにいく。過学習（overfitting）と呼ぶ。</p>
+<p><span class="math inline">M</span> を増やしすぎるとノイズまで当てにいく。過学習（overfitting）と呼ぶ。</p>
 </section>
 <section id="予想いつでも木のほうが良いか" class="slide level2" data-background-color="#fff6dc">
-<h2>予想：いつでも、木のほうが良いか</h2>
+<h2>予想：いつでも木のほうが良いか</h2>
 <p><span class="todo">Todo：30秒で予想する</span></p>
-<p>2本の系列で、1時点先の予測を比べる。</p>
+<p>2本の系列で1時点先の予測を比べる。</p>
 <ol type="1">
 <li>AR(2)の系列（関係は直線）</li>
 <li>線形でない系列（関係は波の形）</li>
 </ol>
-<p>それぞれ、線形回帰と木の、どちらが良いか。</p>
+<p>それぞれ線形回帰と木のどちらが良いか。</p>
 </section>
 <section id="結果直線なら線形回帰で足りる" class="slide level2">
-<h2>結果：直線なら、線形回帰で足りる</h2>
+<h2>結果：直線なら線形回帰で足りる</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 40%">
@@ -1477,20 +1477,20 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </table>
 <ul>
 <li>直線：線形回帰が少し良い。木はノイズも拾う</li>
-<li>波の形：木が、ノイズの標準偏差（1）に近づく</li>
+<li>波の形：木がノイズの標準偏差（1）に近づく</li>
 </ul>
-<p>手間のかかるモデルが、いつも勝つわけではない。だから、ベンチマークと比べる。</p>
+<p>手間のかかるモデルがいつも勝つわけではない。だからベンチマークと比べる。</p>
 </section>
 <section id="外挿" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 外挿</h2>
 <p><span class="blockmap">① ラグ特徴量　② 勾配ブースティング　<span class="now">③ 外挿</span>　④ フーリエ項<br>⑤ グローバルモデル</span></p>
-<p><span class="blockq">木は、見たことのない高さを当てられるか</span></p>
+<p><span class="blockq">木は見たことのない高さを当てられるか</span></p>
 </section>
 <section id="再帰的な予測予測値を次の入力に" class="slide level2">
-<h2>再帰的な予測：予測値を、次の入力に</h2>
+<h2>再帰的な予測：予測値を次の入力に</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">再帰的な予測</span>（recursive forecast）</p>
-<p>予測値を入れて、次を当てることをくり返す。 <span class="math inline">\hat{y}_{T+h} = \hat{f}(\hat{y}_{T+h-1},\, \dots,\, \hat{y}_{T+h-p})</span>（<span class="math inline">T</span> 以前は観測値）</p>
+<p>予測値を入れて次を当てることをくり返す。 <span class="math inline">\hat{y}_{T+h} = \hat{f}(\hat{y}_{T+h-1},\, \dots,\, \hat{y}_{T+h-p})</span>（<span class="math inline">T</span> 以前は観測値）</p>
 </div>
 <table class="caption-top">
 <thead>
@@ -1513,13 +1513,13 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">T</span> は訓練データの最後。表は <span class="math inline">p = 2</span> の例。先へ行くほど予測値が増え、ずれが持ち越される。</p>
+<p><span class="math inline">T</span> は訓練データの最後。表は <span class="math inline">p = 2</span> の例。先へ行くほど予測値が増えてずれが持ち越される。</p>
 </section>
 <section id="外挿木の予測は範囲の端で止まる" class="slide level2">
-<h2>外挿：木の予測は、範囲の端で止まる</h2>
+<h2>外挿：木の予測は範囲の端で止まる</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">外挿</span>（extrapolation）</p>
-<p>訓練データの特徴量の範囲の外で、値を当てること。</p>
+<p>訓練データの特徴量の範囲の外で値を当てること。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1530,10 +1530,10 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </div>
 </div>
 </div>
-<p>右上がりの系列で、木（lgb）は99.3で止まる。本当の最後の値は113.7（点線は訓練データの最大値）。</p>
+<p>右上がりの系列で木（lgb）は99.3で止まる。本当の最後の値は113.7（点線は訓練データの最大値）。</p>
 </section>
 <section id="差分機械学習にも定常性が要る" class="slide level2">
-<h2>差分：機械学習にも、定常性が要る</h2>
+<h2>差分：機械学習にも定常性が要る</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1543,7 +1543,7 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </div>
 </div>
 </div>
-<p>差分（第4回）で学習し、足し上げて戻した。</p>
+<p>差分（第4回）で学習した予測を足し上げて戻した。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1565,13 +1565,13 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </tr>
 </tbody>
 </table>
-<p>差分は同じ範囲を行き来し、木でも当てられる。</p>
+<p>差分は同じ範囲を行き来するので木でも当てられる。</p>
 </section>
 <section id="k分割交差検証順を気にせず分ける" class="slide level2">
 <h2>K分割交差検証：順を気にせず分ける</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">K分割交差検証</span>（K-fold CV）</p>
-<p>表の行を <span class="math inline">K</span> 組に分け、1組ずつ隠して誤差を測る。</p>
+<p>表の行を <span class="math inline">K</span> 組に分ける。1組ずつ隠して誤差を測る。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1582,21 +1582,21 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </div>
 </div>
 </div>
-<p>（a）は、iidを仮定した評価。（b）は、時間の順を守る評価で、第2回と同じ。</p>
+<p>（a）はiidを仮定した評価。（b）は時間の順を守る評価で第2回と同じ。</p>
 </section>
 <section id="予想誤差を見誤るのはどの系列か" class="slide level2" data-background-color="#fff6dc">
-<h2>予想：誤差を見誤るのは、どの系列か</h2>
+<h2>予想：誤差を見誤るのはどの系列か</h2>
 <p><span class="todo">Todo：30秒で予想する</span></p>
-<p>勾配ブースティングで、3つの誤差を比べる。</p>
+<p>勾配ブースティングで3つの誤差を比べる。</p>
 <ul>
 <li><code>kfold</code>：行をランダムに分けて見積もる</li>
 <li><code>tscv</code>：時間の順を守って見積もる</li>
-<li><code>future</code>：そのあとの500時点での、実際の誤差</li>
+<li><code>future</code>：そのあとの500時点での実際の誤差</li>
 </ul>
-<p>ホワイトノイズ、AR(1)、ドリフトつきランダムウォーク。<code>kfold</code>が大きく外れるのは、どれか。</p>
+<p>ホワイトノイズ・AR(1)・ドリフトつきランダムウォーク。<code>kfold</code>が大きく外れるのはどれか。</p>
 </section>
 <section id="結果ランダムに分けると見抜けない" class="slide level2">
-<h2>結果：ランダムに分けると、見抜けない</h2>
+<h2>結果：ランダムに分けると見抜けない</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 52%">
@@ -1634,18 +1634,18 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </tbody>
 </table>
 <ul>
-<li>ランダムだと、隠した行と同じ高さの行が訓練に入る</li>
-<li>時間の順を守れば、外挿の失敗が前もって分かる</li>
+<li>ランダムだと隠した行と同じ高さの行が訓練に入る</li>
+<li>時間の順を守れば外挿の失敗が前もって分かる</li>
 </ul>
-<p>ランダムでよい条件は、標準の部。前もって分からないので、時間の順を守る。</p>
+<p>ランダムでよい条件は標準の部。前もって分からないので時間の順を守る。</p>
 </section>
 <section id="フーリエ項" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ フーリエ項</h2>
 <p><span class="blockmap">① ラグ特徴量　② 勾配ブースティング　③ 外挿　<span class="now">④ フーリエ項</span><br>⑤ グローバルモデル</span></p>
-<p><span class="blockq">いまが1年のどこかを、モデルにどう教えるか</span></p>
+<p><span class="blockq">いまが1年のどこかをモデルにどう教えるか</span></p>
 </section>
 <section id="ラグ特徴量だけでは予測が平らになる" class="slide level2">
-<h2>ラグ特徴量だけでは、予測が平らになる</h2>
+<h2>ラグ特徴量だけでは予測が平らになる</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1655,10 +1655,10 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </div>
 </div>
 </div>
-<p>1年の周期をもつ系列の、最後の180日を予測。</p>
+<p>1年の周期をもつ系列の最後の180日を予測。</p>
 <ul>
 <li>赤い線：1日前と7日前のラグだけの予測</li>
-<li>「いまが1年のどこか」を、モデルは知らない</li>
+<li>「いまが1年のどこか」をモデルは知らない</li>
 </ul>
 </section>
 <section id="フーリエ項周期の中の位置を表す列" class="slide level2">
@@ -1676,12 +1676,12 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </div>
 </div>
 <ul>
-<li>第7回と同じもの。<span class="math inline">m</span> は周期、<span class="math inline">K</span> は波の組の数</li>
-<li>値の組で、「いまが1年のどこか」が分かる</li>
+<li>第7回と同じもの。<span class="math inline">m</span> は周期・<span class="math inline">K</span> は波の組の数</li>
+<li>値の組で「いまが1年のどこか」が分かる</li>
 </ul>
 </section>
 <section id="結果誤差がノイズの大きさに近づく" class="slide level2">
-<h2>結果：誤差が、ノイズの大きさに近づく</h2>
+<h2>結果：誤差がノイズの大きさに近づく</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1712,10 +1712,10 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </tr>
 </tbody>
 </table>
-<p>RMSEが、ノイズの標準偏差（3）の近くまで下がる。</p>
+<p>RMSEがノイズの標準偏差（3）の近くまで下がる。</p>
 </section>
 <section id="先の値が分かる列と分からない列" class="slide level2">
-<h2>先の値が分かる列と、分からない列</h2>
+<h2>先の値が分かる列と分からない列</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1726,21 +1726,21 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </div>
 </div>
 <ul>
-<li>（a）フーリエ項、曜日、祝日：暦から決まる</li>
-<li>（b）ラグ特徴量：先は、予測値で埋めるしかない</li>
-<li>気温：気温の予測が、別に要る（第5回）</li>
+<li>（a）フーリエ項・曜日・祝日：暦から決まる</li>
+<li>（b）ラグ特徴量：先は予測値で埋めるしかない</li>
+<li>気温：気温の予測が別に要る（第5回）</li>
 </ul>
 </section>
 <section id="グローバルモデル" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>⑤ グローバルモデル</h2>
 <p><span class="blockmap">① ラグ特徴量　② 勾配ブースティング　③ 外挿　④ フーリエ項<br><span class="now">⑤ グローバルモデル</span></span></p>
-<p><span class="blockq">1本が短すぎて学べないときは、どうするか</span></p>
+<p><span class="blockq">1本が短すぎて学べないときはどうするか</span></p>
 </section>
 <section id="グローバルモデル全系列で式を1つ" class="slide level2">
-<h2>グローバルモデル：全系列で、式を1つ</h2>
+<h2>グローバルモデル：全系列で式を1つ</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">グローバルモデル</span>（global model）</p>
-<p>全系列の行を1つの表に積み、共通の <span class="math inline">f</span> を1つ学ぶ。 <span class="math inline">y_{i,t} = f(y_{i,t-1},\, \dots,\, y_{i,t-p}) + \varepsilon_{i,t}</span></p>
+<p>全系列の行を1つの表に積んで共通の <span class="math inline">f</span> を1つ学ぶ。 <span class="math inline">y_{i,t} = f(y_{i,t-1},\, \dots,\, y_{i,t-p}) + \varepsilon_{i,t}</span></p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1751,23 +1751,23 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </div>
 </div>
 </div>
-<p>短い系列でも、200本を積めば、行は200倍になる。</p>
+<p>短い系列でも200本を積めば行は200倍になる。</p>
 </section>
 <section id="ローカルモデル系列ごとに式を1つ" class="slide level2">
-<h2>ローカルモデル：系列ごとに、式を1つ</h2>
+<h2>ローカルモデル：系列ごとに式を1つ</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">ローカルモデル</span>（local model）</p>
-<p>系列ごとに、別々の関数を当てはめるモデル。</p>
+<p>系列ごとに別々の関数を当てはめるモデル。</p>
 </div>
 <ul>
-<li>第3〜11回のモデルは、ローカルモデル</li>
-<li>グローバルモデルは、行を増やす代わりに、「どの系列も、同じ式に従う」と仮定する</li>
+<li>第3〜11回のモデルはローカルモデル</li>
+<li>グローバルモデルは行を増やす代わりに「どの系列も同じ式に従う」と仮定する</li>
 </ul>
-<p>その仮定が外れると、どうなるか。</p>
+<p>その仮定が外れるとどうなるか。</p>
 </section>
 <section id="積む得と損式が同じか違うか" class="slide level2">
-<h2>積む得と損：式が同じか、違うか</h2>
-<p>200本のAR(1)の、最後の1時点の予測のRMSE。</p>
+<h2>積む得と損：式が同じか違うか</h2>
+<p>200本のAR(1)：最後の1時点の予測のRMSE。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1805,15 +1805,15 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </tbody>
 </table>
 <ul>
-<li>同じ：グローバルが良い。差は、短い系列で大きい</li>
+<li>同じ：グローバルが良い。差は短い系列で大きい</li>
 <li>違う：ローカルが良い。グローバルは仮定が外れる</li>
 </ul>
 </section>
 <section id="基盤モデル学習し直さずに予測する" class="slide level2">
-<h2>基盤モデル：学習し直さずに、予測する</h2>
+<h2>基盤モデル：学習し直さずに予測する</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">基盤モデル</span>（foundation model）</p>
-<p>さまざまな分野の時系列で、学習しておいたモデル。</p>
+<p>さまざまな分野の時系列で学習しておいたモデル。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1826,8 +1826,8 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </div>
 <ul>
 <li>系列が1本しかなくても使える</li>
-<li>学習し直さない予測を、ゼロショット予測と呼ぶ</li>
-<li>当たるかは、手元のデータで確かめる</li>
+<li>学習し直さない予測をゼロショット予測と呼ぶ</li>
+<li>当たるかは手元のデータで確かめる</li>
 </ul>
 </section>
 <section id="必須のまとめ覚える用語" class="slide level2">
@@ -1854,7 +1854,7 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </tr>
 <tr class="odd">
 <td>再帰的な予測</td>
-<td>予測値を、次の入力にする</td>
+<td>予測値を次の入力にする</td>
 </tr>
 <tr class="even">
 <td>外挿</td>
@@ -1866,7 +1866,7 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </tr>
 <tr class="even">
 <td>グローバルモデル</td>
-<td>全系列で、式を1つ</td>
+<td>全系列で式を1つ</td>
 </tr>
 <tr class="odd">
 <td>基盤モデル</td>
@@ -1874,23 +1874,23 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 </tr>
 </tbody>
 </table>
-<p>周期の中の位置は、フーリエ項で教える。</p>
+<p>周期の中の位置はフーリエ項で教える。</p>
 </section></section>
 <section>
-<section id="標準-式で書き理由を導く" class="title-slide slide level1 center">
-<h1>標準　式で書き、理由を導く</h1>
-<p>筋道を追えればよい部分。「なぜ」を、式で導く。</p>
+<section id="標準-式で書いて理由を導く" class="title-slide slide level1 center">
+<h1>標準　式で書いて理由を導く</h1>
+<p>筋道を追えればよい部分。「なぜ」を式で導く。</p>
 </section>
 <section id="損失の最小化" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 損失の最小化</h2>
 <p><span class="blockmap"><span class="now">① 損失の最小化</span>　② 決定木の外挿　③ フーリエ項の係数<br>④ グローバルモデルの得と損</span></p>
-<p><span class="blockq">線形回帰と勾配ブースティングは、何を小さくしているか</span></p>
+<p><span class="blockq">線形回帰と勾配ブースティングは何を小さくしているか</span></p>
 </section>
 <section id="損失残差の2乗和を最小にする" class="slide level2">
-<h2>損失：残差の2乗和を、最小にする</h2>
+<h2>損失：残差の2乗和を最小にする</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">損失</span>（loss）</p>
-<p>予測の外れの大きさ。今日は、残差の2乗和を使う。</p>
+<p>予測の外れの大きさ。今日は残差の2乗和を使う。</p>
 </div>
 <p><span class="math inline">t</span> 行目の特徴量を <span class="math inline">\boldsymbol{x}_t = (1, y_{t-1}, \dots, y_{t-p})^\top</span> とする。</p>
 <p><span class="math display">
@@ -1898,16 +1898,16 @@ F_M(\boldsymbol{x}) = \underbrace{\bar{y}}_{\text{平均}} + \nu \sum_{m=1}^{M} 
 \Rightarrow
 \hat{\boldsymbol{\beta}} = \Big( \sum_{t} \boldsymbol{x}_t \boldsymbol{x}_t^\top \Big)^{-1} \sum_{t} \boldsymbol{x}_t\, y_t
 </span></p>
-<p>第3回のARモデルの最小二乗法と、同じ計算。だから、係数が戻ってきた。</p>
+<p>第3回のARモデルの最小二乗法と同じ計算。だから係数が戻ってきた。</p>
 <div class="credit">
-<p>導出は、読み物の標準の部「① 損失の最小化」。</p>
+<p>導出は読み物の標準の部「① 損失の最小化」。</p>
 </div>
 </section>
 <section id="勾配ブースティングの手順" class="slide level2">
 <h2>勾配ブースティングの手順</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">勾配ブースティングの式</span></p>
-<p><span class="math inline">F_0 = \bar{y}</span> から始め、<span class="math inline">m = 1, \dots, M</span> でくり返す。</p>
+<p><span class="math inline">F_0 = \bar{y}</span> から始めて <span class="math inline">m = 1, \dots, M</span> でくり返す。</p>
 <p><span class="math display">
 \begin{aligned}
 r_i &amp;= y_i - F_{m-1}(\boldsymbol{x}_i) \\
@@ -1916,15 +1916,15 @@ F_m(\boldsymbol{x}) &amp;= F_{m-1}(\boldsymbol{x}) + \nu\, T_m(\boldsymbol{x})
 </span></p>
 </div>
 <ul>
-<li><span class="math inline">r_i</span> は <span class="math inline">i</span> 行目の残差、<span class="math inline">T_m</span> は残差に当てはめた木</li>
-<li>今日は <span class="math inline">\nu = 0.05</span>、<span class="math inline">M = 200</span>、葉の数は8まで</li>
+<li><span class="math inline">r_i</span> は <span class="math inline">i</span> 行目の残差・<span class="math inline">T_m</span> は残差に当てはめた木</li>
+<li>今日は <span class="math inline">\nu = 0.05</span>・<span class="math inline">M = 200</span>・葉の数は8まで</li>
 </ul>
 <div class="credit">
 <p>実装は LightGBM。学習率や木の数の選び方は扱わない。</p>
 </div>
 </section>
 <section id="勾配残差は損失の下り坂の向き" class="slide level2">
-<h2>勾配：残差は、損失の下り坂の向き</h2>
+<h2>勾配：残差は損失の下り坂の向き</h2>
 <p><span class="math display">
 L = \frac{1}{2} \sum_{i=1}^{N} \left\{ y_i - F(\boldsymbol{x}_i) \right\}^2
 </span></p>
@@ -1932,18 +1932,18 @@ L = \frac{1}{2} \sum_{i=1}^{N} \left\{ y_i - F(\boldsymbol{x}_i) \right\}^2
 \frac{\partial L}{\partial F(\boldsymbol{x}_i)} = -\left\{ y_i - F(\boldsymbol{x}_i) \right\} = -r_i
 </span></p>
 <ul>
-<li>残差 <span class="math inline">r_i</span> は、勾配に負の符号を付けたもの</li>
-<li>その向きに1歩（幅 <span class="math inline">\nu</span>）動かすと、損失が減る</li>
-<li>新しい <span class="math inline">\boldsymbol{x}</span> でも使えるように、木で近似する</li>
+<li>残差 <span class="math inline">r_i</span> は勾配に負の符号を付けたもの</li>
+<li>その向きに1歩（幅 <span class="math inline">\nu</span>）動かすと損失が減る</li>
+<li>新しい <span class="math inline">\boldsymbol{x}</span> でも使えるように木で近似する</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「① 損失の最小化」。</p>
+<p>導出は読み物の標準の部「① 損失の最小化」。</p>
 </div>
 </section>
 <section id="決定木の外挿" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 決定木の外挿</h2>
 <p><span class="blockmap">① 損失の最小化　<span class="now">② 決定木の外挿</span>　③ フーリエ項の係数<br>④ グローバルモデルの得と損</span></p>
-<p><span class="blockq">木の予測は、なぜ範囲の端で止まるのか</span></p>
+<p><span class="blockq">木の予測はなぜ範囲の端で止まるのか</span></p>
 </section>
 <section id="再帰的な予測の式" class="slide level2">
 <h2>再帰的な予測の式</h2>
@@ -1952,30 +1952,30 @@ L = \frac{1}{2} \sum_{i=1}^{N} \left\{ y_i - F(\boldsymbol{x}_i) \right\}^2
 \hat{y}_{T+2} = \hat{f}(\hat{y}_{T+1},\, y_T), \ \dots
 </span></p>
 <ul>
-<li><span class="math inline">\hat{f}</span> は、表から学んだ関数</li>
-<li>平均 <span class="math inline">\mu</span> のAR(1)なら、第3回と同じ。平均からのずれが、1時点ごとに <span class="math inline">\phi</span> 倍になる</li>
-<li>差分で学習したら、予測した差分を足して戻す</li>
+<li><span class="math inline">\hat{f}</span> は表から学んだ関数</li>
+<li>平均 <span class="math inline">\mu</span> のAR(1)なら第3回と同じ。平均からのずれが1時点ごとに <span class="math inline">\phi</span> 倍になる</li>
+<li>差分で学習したら予測した差分を足して戻す</li>
 </ul>
 <p><span class="math display">
 \hat{y}_{T+h} = y_T + \widehat{\nabla y}_{T+1} + \dots + \widehat{\nabla y}_{T+h}
 </span></p>
 <div class="credit">
-<p>導出は、読み物の標準の部「② 決定木の外挿」。</p>
+<p>導出は読み物の標準の部「② 決定木の外挿」。</p>
 </div>
 </section>
 <section id="決定木の式領域ごとに一定の値" class="slide level2">
-<h2>決定木の式：領域ごとに、一定の値</h2>
+<h2>決定木の式：領域ごとに一定の値</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">決定木の式</span></p>
 <p><span class="math display">
 T(\boldsymbol{x}) = \sum_{j=1}^{J} c_j\, 1(\boldsymbol{x} \in R_j)
 </span></p>
-<p><span class="math inline">c_j</span> は、<span class="math inline">j</span> 番目の領域 <span class="math inline">R_j</span>（葉）での平均。</p>
+<p><span class="math inline">c_j</span> は <span class="math inline">j</span> 番目の領域 <span class="math inline">R_j</span>（葉）での平均。</p>
 </div>
 <ul>
-<li><span class="math inline">1(\cdot)</span> は、成り立てば1、そうでなければ0</li>
-<li>区切りは、訓練データの値のあいだから選ぶ</li>
-<li>最大の区切り <span class="math inline">s_{\max}</span> より右では、木の和も一定</li>
+<li><span class="math inline">1(\cdot)</span> は成り立てば1・そうでなければ0</li>
+<li>区切りは訓練データの値のあいだから選ぶ</li>
+<li>最大の区切り <span class="math inline">s_{\max}</span> より右では木の和も一定</li>
 </ul>
 </section>
 <section id="ランダムに分けてよい条件" class="slide level2">
@@ -1989,22 +1989,22 @@ T(\boldsymbol{x}) = \sum_{j=1}^{J} c_j\, 1(\boldsymbol{x} \in R_j)
 </div>
 </div>
 </div>
-<p>図は<code>tscv</code>。ランダムでよいのは、次の2つのとき。</p>
+<p>図は<code>tscv</code>。ランダムでよいのは次の2つのとき。</p>
 <ul>
-<li>系列が、定常な自己回帰の過程である</li>
-<li>必要なラグが、特徴量に入っている</li>
+<li>系列が定常な自己回帰の過程である</li>
+<li>必要なラグが特徴量に入っている</li>
 </ul>
 <div class="credit">
-<p>RMSEの式と、条件の出典は、読み物の標準の部「② 決定木の外挿」。</p>
+<p>RMSEの式と条件の出典は読み物の標準の部「② 決定木の外挿」。</p>
 </div>
 </section>
 <section id="フーリエ項の係数" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ フーリエ項の係数</h2>
 <p><span class="blockmap">① 損失の最小化　② 決定木の外挿　<span class="now">③ フーリエ項の係数</span><br>④ グローバルモデルの得と損</span></p>
-<p><span class="blockq">波を何組足せば、季節の形を表せるか</span></p>
+<p><span class="blockq">波を何組足せば季節の形を表せるか</span></p>
 </section>
 <section id="係数が波の大きさと位相を決める" class="slide level2">
-<h2>係数が、波の大きさと位相を決める</h2>
+<h2>係数が波の大きさと位相を決める</h2>
 <p><span class="math display">
 \hat{y}_t = a_0 + \sum_{k=1}^{K} \underbrace{\left\{ a_k \cos\!\left(\tfrac{2\pi k t}{m}\right) + b_k \sin\!\left(\tfrac{2\pi k t}{m}\right) \right\}}_{A_k \cos\left(2\pi k t/m\, -\, \psi_k\right)}
 </span></p>
@@ -2017,14 +2017,14 @@ T(\boldsymbol{x}) = \sum_{j=1}^{J} c_j\, 1(\boldsymbol{x} \in R_j)
 </div>
 </div>
 </div>
-<p>大きさは <span class="math inline">A_k = \sqrt{a_k^2 + b_k^2}</span>。<span class="math inline">K = 2</span> で、ゆがみも出る。</p>
+<p>大きさは <span class="math inline">A_k = \sqrt{a_k^2 + b_k^2}</span>。<span class="math inline">K = 2</span> でゆがみも出る。</p>
 <div class="credit">
-<p>導出は、読み物の標準の部「③ フーリエ項の係数」。</p>
+<p>導出は読み物の標準の部「③ フーリエ項の係数」。</p>
 </div>
 </section>
 <section id="結果波は2組で足りた" class="slide level2">
-<h2>結果：波は、2組で足りた</h2>
-<p>フーリエ項だけの線形回帰で、180日先まで予測した。<span class="math inline">K = 0</span> は平均法。ノイズの標準偏差は3。</p>
+<h2>結果：波は2組で足りた</h2>
+<p>フーリエ項だけの線形回帰で180日先まで予測した。<span class="math inline">K = 0</span> は平均法。ノイズの標準偏差は3。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2048,19 +2048,19 @@ T(\boldsymbol{x}) = \sum_{j=1}^{J} c_j\, 1(\boldsymbol{x} \in R_j)
 </tbody>
 </table>
 <ul>
-<li>波を2つ足した系列なので、3組以上でも変わらない</li>
+<li>波を2つ足した系列なので3組以上でも変わらない</li>
 <li>季節ナイーブ法は4.59。365日前の値にもノイズが乗る</li>
-<li>回帰では、訓練データ全体でノイズがならされる</li>
+<li>回帰では訓練データ全体でノイズがならされる</li>
 </ul>
 </section>
 <section id="グローバルモデルの得と損" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ グローバルモデルの得と損</h2>
 <p><span class="blockmap">① 損失の最小化　② 決定木の外挿　③ フーリエ項の係数<br><span class="now">④ グローバルモデルの得と損</span></span></p>
-<p><span class="blockq">系列を積む得と損は、どう決まるか</span></p>
+<p><span class="blockq">系列を積む得と損はどう決まるか</span></p>
 </section>
 <section id="積む得推定の誤差が縮む" class="slide level2">
 <h2>積む得：推定の誤差が縮む</h2>
-<p>平均だけのモデルで、新しい値 <span class="math inline">y_0</span> を <span class="math inline">\bar{y}</span> で予測する。</p>
+<p>平均だけのモデルで新しい値 <span class="math inline">y_0</span> を <span class="math inline">\bar{y}</span> で予測する。</p>
 <p><span class="math display">
 y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\bar{y} - \mu)}_{\text{推定の誤差}}
 </span></p>
@@ -2068,11 +2068,11 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 \mathbb{E}\left[(y_0 - \bar{y})^2\right] = \sigma^2 + \frac{\sigma^2}{n}
 </span></p>
 <ul>
-<li>2つは独立なので、2乗の期待値は和になる</li>
-<li>上乗せの <span class="math inline">\sigma^2/n</span> は、行の数 <span class="math inline">n</span> が増えると縮む</li>
+<li>2つは独立なので2乗の期待値は和になる</li>
+<li>上乗せの <span class="math inline">\sigma^2/n</span> は行の数 <span class="math inline">n</span> が増えると縮む</li>
 </ul>
 <div class="credit">
-<p>導出は、読み物の標準の部「④ グローバルモデルの得と損」。係数が <span class="math inline">q</span> 個のときは、発展。</p>
+<p>導出は読み物の標準の部「④ グローバルモデルの得と損」。係数が <span class="math inline">q</span> 個のときは発展。</p>
 </div>
 </section>
 <section id="積む損系列ごとの違いを表せない" class="slide level2">
@@ -2081,14 +2081,14 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 <p><span class="tag">定義</span> <span class="term">グローバルモデルの式</span></p>
 <p><span class="math inline">f</span> はどの系列でも同じ。ローカルは系列ごとに <span class="math inline">f_i</span>。</p>
 </div>
-<p><span class="math inline">\phi = 0.8</span> と <span class="math inline">-0.8</span> の系列を、半分ずつ積むと、</p>
+<p><span class="math inline">\phi = 0.8</span> と <span class="math inline">-0.8</span> の系列を半分ずつ積むとき：</p>
 <ul>
-<li><code>lag1</code>の係数は、打ち消しあって、ほぼ0</li>
-<li><code>lag2</code>は使える。<span class="math inline">\phi^2 = 0.64</span> は、どちらも同じ</li>
-<li>誤差の標準偏差の目安は、1から約1.28に増える</li>
+<li><code>lag1</code>の係数は打ち消しあってほぼ0</li>
+<li><code>lag2</code>は使える。<span class="math inline">\phi^2 = 0.64</span> はどちらも同じ</li>
+<li>誤差の標準偏差の目安は1から約1.28に増える</li>
 </ul>
 <div class="credit">
-<p>1.28の導出は、読み物の標準の部「④ グローバルモデルの得と損」。</p>
+<p>1.28の導出は読み物の標準の部「④ グローバルモデルの得と損」。</p>
 </div>
 </section>
 <section id="深層学習fをニューラルネットワークに" class="slide level2">
@@ -2107,11 +2107,11 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 </div>
 </div>
 <ul>
-<li>N-BEATS、N-HiTS、Transformer系など</li>
-<li>係数が多いので、たくさんの系列をまとめて学ぶ</li>
+<li>N-BEATS・N-HiTS・Transformer系など</li>
+<li>係数が多いのでたくさんの系列をまとめて学ぶ</li>
 </ul>
 <div class="credit">
-<p>Oreshkin et al. (2020)、Challu et al. (2023)。neuralforecast（2026-12-16の版は3.4.1）で使えるが、今日は実行しない。</p>
+<p>Oreshkin et al. (2020)・Challu et al. (2023)。neuralforecast（2026-12-16の版は3.4.1）で使えるが今日は実行しない。</p>
 </div>
 </section>
 <section id="使える基盤モデル2026-11-24に確認" class="slide level2">
@@ -2147,18 +2147,18 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 </tr>
 </tbody>
 </table>
-<p>どれもApache-2.0。今日使うのは、Chronos-Bolt。</p>
+<p>どれもApache-2.0。今日使うのはChronos-Bolt。</p>
 <ul>
-<li>過去の値を、区切り（パッチ）にまとめて入力する</li>
-<li>先の何時点分もの分位点を、一度に出す</li>
+<li>過去の値を区切り（パッチ）にまとめて入力する</li>
+<li>先の何時点分もの分位点を一度に出す</li>
 </ul>
 <div class="credit">
-<p>Hugging Faceのモデルのページ（amazon/chronos-bolt-small、amazon/chronos-2、google/timesfm-2.5-200m-pytorch）で確かめた。変化が速いので、開講の直前にもう一度確かめる。動かしたのは、Chronos-Boltだけ。論文：Ansari et al. (2024) arXiv:2403.07815.</p>
+<p>Hugging Faceのモデルのページ（amazon/chronos-bolt-small・amazon/chronos-2・google/timesfm-2.5-200m-pytorch）で確かめた。変化が速いので開講の直前にもう一度確かめる。動かしたのはChronos-Boltだけ。論文：Ansari et al. (2024) arXiv:2403.07815.</p>
 </div>
 </section>
 <section id="iidの代わりに何を仮定しているか" class="slide level2">
-<h2>iidの代わりに、何を仮定しているか</h2>
-<p>従属性はラグの列に入れ、行どうしは独立とみなす。</p>
+<h2>iidの代わりに何を仮定しているか</h2>
+<p>従属性はラグの列に入れて行どうしは独立とみなす。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 34%">
@@ -2177,19 +2177,19 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 </tr>
 <tr class="even">
 <td>木</td>
-<td>特徴量が、訓練データの範囲にある</td>
+<td>特徴量が訓練データの範囲にある</td>
 </tr>
 <tr class="odd">
 <td>グローバルモデル</td>
-<td>どの系列も、同じ式に従う</td>
+<td>どの系列も同じ式に従う</td>
 </tr>
 <tr class="even">
 <td>基盤モデル</td>
-<td>時系列には、共通する型がある</td>
+<td>時系列には共通する型がある</td>
 </tr>
 </tbody>
 </table>
-<p>仮定がなくなったわけではない。合っているかは、手元のデータで確かめる。</p>
+<p>仮定がなくなったわけではない。合っているかは手元のデータで確かめる。</p>
 </section>
 <section id="標準のまとめ用語と式" class="slide level2">
 <h2>標準のまとめ：用語と式</h2>
@@ -2219,19 +2219,19 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 </tr>
 <tr class="even">
 <td>交差検証</td>
-<td>ランダムでよいのは、定常なときなど</td>
+<td>ランダムでよいのは定常なときなど</td>
 </tr>
 <tr class="odd">
 <td>フーリエ項</td>
-<td><span class="math inline">a_k</span>、<span class="math inline">b_k</span> が、波の大きさと位相を決める</td>
+<td><span class="math inline">a_k</span>・<span class="math inline">b_k</span> が波の大きさと位相を決める</td>
 </tr>
 <tr class="even">
 <td>グローバルモデル</td>
-<td><span class="math inline">\sigma^2/n</span> が縮む得と、仮定が外れる損</td>
+<td><span class="math inline">\sigma^2/n</span> が縮む得と仮定が外れる損</td>
 </tr>
 </tbody>
 </table>
-<p>ここからは、ノートブックを開く。</p>
+<p>ここからはノートブックを開く。</p>
 </section></section>
 <section>
 <section id="実データ解析" class="title-slide slide level1 center">
@@ -2241,16 +2241,16 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 <section id="前処理" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>① 前処理</h2>
 <p><span class="blockmap"><span class="now">① 前処理</span>　② ベンチマークと比べる　③ 基盤モデルとグローバルモデル<br>④ 設定を替える</span></p>
-<p><span class="blockq">電力需要の系列を、どんな列の表に直すか</span></p>
+<p><span class="blockq">電力需要の系列をどんな列の表に直すか</span></p>
 </section>
 <section id="使うデータ電力需要と国内旅行" class="slide level2">
 <h2>使うデータ：電力需要と国内旅行</h2>
 <ul>
-<li><code>vic_elec</code>：ビクトリア州の、1日の電力需要（第2回）</li>
-<li><code>tourism</code>：オーストラリアの国内旅行。四半期ごと、地域と目的の組み合わせで304系列</li>
+<li><code>vic_elec</code>：ビクトリア州の1日の電力需要（第2回）</li>
+<li><code>tourism</code>：オーストラリアの国内旅行。四半期ごと。地域と目的の組み合わせで304系列</li>
 </ul>
-<p>どちらも、Rの<code>tsibbledata</code>から書き出したCSV。</p>
-<p>どの特徴量が効くかは、やってみないと分からない。ベンチマークに負けることもある。</p>
+<p>どちらもRの<code>tsibbledata</code>から書き出したCSV。</p>
+<p>どの特徴量が効くかはやってみないと分からない。ベンチマークに負けることもある。</p>
 </section>
 <section id="設定" class="slide level2 to-notebook">
 <h2>設定</h2>
@@ -2262,10 +2262,10 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 <span id="cb1-6"><a href></a>K         <span class="op">=</span> <span class="dv">2</span>           <span class="co"># 1年周期のフーリエ項の組の数：0〜3</span></span>
 <span id="cb1-7"><a href></a>calendar  <span class="op">=</span> <span class="va">True</span>        <span class="co"># 曜日と祝日を特徴量に入れるか：True か False</span></span>
 <span id="cb1-8"><a href></a>purpose   <span class="op">=</span> <span class="st">&quot;Holiday&quot;</span>   <span class="co"># 旅行の目的（1-8）：&quot;Business&quot; &quot;Holiday&quot; &quot;Other&quot; &quot;Visiting&quot; のどれか</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<p>値を変えると、以降の解析がすべて変わる。まずは、このまま実行する。</p>
+<p>値を変えると以降の解析がすべて変わる。まずはこのまま実行する。</p>
 </section>
 <section id="データを読んで確かめる" class="slide level2">
-<h2>データを読んで、確かめる</h2>
+<h2>データを読んで確かめる</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python code-overflow-wrap number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href></a>DATA <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/k0heiun0/timeseries_preview/main/data/&quot;</span></span>
 <span id="cb2-2"><a href></a>elec <span class="op">=</span> pd.read_csv(DATA <span class="op">+</span> <span class="st">&quot;vic_elec_daily.csv&quot;</span>, parse_dates<span class="op">=</span>[<span class="st">&quot;Date&quot;</span>])</span>
 <span id="cb2-3"><a href></a>tour <span class="op">=</span> pd.read_csv(DATA <span class="op">+</span> <span class="st">&quot;tourism.csv&quot;</span>, parse_dates<span class="op">=</span>[<span class="st">&quot;Quarter&quot;</span>])</span>
@@ -2275,10 +2275,10 @@ y_0 - \bar{y} = \underbrace{\varepsilon_0}_{\text{ノイズ}} - \underbrace{(\ba
 <span id="cb2-7"><a href></a><span class="bu">print</span>(tour.head(<span class="dv">3</span>))</span>
 <span id="cb2-8"><a href></a><span class="bu">print</span>(tour[<span class="st">&quot;Quarter&quot;</span>].<span class="bu">min</span>(), tour[<span class="st">&quot;Quarter&quot;</span>].<span class="bu">max</span>(), <span class="bu">len</span>(tour))</span>
 <span id="cb2-9"><a href></a><span class="bu">print</span>(<span class="st">&quot;series:&quot;</span>, <span class="bu">len</span>(tour.groupby([<span class="st">&quot;Region&quot;</span>, <span class="st">&quot;Purpose&quot;</span>])), <span class="st">&quot; missing:&quot;</span>, <span class="bu">int</span>(tour.isna().<span class="bu">sum</span>().<span class="bu">sum</span>()))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>elec</code>は1日が1行、<code>tour</code>は地域・目的・四半期が1行。</p>
+<p><code>elec</code>は1日が1行。<code>tour</code>は地域・目的・四半期が1行。</p>
 </section>
 <section id="データの中身欠測も抜けもない" class="slide level2">
-<h2>データの中身：欠測も、抜けもない</h2>
+<h2>データの中身：欠測も抜けもない</h2>
 <div class="cell-output cell-output-stdout">
 <pre><code>        Date      Demand  Temperature  Holiday
 0 2012-01-01  222.437912         32.7        1
@@ -2294,8 +2294,8 @@ missing: 0  gaps: 0
 series: 304  missing: 0</code></pre>
 </div>
 <ul>
-<li><code>Demand</code>はGWh、<code>Temperature</code>は最高気温（℃）</li>
-<li><code>Holiday</code>は祝日なら1、<code>Trips</code>は旅行の数（千回）</li>
+<li><code>Demand</code>はGWh。<code>Temperature</code>は最高気温（℃）</li>
+<li><code>Holiday</code>は祝日なら1。<code>Trips</code>は旅行の数（千回）</li>
 </ul>
 </section>
 <section id="特徴量の表を作る" class="slide level2">
@@ -2314,10 +2314,10 @@ series: 304  missing: 0</code></pre>
 <span id="cb3-12"><a href></a>train, test <span class="op">=</span> df.iloc[:n <span class="op">-</span> h], df.iloc[n <span class="op">-</span> h:]     <span class="co"># 最後の h 日がテストデータ</span></span>
 <span id="cb3-13"><a href></a><span class="bu">print</span>(n, <span class="bu">len</span>(train), <span class="bu">len</span>(test))</span>
 <span id="cb3-14"><a href></a>df.tail(<span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<p>最後の28日がテストデータ、訓練データは1068日。</p>
+<p>最後の28日がテストデータ。訓練データは1068日。</p>
 </section>
 <section id="特徴量は全部で13列" class="slide level2">
-<h2>特徴量は、全部で13列</h2>
+<h2>特徴量は全部で13列</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 57%">
@@ -2333,12 +2333,12 @@ series: 304  missing: 0</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>ラグ特徴量（1日前、7日前）</td>
+<td>ラグ特徴量（1日前・7日前）</td>
 <td>2</td>
 <td>予測値で埋める</td>
 </tr>
 <tr class="even">
-<td>フーリエ項（1年周期、<span class="math inline">K = 2</span>）</td>
+<td>フーリエ項（1年周期・<span class="math inline">K = 2</span>）</td>
 <td>4</td>
 <td>分かっている</td>
 </tr>
@@ -2354,8 +2354,8 @@ series: 304  missing: 0</code></pre>
 </tr>
 </tbody>
 </table>
-<p>mlforecast が、ラグ特徴量の表、当てはめ、再帰的な予測を、まとめて行う。</p>
-<p>列の名前は、<code>unique_id</code>（系列）、<code>ds</code>（時点）、<code>y</code>（値）にそろえる。</p>
+<p>mlforecast がラグ特徴量の表・当てはめ・再帰的な予測をまとめて行う。</p>
+<p>列の名前は<code>unique_id</code>（系列）・<code>ds</code>（時点）・<code>y</code>（値）にそろえる。</p>
 </section>
 <section id="訓練データとテストデータ" class="slide level2">
 <h2>訓練データとテストデータ</h2>
@@ -2368,12 +2368,12 @@ series: 304  missing: 0</code></pre>
 </div>
 </div>
 </div>
-<p>1日の電力需要の3年分。赤が、最後の28日。</p>
+<p>1日の電力需要の3年分。赤が最後の28日。</p>
 </section>
 <section id="ベンチマークと比べる" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② ベンチマークと比べる</h2>
 <p><span class="blockmap">① 前処理　<span class="now">② ベンチマークと比べる</span>　③ 基盤モデルとグローバルモデル<br>④ 設定を替える</span></p>
-<p><span class="blockq">特徴量を作れば、季節ナイーブ法に勝つか</span></p>
+<p><span class="blockq">特徴量を作れば季節ナイーブ法に勝つか</span></p>
 </section>
 <section id="ベンチマーク第2回と同じ3つ" class="slide level2">
 <h2>ベンチマーク：第2回と同じ3つ</h2>
@@ -2386,9 +2386,9 @@ naive   30.61  24.68
 snaive  24.59  19.29</code></pre>
 </div>
 <ul>
-<li>テストデータは、第2回と同じ最後の28日</li>
-<li>ナイーブ法と季節ナイーブ法は、第2回の値と一致</li>
-<li>平均法は、訓練データが長いぶん、値が変わる</li>
+<li>テストデータは第2回と同じ最後の28日</li>
+<li>ナイーブ法と季節ナイーブ法は第2回の値と一致</li>
+<li>平均法は訓練データが長いぶん値が変わる</li>
 </ul>
 </section>
 <section id="mlforecastが作る表" class="slide level2">
@@ -2404,12 +2404,12 @@ snaive  24.59  19.29</code></pre>
 [3 rows x 16 columns]</code></pre>
 </div>
 <ul>
-<li>右端に、<code>lag1</code>と<code>lag7</code>が足されている</li>
-<li>最初の7日は、ずらすと値がないので使えない</li>
+<li>右端に<code>lag1</code>と<code>lag7</code>が足されている</li>
+<li>最初の7日はずらすと値がないので使えない</li>
 </ul>
 </section>
 <section id="当てはめて予測する" class="slide level2">
-<h2>当てはめて、予測する</h2>
+<h2>当てはめて予測する</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python code-overflow-wrap number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href></a>mf.fit(train, static_features<span class="op">=</span>[], fitted<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb6-2"><a href></a>future_X <span class="op">=</span> test.drop(columns<span class="op">=</span><span class="st">&quot;y&quot;</span>)                  <span class="co"># テスト期間の、先に分かっている特徴量</span></span>
 <span id="cb6-3"><a href></a>fc <span class="op">=</span> mf.predict(h, X_df<span class="op">=</span>future_X <span class="cf">if</span> future_X.shape[<span class="dv">1</span>] <span class="op">&gt;</span> <span class="dv">2</span> <span class="cf">else</span> <span class="va">None</span>)</span>
@@ -2420,10 +2420,10 @@ snaive  24.59  19.29</code></pre>
 <span id="cb6-8"><a href></a>plt.plot(test[<span class="st">&quot;ds&quot;</span>], preds[<span class="st">&quot;snaive&quot;</span>], linestyle<span class="op">=</span><span class="st">&quot;--&quot;</span>, color<span class="op">=</span><span class="st">&quot;grey&quot;</span>, label<span class="op">=</span><span class="st">&quot;snaive&quot;</span>)</span>
 <span id="cb6-9"><a href></a>plt.legend()</span>
 <span id="cb6-10"><a href></a>plt.show()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<p>2つのモデルに、同じ特徴量を渡す。<code>future_X</code>は、先に分かっている特徴量。</p>
+<p>2つのモデルに同じ特徴量を渡す。<code>future_X</code>は先に分かっている特徴量。</p>
 </section>
 <section id="結果季節ナイーブ法に少し勝つ" class="slide level2">
-<h2>結果：季節ナイーブ法に、少し勝つ</h2>
+<h2>結果：季節ナイーブ法に少し勝つ</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2452,15 +2452,15 @@ snaive  24.59  19.29</code></pre>
 </tbody>
 </table>
 <ul>
-<li>木：祝日はとらえるが、17〜19日で上に外れる</li>
-<li>線形回帰：25日と、年末を高く外す</li>
+<li>木：祝日はとらえるが17〜19日で上に外れる</li>
+<li>線形回帰：25日と年末を高く外す</li>
 </ul>
 </section>
 <section id="重要度どの特徴量を使ったか" class="slide level2">
-<h2>重要度：どの特徴量を、使ったか</h2>
+<h2>重要度：どの特徴量を使ったか</h2>
 <div class="def">
 <p><span class="tag">定義</span> <span class="term">重要度</span>（importance）</p>
-<p>その特徴量で区切って、誤差が減った割合。</p>
+<p>その特徴量で区切って誤差が減った割合。</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -2471,10 +2471,10 @@ snaive  24.59  19.29</code></pre>
 </div>
 </div>
 </div>
-<p>上位6つ。<code>lag1</code>（36%）と<code>lag7</code>（30%）が大きい。モデルが何を使ったかを示すもので、因果ではない。</p>
+<p>上位6つ。<code>lag1</code>（36%）と<code>lag7</code>（30%）が大きい。モデルが何を使ったかを示すもの。因果ではない。</p>
 </section>
 <section id="残差のacf独立の仮定が崩れている" class="slide level2">
-<h2>残差のACF：独立の仮定が、崩れている</h2>
+<h2>残差のACF：独立の仮定が崩れている</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2484,15 +2484,15 @@ snaive  24.59  19.29</code></pre>
 </div>
 </div>
 </div>
-<p>木の、訓練データでの1時点先の残差（第4回）。</p>
+<p>木の訓練データでの1時点先の残差（第4回）。</p>
 <ul>
-<li>ラグ1は0.23で、破線（0.06）の外</li>
-<li>「残りは独立」は、成り立っていない</li>
-<li>特徴量が足りないか、<span class="math inline">f</span> を学びきれていない</li>
+<li>ラグ1は0.23で破線（0.06）の外</li>
+<li>「残りは独立」は成り立っていない</li>
+<li>特徴量が足りないか <span class="math inline">f</span> を学びきれていないかである</li>
 </ul>
 </section>
-<section id="時系列交差検証28日ずつ伸ばし6回" class="slide level2">
-<h2>時系列交差検証：28日ずつ伸ばし、6回</h2>
+<section id="時系列交差検証28日ずつ伸ばして6回" class="slide level2">
+<h2>時系列交差検証：28日ずつ伸ばして6回</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python code-overflow-wrap number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href></a><span class="co"># ベンチマークの時系列交差検証（mlforecast の cross_validation と同じ区切り方）</span></span>
 <span id="cb7-2"><a href></a><span class="kw">def</span> benchmarks_cv(y, h, m, n_windows):</span>
 <span id="cb7-3"><a href></a>    out <span class="op">=</span> []</span>
@@ -2508,7 +2508,7 @@ snaive  24.59  19.29</code></pre>
 <span id="cb8-6"><a href></a>acc_cv.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="結果6回で測ると差が開く" class="slide level2">
-<h2>結果：6回で測ると、差が開く</h2>
+<h2>結果：6回で測ると差が開く</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2546,17 +2546,17 @@ snaive  24.59  19.29</code></pre>
 </tbody>
 </table>
 <ul>
-<li>年末だけでは、機械学習の良さを小さく見積もる</li>
-<li>季節ナイーブ法の6回の値は、第2回と一致する</li>
+<li>年末だけでは機械学習の良さを小さく見積もる</li>
+<li>季節ナイーブ法の6回の値は第2回と一致する</li>
 </ul>
 </section>
 <section id="基盤モデルとグローバルモデル" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>③ 基盤モデルとグローバルモデル</h2>
 <p><span class="blockmap">① 前処理　② ベンチマークと比べる　<span class="now">③ 基盤モデルとグローバルモデル</span><br>④ 設定を替える</span></p>
-<p><span class="blockq">ほかの系列から学んだことは、役に立つか</span></p>
+<p><span class="blockq">ほかの系列から学んだことは役に立つか</span></p>
 </section>
 <section id="基盤モデルでゼロショット予測" class="slide level2 to-notebook">
-<h2>基盤モデルで、ゼロショット予測</h2>
+<h2>基盤モデルでゼロショット予測</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python code-overflow-wrap number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href></a>pipe <span class="op">=</span> BaseChronosPipeline.from_pretrained(<span class="st">&quot;amazon/chronos-bolt-small&quot;</span>, device_map<span class="op">=</span><span class="st">&quot;cpu&quot;</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python code-overflow-wrap number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href></a>context <span class="op">=</span> torch.tensor(train[<span class="st">&quot;y&quot;</span>].to_numpy(), dtype<span class="op">=</span>torch.float32)</span>
 <span id="cb10-2"><a href></a>q, _ <span class="op">=</span> pipe.predict_quantiles(context, prediction_length<span class="op">=</span>h, quantile_levels<span class="op">=</span>[<span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>])</span>
@@ -2564,15 +2564,15 @@ snaive  24.59  19.29</code></pre>
 <span id="cb10-4"><a href></a>preds[<span class="st">&quot;chronos&quot;</span>] <span class="op">=</span> q[:, <span class="dv">1</span>]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>重み（約190MB）をダウンロードする。ログイン不要</li>
-<li>学習はしない。CPUで、1秒以内に予測が出る</li>
+<li>学習はしない。CPUで1秒以内に予測が出る</li>
 <li>渡すのは<code>y</code>の列だけ。曜日も祝日も渡さない</li>
 </ul>
 <div class="credit">
-<p>ノートブックのセルには、このあとに、図を描く行が続く。</p>
+<p>ノートブックのセルにはこのあとに図を描く行が続く。</p>
 </div>
 </section>
 <section id="結果何も教えないのに並ぶ" class="slide level2">
-<h2>結果：何も教えないのに、並ぶ</h2>
+<h2>結果：何も教えないのに並ぶ</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2583,11 +2583,11 @@ snaive  24.59  19.29</code></pre>
 </div>
 </div>
 <ul>
-<li>RMSEは20.5（線形回帰20.8、木21.3）</li>
-<li>帯の外は28日のうち6日で、どれも12月24日から先。祝日は渡していない</li>
+<li>RMSEは20.5（線形回帰20.8・木21.3）</li>
+<li>帯の外は28日のうち6日。どれも12月24日から先。祝日は渡していない</li>
 </ul>
 <div class="credit">
-<p>ビクトリア州の電力需要は、Chronosの学習に使わず、評価にだけ使ったデータの1つ（Ansari et al., 2024、付録B）。Chronos-Boltの配布元も同じ説明をしているが、学習に使ったデータの一覧は、配布元のページにはない。</p>
+<p>ビクトリア州の電力需要はChronosの学習に使わず評価にだけ使ったデータの1つ（Ansari et al., 2024・付録B）。Chronos-Boltの配布元も同じ説明をしている。ただし学習に使ったデータの一覧は配布元のページにはない。</p>
 </div>
 </section>
 <section id="旅行のデータ76系列" class="slide level2">
@@ -2598,12 +2598,12 @@ snaive  24.59  19.29</code></pre>
 <span id="cb11-4"><a href></a>cut <span class="op">=</span> np.sort(panel[<span class="st">&quot;ds&quot;</span>].unique())[<span class="op">-</span>h_q]          <span class="co"># テストデータの最初の期</span></span>
 <span id="cb11-5"><a href></a>train_p, test_p <span class="op">=</span> panel[panel[<span class="st">&quot;ds&quot;</span>] <span class="op">&lt;</span> cut], panel[panel[<span class="st">&quot;ds&quot;</span>] <span class="op">&gt;=</span> cut]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>休暇（<code>&quot;Holiday&quot;</code>）を目的にした、76地域の系列</li>
+<li>休暇（<code>&quot;Holiday&quot;</code>）を目的にした76地域の系列</li>
 <li>1本は80期。最後の8期（2年）がテストデータ</li>
 </ul>
 </section>
 <section id="旅行のデータ地域で大きさが違う" class="slide level2">
-<h2>旅行のデータ：地域で、大きさが違う</h2>
+<h2>旅行のデータ：地域で大きさが違う</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2616,19 +2616,19 @@ snaive  24.59  19.29</code></pre>
 <p>76系列のうちの4つ。</p>
 </section>
 <section id="旅行のデータを3つの方法で予測する" class="slide level2">
-<h2>旅行のデータを、3つの方法で予測する</h2>
+<h2>旅行のデータを3つの方法で予測する</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python code-overflow-wrap number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href></a>lags_q <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">8</span>]</span>
 <span id="cb12-2"><a href></a>fc_g <span class="op">=</span> MLForecast(models<span class="op">=</span>{<span class="st">&quot;linear&quot;</span>: LinearRegression(), <span class="st">&quot;lgb&quot;</span>: make_lgb()},</span>
 <span id="cb12-3"><a href></a>                  freq<span class="op">=</span><span class="st">&quot;QS&quot;</span>, lags<span class="op">=</span>lags_q).fit(train_p).predict(h_q)</span>
 <span id="cb12-4"><a href></a>fc_l <span class="op">=</span> pd.concat([MLForecast(models<span class="op">=</span>{<span class="st">&quot;linear&quot;</span>: LinearRegression()}, freq<span class="op">=</span><span class="st">&quot;QS&quot;</span>, lags<span class="op">=</span>lags_q).fit(one).predict(h_q)</span>
 <span id="cb12-5"><a href></a>                  <span class="cf">for</span> _, one <span class="kw">in</span> train_p.groupby(<span class="st">&quot;unique_id&quot;</span>)])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>fc_g</code>：76系列を1つの表に積む、グローバル</li>
-<li><code>fc_l</code>：系列ごとに当てはめる、ローカル</li>
-<li><code>snaive</code>：系列ごとの、季節ナイーブ法</li>
+<li><code>fc_g</code>：76系列を1つの表に積むグローバル</li>
+<li><code>fc_l</code>：系列ごとに当てはめるローカル</li>
+<li><code>snaive</code>：系列ごとの季節ナイーブ法</li>
 </ul>
 <div class="credit">
-<p>予測を1つの表にまとめる行と、季節ナイーブ法の行は省いた。</p>
+<p>予測を1つの表にまとめる行と季節ナイーブ法の行は省いた。</p>
 </div>
 </section>
 <section id="系列ごとの誤差をまとめる" class="slide level2">
@@ -2646,10 +2646,10 @@ local              29.24              43
 global linear      26.33              58
 global lgb         26.95              56</code></pre>
 </div>
-<p><code>mean RMSE</code>は76系列の平均（千回）、<code>wins</code>は季節ナイーブ法に勝った系列の数。</p>
+<p><code>mean RMSE</code>は76系列の平均（千回）。<code>wins</code>は季節ナイーブ法に勝った系列の数。</p>
 </section>
 <section id="結果1本ずつでは勝てない" class="slide level2">
-<h2>結果：1本ずつでは、勝てない</h2>
+<h2>結果：1本ずつでは勝てない</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2660,29 +2660,29 @@ global lgb         26.95              56</code></pre>
 </div>
 </div>
 <ul>
-<li>破線より下の54系列では、グローバルが良い</li>
-<li>ローカル（29.2）は、季節ナイーブ法（28.9）に勝てない。1本72期で、係数が6つある</li>
-<li>グローバルは、線形回帰（26.3）も木（26.9）も勝つ</li>
+<li>破線より下の54系列ではグローバルが良い</li>
+<li>ローカル（29.2）は季節ナイーブ法（28.9）に勝てない。1本72期で係数が6つある</li>
+<li>グローバルは線形回帰（26.3）も木（26.9）も勝つ</li>
 </ul>
 </section>
 <section id="木が線形回帰に勝てない理由推測" class="slide level2">
 <h2>木が線形回帰に勝てない理由（推測）</h2>
 <ul>
-<li>地域によって、旅行の数の大きさが違う</li>
-<li>木は、高さごとに別の領域を使う</li>
-<li>積んでも、行を分け合う得が小さいと考えられる</li>
+<li>地域によって旅行の数の大きさが違う</li>
+<li>木は高さごとに別の領域を使う</li>
+<li>積んでも行を分け合う得が小さいと考えられる</li>
 </ul>
-<p>確かめてはいない。大きさをそろえてから積む工夫があるが、今日は扱わない。</p>
-<p>「短い系列では、グローバルが良い」と向きは同じ。ただし、どの系列でも勝つわけではない。</p>
+<p>確かめてはいない。大きさをそろえてから積む工夫があるが今日は扱わない。</p>
+<p>「短い系列ではグローバルが良い」と向きは同じ。ただしどの系列でも勝つわけではない。</p>
 </section>
 <section id="設定を替える" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 設定を替える</h2>
 <p><span class="blockmap">① 前処理　② ベンチマークと比べる　③ 基盤モデルとグローバルモデル<br><span class="now">④ 設定を替える</span></span></p>
-<p><span class="blockq">特徴量や期間を替えても、同じ結果か</span></p>
+<p><span class="blockq">特徴量や期間を替えても同じ結果か</span></p>
 </section>
 <section id="やり方" class="slide level2 to-notebook">
 <h2>やり方</h2>
-<p>設定セルを書き替え、1節を上から実行し直す。</p>
+<p>設定セルを書き替えて1節を上から実行し直す。</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 20%">
@@ -2701,11 +2701,11 @@ global lgb         26.95              56</code></pre>
 </tr>
 <tr class="even">
 <td><code>year_from</code></td>
-<td>2012、2013、2014</td>
+<td>2012・2013・2014</td>
 </tr>
 <tr class="odd">
 <td><code>h</code></td>
-<td>7、14、28</td>
+<td>7・14・28</td>
 </tr>
 <tr class="even">
 <td><code>lags</code></td>
@@ -2713,7 +2713,7 @@ global lgb         26.95              56</code></pre>
 </tr>
 <tr class="odd">
 <td><code>K</code></td>
-<td>0、1、2、3</td>
+<td>0・1・2・3</td>
 </tr>
 <tr class="even">
 <td><code>calendar</code></td>
@@ -2725,16 +2725,16 @@ global lgb         26.95              56</code></pre>
 </tr>
 </tbody>
 </table>
-<p>設定セルを選び、［ランタイム］→［以降のセルを実行］。</p>
+<p>設定セルを選び［ランタイム］→［以降のセルを実行］。</p>
 </section>
 <section id="読むときの観点" class="slide level2">
 <h2>読むときの観点</h2>
 <ol type="1">
-<li><code>calendar</code>を<code>False</code>にすると、誤差と重要度は？</li>
-<li><code>year_from</code>を2014にすると、フーリエ項は役に立つか</li>
-<li>気温では、どの方法がナイーブ法に勝つか</li>
-<li><code>lags</code>を<code>[7, 14]</code>にすると、予測はどう変わるか</li>
-<li><code>purpose</code>で、グローバルとローカルの差は変わるか</li>
+<li><code>calendar</code>を<code>False</code>にすると誤差と重要度は？</li>
+<li><code>year_from</code>を2014にするとフーリエ項は役に立つか</li>
+<li>気温ではどの方法がナイーブ法に勝つか</li>
+<li><code>lags</code>を<code>[7, 14]</code>にすると予測はどう変わるか</li>
+<li><code>purpose</code>でグローバルとローカルの差は変わるか</li>
 </ol>
 <p>正解は1つではない。最初の設定の結果と比べる。</p>
 </section>
@@ -2774,12 +2774,12 @@ global lgb         26.95              56</code></pre>
 </tbody>
 </table>
 <ul>
-<li>どちらのモデルも、季節ナイーブ法に勝てない</li>
-<li>1年の波が1回では、偶然の動きと区別できない</li>
+<li>どちらのモデルも季節ナイーブ法に勝てない</li>
+<li>1年の波が1回では偶然の動きと区別できない</li>
 </ul>
 </section>
 <section id="例②曜日と祝日を特徴量から外す" class="slide level2">
-<h2>例②：曜日と祝日を、特徴量から外す</h2>
+<h2>例②：曜日と祝日を特徴量から外す</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -2814,8 +2814,8 @@ global lgb         26.95              56</code></pre>
 </tbody>
 </table>
 <ul>
-<li>12月は、線形回帰（28.0）が負ける</li>
-<li>モデルより、特徴量を替えるほうが効いた</li>
+<li>12月は線形回帰（28.0）が負ける</li>
+<li>モデルより特徴量を替えるほうが効いた</li>
 </ul>
 </section>
 <section id="例③系列を気温にする" class="slide level2">
@@ -2829,7 +2829,7 @@ global lgb         26.95              56</code></pre>
 </div>
 </div>
 </div>
-<p>曜日の周期がない。ナイーブ法（3.9℃）に、線形回帰（3.9）は並び、木（4.6）は負ける。</p>
+<p>曜日の周期がない。ナイーブ法（3.9℃）に線形回帰（3.9）は並ぶ。木（4.6）は負ける。</p>
 </section>
 <section id="設定を比べるテスト期間のrmse" class="slide level2">
 <h2>設定を比べる：テスト期間のRMSE</h2>
@@ -2892,13 +2892,13 @@ global lgb         26.95              56</code></pre>
 </div>
 </div>
 <ul>
-<li>ラグを7・14にすると、木は11.4に下がる。予測値を入れる回数が減るため</li>
-<li>chronosは、どの設定でも大きくは外れない</li>
+<li>ラグを7・14にすると木は11.4に下がる。予測値を入れる回数が減るため</li>
+<li>chronosはどの設定でも大きくは外れない</li>
 </ul>
 </section>
 <section id="設定を比べる旅行の目的" class="slide level2">
 <h2>設定を比べる：旅行の目的</h2>
-<p>系列ごとのRMSEの、76系列での平均（千回）。</p>
+<p>系列ごとのRMSEの76系列での平均（千回）。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -2945,8 +2945,8 @@ global lgb         26.95              56</code></pre>
 </div>
 </div>
 <ul>
-<li>どの目的でも、グローバルの線形回帰が最も良い</li>
-<li>ローカルは、季節ナイーブ法に勝ったり負けたり</li>
+<li>どの目的でもグローバルの線形回帰が最も良い</li>
+<li>ローカルは季節ナイーブ法に勝ったり負けたり</li>
 </ul>
 </section></section>
 <section>
@@ -2958,11 +2958,11 @@ global lgb         26.95              56</code></pre>
 <h2>今日の問いへの答え</h2>
 <p>何を特徴量にすればよいか。</p>
 <ul>
-<li>過去の値（ラグ特徴量）。予測が、表の回帰になる</li>
-<li>先に分かっている情報（フーリエ項、曜日、祝日）</li>
-<li>系列がたくさんあれば、1つの表に積む</li>
+<li>過去の値（ラグ特徴量）。予測が表の回帰になる</li>
+<li>先に分かっている情報（フーリエ項・曜日・祝日）</li>
+<li>系列がたくさんあれば1つの表に積む</li>
 </ul>
-<p>何を列に入れるかで、結果は大きく変わる。モデルの種類より、効くことが多い。</p>
+<p>何を列に入れるかで結果は大きく変わる。モデルの種類より効くことが多い。</p>
 </section>
 <section id="今日の道具" class="slide level2">
 <h2>今日の道具</h2>
@@ -2979,20 +2979,20 @@ global lgb         26.95              56</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1次式では、波の形を追えない</td>
+<td>1次式では波の形を追えない</td>
 <td>勾配ブースティング</td>
 </tr>
 <tr class="even">
-<td>右上がりで、予測が止まる</td>
+<td>右上がりで予測が止まる</td>
 <td>差分</td>
 </tr>
 <tr class="odd">
-<td>誤差を、小さく見積もる</td>
+<td>誤差を小さく見積もる</td>
 <td>時間の順を守る評価</td>
 </tr>
 <tr class="even">
 <td>周期の中の位置を知らない</td>
-<td>フーリエ項、暦の列</td>
+<td>フーリエ項・暦の列</td>
 </tr>
 <tr class="odd">
 <td>1本が短い</td>
@@ -3008,25 +3008,25 @@ global lgb         26.95              56</code></pre>
 <section id="実データで分かったこと" class="slide level2">
 <h2>実データで分かったこと</h2>
 <ul>
-<li>電力需要：機械学習が、季節ナイーブ法に勝った。1年分のデータでは、勝てなかった</li>
-<li>基盤モデルは、学習なしで、これに並んだ</li>
-<li>旅行（休暇）：ローカルは季節ナイーブ法に勝てず、グローバルは勝った</li>
+<li>電力需要：機械学習が季節ナイーブ法に勝った。1年分のデータでは勝てなかった</li>
+<li>基盤モデルは学習なしでこれに並んだ</li>
+<li>旅行（休暇）：ローカルは季節ナイーブ法に勝てなかった。グローバルは勝った</li>
 </ul>
-<p>いつも勝つとは限らない。だから、毎回比べる。</p>
+<p>いつも勝つとは限らない。だから毎回比べる。</p>
 </section>
 <section id="ほかの回とのつながり" class="slide level2">
 <h2>ほかの回とのつながり</h2>
 <ul>
-<li>第2回：ベンチマーク、RMSE、時系列交差検証</li>
-<li>第3回：ラグ特徴量の線形回帰は、ARモデル</li>
-<li>第4回：木には、差分をとって渡す。残差診断も同じ</li>
-<li>第5回：特徴量には、先の値が要る</li>
-<li>第7回：フーリエ項を、特徴量として使った</li>
-<li>第12・13回：たくさんの系列を、予測に使った</li>
+<li>第2回：ベンチマーク・RMSE・時系列交差検証</li>
+<li>第3回：ラグ特徴量の線形回帰はARモデル</li>
+<li>第4回：木には差分をとって渡す。残差診断も同じ</li>
+<li>第5回：特徴量には先の値が要る</li>
+<li>第7回：フーリエ項を特徴量として使った</li>
+<li>第12・13回：たくさんの系列を予測に使った</li>
 </ul>
 </section>
 <section id="回のふり返り同じ問題を別の視点で" class="slide level2">
-<h2>15回のふり返り：同じ問題を、別の視点で</h2>
+<h2>15回のふり返り：同じ問題を別の視点で</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 16%">
@@ -3064,11 +3064,11 @@ global lgb         26.95              56</code></pre>
 <tr class="odd">
 <td>15</td>
 <td>機械学習</td>
-<td>表と、データから学ぶ関数</td>
+<td>表。データから学ぶ関数</td>
 </tr>
 </tbody>
 </table>
-<p>どの視点も、扱っているのは同じ系列である。第1・2回の道具は、すべての回で使った。</p>
+<p>どの視点も扱っているのは同じ系列である。第1・2回の道具はすべての回で使った。</p>
 </section>
 <section id="iidの代わりに何を仮定したか第17回" class="slide level2">
 <h2>iidの代わりに何を仮定したか：第1〜7回</h2>
@@ -3080,25 +3080,25 @@ global lgb         26.95              56</code></pre>
 <thead>
 <tr class="header">
 <th>回</th>
-<th>iidを仮定する場所を、どこへ移したか</th>
+<th>iidを仮定する場所をどこへ移したか</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>「独立」を外し、定常に置き換えた</td>
+<td>「独立」を外して定常に置き換えた</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>分解した「残り」が、iidに近いと期待した</td>
+<td>分解した「残り」がiidに近いと期待した</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>系列から、ノイズ <span class="math inline">w_t</span> へ（ホワイトノイズ）</td>
+<td>系列からノイズ <span class="math inline">w_t</span> へ（ホワイトノイズ）</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>差分をとれば定常で、従属性はARMAで書ける</td>
+<td>差分をとれば定常。従属性はARMAで書ける</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -3110,7 +3110,7 @@ global lgb         26.95              56</code></pre>
 </tr>
 <tr class="odd">
 <td>7</td>
-<td>定常性（自己共分散が、ラグだけで決まる）</td>
+<td>定常性（自己共分散がラグだけで決まる）</td>
 </tr>
 </tbody>
 </table>
@@ -3125,7 +3125,7 @@ global lgb         26.95              56</code></pre>
 <thead>
 <tr class="header">
 <th>回</th>
-<th>iidを仮定する場所を、どこへ移したか</th>
+<th>iidを仮定する場所をどこへ移したか</th>
 </tr>
 </thead>
 <tbody>
@@ -3135,11 +3135,11 @@ global lgb         26.95              56</code></pre>
 </tr>
 <tr class="even">
 <td>9・10</td>
-<td>状態と観測のノイズ（正規分布、分散一定）</td>
+<td>状態と観測のノイズ（正規分布・分散一定）</td>
 </tr>
 <tr class="odd">
 <td>11</td>
-<td>定常性と、ベクトルのホワイトノイズ</td>
+<td>定常性とベクトルのホワイトノイズ</td>
 </tr>
 <tr class="even">
 <td>12・13</td>
@@ -3147,7 +3147,7 @@ global lgb         26.95              56</code></pre>
 </tr>
 <tr class="odd">
 <td>14</td>
-<td>区間の中や、残りの「ふつうの部分」</td>
+<td>区間の中や残りの「ふつうの部分」</td>
 </tr>
 <tr class="even">
 <td>15</td>
@@ -3155,22 +3155,22 @@ global lgb         26.95              56</code></pre>
 </tr>
 </tbody>
 </table>
-<p>iidを捨てた回はない。仮定する場所を移し、そこで崩れていないかを確かめた。</p>
+<p>iidを捨てた回はない。仮定する場所を移した。そこで崩れていないかを確かめた。</p>
 </section>
 <section id="この授業で持ち帰ってほしいこと" class="slide level2">
 <h2>この授業で持ち帰ってほしいこと</h2>
 <ul>
-<li>iidかどうかを、まず図とACFで確かめる</li>
-<li>どのモデルも、iidの代わりに何かを仮定している。その仮定を、言葉で言えるようにする</li>
-<li>時間の順を守り、単純なベンチマークと比べる</li>
-<li>理論どおりにいかない理由を、道具を使って考える</li>
+<li>iidかどうかをまず図とACFで確かめる</li>
+<li>どのモデルもiidの代わりに何かを仮定している。その仮定を言葉で言えるようにする</li>
+<li>時間の順を守って単純なベンチマークと比べる</li>
+<li>理論どおりにいかない理由を道具で考える</li>
 </ul>
-<p>最終レポートでは、自分で選んだデータに使う。</p>
+<p>最終レポートでは自分で選んだデータに使う。</p>
 </section></section>
 <section>
 <section id="発展-導出が難しい結果" class="title-slide slide level1 center">
 <h1>発展　導出が難しい結果</h1>
-<p>授業では話さない。導出は、読み物の発展の部。</p>
+<p>授業では話さない。導出は読み物の発展の部。</p>
 </section>
 <section id="係数がq個のとき上乗せはqn" class="slide level2">
 <h2>係数がq個のとき：上乗せはq/n</h2>
@@ -3178,9 +3178,9 @@ global lgb         26.95              56</code></pre>
 \mathbb{E}\left[ (y_0 - \boldsymbol{x}_0^\top \hat{\boldsymbol{\beta}})^2 \right] \approx \underbrace{\sigma^2}_{\text{ノイズ}} \Big( 1 + \underbrace{q/n}_{\text{推定の誤差}} \Big)
 </span></p>
 <ul>
-<li>推定の誤差は、<span class="math inline">n</span> に反比例し、<span class="math inline">q</span> に比例する</li>
-<li>標準の部の、平均だけのモデルは <span class="math inline">q = 1</span></li>
-<li>長さ20の系列（<span class="math inline">n = 17</span>、<span class="math inline">q = 3</span>）では、RMSEの目安は <span class="math inline">\sqrt{1 + 3/17} \approx</span> 1.08。200本を積めば、ほぼ1</li>
+<li>推定の誤差は <span class="math inline">n</span> に反比例して <span class="math inline">q</span> に比例する</li>
+<li>標準の部の「平均だけのモデル」は <span class="math inline">q = 1</span></li>
+<li>長さ20の系列（<span class="math inline">n = 17</span>・<span class="math inline">q = 3</span>）ではRMSEの目安は <span class="math inline">\sqrt{1 + 3/17} \approx</span> 1.08。200本を積めばほぼ1</li>
 </ul>
 </section></section>
 <section>
@@ -3189,15 +3189,15 @@ global lgb         26.95              56</code></pre>
 <p>授業では話さない部分。論文の図で見る。</p>
 </section>
 <section id="救急外来の混雑をlightgbmで予測する" class="slide level2">
-<h2>救急外来の混雑を、LightGBMで予測する</h2>
+<h2>救急外来の混雑をLightGBMで予測する</h2>
 <ul>
 <li>北欧の救急外来。その日が混雑するかを予測する</li>
-<li>特徴量：暦、過去168時間の占有率（ラグ特徴量）、天気、病床の空き</li>
+<li>特徴量：暦・過去168時間の占有率（ラグ特徴量）・天気・病床の空き</li>
 <li>4つの部門を1つの表に積む（グローバルモデル）</li>
-<li>426日を、毎日学習し直しながら予測した</li>
+<li>426日を毎日学習し直しながら予測した</li>
 </ul>
 <div class="credit">
-<p>混雑：占有率が90%を超える時間が、3時間以上ある日。朝8時〜午後1時の時点で予測する。学習は2018年の1年、テストは2019年1月〜2020年2月。</p>
+<p>混雑：占有率が90%を超える時間が3時間以上ある日。朝8時〜午後1時の時点で予測する。学習は2018年の1年。テストは2019年1月〜2020年2月。</p>
 </div>
 </section>
 <section id="どの特徴量が効いたか" class="slide level2">
@@ -3212,20 +3212,20 @@ global lgb         26.95              56</code></pre>
 </div>
 </section>
 <section id="図を読む暦と部門が上位に来る" class="slide level2">
-<h2>図を読む：暦と部門が、上位に来る</h2>
+<h2>図を読む：暦と部門が上位に来る</h2>
 <ul>
-<li>2つの測り方（(a) SHAP、(b) LIME）で見た重要度</li>
-<li>どちらも、曜日、祝日、部門（Subgroup）が上位</li>
-<li>過去168時間のラグ特徴量は、入らなかった。著者らも、意外だったと書いている</li>
-<li>積雪の深さも上位だが、因果は考えにくいという。月との相関のためかもしれない</li>
+<li>2つの測り方（(a) SHAP・(b) LIME）で見た重要度</li>
+<li>どちらも曜日・祝日・部門（Subgroup）が上位</li>
+<li>過去168時間のラグ特徴量は入らなかった。著者らも意外だったと書いている</li>
+<li>積雪の深さも上位だが因果は考えにくいという。月との相関のためかもしれない</li>
 </ul>
 </section>
 <section id="今日とのつながり" class="slide level2">
 <h2>今日とのつながり</h2>
 <ul>
-<li>暦の特徴量が、よく効いた。今日の電力需要でも、曜日と祝日を外すと、予測は大きく悪くなった</li>
-<li>重要度は、因果ではない。積雪の深さがその例である</li>
-<li>評価は、時間の順を守っている。今日の時系列交差検証と同じ形である</li>
+<li>暦の特徴量がよく効いた。今日の電力需要でも曜日と祝日を外すと予測は大きく悪くなった</li>
+<li>重要度は因果ではない。積雪の深さがその例である</li>
+<li>評価は時間の順を守っている。今日の時系列交差検証と同じ形である</li>
 </ul>
 
 </section></section>
